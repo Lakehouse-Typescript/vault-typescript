@@ -9,7 +9,7 @@ import { cluster, join2, until, type Server } from "./network.ts";
 
 const seconds = Number(process.argv[2] ?? 20);
 const size = Number(process.argv[3] ?? 5);
-const network = await cluster(size);
+const network = await cluster(undefined, size);
 const end = Date.now() + seconds * 1000;
 const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!;
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));

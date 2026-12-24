@@ -1,21 +1,30 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { TestContext } from "node:test";
 import { ENTRY, RaftLog } from "../../src/raft/log.ts";
 import { RaftNode, type Member, type Message, type MessageKind, type RaftTransport } from "../../src/raft/node.ts";
 import { RaftState, encodeOps } from "../../src/raft/state.ts";
 import { TermStore } from "../../src/raft/term-store.ts";
 import { Logger } from "../../src/util/logger.ts";
 
-export const TIMING = { electionMs: 150, heartbeatMs: 30 };
+// Long enough for a busy machine: most tests expect the leader to stay.
+const TIMING = { electionMs: 1000, heartbeatMs: 50 };
 
 /** A network that can lose, delay and cut. */
 export class Network {
   readonly servers = new Map<string, Server>();
   readonly cuts = new Set<string>();
   loss = 0;
+  /** Picks messages that get lost, by where they go. */
+  lose: (to: string) => boolean = () => false;
   delayMs = 0;
   readonly directory = mkdtempSync(join(tmpdir(), "raft-test-"));
+  readonly timing: { electionMs: number; heartbeatMs: number };
+
+  constructor(timing = TIMING) {
+    this.timing = timing;
+  }
 
   isolate(id: string): void {
     for (const other of this.servers.keys()) if (other !== id) this.cut(id, other);
@@ -31,7 +40,7 @@ export class Network {
 
   async #wire(from: string, to: string): Promise<void> {
     if (this.delayMs > 0) await new Promise((resolve) => setTimeout(resolve, Math.random() * this.delayMs));
-    if (this.cuts.has(`${from}>${to}`) || Math.random() < this.loss) throw new Error("lost");
+    if (this.cuts.has(`${from}>${to}`) || Math.random() < this.loss || this.lose(to)) throw new Error("lost");
   }
 
   transport(from: string): RaftTransport {
@@ -100,7 +109,7 @@ export class Server {
     const { applied } = this.state;
     if (this.log.lastIndex < applied.index || this.log.term(applied.index) !== applied.term) void this.log.reset(applied.index, applied.term);
     const node = new RaftNode({
-      id: this.id, address: this.id, joinedAt: this.joinedAt, log: this.log, terms: new TermStore(this.directory), machine: this.state, transport: this.#network.transport(this.id), timing: TIMING,
+      id: this.id, address: this.id, joinedAt: this.joinedAt, log: this.log, terms: new TermStore(this.directory), machine: this.state, transport: this.#network.transport(this.id), timing: this.#network.timing,
       info: () => ({ hostname: "h", apiAddress: `http://${this.id}`, clusterAddress: this.id, version: "1" }), logger: new Logger(this.id, { level: (process.env["RAFT_LOG"] ?? "off") as "off" }),
     });
     node.on("leading", () => { this.leading = true; });
@@ -141,9 +150,10 @@ export async function until<T>(check: () => T | undefined | false, what: string,
   }
 }
 
-/** A running cluster of voters. */
-export async function cluster(size: number): Promise<Network> {
-  const network = new Network();
+/** A running cluster of voters. It closes with the test, also after a failure. */
+export async function cluster(t: Pick<TestContext, "after"> | undefined, size: number, timing = TIMING): Promise<Network> {
+  const network = new Network(timing);
+  t?.after(() => network.close());
   const first = network.add("s1");
   const node = first.start();
   await node.bootstrap();
@@ -154,21 +164,26 @@ export async function cluster(size: number): Promise<Network> {
 }
 
 export async function join2(network: Network, id: string): Promise<Server> {
-  let leader = await until(() => network.leader(), "a leader");
   const server = network.servers.get(id) ?? network.add(id);
-  // As real servers do, it asks again when the answer got lost: the change may have worked.
-  for (;;) {
-    try {
-      await leader.node!.changeMembers((list) => (list.some((m) => m.id === id) ? list : [...list, { id, address: id, voter: false }]));
-      break;
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 20));
-      leader = await until(() => network.leader(), "a leader");
+  // As real servers do, it asks again when the answer got lost or somebody else leads by now: the change may have worked.
+  const change = async (edit: (members: readonly Member[]) => readonly Member[]): Promise<Server> => {
+    for (;;) {
+      const leader = await until(() => network.leader(), "a leader");
+      try {
+        await leader.node!.changeMembers(edit);
+        return leader;
+      } catch {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
     }
-  }
+  };
+  const leader = await change((list) => (list.some((m) => m.id === id) ? list : [...list, { id, address: id, voter: false }]));
   server.joinedAt = leader.node!.membersIndex;
   server.start().start();
-  await until(() => leader.node!.peers().find((p) => p.member.id === id && p.match >= leader.node!.commitIndex && p.match > 0), `${id} to catch up`);
-  await leader.node!.changeMembers((list) => list.map((m) => (m.id === id ? { ...m, voter: true } : m)));
+  await until(() => {
+    const node = network.leader()?.node;
+    return node?.peers().some((p) => p.member.id === id && p.match >= node.commitIndex && p.match > 0);
+  }, `${id} to catch up`);
+  await change((list) => (list.some((m) => m.id === id && m.voter) ? list : list.map((m) => (m.id === id ? { ...m, voter: true } : m))));
   return server;
 }

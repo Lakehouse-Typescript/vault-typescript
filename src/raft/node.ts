@@ -811,9 +811,9 @@ export class RaftNode extends EventEmitter<Events> {
   #receiveVote(from: string, header: Record<string, unknown>): Record<string, unknown> {
     const term = Number(header["term"]);
     const { terms, timing } = this.#options;
-    // Judge by what the majority agreed on, and only when it is newer than what the other one knows.
+    // Judge by what the majority agreed on, unless the other one knows something newer. With the same entry it may only miss that it is confirmed.
     const agreed = this.#options.machine.applied;
-    if (agreed.membersIndex > Number(header["membersIndex"]) && !agreed.members.some((m) => m.id === from)) return { term: this.term, granted: false, removed: true };
+    if (agreed.membersIndex >= Number(header["membersIndex"]) && !agreed.members.some((m) => m.id === from)) return { term: this.term, granted: false, removed: true };
     if (term < this.term) return { term: this.term, granted: false };
     const leaderAlive = this.isLeader ? this.silentFor < timing.electionMs : now() - this.#lastContact < timing.electionMs;
     if (leaderAlive && header["handedOver"] !== true) return { term: this.term, granted: false };

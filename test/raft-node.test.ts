@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { ENTRY, RaftLog, type Entry } from "../src/raft/log.ts";
 import { decodeOps, decodeRows, encodeOps, encodeRow } from "../src/raft/state.ts";
-import { TIMING, cluster, join2, until } from "./raft/network.ts";
+import { cluster, join2, until } from "./raft/network.ts";
 
 const entry = (index: number, term: number, text = `entry ${index}`): Entry => ({ index, term, type: ENTRY.change, data: Buffer.from(text) });
 
@@ -115,8 +115,8 @@ it("packs changes and snapshot rows", async () => {
 });
 
 describe("cluster", { concurrency: true }, () => {
-  it("elects, replicates and survives the loss of the leader", async () => {
-    const network = await cluster(3);
+  it("elects, replicates and survives the loss of the leader", async (t) => {
+    const network = await cluster(t, 3);
     const old = network.leader()!;
     await old.put("a", "1");
     await old.stop();
@@ -126,22 +126,21 @@ describe("cluster", { concurrency: true }, () => {
     await next.put("a", "2");
     old.start().start();
     await until(() => old.get("a") === "2", "the old leader to catch up");
-    await network.close();
   });
 
-  it("hands over the leadership quickly", async () => {
-    const network = await cluster(3);
+  it("hands over the leadership quickly", async (t) => {
+    const timing = { electionMs: 3000, heartbeatMs: 40 };
+    const network = await cluster(t, 3, timing);
     const old = network.leader()!;
     const start = performance.now();
     await old.node!.stepDown();
     const next = await until(() => network.leader(), "a new leader");
     assert.notEqual(next.id, old.id);
-    assert.ok(performance.now() - start < TIMING.electionMs, "faster than an election");
-    await network.close();
+    assert.ok(performance.now() - start < timing.electionMs, "faster than an election");
   });
 
-  it("gives up the lease before another server can lead", async () => {
-    const network = await cluster(3);
+  it("gives up the lease before another server can lead", async (t) => {
+    const network = await cluster(t, 3, { electionMs: 300, heartbeatMs: 40 });
     for (let round = 0; round < 5; round++) {
       const old = await until(() => network.leader(), "a leader");
       await until(() => old.node!.hasLease, "the lease");
@@ -155,11 +154,10 @@ describe("cluster", { concurrency: true }, () => {
       network.heal();
       await until(() => !old.node!.isLeader, "the old leader to follow");
     }
-    await network.close();
   });
 
-  it("does not confirm writes without a majority", async () => {
-    const network = await cluster(3);
+  it("does not confirm writes without a majority", async (t) => {
+    const network = await cluster(t, 3);
     const old = network.leader()!;
     network.isolate(old.id);
     await assert.rejects(old.put("lost", "1"), /unknown|not the leader/);
@@ -168,11 +166,10 @@ describe("cluster", { concurrency: true }, () => {
     network.heal();
     await until(() => old.get("kept") === "1", "the old leader to catch up");
     assert.equal(old.get("lost"), undefined);
-    await network.close();
   });
 
-  it("sends a snapshot to a server that is far behind", async () => {
-    const network = await cluster(3);
+  it("sends a snapshot to a server that is far behind", async (t) => {
+    const network = await cluster(t, 3);
     const leader = network.leader()!;
     const slow = [...network.servers.values()].find((s) => s !== leader)!;
     await slow.stop();
@@ -187,11 +184,10 @@ describe("cluster", { concurrency: true }, () => {
     await slow.stop();
     slow.start().start();
     await until(() => slow.node!.appliedIndex >= leader.node!.commitIndex, "the restart");
-    await network.close();
   });
 
-  it("adds and removes members", async () => {
-    const network = await cluster(3);
+  it("adds and removes members", async (t) => {
+    const network = await cluster(t, 3);
     const extra = await join2(network, "s4");
     const leader = network.leader()!;
     await leader.put("a", "1");
@@ -206,11 +202,24 @@ describe("cluster", { concurrency: true }, () => {
     const third = [...network.servers.values()].find((s) => s !== next && !s.removed && s.node)!;
     await third.stop();
     await assert.rejects(next.node!.changeMembers(() => []));
-    await network.close();
   });
 
-  it("tells a server that was removed while it was away", async () => {
-    const network = await cluster(3);
+  it("tells a server that has its removal in the log but lost contact before it was confirmed", async (t) => {
+    const network = await cluster(t, 3);
+    const extra = await join2(network, "s4");
+    const listed = (): boolean => extra.node!.members.some((m) => m.id === "s4");
+    network.lose = (to) => to === "s4" && !listed();
+    const leader = await until(() => network.leader(), "a leader");
+    await leader.node!.changeMembers((list) => list.filter((m) => m.id !== "s4"));
+    await until(() => !listed(), "the entry to arrive");
+    await until(() => !network.leader()?.node!.peers().some((p) => p.member.id === "s4"), "the leader to let go");
+    assert.equal(extra.removed, false);
+    network.lose = () => false;
+    await until(() => extra.removed, "the news");
+  });
+
+  it("tells a server that was removed while it was away", async (t) => {
+    const network = await cluster(t, 3);
     const leader = network.leader()!;
     const away = [...network.servers.values()].find((s) => s !== leader)!;
     await away.stop();
@@ -218,6 +227,5 @@ describe("cluster", { concurrency: true }, () => {
     await leader.put("a", "1");
     away.start().start();
     await until(() => away.removed, "the news");
-    await network.close();
   });
 });
