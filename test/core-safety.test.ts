@@ -201,9 +201,14 @@ describe("audit", () => {
     // Enough to fill the buffers in between.
     const value = "x".repeat(1_000_000);
     await call("POST", "sys/mounts/secret/tune", { body: { audit_non_hmac_request_keys: ["data"] } });
-    const start = performance.now();
-    for (let i = 0; i < 12; i++) assert.equal((await call("POST", "secret/data/a", { body: { data: { value } } })).status, 200);
-    assert.ok(performance.now() - start < 9000);
+    let slowest = 0;
+    for (let i = 0; i < 12; i++) {
+      const start = performance.now();
+      assert.equal((await call("POST", "secret/data/a", { body: { data: { value } } })).status, 200);
+      slowest = Math.max(slowest, performance.now() - start);
+    }
+    // Two lines a request, two tries a line, a second each. How often that happens depends on the buffers of the system.
+    assert.ok(slowest > 900 && slowest < 5000, `${slowest} ms`);
   });
 });
 
