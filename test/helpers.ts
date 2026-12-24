@@ -5,6 +5,9 @@ import { join } from "node:path";
 import type { TestContext } from "node:test";
 import { httpCall } from "../src/util/http-client.ts";
 
+// Test files run side by side, so each process looks in a range of its own.
+let nextPort = 12_000 + (process.pid % 160) * 50;
+
 /** A free port with a free one after it, for the traffic between servers. */
 export async function freePorts(): Promise<number> {
   const listen = (port: number): Promise<{ port: number; close: () => Promise<void> } | undefined> => new Promise((resolve) => {
@@ -14,7 +17,9 @@ export async function freePorts(): Promise<number> {
   });
   for (;;) {
     // Below the range from which the system takes ports for outgoing connections.
-    const first = await listen(12_000 + Math.floor(Math.random() * 8_000));
+    const port = nextPort;
+    nextPort = nextPort >= 19_998 ? 12_000 : nextPort + 2;
+    const first = await listen(port);
     if (!first) continue;
     const second = await listen(first.port + 1);
     await first.close();

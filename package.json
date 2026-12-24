@@ -20,7 +20,7 @@
   "scripts": {
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test --test-reporter=dot \"test/*.test.ts\"",
+    "test": "node --test --test-timeout=120000 --test-reporter=dot \"test/*.test.ts\"",
     "prepack": "npm run build"
   },
   "keywords": ["vault", "secrets", "openbao", "pki", "transit", "encryption", "raft", "typescript", "secrets-management", "vault-client"],
