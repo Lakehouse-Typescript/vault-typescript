@@ -1,0 +1,35 @@
+GET secret
+GET sys
+DIFF the default-ceiling policy belongs to the agent registry
+GET sys/policy/
+GET auth/token
+GET auth
+GET cubbyhole
+GET identity
+LIST secret
+DIFF the redirect has a text
+LIST sys
+LIST sys/
+LIST cubbyhole
+LIST cubbyhole/
+GET cubbyhole/
+POST cubbyhole/ {"a":1}
+POST cubbyhole {"a":1}
+DIFF says which version is wrong
+POST sys/mounts/k9 {"type":"kv","options":{"version":"3"}}
+GET sys/mounts/k9
+POST sys/mounts/k10 {"type":"kv-v2"}
+GET sys/mounts/k10
+POST sys/mounts/k11 {"type":"kv-v3"}
+POST sys/mounts/k12 {"type":"generic"}
+DIFF also says that kv is supported
+GET sys/mounts/k12
+LIST sys/mfa/method
+GET sys/mfa/method/totp/x
+POST sys/mfa/method/totp/x {"issuer":"a"}
+POST sys/control-group/request {"accessor":"x"}
+POST sys/control-group/authorize {"accessor":"x"}
+GET sys/config/control-group
+GET sys/replication/status
+GET sys/license/status
+POST sys/plugins/catalog {}

@@ -1,0 +1,66 @@
+POST sys/mounts/ssh {"type":"ssh"}
+POST ssh/creds/none {}
+POST ssh/creds/none {"ip":"10.0.0.1"}
+POST ssh/creds/o9 {"ip":"10.0.0.1"}
+POST ssh/roles/o2 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8","exclude_cidr_list":"10.1.0.0/16","port":2222,"allowed_users":"a,b"}
+POST ssh/creds/o2 {}
+POST ssh/creds/o2 {"ip":"x"}
+POST ssh/creds/o2 {"ip":"11.0.0.1"}
+POST ssh/creds/o2 {"ip":"10.1.0.1"}
+POST ssh/creds/o2 {"ip":"10.0.0.1","username":"zz"}
+POST ssh/creds/o2 {"ip":"10.0.0.1","username":"a"}
+SAVE c
+POST sys/leases/lookup {"lease_id":"$c.lease_id"}
+POST sys/leases/renew {"lease_id":"$c.lease_id"}
+POST ssh/verify {"otp":"$c.data.key"}
+POST ssh/verify {"otp":"$c.data.key"}
+POST sys/leases/lookup {"lease_id":"$c.lease_id"}
+POST ssh/creds/o2 {"ip":"10.0.0.1"}
+SAVE c
+POST sys/leases/revoke {"lease_id":"$c.lease_id"}
+POST ssh/verify {"otp":"$c.data.key"}
+POST ssh/verify {}
+POST ssh/verify {"otp":""}
+POST ssh/verify {"otp":"verify-echo-request"}
+POST ssh/verify {"otp":"nope"}
+TOKEN none
+POST ssh/verify {"otp":"nope"}
+GET ssh/public_key
+TOKEN root
+POST ssh/creds/o2 {"ip":"::1"}
+POST ssh/roles/o3 {"key_type":"otp","default_user":"u"}
+POST ssh/creds/o3 {"ip":"10.0.0.1"}
+GET ssh/config/zeroaddress
+POST ssh/config/zeroaddress {}
+POST ssh/config/zeroaddress {"roles":"nope"}
+POST ssh/config/zeroaddress {"roles":"a"}
+POST ssh/config/zeroaddress {"roles":"o3,o2"}
+GET ssh/config/zeroaddress
+POST ssh/creds/o3 {"ip":"10.0.0.1"}
+POST ssh/creds/o2 {"ip":"11.0.0.1"}
+POST ssh/creds/o2 {"ip":"10.1.0.1"}
+POST ssh/lookup {}
+POST ssh/lookup {"ip":"x"}
+POST ssh/lookup {"ip":"10.0.0.1"}
+POST ssh/lookup {"ip":"11.0.0.1"}
+DELETE ssh/roles/o3
+GET ssh/config/zeroaddress
+POST ssh/lookup {"ip":"11.0.0.1"}
+DELETE ssh/config/zeroaddress
+GET ssh/config/zeroaddress
+POST ssh/lookup {"ip":"11.0.0.1"}
+POST ssh/lookup {"ip":"10.0.0.1"}
+DELETE ssh/tidy/dynamic-keys
+GET ssh/tidy/dynamic-keys
+POST ssh/roles/o3 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8","ttl":"5m"}
+GET ssh/roles/o3
+POST ssh/creds/o3 {"ip":"10.0.0.1","username":"zz"}
+POST ssh/roles/o3 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8","allowed_users":"*","allowed_users_template":true,"default_user_template":true}
+POST ssh/creds/o3 {"ip":"10.0.0.1","username":"zz"}
+POST ssh/creds/o3 {"ip":"10.0.0.1","username":" zz@x"}
+POST ssh/roles/o3 {"key_type":"otp","default_user":"u{{identity.entity.name}}","cidr_list":"10.0.0.0/8","allowed_users_template":true,"default_user_template":true}
+POST ssh/creds/o3 {"ip":"10.0.0.1"}
+GET ssh/creds/o3
+GET ssh/roles/
+GET ssh/
+LIST ssh/config

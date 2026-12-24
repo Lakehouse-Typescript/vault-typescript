@@ -1,0 +1,17 @@
+POST sys/auth/qq {"type":"approle"}
+POST auth/qq/role/one {"role_id":"id-one","bind_secret_id":true}
+POST auth/qq/role/two {"role_id":"id-two"}
+POST auth/qq/role/one/custom-secret-id {"secret_id":"s"}
+POST auth/qq/role/two/custom-secret-id {"secret_id":"s"}
+POST sys/quotas/rate-limit/q1 {"path":"auth/qq","role":"one","rate":2,"interval":"60s"}
+GET sys/quotas/rate-limit/q1
+POST auth/qq/login {"role_id":"id-one","secret_id":"s"}
+POST auth/qq/login {"role_id":"id-one","secret_id":"s"}
+POST auth/qq/login {"role_id":"id-one","secret_id":"s"}
+POST auth/qq/login {"role_id":"id-two","secret_id":"s"}
+POST auth/qq/login {"role_id":"id-two","secret_id":"s"}
+POST auth/qq/login {"role_id":"id-two","secret_id":"s"}
+POST auth/qq/login {"role_id":"id-none","secret_id":"s"}
+POST auth/qq/login {"secret_id":"s"}
+DELETE sys/quotas/rate-limit/q1
+POST auth/qq/login {"role_id":"id-one","secret_id":"s"}

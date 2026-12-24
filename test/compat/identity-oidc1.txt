@@ -1,0 +1,105 @@
+GET identity/oidc/config
+LIST identity/oidc/key
+GET identity/oidc/key/default
+LIST identity/oidc/role
+LIST identity/oidc/provider
+GET identity/oidc/provider/default
+LIST identity/oidc/scope
+LIST identity/oidc/client
+LIST identity/oidc/assignment
+GET identity/oidc/assignment/allow_all
+GET identity/oidc/scope/openid
+GET identity/oidc/.well-known/openid-configuration
+ANYORDER
+GET identity/oidc/.well-known/keys
+ANYORDER
+GET identity/oidc/provider/default/.well-known/keys
+GET identity/oidc/provider/default/.well-known/openid-configuration
+GET identity/oidc/provider/nope/.well-known/openid-configuration
+ANYORDER
+GET identity/oidc/provider/nope/.well-known/keys
+ANYORDER
+GET identity/oidc/nope/.well-known/keys
+GET identity/oidc/nope/.well-known/openid-configuration
+POST identity/oidc/config {"issuer":"https://x.example:123/path"}
+POST identity/oidc/config {"issuer":"https://x.example:123"}
+GET identity/oidc/config
+GET identity/oidc/.well-known/openid-configuration
+POST identity/oidc/config {"issuer":"x.example"}
+POST identity/oidc/config {"issuer":"ftp://x.example"}
+POST identity/oidc/config {"issuer":"https://x.example?a=b"}
+POST identity/oidc/config {"issuer":"https://x.example#f"}
+POST identity/oidc/config {"issuer":"https://x.example/"}
+POST identity/oidc/config {"issuer":"https:///"}
+POST identity/oidc/config {"issuer":"HTTP://x.example"}
+POST identity/oidc/config {"issuer":5}
+POST identity/oidc/config {}
+GET identity/oidc/config
+POST identity/oidc/config {"issuer":""}
+GET identity/oidc/config
+DELETE identity/oidc/config
+POST identity/oidc/key/k1 {}
+GET identity/oidc/key/k1
+POST identity/oidc/key/k1 {"rotation_period":"30s"}
+POST identity/oidc/key/k1 {"rotation_period":"59s"}
+POST identity/oidc/key/k1 {"rotation_period":"60s"}
+POST identity/oidc/key/k1 {"rotation_period":"1m","verification_ttl":"11m"}
+POST identity/oidc/key/k1 {"rotation_period":"1m","verification_ttl":"10m"}
+POST identity/oidc/key/k1 {"rotation_period":"1h","verification_ttl":"10h1s"}
+POST identity/oidc/key/k1 {"rotation_period":0}
+POST identity/oidc/key/k1 {"rotation_period":-5}
+POST identity/oidc/key/k1 {"verification_ttl":0}
+POST identity/oidc/key/k1 {"verification_ttl":-1}
+POST identity/oidc/key/k1 {"verification_ttl":"x"}
+GET identity/oidc/key/k1
+POST identity/oidc/key/k1 {"algorithm":"none"}
+POST identity/oidc/key/k1 {"algorithm":"HS256"}
+POST identity/oidc/key/k1 {"algorithm":"es256"}
+POST identity/oidc/key/k1 {"algorithm":"ES256","allowed_client_ids":"a,b, c"}
+GET identity/oidc/key/k1
+POST identity/oidc/key/k1 {"allowed_client_ids":["*"]}
+GET identity/oidc/key/k1
+POST identity/oidc/key/k1 {"allowed_client_ids":[]}
+GET identity/oidc/key/k1
+POST identity/oidc/key/k1 {"allowed_client_ids":["a","*","a",""]}
+GET identity/oidc/key/k1
+POST identity/oidc/key/k1/rotate
+POST identity/oidc/key/k1/rotate {"verification_ttl":"1h"}
+POST identity/oidc/key/k1/rotate {"verification_ttl":-1}
+POST identity/oidc/key/k1/rotate {"verification_ttl":"x"}
+POST identity/oidc/key/nope/rotate
+POST identity/oidc/key/default/rotate
+POST identity/oidc/key/default {"algorithm":"ES384"}
+GET identity/oidc/key/default
+DELETE identity/oidc/key/default
+DELETE identity/oidc/key/nope
+GET identity/oidc/key/nope
+LIST identity/oidc/key
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/role/r1 {}
+POST identity/oidc/role/r1 {"key":""}
+POST identity/oidc/role/r1 {"key":"nope"}
+GET identity/oidc/role/r1
+POST identity/oidc/role/r1 {"key":"k1"}
+GET identity/oidc/role/r1
+DELETE identity/oidc/key/k1
+POST identity/oidc/role/r1 {"key":"k1","ttl":"999h"}
+POST identity/oidc/role/r1 {"key":"k1","ttl":-5}
+POST identity/oidc/role/r1 {"key":"k1","ttl":0}
+GET identity/oidc/role/r1
+POST identity/oidc/role/r1 {"ttl":"5m","client_id":"cid"}
+GET identity/oidc/role/r1
+POST identity/oidc/role/r1 {"client_id":""}
+GET identity/oidc/role/r1
+LIST identity/oidc/role
+POST identity/oidc/key/k1 {"verification_ttl":"1m"}
+DELETE identity/oidc/role/r1
+DELETE identity/oidc/role/r1
+GET identity/oidc/role/r1
+DELETE identity/oidc/key/k1
+GET identity/oidc/key/k1
+LIST identity/oidc/role
+GET identity/oidc/key
+GET identity/oidc/role
+GET identity/oidc

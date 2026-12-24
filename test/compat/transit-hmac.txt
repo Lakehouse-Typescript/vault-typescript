@@ -1,0 +1,154 @@
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/a {"exportable":true}
+POST transit/keys/k128 {"type":"aes128-gcm96","exportable":true,"allow_plaintext_backup":true}
+POST transit/keys/cc {"type":"chacha20-poly1305","allow_plaintext_backup":true}
+POST transit/keys/ed {"type":"ed25519"}
+POST transit/keys/edd {"type":"ed25519","derived":true}
+POST transit/keys/p256 {"type":"ecdsa-p256"}
+POST transit/keys/p384 {"type":"ecdsa-p384"}
+POST transit/keys/p521 {"type":"ecdsa-p521"}
+POST transit/keys/r2 {"type":"rsa-2048"}
+POST transit/keys/h2 {"type":"hmac","key_size":512}
+POST transit/keys/d {"derived":true}
+POST transit/keys/conv {"derived":true,"convergent_encryption":true}
+POST transit/sign/r2 {"input":"aGk="}
+SAVE p
+POST transit/verify/r2 {"input":"aGk=","signature":"$p.data.signature"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$p.data.signature","salt_length":"hash"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$p.data.signature","salt_length":"222"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$p.data.signature","signature_algorithm":"pkcs1v15"}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"hash"}
+SAVE h
+POST transit/verify/r2 {"input":"aGk=","signature":"$h.data.signature"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$h.data.signature","salt_length":32}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"0"}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"-1"}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"-2"}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"222"}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"223"}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"nope"}
+POST transit/sign/r2 {"input":"aGk=","salt_length":""}
+POST transit/sign/r2 {"input":"aGk=","salt_length":"HASH"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$h.data.signature","salt_length":"9999"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$h.data.signature","salt_length":"nope"}
+POST transit/sign/r2 {"input":"aGk=","signature_algorithm":"pkcs1v15"}
+SAVE k
+POST transit/verify/r2 {"input":"aGk=","signature":"$k.data.signature","signature_algorithm":"pkcs1v15"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$k.data.signature"}
+POST transit/sign/r2 {"input":"aGk=","signature_algorithm":"nope"}
+POST transit/verify/r2 {"input":"aGk=","signature":"$k.data.signature","signature_algorithm":"nope"}
+POST transit/sign/r2 {"input":"aGk=","prehashed":true}
+POST transit/sign/r2 {"input":"aGk=","prehashed":true,"signature_algorithm":"pkcs1v15"}
+POST transit/sign/r2 {"input":"aGk=","prehashed":true,"signature_algorithm":"pkcs1v15","hash_algorithm":"none"}
+SAVE n
+POST transit/verify/r2 {"input":"aGk=","prehashed":true,"signature_algorithm":"pkcs1v15","hash_algorithm":"none","signature":"$n.data.signature"}
+POST transit/sign/r2 {"input":"aGk=","signature_algorithm":"pkcs1v15","hash_algorithm":"none"}
+POST transit/sign/r2 {"input":"aGk=","prehashed":true,"hash_algorithm":"none"}
+POST transit/verify/r2 {"input":"aGk=","prehashed":true,"hash_algorithm":"none","signature":"$n.data.signature"}
+POST transit/verify/r2 {"input":"aGk=","hash_algorithm":"none","signature":"$n.data.signature"}
+POST transit/sign/r2/sha1 {"input":"aGk="}
+POST transit/sign/r2/sha3-512 {"input":"aGk=","signature_algorithm":"pkcs1v15"}
+POST transit/sign/r2 {"input":"aGk=","marshaling_algorithm":"jws"}
+POST transit/verify/r2 {"input":"aGk=","signature":"vault:v1:aGk="}
+POST transit/verify/r2 {"input":"aGk=","prehashed":true,"signature":"$k.data.signature"}
+POST transit/verify/r2 {"input":"aGk=","prehashed":true,"signature_algorithm":"pkcs1v15","signature":"$k.data.signature"}
+POST transit/sign/ed {"batch_input":[{"input":"aGk=","reference":"a"},{"input":"!"},{}]}
+SAVE b
+POST transit/verify/ed {"batch_input":[{"input":"aGk=","reference":"a","signature":"$b.data.batch_results.0.signature"},{"input":"!","signature":"$b.data.batch_results.0.signature"},{"signature":"$b.data.batch_results.0.signature"},{"input":"aGk=","signature":"foo"}]}
+POST transit/verify/ed {"batch_input":[{"input":"aGk="}]}
+POST transit/verify/ed {"batch_input":[{"input":"aGk=","signature":"$b.data.batch_results.0.signature"},{"input":"aGk=","hmac":"vault:v1:aGk="}]}
+POST transit/verify/ed {"batch_input":[{"input":"aGk=","signature":"$b.data.batch_results.0.signature"},{"input":"aGk="}]}
+POST transit/verify/ed {"batch_input":[{"input":"aGk=","signature":"$b.data.batch_results.0.signature","hmac":"vault:v1:aGk="}]}
+POST transit/verify/ed {"batch_input":[{"input":"aGk=","hmac":"vault:v1:aGk="}]}
+POST transit/verify/ed {"batch_input":[{"input":"aGk=","cmac":"vault:v1:aGk="}]}
+POST transit/verify/ed {"batch_input":[{"input":"aGk=","signature":""}]}
+POST transit/verify/ed {"batch_input":[]}
+POST transit/verify/ed {"batch_input":"x"}
+POST transit/verify/ed {"batch_input":["x"]}
+POST transit/sign/ed {"batch_input":[]}
+POST transit/sign/ed {"batch_input":"x"}
+POST transit/sign/ed {"batch_input":["x"]}
+POST transit/sign/ed {"batch_input":[{"input":5}]}
+POST transit/sign/ed {"batch_input":[{"input":["x"]}]}
+POST transit/sign/ed {"batch_input":null}
+POST transit/sign/ed {"batch_input":[{"input":"!"},{"input":"!"}]}
+POST transit/sign/edd {"batch_input":[{"input":"aGk="},{"input":"aGk=","context":"YWJj"},{"input":"aGk=","context":"!"}]}
+POST transit/sign/a {"batch_input":[{"input":"aGk="}]}
+POST transit/sign/ed {"batch_input":[{"input":"aGk="}],"key_version":7}
+POST transit/sign/ed {"batch_input":[{"input":"aGk=","key_version":7}]}
+POST transit/sign/ed {"batch_input":[{"input":"aGk="}],"foo":7,"input":"zzzz"}
+POST transit/hmac/a
+POST transit/hmac/a {"input":"aGk="}
+SAVE h
+POST transit/verify/a {"input":"aGk=","hmac":"$h.data.hmac"}
+POST transit/verify/a/sha2-512 {"input":"aGk=","hmac":"$h.data.hmac"}
+POST transit/verify/a {"input":"aGk=","hmac":"vault:v1:!"}
+POST transit/verify/a {"input":"aGk=","hmac":"foo"}
+POST transit/verify/a {"input":"aGk=","hmac":""}
+POST transit/verify/a {"input":"aGk=","hmac":"vault:v1"}
+POST transit/verify/a {"input":"aGk=","hmac":"vault:vx:aGk="}
+POST transit/verify/a {"input":"aGk=","hmac":"vault:v3:aGk="}
+POST transit/verify/a {"input":"aGk=","hmac":"vault:v0:aGk="}
+POST transit/verify/a {"input":"aGk=","hmac":"vault:v-1:aGk="}
+POST transit/verify/a {"input":"!","hmac":"$h.data.hmac"}
+POST transit/verify/a {"hmac":"$h.data.hmac"}
+POST transit/verify/a {"input":"aGk=","hmac":"$h.data.hmac","hash_algorithm":"nope"}
+POST transit/verify/a {"input":"aGk=","hmac":"$h.data.hmac","algorithm":"nope"}
+POST transit/verify/a {"input":"aGk=","hmac":"$h.data.hmac","hash_algorithm":"sha1"}
+POST transit/verify/a {"input":"aGk=","hmac":"$h.data.hmac","algorithm":"sha2-512"}
+POST transit/hmac/a {"input":"!"}
+POST transit/hmac/a {"input":"aGk=","algorithm":"nope"}
+POST transit/hmac/a/nope {"input":"aGk="}
+POST transit/hmac/a/sha3-256 {"input":"aGk=","algorithm":"sha2-512"}
+POST transit/hmac/a {"input":"aGk=","algorithm":"sha1"}
+POST transit/hmac/a {"input":"aGk=","hash_algorithm":"sha2-512"}
+POST transit/hmac/a {"input":"aGk=","key_version":2}
+POST transit/hmac/a {"input":"aGk=","key_version":-2}
+POST transit/hmac/none {"input":"aGk="}
+POST transit/hmac/h2 {"input":"aGk="}
+POST transit/hmac/ed {"input":"aGk="}
+POST transit/hmac/a {"batch_input":[{"input":"aGk=","reference":"x"},{"input":""},{},{"input":"!"}]}
+POST transit/hmac/a {"batch_input":[]}
+POST transit/hmac/a {"batch_input":"x"}
+POST transit/hmac/a {"batch_input":["x"]}
+POST transit/hmac/a {"batch_input":[{"input":"!"}]}
+POST transit/verify/a {"batch_input":[{"input":"aGk=","hmac":"$h.data.hmac","reference":"rr"},{"input":"aGg=","hmac":"$h.data.hmac"},{"hmac":"$h.data.hmac"},{"input":"!","hmac":"$h.data.hmac"},{"input":"aGk=","hmac":"foo"},{"input":"aGk=","hmac":"vault:v8:aGk="}]}
+POST transit/verify/a {"batch_input":[{"input":"aGk=","hmac":"$h.data.hmac","reference":"rr"},{"input":"aGk="}]}
+GET transit/export/encryption-key/a
+POST transit/keys/a/config {"exportable":true}
+POST transit/keys/a/config {"exportable":false}
+GET transit/export/encryption-key/a
+GET transit/export/encryption-key/a/1
+GET transit/export/encryption-key/a/latest
+GET transit/export/encryption-key/a/2
+GET transit/export/encryption-key/a/0
+GET transit/export/encryption-key/a/x
+GET transit/export/signing-key/a
+GET transit/export/hmac-key/a
+GET transit/export/public-key/a
+GET transit/export/nope/a
+GET transit/export/certificate-chain/a
+GET transit/export/encryption-key/none
+POST transit/keys/ed/config {"exportable":true}
+POST transit/keys/edd/config {"exportable":true}
+POST transit/keys/p256/config {"exportable":true}
+POST transit/keys/r2/config {"exportable":true}
+POST transit/keys/h2/config {"exportable":true}
+GET transit/export/signing-key/ed
+GET transit/export/public-key/ed
+GET transit/export/encryption-key/ed
+GET transit/export/signing-key/edd
+GET transit/export/public-key/edd
+GET transit/export/signing-key/p256
+GET transit/export/public-key/p256
+GET transit/export/encryption-key/p256
+GET transit/export/signing-key/r2
+GET transit/export/encryption-key/r2
+GET transit/export/public-key/r2
+GET transit/export/certificate-chain/r2
+GET transit/export/hmac-key/h2
+GET transit/export/signing-key/h2
+GET transit/export/encryption-key/h2
+GET transit/export/public-key/h2
+GET transit/export/public-key/cc
+LIST transit/export/public-key/cc

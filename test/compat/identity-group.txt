@@ -1,0 +1,75 @@
+POST identity/group {}
+SAVE g0
+GET identity/group/id/$g0.data.id
+POST identity/entity {"name":"e1","policies":["pe"]}
+SAVE e1
+POST identity/entity {"name":"e2"}
+SAVE e2
+POST identity/group {"name":"g1","policies":["a","B","root"]}
+POST identity/group {"name":"g1","policies":["a","B"],"metadata":{"x":"y"},"member_entity_ids":["$e1.data.id"]}
+SAVE g1
+GET identity/group/name/g1
+GET identity/group/name/G1
+POST identity/group {"name":"g1","type":"external"}
+POST identity/group {"name":"g1","type":"bogus"}
+POST identity/group {"name":"g9","type":"bogus"}
+POST identity/group {"name":"G1","member_entity_ids":["nope"]}
+POST identity/group {"name":"G1","member_group_ids":["nope"]}
+POST identity/group {"name":"ext","type":"external","member_entity_ids":["$e1.data.id"]}
+POST identity/group {"name":"ext","type":"external","member_group_ids":["$g1.data.id"]}
+POST identity/group {"name":"ext","type":"external"}
+SAVE x
+POST identity/group {"name":"ext","member_entity_ids":["$e1.data.id"]}
+POST identity/group {"name":"g2","member_group_ids":["$g1.data.id"],"policies":"p2"}
+SAVE g2
+POST identity/group {"name":"g3","member_group_ids":["$g2.data.id","$g2.data.id"],"policies":"p3"}
+SAVE g3
+POST identity/group/id/$g1.data.id {"member_group_ids":["$g3.data.id"]}
+POST identity/group/id/$g1.data.id {"member_group_ids":["$g1.data.id"]}
+GET identity/entity/id/$e1.data.id
+GET identity/group/id/$g1.data.id
+GET identity/group/id/$g3.data.id
+POST identity/group/id/nope {}
+GET identity/group/id/nope
+DELETE identity/group/id/nope
+GET identity/group/name/nope
+DELETE identity/group/name/nope
+POST identity/group {"id":"nope","name":"zz"}
+POST identity/group {"id":"$g2.data.id","name":"g3"}
+POST identity/group {"id":"$g2.data.id","name":"g22"}
+POST identity/group/name/g22 {"name":"zzz","policies":"q"}
+POST identity/group/name/g22 {"id":"$g1.data.id"}
+POST identity/group/name/new {}
+POST identity/group/id/$g2.data.id {"type":"external"}
+ANYORDER
+LIST identity/group/id
+ANYORDER
+LIST identity/group/name
+GET sys/auth
+SAVE au
+POST identity/group-alias {}
+POST identity/group-alias {"name":"ga"}
+POST identity/group-alias {"name":"ga","mount_accessor":"$au.data.token/.accessor"}
+POST identity/group-alias {"name":"ga","mount_accessor":"nope","canonical_id":"$x.data.id"}
+POST identity/group-alias {"name":"ga","mount_accessor":"$au.data.token/.accessor","canonical_id":"nope"}
+POST identity/group-alias {"name":"ga","mount_accessor":"$au.data.token/.accessor","canonical_id":"$g1.data.id"}
+POST identity/group-alias {"name":"ga","mount_accessor":"$au.data.token/.accessor","canonical_id":"$x.data.id"}
+SAVE ga
+GET identity/group-alias/id/$ga.data.id
+GET identity/group/name/ext
+POST identity/group-alias {"name":"gb","mount_accessor":"$au.data.token/.accessor","canonical_id":"$x.data.id"}
+GET identity/group/name/ext
+POST identity/group-alias/id/$ga.data.id {"name":"gc"}
+POST identity/group-alias/id/$ga.data.id {"name":"gc","mount_accessor":"$au.data.token/.accessor","canonical_id":"$x.data.id"}
+POST identity/group-alias/id/nope {"name":"gc"}
+GET identity/group-alias/id/nope
+DELETE identity/group-alias/id/nope
+ANYORDER
+LIST identity/group-alias/id
+POST identity/group-alias {"name":"new","mount_accessor":"$au.data.token/.accessor"}
+ANYORDER
+LIST identity/group/id
+DELETE identity/group-alias/id/$ga.data.id
+DELETE identity/group/name/g1
+GET identity/group/name/g22
+DELETE identity/entity/name/e1

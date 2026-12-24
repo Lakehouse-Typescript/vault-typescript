@@ -1,0 +1,295 @@
+# Roles and settings of the kubernetes login method. Logins are in auth-kubernetes-live.ts, they need an API to ask.
+POST sys/auth/kubernetes {"type":"kubernetes"}
+GET sys/auth/kubernetes
+GET auth/kubernetes/config
+POST auth/kubernetes/login {}
+POST auth/kubernetes/login {"role":"r"}
+POST auth/kubernetes/login {"role":"r","jwt":"x"}
+POST auth/kubernetes/login {"jwt":"x"}
+GET auth/kubernetes/login
+GET auth/kubernetes
+TOKEN none
+GET auth/kubernetes/config
+POST auth/kubernetes/login {"role":"r","jwt":"x"}
+TOKEN root
+POST auth/kubernetes/config {}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://127.0.0.1:1"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":""}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"foo"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":["http://a"]}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":5}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"token_reviewer_jwt":"x"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","token_reviewer_jwt":"x"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","kubernetes_ca_cert":"x"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","pem_keys":"x"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","pem_keys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","pem_keys":["-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoCoJ2gxV/fcAYFiaZaiC\nZasqwIbNfHMVSJyItjhhIoxITJS/BO6eGLmpLgsXsz1pDr6sDUprl+QURQ9mivzV\nm4qdsIfaBpHJ8xybkHx8KRZyeG+IzBboxO0zKLwyt3Ofii5gziptAjerZPolUhyR\nLnwuGJac4UJkg8nIJ32Xtoht1DN9roGMru+NedzcIgUrE5X8uS4Em31YsnfYrnMz\npY1HVBg9knkoflYyzSY3AYh5XMbeIs0R01Wv3lUZjk0kyPe3oqYau/T/lOh0HaoC\nq0pQVpEfIsKlKeKV/0Of6L4KFlE46f17hdri9L9LdQo37VnTryvhBUsphI0yfFjq\nAQIDAQAB\n-----END PUBLIC KEY-----\n"],"issuer":"i"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","disable_local_ca_jwt":true,"disable_iss_validation":false}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","use_annotations_as_alias_metadata":true}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","disable_iss_validation":"x"}
+GET auth/kubernetes/config
+POST auth/kubernetes/config {"kubernetes_host":"http://a","foo":1}
+GET auth/kubernetes/config
+DELETE auth/kubernetes/config
+LIST auth/kubernetes/config
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_namespaces":"a"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"*","bound_service_account_namespaces":"*"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":["*","a"]}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a*","bound_service_account_namespaces":"b*"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"{\"matchLabels\":{\"a\":\"b\"}}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"{\"matchLabels\":{\"a\":\"b\"}}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"matchLabels:\n  a: b\n"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"matchLabels:\n  a: b\n"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"{\"x"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"{\"x"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"foo"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"foo"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"{}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"{}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"[]"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"[]"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":""}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":""}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"{\"foo\":1}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"{\"foo\":1}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"{\"matchLabels\":{\"a\":1}}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"{\"matchLabels\":{\"a\":1}}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"{\"matchExpressions\":[{\"key\":\"a\",\"operator\":\"In\",\"values\":[\"b\"]}]}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"{\"matchExpressions\":[{\"key\":\"a\",\"operator\":\"In\",\"values\":[\"b\"]}]}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespace_selector":"{\"matchLabels\":{\"a b!\":\"x\"}}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"{\"matchLabels\":{\"a b!\":\"x\"}}"}
+GET auth/kubernetes/role/r
+DELETE auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a","bound_service_account_namespaces":"b"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"alias_name_source":"x"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"alias_name_source":"serviceaccount_name"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"alias_name_source":"serviceaccount_uid"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"alias_name_source":""}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"audience":"aud"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"audience":""}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"policies":"a","ttl":5,"max_ttl":10,"period":3,"num_uses":4,"bound_cidrs":"1.2.3.4"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_policies":"b","token_ttl":7}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"ttl":50}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_ttl":50}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"num_uses":-1}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_num_uses":-1}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"alias_metadata":{"a":"b"}}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"alias_metadata":{"service_account_name":"x"}}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_type":"x"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_type":"batch"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_type":"service"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"foo":"x"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_ttl":"10000h","token_max_ttl":"10000h","token_period":"20000h"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"z"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_namespaces":""}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":[" a ","a",""]}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":"a,,b , c,b"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"bound_service_account_names":{"a":1}}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_bound_cidrs":"x"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"token_no_default_policy":true,"token_explicit_max_ttl":"1h"}
+GET auth/kubernetes/role/r
+POST auth/kubernetes/role/r {"audience":null,"ttl":null}
+GET auth/kubernetes/role/r
+# Two mistakes at once show which check comes first.
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":""}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","token_ttl":5,"token_max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","token_num_uses":-1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":""}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"*,a"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","token_ttl":5,"token_max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","token_num_uses":-1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"*,a"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":""}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","token_ttl":5,"token_max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","token_num_uses":-1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"5","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_service_account_namespace_selector":"5","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_name_source":"x","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","token_ttl":5,"token_max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_ttl":5,"token_max_ttl":1,"bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_ttl":5,"token_max_ttl":1,"alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_ttl":5,"token_max_ttl":1,"ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_ttl":5,"token_max_ttl":1,"token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_ttl":5,"token_max_ttl":1,"bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","ttl":5,"max_ttl":1,"bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","ttl":5,"max_ttl":1,"alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","ttl":5,"max_ttl":1,"token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","alias_metadata":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","alias_metadata":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","alias_metadata":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","alias_metadata":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_metadata":"x","bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_metadata":"x","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_metadata":"x","token_ttl":5,"token_max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_metadata":"x","ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_metadata":"x","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_metadata":"x","token_num_uses":-1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_metadata":"x","bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","token_num_uses":-1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_num_uses":-1,"bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_num_uses":-1,"alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_num_uses":-1,"token_ttl":5,"token_max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_num_uses":-1,"ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_num_uses":-1,"token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_num_uses":-1,"bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"","bound_service_account_namespaces":"b","token_bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"","token_bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"*,a","bound_service_account_namespaces":"b","token_bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"*,a","token_bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","token_ttl":5,"token_max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","token_type":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","alias_metadata":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","token_num_uses":-1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_bound_cidrs":"x","bound_cidrs":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_cidrs":"x","bound_service_account_namespace_selector":"5"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_cidrs":"x","alias_name_source":"x"}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_cidrs":"x","ttl":5,"max_ttl":1}
+POST auth/kubernetes/role/two {"bound_service_account_names":"a","bound_service_account_namespaces":"b","bound_cidrs":"x","token_type":"x"}
+POST auth/kubernetes/role/a%20b {"bound_service_account_names":"a","bound_service_account_namespaces":"b"}
+POST auth/kubernetes/role/UPPER {"bound_service_account_names":"a","bound_service_account_namespaces":"b"}
+GET auth/kubernetes/role/upper
+LIST auth/kubernetes/role
+LIST auth/kubernetes/role/
+GET auth/kubernetes/role
+PATCH auth/kubernetes/role/upper {}
+POST sys/capabilities-self {"path":"auth/kubernetes/role/new"}
+DELETE auth/kubernetes/role/upper
+DELETE auth/kubernetes/role/upper
+GET auth/kubernetes/role/upper
+DELETE sys/auth/kubernetes
+GET auth/kubernetes/config
+POST sys/auth/kubernetes {"type":"kubernetes"}
+LIST auth/kubernetes/role

@@ -1,0 +1,153 @@
+# Templates for user names, allowed roles, passwords in connection strings.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+POST database/config/g {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"vaultadm","password":"admpw","allowed_roles":["ab*","*z","c*d","  sp ",""]}
+GET database/config/g
+POST database/roles/abc {"db_name":"g","creation_statements":"SELECT 1"}
+GET database/creds/abc
+POST database/roles/xyz {"db_name":"g","creation_statements":"SELECT 1"}
+GET database/creds/xyz
+POST database/roles/cxd {"db_name":"g","creation_statements":"SELECT 1"}
+GET database/creds/cxd
+POST database/roles/c {"db_name":"g","creation_statements":"SELECT 1"}
+GET database/creds/c
+POST database/roles/sp {"db_name":"g","creation_statements":"SELECT 1"}
+GET database/creds/sp
+POST database/config/g {"allowed_roles":[]}
+GET database/config/g
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"abc , xyz"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{.RoleName}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{.DisplayName}}{{.RoleName}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{.DisplayName | truncate 3}}{{.RoleName | truncate 3}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"fixed"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{.RoleName | sha256}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{random 3 | len}}{{unix_time | len}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{truncate 0 .RoleName}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{random 0}}"}
+GET database/creds/abc
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{.RoleName | replace \"a\" }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{timestamp \"2006\"}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{printf \"%s\" unix_time | len}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{printf \"%d\" 5}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{printf \"%s %s\" 5}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{printf \"%s\" \"a\" \"b\"}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{if .RoleName}}yes{{else}}no{{end}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{\"a}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{.RoleName | nofunc}}"}
+GET database/creds/abc
+DIFF loops and fields of fields have no use in a user name
+POST database/config/g {"allowed_roles":"*","username_template":"{{range .X}}{{end}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{len \"abc\"}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{uuid}}-{{unix_time_millis | len}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{base64 \"a\"}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ .RoleName | truncate_sha256 9 }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ .RoleName | truncate_sha256 8 }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ .RoleName | truncate \"x\" }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{/* c */}}a{{- \"b\" -}} c"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ 5 }}{{ 1.5 }}{{ true }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{printf \"%5s|%-5s|%05d|%q|%x|%v|%%\" \"ab\" \"cd\" 42 \"q\" \"hi\" 7}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ print \"a\" 1 2 \"b\" }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ eq 1 1 }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ (.RoleName) }}"}
+GET database/creds/abc
+DIFF loops and fields of fields have no use in a user name
+POST database/config/g {"allowed_roles":"*","username_template":"{{ .RoleName.Foo }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ . }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ lowercase \"ABC\" | uppercase | lowercase }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{ `raw` }}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"{{timestamp \"Mon Jan _2 15:04:05 MST 2006 -0700 Z07:00 PM 03 002\"}}"}
+GET database/creds/abc
+POST database/config/g {"allowed_roles":"*","username_template":"x\ny"}
+GET database/creds/abc
+POST database/config/g {"username_template":"{{.RoleName}}"}
+POST database/config/down {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:1/postgres?sslmode=disable","username":"vaultadm","password":"admpw","verify_connection":false,"allowed_roles":"*"}
+POST database/reset/down
+POST database/reload/postgresql-database-plugin
+GET database/creds/abc
+POST database/roles/dn {"db_name":"down","creation_statements":"SELECT 1"}
+GET database/creds/dn
+POST database/rotate-root/down
+POST database/static-roles/dns {"db_name":"down","username":"app","rotation_period":"1h"}
+GET database/static-roles/dns
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"host=127.0.0.1 port=23200 user={{username}} password={{password}} dbname=postgres sslmode=disable","username":"vaultadm","password":"admpw","verify_connection":false}
+DIFF text that is no URL is shown as it was written, real Vault escapes it like a path
+GET database/config/u
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"host=127.0.0.1 port=23200 user=postgres password=rootpw dbname=postgres sslmode=disable","username":"vaultadm","password":"admpw","verify_connection":false}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+GET database/config/u
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://postgres:rootpw@127.0.0.1:23200/postgres?sslmode=disable&x=a b","username":"vaultadm","password":"admpw","verify_connection":false}
+GET database/config/u
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://postgres:rootpw@127.0.0.1:23200,127.0.0.1:1/postgres?sslmode=disable","username":"vaultadm","password":"admpw","verify_connection":false}
+GET database/config/u
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://postgres@127.0.0.1:23200/postgres","username":"vaultadm","password":"admpw","verify_connection":false}
+GET database/config/u
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://post%41gres:{{password}}@127.0.0.1:23200/postgres?password=foo","username":"vaultadm","password":"admpw","verify_connection":false}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+GET database/config/u
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"postgres://u:p@h/%zz","username":"vaultadm","password":"admpw","verify_connection":false}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+GET database/config/u
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:rootpw@127.0.0.1:23200/postgres","username":"vaultadm","password":"admpw","verify_connection":false}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+GET database/config/u
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+POST database/config/u {"plugin_name":"postgresql-database-plugin","connection_url":"mysql://a:b@tcp(1.2.3.4:1)/x","username":"vaultadm","password":"admpw","verify_connection":false}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+GET database/config/u
+POST database/config/um {"plugin_name":"mysql-database-plugin","connection_url":"root:pw@tcp(127.0.0.1:23210)/","username":"a","password":"pq7","verify_connection":false,"tls_certificate_key":"zz","private_key":"yy","tls_ca":"ca"}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+POST database/config/um {"plugin_name":"mysql-database-plugin","connection_url":"root:pw@tcp(127.0.0.1:23210)/","username":"a","password":"pq7","verify_connection":false}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+GET database/config/um
+POST database/config/um {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:pw@tcp(127.0.0.1:23210)/x?tls=true","username":"a","password":"pq7","verify_connection":false,"tls_certificate_key":"zz","private_key":"yy","tls_ca":"ca"}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+POST database/config/um {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:pw@tcp(127.0.0.1:23210)/x?tls=true","username":"a","password":"pq7","verify_connection":false}
+DIFF a password typed into the connection string is hidden in every form, real Vault only does it for URLs without placeholders
+GET database/config/um
+POST database/config/um {"plugin_name":"mysql-database-plugin","connection_url":"root@tcp(h)/","username":"a","password":"pq7","verify_connection":false,"tls_certificate_key":"zz","private_key":"yy","tls_ca":"ca"}
+POST database/config/um {"plugin_name":"mysql-database-plugin","connection_url":"root@tcp(h)/","username":"a","password":"pq7","verify_connection":false}
+GET database/config/um
+GET database/config/pk
+GET database/config/mk

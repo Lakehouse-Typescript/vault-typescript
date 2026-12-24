@@ -1,0 +1,55 @@
+X509
+POST sys/mounts/p2 {"type":"pki"}
+POST p2/config/urls {"issuing_certificates":"http://a.example.com/ca,http://b.example.com/ca","crl_distribution_points":["http://a.example.com/crl"],"ocsp_servers":"http://a.example.com/ocsp","delta_crl_distribution_points":"http://a.example.com/delta"}
+POST p2/root/generate/exported {"common_name":"Root One","ttl":"87600h","key_type":"ec","issuer_name":"one","key_name":"kone"}
+SAVE a
+POST p2/root/generate/exported {"common_name":"Root One","ttl":"87600h","key_type":"ec","issuer_name":"one"}
+POST p2/root/generate/exported {"common_name":"Root One","ttl":"87600h","key_type":"ec","key_name":"kone"}
+POST p2/root/generate/exported {"common_name":"Root Two","ttl":"100h","key_type":"ec","key_bits":384,"issuer_name":"two","format":"der","country":"DE,FR","organization":["Org B","Org A"],"ou":"Unit","province":"Bavaria","locality":"Munich","street_address":"Str 1","postal_code":"80331","serial_number":"SN-1","alt_names":"a.example.com,b@example.com,*.x.example.com,a.example.com","ip_sans":"10.0.0.1,::1","uri_sans":"spiffe://a/b,https://x.example.com/y","other_sans":"1.2.3.4;UTF8:hello,1.2.3.4;utf8:zwei","max_path_length":2,"permitted_dns_domains":"example.com,.foo.com","not_before_duration":"60s"}
+POST p2/root/generate/exported {"common_name":"Root Three","key_type":"ec","key_bits":521,"format":"pem_bundle","exclude_cn_from_sans":true,"not_after":"2030-01-01T00:00:00Z","private_key_format":"pkcs8"}
+POST p2/root/generate/exported {"common_name":"r4.example.com","key_type":"ed25519","format":"der","private_key_format":"pkcs8"}
+POST p2/root/generate/exported {"common_name":"r4.example.com","key_type":"ed25519","key_bits":10}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","key_bits":224}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","key_bits":225}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"rsa","key_bits":1024}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"rsa","key_bits":3072,"use_pss":true,"signature_bits":512}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"dsa"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"any"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","signature_bits":123}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","signature_bits":512}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","format":"foo"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","private_key_format":"foo"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","ttl":"1h","not_after":"2030-01-01T00:00:00Z"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","not_after":"2030-01-01"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","not_after":"9999-12-31T23:59:59Z"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","not_after":"2001-12-31T23:59:59Z"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","ttl":"999999h"}
+POST p2/root/generate/exported {"common_name":"r5","key_type":"ec","ttl":"foo"}
+POST p2/root/generate/existing {"common_name":"r6","key_ref":"kone"}
+POST p2/root/generate/existing {"common_name":"r6"}
+POST p2/root/generate/existing {"common_name":"r6","key_ref":"nope"}
+POST p2/root/generate/kms {"common_name":"r6"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","issuer_name":"default"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","key_name":"default"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","issuer_name":"a b"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","ip_sans":"foo"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","uri_sans":"://x"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","other_sans":"foo"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","other_sans":"1.2.3;x:foo"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","key_usage":"DigitalSignature,KeyAgreement"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","key_usage":"foo"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","permitted_dns_domains":"a.com","excluded_dns_domains":"b.com","permitted_ip_ranges":"10.0.0.0/8,2001:db8::/32","excluded_ip_ranges":"10.1.0.0/16","permitted_email_addresses":"a@b.c,b.c","excluded_email_addresses":"x@b.c","permitted_uri_domains":".a.com","excluded_uri_domains":"b.a.com"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","permitted_ip_ranges":"10.0.0.0"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","max_path_length":0}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ml-dsa","parameter_set":"ml-dsa-65"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","foo":"bar"}
+POST p2/root/generate/internal {"common_name":"r7","key_type":"ec","format":"pkcs12_bundle"}
+POST p2/root/generate/exported {"common_name":"r7","key_type":"ec","format":"jks_bundle"}
+POST p2/root/rotate/internal {"common_name":"r8","key_type":"ec"}
+POST p2/root/rotate/internal {"common_name":"r8","key_type":"ec"}
+POST p2/issuers/generate/root/internal {"common_name":"r8","key_type":"ec"}
+POST p2/root/replace {}
+POST p2/root/replace {"default":"one"}
+POST p2/root/replace {"default":"none"}
+LIST p2/issuers
+LIST p2/keys

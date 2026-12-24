@@ -1,0 +1,174 @@
+POST sys/auth/approle {"type":"approle"}
+LIST auth/approle/role
+GET auth/approle/role/r1
+POST auth/approle/role/r1 {}
+GET auth/approle/role/r1
+LIST auth/approle/role
+GET auth/approle/role/r1/role-id
+SAVE rid
+POST auth/approle/role/r1/secret-id
+SAVE sid
+POST auth/approle/role/r1/secret-id {"metadata":"{\"a\":\"b\"}","cidr_list":"127.0.0.0/8","num_uses":3,"ttl":100}
+SAVE sid2
+LIST auth/approle/role/r1/secret-id
+POST auth/approle/role/r1/secret-id/lookup {"secret_id":"$sid2.data.secret_id"}
+POST auth/approle/role/r1/secret-id/lookup {"secret_id":"$sid.data.secret_id"}
+POST auth/approle/role/r1/secret-id/lookup {"secret_id":"nope"}
+POST auth/approle/role/r1/secret-id/lookup {}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor":"$sid2.data.secret_id_accessor"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor":"nope"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {}
+POST auth/approle/login {"role_id":"$rid.data.role_id","secret_id":"$sid2.data.secret_id"}
+SAVE t
+POST auth/token/lookup {"token":"$t.auth.client_token"}
+GET identity/entity/id/$t.auth.entity_id
+POST auth/approle/role/r1/secret-id/lookup {"secret_id":"$sid2.data.secret_id"}
+POST auth/approle/login {"role_id":"$rid.data.role_id","secret_id":"$sid.data.secret_id"}
+POST auth/approle/login {"role_id":"$rid.data.role_id","secret_id":"no"}
+POST auth/approle/login {"role_id":"$rid.data.role_id"}
+POST auth/approle/login {"role_id":"no","secret_id":"no"}
+POST auth/approle/login {"secret_id":"no"}
+POST auth/approle/login {}
+POST auth/approle/login {"role_id":"","secret_id":"no"}
+GET auth/approle/login
+POST auth/approle/role/r1/custom-secret-id {"secret_id":"abc"}
+POST auth/approle/role/r1/custom-secret-id {"secret_id":"abc"}
+POST auth/approle/role/r1/custom-secret-id {}
+POST auth/approle/login {"role_id":"$rid.data.role_id","secret_id":"abc"}
+POST auth/approle/role/nope/secret-id
+POST auth/approle/role/nope/custom-secret-id {"secret_id":"abc"}
+LIST auth/approle/role/nope/secret-id
+GET auth/approle/role/nope/role-id
+POST auth/approle/role/nope/role-id {"role_id":"x"}
+POST auth/approle/role/r1/role-id {"role_id":"my-id"}
+POST auth/approle/role/r2 {"role_id":"my-id"}
+POST auth/approle/role/r2 {"role_id":"my-id2","bind_secret_id":false}
+POST auth/approle/role/r2 {"role_id":"my-id2","bind_secret_id":false,"token_bound_cidrs":"127.0.0.1/32"}
+POST auth/approle/login {"role_id":"my-id2"}
+POST auth/approle/login {"role_id":"my-id2","secret_id":"x"}
+GET auth/approle/role/r2
+POST auth/approle/role/r2/role-id {"role_id":"my-id"}
+POST auth/approle/role/r2/role-id {"role_id":""}
+POST auth/approle/role/r2/role-id {}
+POST auth/approle/role/r1/secret-id/destroy {"secret_id":"abc"}
+POST auth/approle/role/r1/secret-id/destroy {"secret_id":"abc"}
+POST auth/approle/role/r1/secret-id/destroy {}
+DELETE auth/approle/role/r1/secret-id/destroy {"secret_id":"abc"}
+POST auth/approle/role/r1/secret-id-accessor/destroy {"secret_id_accessor":"$sid2.data.secret_id_accessor"}
+POST auth/approle/role/r1/secret-id-accessor/destroy {"secret_id_accessor":"$sid2.data.secret_id_accessor"}
+POST auth/approle/role/r1/secret-id-accessor/destroy {}
+POST auth/approle/tidy/secret-id
+DIFF the warning depends on the milliseconds since the login
+POST auth/token/renew {"token":"$t.auth.client_token"}
+DELETE auth/approle/role/r1
+DELETE auth/approle/role/r1
+POST auth/token/renew {"token":"$t.auth.client_token"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/approle/role/Big.Role {"role_id":"RID","token_policies":"a,b","alias_metadata":{"x":"y","role_name":"q"},"secret_id_bound_cidrs":["127.0.0.1/32","10.0.0.0/8"],"secret_id_num_uses":2,"secret_id_ttl":"1h","token_ttl":100,"token_max_ttl":200,"token_num_uses":7,"token_no_default_policy":true}
+GET auth/approle/role/big.role
+LIST auth/approle/role
+GET auth/approle/role/Big.Role/role-id
+POST auth/approle/role/big.role/secret-id
+SAVE s
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+SAVE l
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+GET identity/entity/id/$l.auth.entity_id
+POST auth/approle/login {"role_id":"rid","secret_id":"$s.data.secret_id"}
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+POST auth/approle/login {"role_id":"RID","secret_id":"$s.data.secret_id"}
+GET sys/locked-users
+POST auth/approle/role/r3 {"period":60,"policies":"p1","bound_cidr_list":"127.0.0.1/32"}
+GET auth/approle/role/r3
+GET auth/approle/role/r3/period
+GET auth/approle/role/r3/policies
+GET auth/approle/role/r3/bound-cidr-list
+GET auth/approle/role/r3/secret-id-bound-cidrs
+GET auth/approle/role/r3/token-bound-cidrs
+GET auth/approle/role/r3/bind-secret-id
+GET auth/approle/role/r3/secret-id-num-uses
+GET auth/approle/role/r3/secret-id-ttl
+GET auth/approle/role/r3/token-num-uses
+GET auth/approle/role/r3/token-ttl
+GET auth/approle/role/r3/token-max-ttl
+GET auth/approle/role/r3/local-secret-ids
+POST auth/approle/role/r3/period {"token_period":50}
+GET auth/approle/role/r3/period
+POST auth/approle/role/r3/period {"period":51}
+GET auth/approle/role/r3/period
+POST auth/approle/role/r3/period {"period":51,"token_period":52}
+GET auth/approle/role/r3/period
+POST auth/approle/role/r3/period {}
+DELETE auth/approle/role/r3/period
+GET auth/approle/role/r3/period
+POST auth/approle/role/r3/policies {"token_policies":"q"}
+GET auth/approle/role/r3/policies
+POST auth/approle/role/r3/policies {"policies":"q2"}
+GET auth/approle/role/r3/policies
+POST auth/approle/role/r3/policies {}
+DELETE auth/approle/role/r3/policies
+GET auth/approle/role/r3/policies
+POST auth/approle/role/r3/bound-cidr-list {"bound_cidr_list":"10.0.0.0/8"}
+GET auth/approle/role/r3/bound-cidr-list
+GET auth/approle/role/r3
+POST auth/approle/role/r3/bound-cidr-list {}
+POST auth/approle/role/r3/bound-cidr-list {"bound_cidr_list":"x"}
+DELETE auth/approle/role/r3/bound-cidr-list
+GET auth/approle/role/r3/bound-cidr-list
+POST auth/approle/role/r3/bind-secret-id {"bind_secret_id":false}
+POST auth/approle/role/r3/bind-secret-id {}
+GET auth/approle/role/r3/bind-secret-id
+DELETE auth/approle/role/r3/bind-secret-id
+POST auth/approle/role/r3/secret-id-num-uses {"secret_id_num_uses":5}
+POST auth/approle/role/r3/secret-id-num-uses {"secret_id_num_uses":-5}
+POST auth/approle/role/r3/secret-id-num-uses {}
+GET auth/approle/role/r3/secret-id-num-uses
+DELETE auth/approle/role/r3/secret-id-num-uses
+GET auth/approle/role/r3/secret-id-num-uses
+POST auth/approle/role/r3/secret-id-ttl {"secret_id_ttl":"5m"}
+POST auth/approle/role/r3/secret-id-ttl {}
+GET auth/approle/role/r3/secret-id-ttl
+POST auth/approle/role/r3/token-num-uses {"token_num_uses":5}
+DIFF a negative number of uses is refused here
+POST auth/approle/role/r3/token-num-uses {"token_num_uses":-5}
+POST auth/approle/role/r3/token-num-uses {}
+DIFF a negative number of uses is refused here
+GET auth/approle/role/r3/token-num-uses
+POST auth/approle/role/r3/token-ttl {"token_ttl":"5m"}
+POST auth/approle/role/r3/token-max-ttl {"token_max_ttl":"4m"}
+POST auth/approle/role/r3/token-max-ttl {"token_max_ttl":"40m"}
+POST auth/approle/role/r3/token-ttl {"token_ttl":"50m"}
+POST auth/approle/role/r3/token-max-ttl {}
+POST auth/approle/role/r3/token-ttl {}
+GET auth/approle/role/r3/token-ttl
+GET auth/approle/role/r3/token-max-ttl
+DELETE auth/approle/role/r3/token-ttl
+DELETE auth/approle/role/r3/token-max-ttl
+GET auth/approle/role/r3/token-ttl
+DIFF a negative number of uses is refused here
+GET auth/approle/role/r3
+POST auth/approle/role/r3/token-bound-cidrs {"token_bound_cidrs":"127.0.0.1/32"}
+POST auth/approle/role/r3/secret-id-bound-cidrs {"secret_id_bound_cidrs":"127.0.0.1/32"}
+GET auth/approle/role/r3/secret-id-bound-cidrs
+GET auth/approle/role/r3/token-bound-cidrs
+DIFF a negative number of uses is refused here
+GET auth/approle/role/r3
+DIFF a negative number of uses is refused here
+POST auth/approle/role/r3 {"local_secret_ids":true}
+POST auth/approle/role/r3l {"local_secret_ids":true}
+GET auth/approle/role/r3l/local-secret-ids
+GET auth/approle/role/r3l
+POST auth/approle/role/r3l/local-secret-ids {"local_secret_ids":false}
+GET auth/approle/role/nope/period
+POST auth/approle/role/nope/period {"period":1}
+DELETE auth/approle/role/nope/period
+GET auth/approle/role/nope/bound-cidr-list
+POST auth/approle/role/nope/bind-secret-id {"bind_secret_id":true}
+DELETE auth/approle/role/nope/bind-secret-id
+GET auth/approle/role/nope/local-secret-ids

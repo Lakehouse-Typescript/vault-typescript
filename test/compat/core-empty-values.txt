@@ -1,0 +1,113 @@
+# Empty names, lists and numbers, and what a null means
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/login {}
+POST auth/cert/login {"name":"x"}
+POST sys/capabilities {"token":"0","path":[""]}
+POST sys/capabilities {"token":"0","paths":["",""]}
+POST sys/capabilities {"token":"0","paths":["","a"]}
+POST sys/capabilities {"token":"root","paths":["","a"]}
+POST sys/capabilities {"token":"","paths":[""]}
+POST sys/capabilities {"token":"","paths":["a"]}
+POST sys/capabilities-accessor {"accessor":"0","path":[""]}
+POST sys/capabilities-accessor {"accessor":"","path":["a"]}
+POST sys/capabilities-self {"path":[""]}
+POST sys/capabilities-self {"path":["","secret/a"]}
+POST auth/token/create {"policies":{}}
+POST auth/token/create {"policies":{"a":1}}
+POST auth/token/create {"policies":[{}]}
+POST auth/token/create {"policies":[[]]}
+POST auth/token/create {"policies":"a"}
+POST auth/token/create {"policies":1}
+POST auth/token/create {"policies":""}
+POST auth/token/create {"policies":[]}
+POST auth/token/create {"policies":[""]}
+POST auth/token/roles/r {"allowed_policies":{}}
+POST auth/token/roles/r {"allowed_policies":{"a":1}}
+POST auth/token/roles/r {"allowed_policies":[{}]}
+POST auth/token/roles/r {"allowed_policies":[[]]}
+GET auth/token/roles/r
+POST sys/auth/ldap {"type":"ldap"}
+POST auth/ldap/config {"url":"ldap://127.0.0.1"}
+POST auth/ldap/config {"rotation_policy":"x"}
+POST auth/ldap/config {"rotation_policy":""}
+POST auth/ldap/config {"rotation_policy":"x","rotation_period":0}
+DIFF says what to do instead
+POST auth/ldap/config {"rotation_policy":"x","rotation_schedule":"* * * * *"}
+POST auth/ldap/config {"rotation_window":10}
+POST auth/ldap/config {"rotation_window":10,"rotation_period":20}
+POST auth/ldap/config {"rotation_schedule":"* * * * *","rotation_period":20}
+POST auth/ldap/config {"rotation_period":-1}
+DIFF says what to do instead
+POST auth/ldap/config {"rotation_period":20}
+POST auth/ldap/config {"rotation_period":20,"disable_automated_rotation":true}
+GET auth/ldap/config
+POST auth/ldap/config {"disable_automated_rotation":true}
+POST auth/ldap/config {"rotation_policy":"x","disable_automated_rotation":true}
+GET auth/ldap/config
+POST auth/ldap/config {"schema":"AD"}
+GET auth/ldap/config
+POST auth/ldap/config {"schema":"nope"}
+POST auth/ldap/config {"schema":""}
+GET auth/ldap/config
+POST sys/mounts/totp {"type":"totp"}
+POST totp/keys/b {"period":null}
+POST totp/keys/b {"period":0}
+POST totp/keys/b {"period":0,"key":"AAAA"}
+POST totp/keys/b {"period":0,"generate":true}
+POST totp/keys/b {"period":0,"generate":true,"issuer":"a"}
+POST totp/keys/b {"period":0,"generate":true,"issuer":"a","account_name":"x"}
+POST totp/keys/b {"skew":5}
+POST totp/keys/b {"digits":5}
+POST totp/keys/b {"algorithm":"x"}
+POST totp/keys/b {"key_size":-1}
+POST totp/keys/b {"key_size":-1,"generate":true,"issuer":"a","account_name":"x"}
+POST totp/keys/b {"qr_size":-1}
+POST totp/keys/b {"qr_size":-1,"generate":true,"issuer":"a","account_name":"x"}
+POST totp/keys/b {"period":-1,"digits":9,"skew":4,"algorithm":"z","key":"AAAA"}
+POST totp/keys/b {"digits":9,"skew":4,"algorithm":"z","key":"AAAA"}
+POST totp/keys/b {"skew":4,"algorithm":"z","key":"AAAA"}
+POST totp/keys/b {"skew":4,"algorithm":"z","key":"!"}
+POST totp/keys/b {"skew":4,"key":"!"}
+POST totp/keys/b {"period":null,"key":"AAAA","issuer":"i","account_name":"n"}
+GET totp/keys/b
+POST totp/keys/c {"digits":null,"key":"AAAA","issuer":"i","account_name":"n"}
+POST totp/keys/c {"skew":null,"key":"AAAA","issuer":"i","account_name":"n"}
+POST totp/keys/c {"algorithm":null,"key":"AAAA","issuer":"i","account_name":"n"}
+GET totp/keys/c
+POST auth/token/roles/r {"token_ttl":"1h","token_max_ttl":"2h","token_period":"3h","token_explicit_max_ttl":"4h","token_num_uses":5}
+POST auth/token/roles/r {"token_ttl":null}
+GET auth/token/roles/r
+POST auth/token/roles/r {"token_num_uses":null,"token_period":null}
+GET auth/token/roles/r
+POST sys/mounts/pki {"type":"pki"}
+POST pki/roles/a {"ttl":"1h","max_ttl":"3h","not_before_duration":"1m","allow_any_name":true}
+PATCH pki/roles/a {"ttl":null}
+GET pki/roles/a
+POST pki/roles/a {"ttl":null,"not_before_duration":null}
+GET pki/roles/a
+POST sys/mounts/ssh {"type":"ssh"}
+POST ssh/roles/a {"key_type":"ca","allow_user_certificates":true,"ttl":null,"not_before_duration":null,"max_ttl":"1h"}
+GET ssh/roles/a
+POST secret/config {"delete_version_after":"1h"}
+POST secret/config {"delete_version_after":null}
+GET secret/config
+POST secret/metadata/x {"delete_version_after":"1h"}
+POST secret/metadata/x {"delete_version_after":null}
+GET secret/metadata/x
+POST sys/mounts/secret/tune {"default_lease_ttl":"1h","max_lease_ttl":"2h"}
+POST sys/mounts/secret/tune {"default_lease_ttl":null}
+GET sys/mounts/secret/tune
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/k {"auto_rotate_period":null}
+POST transit/keys/k/config {"auto_rotate_period":"2h"}
+POST transit/keys/k/config {"auto_rotate_period":null}
+GET transit/keys/k
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/r {"secret_id_ttl":"1h","token_ttl":"1h"}
+POST auth/approle/role/r {"secret_id_ttl":null,"token_ttl":null}
+GET auth/approle/role/r
+POST auth/approle/role/r/secret-id {"ttl":null}
+POST sys/config/ui/login/default-auth/x {}
+POST auth/token/create {"ttl":null}
+POST auth/token/renew-self {"increment":null}
+POST sys/leases/renew {"lease_id":"x","increment":null}

@@ -1,0 +1,128 @@
+POST sys/auth/up {"type":"userpass"}
+POST sys/auth/up2 {"type":"userpass"}
+POST sys/mounts/kv9 {"type":"kv"}
+GET sys/auth
+SAVE au
+DIFF mounts of other products
+GET sys/mounts
+SAVE mo
+POST identity/entity {"name": "m65", "metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v", "k64": "v"}}
+POST identity/entity {"name": "m64", "metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v"}}
+POST identity/entity {"name": "lk", "metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"}}
+POST identity/entity {"name": "lk2", "metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"}}
+POST identity/entity {"name": "lv", "metadata": {"k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/entity {"name": "lv2", "metadata": {"k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/entity {"name": "ek", "metadata": {"": "v"}}
+POST identity/entity {"name": "nl", "metadata": {"a b": "new\\nline"}}
+POST identity/entity {"name": "un", "metadata": {"a": "\\u0001"}}
+POST identity/entity {"name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"}
+POST identity/entity {"name": "nl2\\nx"}
+POST identity/entity {"name": " sp "}
+GET identity/entity/name/sp
+POST identity/entity {"name": "polsp", "policies": [" a ", "", "b,c"]}
+GET identity/entity/name/polsp
+POST identity/entity {"name": "polst", "policies": " a , b,,"}
+GET identity/entity/name/polst
+POST identity/entity {"name": "nometa", "metadata": null, "policies": null}
+GET identity/entity/name/nometa
+POST identity/entity {"name": "polst", "policies": "ROOT"}
+POST identity/group {"name": "m65", "metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v", "k64": "v"}}
+POST identity/group {"name": "m64", "metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v"}}
+POST identity/group {"name": "lk", "metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"}}
+POST identity/group {"name": "lk2", "metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"}}
+POST identity/group {"name": "lv", "metadata": {"k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/group {"name": "lv2", "metadata": {"k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/group {"name": "ek", "metadata": {"": "v"}}
+POST identity/group {"name": "nl", "metadata": {"a b": "new\\nline"}}
+POST identity/group {"name": "un", "metadata": {"a": "\\u0001"}}
+POST identity/group {"name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"}
+POST identity/group {"name": "nl2\\nx"}
+POST identity/group {"name": " sp "}
+GET identity/group/name/sp
+POST identity/group {"name": "polsp", "policies": [" a ", "", "b,c"]}
+GET identity/group/name/polsp
+POST identity/group {"name": "polst", "policies": " a , b,,"}
+GET identity/group/name/polst
+POST identity/group {"name": "nometa", "metadata": null, "policies": null}
+GET identity/group/name/nometa
+POST identity/group {"name": "polst", "policies": "ROOT"}
+POST identity/entity {"name":"e1"}
+SAVE e1
+POST identity/entity {"name":"e2"}
+SAVE e2
+POST identity/entity-alias {"name": "al1", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v", "k64": "v"}}
+POST identity/entity-alias {"name": "al2", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v"}}
+POST identity/entity-alias {"name": "al3", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"}}
+POST identity/entity-alias {"name": "al4", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"}}
+POST identity/entity-alias {"name": "al5", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/entity-alias {"name": "al6", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"k": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/entity-alias {"name": "al7", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"": "v"}}
+POST identity/entity-alias {"name": "al8", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"a b": "x"}}
+POST identity/entity-alias {"name": "al9", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"a": "b\nc"}}
+POST identity/entity-alias {"name": "al10", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v", "b": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/entity-alias {"name": "al11", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v", "k64": "v", "x": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}
+POST identity/entity-alias {"name": "al1", "mount_accessor": "$au.data.up/.accessor"}
+SAVE al1
+POST identity/entity-alias/id/$al1.data.id {"custom_metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v", "k64": "v"}}
+POST identity/entity-alias/id/$al1.data.id {"custom_metadata": {"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"}}
+POST identity/entity-alias {"name": "al1", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": {"k0": "v", "k1": "v", "k2": "v", "k3": "v", "k4": "v", "k5": "v", "k6": "v", "k7": "v", "k8": "v", "k9": "v", "k10": "v", "k11": "v", "k12": "v", "k13": "v", "k14": "v", "k15": "v", "k16": "v", "k17": "v", "k18": "v", "k19": "v", "k20": "v", "k21": "v", "k22": "v", "k23": "v", "k24": "v", "k25": "v", "k26": "v", "k27": "v", "k28": "v", "k29": "v", "k30": "v", "k31": "v", "k32": "v", "k33": "v", "k34": "v", "k35": "v", "k36": "v", "k37": "v", "k38": "v", "k39": "v", "k40": "v", "k41": "v", "k42": "v", "k43": "v", "k44": "v", "k45": "v", "k46": "v", "k47": "v", "k48": "v", "k49": "v", "k50": "v", "k51": "v", "k52": "v", "k53": "v", "k54": "v", "k55": "v", "k56": "v", "k57": "v", "k58": "v", "k59": "v", "k60": "v", "k61": "v", "k62": "v", "k63": "v", "k64": "v"}}
+POST identity/entity-alias {"name": "al1", "mount_accessor": "$au.data.up/.accessor", "custom_metadata": "a=b"}
+POST identity/entity-alias/id/$al1.data.id {"custom_metadata":{}}
+GET identity/entity-alias/id/$al1.data.id
+POST identity/entity-alias/id/$al1.data.id {"mount_accessor":"$au.data.up2/.accessor"}
+GET identity/entity-alias/id/$al1.data.id
+POST identity/entity-alias/id/$al1.data.id {"canonical_id":"$e1.data.id"}
+GET identity/entity-alias/id/$al1.data.id
+POST identity/entity-alias/id/$al1.data.id {"entity_id":"$e2.data.id"}
+GET identity/entity/id/$e2.data.id
+GET identity/entity/id/$e1.data.id
+POST identity/entity-alias/id/$al1.data.id {"id":"x"}
+POST identity/entity-alias/id/$al1.data.id {"profile_name":"x"}
+POST identity/entity-alias/id/$al1.data.id {"config_id":"x"}
+POST identity/entity-alias/id/$al1.data.id {"issuer":"x"}
+POST identity/entity-alias/id/$al1.data.id {"external_id":"x"}
+POST identity/entity-alias/id/$al1.data.id {"metadata":{"a":"b"}}
+POST identity/entity-alias {"name":"q","mount_accessor":"$mo.data.kv9/.accessor"}
+POST identity/entity-alias {"name":"q","mount_accessor":"$mo.data.sys/.accessor"}
+POST identity/entity-alias {"name":"q","profile_name":"x"}
+POST identity/entity-alias {"name":"q","profile_name":"x","external_id":"y"}
+POST identity/entity-alias {"name":"q","config_id":"x","external_id":"y"}
+POST identity/entity-alias {"name":"q","profile_name":"x","config_id":"x","external_id":"y"}
+POST identity/entity-alias {"name":"q","profile_name":"x","mount_accessor":"$au.data.up/.accessor","external_id":"y"}
+POST identity/entity-alias {"name":"q","issuer":"x"}
+POST identity/entity-alias {"name":"q","issuer":"x","external_id":"y"}
+POST identity/entity-alias {"name":"q9","issuer":"x","mount_accessor":"$au.data.up/.accessor","external_id":"y"}
+SAVE q9
+GET identity/entity-alias/id/$q9.data.id
+POST identity/entity-alias {"name":"q8","mount_accessor":"$au.data.up/.accessor","entity_id":"$e1.data.id"}
+POST identity/entity-alias {"name":"","mount_accessor":"$au.data.up/.accessor","entity_id":"$e1.data.id"}
+POST identity/group-alias {"name":"q","mount_accessor":"$mo.data.kv9/.accessor"}
+POST identity/group-alias {"name":"","mount_accessor":"$mo.data.kv9/.accessor"}
+POST identity/persona {"name":"p1","mount_accessor":"$au.data.up/.accessor","metadata":{"a":"b"}}
+SAVE p1
+GET identity/persona/id/$p1.data.id
+GET identity/entity-alias/id/$p1.data.id
+POST identity/persona {"name":"p2","mount_accessor":"$au.data.up2/.accessor","entity_id":"$e1.data.id"}
+SAVE p2
+POST identity/persona/id/$p2.data.id {"name":"p22","metadata":{"q":"r"}}
+GET identity/persona/id/$p2.data.id
+POST identity/persona/id/$p2.data.id {}
+POST identity/persona {}
+POST identity/persona {"name":"x"}
+POST identity/persona {"name":"x","mount_accessor":"nope"}
+POST identity/persona {"name":"p2","mount_accessor":"$au.data.up/.accessor","entity_id":"nope"}
+ANYORDER
+LIST identity/persona/id
+DELETE identity/persona/id/$p2.data.id
+GET identity/persona/id/$p2.data.id
+POST identity/alias {"name":"a1x","mount_accessor":"$au.data.up/.accessor","canonical_id":"nope"}
+POST identity/alias {"name":"a1x","mount_accessor":"$au.data.up/.accessor"}
+SAVE a1
+GET identity/alias/id/$a1.data.id
+POST identity/alias/id/$a1.data.id {"name":"ren"}
+POST identity/alias {"name":"a2x","custom_metadata":{"a":"b"},"mount_accessor":"$au.data.up/.accessor"}
+ANYORDER
+LIST identity/alias/id
+DELETE identity/alias/id/$a1.data.id
+POST identity/alias {}
+GET identity/alias/id/nope

@@ -1,0 +1,31 @@
+X509
+LET f_ec_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIICCTCCAa8CAQAwgYgxCzAJBgNVBAYTAkRFMRAwDgYDVQQIDAdCYXZhcmlhMQ0w\nCwYDVQQKDARBY21lMQ0wCwYDVQQLDARVbml0MRgwFgYDVQQDDA9jc3IuZXhhbXBs\nZS5jb20xDjAMBgNVBAUTBUNTUlNOMR8wHQYJKoZIhvcNAQkBFhBtYWlsQGV4YW1w\nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBFsTmm6MI2QOea/5Jabu\nhn+oZZI2nUWXignHYEDDrFd8aau4m+slFe1DHiJwu96255Rsm0bS+7ZYbh8bIa1h\nGKCBwzCBwAYJKoZIhvcNAQkOMYGyMIGvMFwGA1UdEQRVMFOCD2Nzci5leGFtcGxl\nLmNvbYIPYWx0LmV4YW1wbGUuY29tgQ14QGV4YW1wbGUuY29thwQKAQEBhgxzcGlm\nZmU6Ly94L3mgDAYDKgMEoAUMA2ZvbzAOBgNVHQ8BAf8EBAMCAoQwHQYDVR0lBBYw\nFAYIKwYBBQUHAwEGCCsGAQUFBwMDMA8GA1UdEwEB/wQFMAMBAf8wDwYEKgMEBQQH\nDAVoZWxsbzAKBggqhkjOPQQDAgNIADBFAiAC3bOdAmS2KFbWhI23PyXfMEav4yFp\nUQJdLQWNjox9wQIhAIGxgjNi8P1AbpgjiIDgvvvUcz9Px6p+wAEhYlpd5kDb\n-----END CERTIFICATE REQUEST-----\n"
+LET f_rsa1_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIBXDCBxgIBADAdMRswGQYDVQQDDBJzaW1wbGUuZXhhbXBsZS5jb20wgZ8wDQYJ\nKoZIhvcNAQEBBQADgY0AMIGJAoGBANC3m6nlGio14mFj1H5N0Y840B6aSjb91hs3\nwr6db8+buIMjsMfbUXcjx0oer3gnZFuNJkFYe2LWgglYYsEtWUNHub4H222h7Yd0\nuSCvjCfZQCyGGp0uzPK/uLHctqJx2uYORu8XjQM+SKVZGaov5hEtoRtB2kQM9rxd\nKpqnuOsnAgMBAAGgADANBgkqhkiG9w0BAQsFAAOBgQDCcavv9JHmM1N6VgMp8vhD\neejhQG3Mk+Q6Zb8rpsxsXUIBiG8OoorNpUBsNtSgVEqbzJAmXU5tzKiu2HBoHSES\njULI37xYuqZrNkhgf/aAPwHL5wVG4J+bAT7ufNv5IJHhWzE5aQ7Vj0saslJaXOag\nMoh7ofRaSWxIlz3v7tPW2A==\n-----END CERTIFICATE REQUEST-----\n"
+LET f_rsa_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIICYjCCAUoCAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Tnt9VWxTH81PV5l5+v5PvMAuw94\n9qaZOEeCLRldlPp54gr2XH5LsfvRVPCFteXwiPdGM7siZUa06FLPRT7nDFSDnota\nblnGr1Xn9hm77yht2kQ6uxmkcIobXn4GRGrGRGcY0KVyuy0BaKYfpUob1stbntIn\nFYfzaDce4za7KySW17L5X/JrLixS/GqZic8rj4zVfDpg3wOXafy2fApEmrRgjB61\noZKkV4fP0VmavfK1FcoCXqN+3p7y5m6eQ+RlPFMAFtDkFtvskGphbY+8Nwjnz4Pe\n0OdC8JhSjl4TabER+sOl0/VjNXscmozRRwO1/jKm0nDZ1RIUGDvYypGOFQIDAQAB\noAAwDQYJKoZIhvcNAQELBQADggEBAK7L6HL5o4TcQmCgDh9LcgYBfit3fp8S/tXr\nz7pTTvRHIgd5QsEgyBD5k9zMekB2efODoIBxqmgfn0MKFyWvfhnD51Bbz4ggmXLW\n/eoXoxK2Mfv+xvhN0w+BN8drkSgBOi4LXu6z87WL5Cs+TtDW25vqpnTM9UOuoeeR\nrzrfJtaa0GpABku73I8HqY80u8gntwA2IwJf+hxBDJ8QU9P/8JWm1vt5bIJQSQyN\nJQ/SZlOms3YiHDQo7ETovijatIsou0SUHq470moGpfMUXmjI42rN/BnhN8IMp42n\nR2YSop3sUfNcNSQOAeuzDP6G9pD+wrKTsHEHXaVo0kOwEcQ6lUY=\n-----END CERTIFICATE REQUEST-----\n"
+POST sys/mounts/q8x {"type":"pki"}
+POST q8x/root/generate/internal {"common_name":"R","ttl":"700h","key_type":"ec","issuer_name":"a"}
+POST q8x/root/generate/internal {"common_name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.b","key_type":"ec"}
+POST q8x/roles/x {"key_type":"ec","allow_ip_sans":false,"require_cn":false,"ttl":"1h"}
+POST q8x/issue/x {"user_ids":"u"}
+POST q8x/issue/x {"user_ids":"u","uri_sans":"http://a"}
+POST q8x/roles/s {"key_type":"any","allow_any_name":true,"require_cn":false,"ttl":"1h"}
+POST q8x/sign/s {"csr":"${f_ec_csr}","common_name":"a","alt_names":"b","ip_sans":"1.1.1.1","uri_sans":"http://a/","other_sans":"1.2.3;utf8:x","serial_number":"s","user_ids":"u"}
+POST q8x/roles/s {"key_type":"any","allow_any_name":true,"require_cn":false,"ttl":"1h","allowed_uri_sans":"*","allowed_other_sans":"*","allowed_serial_numbers":"*","allowed_user_ids":"*"}
+POST q8x/sign/s {"csr":"${f_ec_csr}","common_name":"a","alt_names":"b","ip_sans":"1.1.1.1","uri_sans":"http://a/","other_sans":"1.2.3;utf8:x","serial_number":"s","user_ids":"u"}
+POST q8x/sign/s {"csr":"${f_ec_csr}","ip_sans":"1.1.1.1"}
+POST q8x/sign/s {"csr":"${f_ec_csr}","ip_sans":""}
+POST q8x/sign/s {"csr":"${f_ec_csr}","other_sans":"1.2.3;utf8:x"}
+POST q8x/roles/ec {"ttl":"9999h","max_ttl":"9999h","key_type":"any","allow_any_name":true}
+POST q8x/sign/ec {"csr":"${f_rsa1_csr}"}
+POST q8x/roles/ec {"ttl":"9999h","max_ttl":"9999h","key_type":"ec"}
+POST q8x/sign/ec {"csr":"${f_rsa1_csr}"}
+POST q8x/sign/ec {"csr":"${f_rsa_csr}"}
+POST q8x/sign/ec {"csr":"${f_ec_csr}"}
+POST q8x/sign-verbatim {"csr":"${f_rsa1_csr}"}
+POST q8x/roles/l {"key_type":"ec","generate_lease":true,"no_store":true,"allow_any_name":true,"ttl":"1h"}
+GET q8x/roles/l
+POST q8x/issue/l {"common_name":"a.b"}
+PATCH q8x/roles/l {"no_store":false}
+PATCH q8x/roles/l {"generate_lease":true}
+PATCH q8x/roles/l {"no_store":true}
+DELETE sys/mounts/q8x

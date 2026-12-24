@@ -1,0 +1,140 @@
+POST sys/auth/userpass {"type":"userpass"}
+POST sys/auth/up2 {"type":"userpass","config":{"user_lockout_config":{"lockout_disable":true}}}
+POST sys/auth/up2/tune {"user_lockout_config":{"lockout_disable":true}}
+GET auth/up2/login/bob
+POST auth/up2/login/bob-
+POST auth/up2/login/bob
+GET sys/seal-status/x
+POST sys/health
+DELETE sys/health
+POST sys/internal/ui/mounts
+POST auth/up2/users/z {"token_num_uses":-1,"token_ttl":100,"token_max_ttl":50,"token_type":"batch","token_period":5}
+POST auth/up2/users/z {"token_ttl":100,"token_max_ttl":50,"token_type":"batch","token_period":5}
+POST auth/up2/users/z {"token_type":"batch","token_period":5,"token_num_uses":-1}
+POST auth/up2/users/z {"token_type":"batch","token_period":5,"token_num_uses":1}
+POST auth/up2/users/z {"token_type":"batch","token_num_uses":1}
+POST auth/up2/users/z {"token_type":"batch","token_explicit_max_ttl":1,"password":"x"}
+POST auth/up2/login/z {"password":"x"}
+POST auth/up2/users/z {"token_type":"zz","token_period":5,"token_num_uses":-1}
+POST auth/up2/users/z {"token_type":"zz","token_bound_cidrs":"zz"}
+POST auth/up2/users/z {"token_type":"zz"}
+POST auth/up2/users/z {"password":"p","policies":"","ttl":0,"max_ttl":0,"bound_cidrs":""}
+GET auth/up2/users/z
+POST auth/up2/users/z {"password":[1,"a",null,true,{"b":1.5}]}
+POST auth/up2/users/z {"password":{"b":"x","a":[1]}}
+POST auth/up2/users/z {"token_policies":{"b":"x","a":[1]}}
+POST auth/up2/users/z {"token_policies":[{"b":"x"},[1]]}
+POST auth/up2/users/z {"token_num_uses":{"b":"x"}}
+POST auth/up2/users/z {"token_num_uses":[1]}
+POST auth/up2/users/z {"token_num_uses":"a"}
+POST auth/up2/users/z {"token_num_uses":1.5}
+POST auth/up2/users/z {"token_num_uses":true}
+POST auth/up2/users/z {"token_no_default_policy":"maybe"}
+POST auth/up2/users/z {"token_no_default_policy":[1]}
+POST auth/up2/users/z {"token_no_default_policy":{"a":1}}
+POST auth/up2/users/z {"token_ttl":{"a":1}}
+POST auth/up2/users/z {"token_ttl":[1]}
+POST auth/up2/users/z {"token_ttl":true}
+POST auth/up2/users/z {"token_ttl":1.7}
+POST auth/up2/users/z {"token_ttl":"1.5h"}
+POST auth/up2/users/z {"alias_metadata":[1]}
+POST auth/up2/users/z {"alias_metadata":{"a":1}}
+POST auth/up2/users/z {"alias_metadata":{"a":{"b":1}}}
+POST auth/up2/users/z {"alias_metadata":["a=b","c"]}
+POST auth/up2/users/z {"alias_metadata":["a=b","c=d=e"]}
+GET auth/up2/users/z
+DIFF pages work here
+LIST auth/up2/users?after=a&limit=1
+LIST auth/up2/login
+POST auth/up2/users/z {"token_type":"default-batch"}
+POST auth/up2/login/z {"password":"p"}
+POST auth/up2/users/z {"token_type":"default-service"}
+GET auth/up2/users/z
+POST auth/up2/users/y {"password":"p"}
+POST auth/up2/users/y {"token_type":"default"}
+POST auth/up2/users/y {"token_type":""}
+POST auth/up2/users/y {"token_type":"default_batch"}
+POST auth/up2/users/y {"token_type":"default_service"}
+GET auth/up2/users/y
+POST auth/up2/users/y {"token_type":"service"}
+GET auth/up2/users/y
+POST auth/up2/users/y {"token_type":"batch","token_num_uses":3}
+POST auth/up2/users/y {"token_num_uses":3,"token_type":"service"}
+POST auth/up2/users/y {"token_type":"default"}
+POST sys/auth/up2/tune {"token_type":"default-batch"}
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/y {"token_num_uses":0,"token_period":100}
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/y {"token_num_uses":0,"token_period":0,"token_explicit_max_ttl":10}
+POST auth/up2/login/y {"password":"p"}
+POST sys/auth/up2/tune {"token_type":"batch"}
+POST auth/up2/users/y {"token_type":"service"}
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/y {"token_num_uses":3}
+POST auth/up2/login/y {"password":"p"}
+POST sys/auth/up2/tune {"token_type":"service"}
+POST auth/up2/users/y {"token_num_uses":0,"token_type":"batch"}
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/y {"token_type":"default"}
+DIFF addresses that are no network are refused here, not kept and ignored
+POST auth/up2/users/y {"token_bound_cidrs":["127.0.0.1/8","::1/128","fe80::1/64","10.1.2.3","/tmp/x","2001:DB8::1"]}
+DIFF addresses that are no network are refused here, not kept and ignored
+GET auth/up2/users/y
+DIFF addresses that are no network are refused here, not kept and ignored
+POST auth/up2/users/y {"token_bound_cidrs":["127.0.0.1/33"]}
+POST auth/up2/users/y {"token_bound_cidrs":["10.0.0.0/8"]}
+POST auth/up2/login/y {"password":"p"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+TOKEN root
+DIFF addresses that are no network are refused here, not kept and ignored
+POST auth/up2/users/y {"token_bound_cidrs":"","bound_cidrs":["127.0.0.1/33"]}
+DIFF addresses that are no network are refused here, not kept and ignored
+POST auth/up2/users/y {"bound_cidrs":["127.0.0.1/33"]}
+POST auth/up2/users/y {"token_bound_cidrs":""}
+POST auth/up2/users/y {"token_policies":["Foo ","foo","default","","root"]}
+GET auth/up2/users/y
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/y {"token_policies":["default"]}
+GET auth/up2/users/y
+POST auth/up2/users/y {"token_policies":["zz","Foo ","foo","default",""]}
+GET auth/up2/users/y
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/y {"token_ttl":3000000}
+GET auth/up2/users/y
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/y {"token_max_ttl":3100000}
+POST auth/up2/login/y {"password":"p"}
+POST auth/up2/users/w {"password":"p"}
+POST auth/up2/users/w {"token_num_uses":-1,"token_ttl":100,"token_max_ttl":50}
+POST auth/up2/users/w {"token_type":"batch","token_period":5,"token_ttl":100,"token_max_ttl":50}
+POST auth/up2/users/w {"token_type":"batch","token_num_uses":5,"token_ttl":100,"token_max_ttl":50}
+POST auth/up2/users/w {"token_type":"batch","token_num_uses":5,"token_period":100}
+POST auth/up2/users/w {"token_type":"batch","token_num_uses":-5,"token_period":100}
+POST auth/up2/users/w {"token_type":"batch","token_num_uses":-5}
+POST auth/up2/users/w {"token_type":"zz","token_num_uses":-5}
+POST auth/up2/users/w {"token_type":"zz","token_ttl":100,"token_max_ttl":50}
+POST auth/up2/users/w {"token_bound_cidrs":"zz","token_ttl":100,"token_max_ttl":50}
+POST auth/up2/users/w {"password":"p","token_bound_cidrs":["10.0.0.0/8"]}
+POST auth/up2/login/w {"password":"p"}
+POST auth/up2/login/w {"password":"x"}
+POST auth/up2/login/w {}
+POST auth/userpass/users/w {"password":"p","token_bound_cidrs":["10.0.0.0/8"]}
+POST auth/userpass/login/w {"password":"p"}
+POST auth/userpass/login/w {"password":"p"}
+POST auth/userpass/login/w {"password":"p"}
+POST auth/userpass/login/w {"password":"p"}
+POST auth/userpass/login/w {"password":"p"}
+POST auth/userpass/users/w {"token_bound_cidrs":["127.0.0.0/8"]}
+POST auth/userpass/login/w {"password":"p"}
+SAVE l
+POST auth/userpass/users/w {"token_bound_cidrs":["10.0.0.0/8"]}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+POST auth/userpass/login/zork {}
+POST auth/userpass/login/zork {}
+POST auth/userpass/login/zork {}
+POST auth/userpass/login/zork {}
+POST auth/userpass/login/zork {}
+POST auth/userpass/login/zork {}

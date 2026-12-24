@@ -1,0 +1,119 @@
+# CAs, requests and certificates with ML-DSA keys, FIPS 204 and RFC 9881.
+X509
+POST sys/mounts/m {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST sys/mounts/r {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST m/root/generate/exported {"common_name":"Root","ttl":"8000h","key_type":"ml-dsa","issuer_name":"root44"}
+SAVE root
+POST m/root/generate/exported {"common_name":"Root 65","ttl":"8000h","key_type":"ml-dsa","parameter_set":"ml-dsa-65","private_key_format":"pkcs8","issuer_name":"root65"}
+SAVE root65
+POST m/root/generate/exported {"common_name":"Root 87","ttl":"8000h","key_type":"ml-dsa","parameter_set":"ml-dsa-87","format":"pem_bundle"}
+POST m/root/generate/exported {"common_name":"Root der","ttl":"8000h","key_type":"ml-dsa","format":"der"}
+POST m/root/generate/internal {"common_name":"Root bits","ttl":"8000h","key_type":"ml-dsa","key_bits":2048,"signature_bits":512,"use_pss":true}
+POST m/root/generate/internal {"common_name":"x","key_type":"ml-dsa","parameter_set":"ml-dsa-43"}
+POST m/root/generate/internal {"common_name":"x","key_type":"ml-dsa","parameter_set":""}
+POST m/root/generate/internal {"common_name":"x","key_type":"ml-dsa","parameter_set":"ML-DSA-44"}
+GET m/issuer/root44
+GET m/issuer/root44/json
+GET m/issuer/root65
+GET m/ca/pem
+GET m/cert/crl
+GET m/crl
+POST m/issuer/root44 {"issuer_name":"root44","revocation_signature_algorithm":"MLDSA44"}
+POST m/issuer/root44 {"issuer_name":"root44","revocation_signature_algorithm":"mldsa44"}
+DIFF the other server lists the names in random order
+POST m/issuer/root44 {"issuer_name":"root44","revocation_signature_algorithm":"ML-DSA-44"}
+POST m/issuer/root44 {"issuer_name":"root44","revocation_signature_algorithm":"MLDSA65"}
+POST m/issuer/root44 {"issuer_name":"root44","revocation_signature_algorithm":"SHA256WithRSA"}
+POST m/issuer/root44 {"issuer_name":"root44","revocation_signature_algorithm":"ECDSAWithSHA256"}
+POST m/issuer/root44 {"issuer_name":"root44","revocation_signature_algorithm":"Ed25519"}
+POST m/issuer/root44 {"issuer_name":"root44"}
+# Keys
+POST m/keys/generate/internal {"key_type":"ml-dsa","key_name":"k1"}
+POST m/keys/generate/exported {"key_type":"ml-dsa","parameter_set":"ml-dsa-87","key_name":"k2"}
+SAVE k2
+POST m/keys/generate/exported {"key_type":"ml-dsa","parameter_set":"x"}
+POST m/keys/generate/exported {"key_type":"ml-dsa","parameter_set":""}
+POST m/keys/generate/exported {"key_type":"ec","parameter_set":"x"}
+POST m/keys/generate/internal {"key_type":"ed25519","parameter_set":"ml-dsa-65","key_name":"ed"}
+GET m/key/k1
+GET m/key/k2
+GET m/key/ed
+POST m/key/k1 {"key_name":"k1b"}
+POST r/keys/import {"key_name":"in","pem_bundle":"$k2.data.private_key"}
+GET r/key/in
+POST r/keys/import {"key_name":"again","pem_bundle":"$k2.data.private_key"}
+POST r/issuers/import/bundle {"pem_bundle":"$root.data.certificate\n$root.data.private_key"}
+POST r/issuers/import/bundle {"pem_bundle":"$root65.data.certificate\n$root65.data.private_key"}
+ANYORDER
+LIST r/keys
+LIST r/issuers
+POST r/root/replace {"default":"default"}
+GET r/config/keys
+# Intermediates
+POST r/root/generate/internal {"common_name":"RSA root","ttl":"8000h","issuer_name":"rsaroot"}
+POST r/root/generate/internal {"common_name":"EC root","ttl":"8000h","key_type":"ec","issuer_name":"ecroot"}
+POST m/intermediate/generate/exported {"common_name":"Sub","key_type":"ml-dsa","parameter_set":"ml-dsa-65"}
+SAVE sub
+POST m/intermediate/generate/internal {"common_name":"Sub b","key_type":"ml-dsa","format":"pem_bundle"}
+POST m/intermediate/generate/exported {"common_name":"Sub c","key_type":"ml-dsa","format":"der","private_key_format":"pkcs8","add_basic_constraints":true}
+POST m/intermediate/generate/internal {"common_name":"Sub b","key_type":"ml-dsa","parameter_set":"u"}
+POST m/issuer/root44/sign-intermediate {"csr":"$sub.data.csr","common_name":"Sub","ttl":"4000h"}
+SAVE subcert
+POST m/issuer/root44/sign-intermediate {"csr":"$sub.data.csr","use_csr_values":true,"ttl":"4000h","format":"pem_bundle"}
+POST r/issuer/rsaroot/sign-intermediate {"csr":"$sub.data.csr","common_name":"Sub from RSA","ttl":"4000h","signature_bits":512,"use_pss":true}
+POST r/issuer/ecroot/sign-intermediate {"csr":"$sub.data.csr","common_name":"Sub from EC","ttl":"4000h"}
+POST m/intermediate/set-signed {"certificate":"$subcert.data.certificate"}
+SAVE set
+GET m/issuer/${set.data.imported_issuers.0}
+POST m/intermediate/cross-sign {"common_name":"Root","key_ref":"k1b"}
+DIFF ours can do it
+POST m/issuer/root65/sign-self-issued {"certificate":"$root.data.certificate"}
+DIFF own words
+POST m/issuer/root65/sign-self-issued {"certificate":"$root.data.certificate","require_matching_certificate_algorithms":true}
+DIFF own words
+POST r/issuer/ecroot/sign-self-issued {"certificate":"$root.data.certificate","require_matching_certificate_algorithms":true}
+# Roles
+POST m/roles/ml {"allow_any_name":true,"key_type":"ml-dsa","ttl":"1h"}
+GET m/roles/ml
+POST m/roles/ml65 {"allow_any_name":true,"key_type":"ml-dsa","parameter_set":"ml-dsa-65","key_bits":2048,"ttl":"1h"}
+GET m/roles/ml65
+POST m/roles/bad {"key_type":"ml-dsa","parameter_set":"no"}
+POST m/roles/upper {"allow_any_name":true,"key_type":"ml-dsa","parameter_set":"ML-DSA-44"}
+POST m/issue/upper {"common_name":"a.b"}
+DIFF 400 here, 500 there
+POST m/keys/generate/internal {"key_type":"ml-dsa","parameter_set":"ML-DSA-44"}
+POST m/roles/neg {"key_type":"ml-dsa","key_bits":-5}
+GET m/roles/neg
+POST m/roles/rsa {"allow_any_name":true,"key_type":"rsa","ttl":"1h"}
+POST m/roles/ec {"allow_any_name":true,"key_type":"ec","ttl":"1h"}
+POST m/roles/any {"allow_any_name":true,"key_type":"any","ttl":"1h"}
+GET m/roles/any
+POST m/issue/ml {"common_name":"a.example.com"}
+SAVE leaf
+POST m/issue/ml65 {"common_name":"a.example.com","format":"pem_bundle"}
+POST m/issue/ml65 {"common_name":"a.example.com","format":"der","private_key_format":"pkcs8"}
+POST m/issue/ml {"common_name":"a.example.com","format":"jks_bundle","jks_password":"abcdef"}
+POST m/issue/ml {"common_name":"a.example.com","format":"pkcs12_bundle","pkcs12_password":"abc"}
+POST m/issue/rsa {"common_name":"a.example.com"}
+POST m/issue/ec {"common_name":"a.example.com"}
+POST m/issue/any {"common_name":"a.example.com"}
+POST m/sign/ml {"common_name":"a.example.com","csr":"$sub.data.csr"}
+POST m/sign/ml65 {"common_name":"a.example.com","csr":"$sub.data.csr"}
+POST m/sign/any {"common_name":"a.example.com","csr":"$sub.data.csr"}
+POST m/sign/rsa {"common_name":"a.example.com","csr":"$sub.data.csr"}
+POST m/sign/ec {"common_name":"a.example.com","csr":"$sub.data.csr"}
+POST m/sign-verbatim {"csr":"$sub.data.csr","ttl":"1h"}
+POST m/sign-verbatim/ml {"csr":"$sub.data.csr"}
+# Revocation
+POST m/revoke {"serial_number":"$leaf.data.serial_number"}
+GET m/cert/crl
+GET m/issuer/root44/crl
+GET m/issuer/root44/crl/der
+DIFF ours can check the key
+POST m/revoke-with-key {"certificate":"$leaf.data.certificate","private_key":"$leaf.data.private_key"}
+DIFF ours can check the key
+POST m/revoke-with-key {"certificate":"$leaf.data.certificate","private_key":"$k2.data.private_key"}
+POST m/issuer/root65/sign-revocation-list {"crl_number":3,"next_update":"24h","revoked_certs":[{"serial_number":"11:22","revocation_time":"2024-01-01T00:00:00Z"}]}
+POST m/issuer/root65/resign-crls {"crl_number":3,"next_update":"24h","crls":[]}
+POST m/issuer/root44/revoke
+GET m/cert/crl

@@ -1,0 +1,118 @@
+POST identity/mfa/method/totp {"issuer":"v","digits":8,"period":"1m","skew":0,"algorithm":"SHA512","key_size":32,"qr_size":100,"max_validation_attempts":3,"enable_self_enrollment":false,"method_name":"t1"}
+SAVE t
+GET identity/mfa/method/totp/$t.data.method_id
+POST identity/mfa/method/totp/$t.data.method_id {"issuer":"w"}
+GET identity/mfa/method/totp/$t.data.method_id
+POST identity/mfa/method/totp/$t.data.method_id {"issuer":"w","method_name":"t2","max_validation_attempts":0,"qr_size":0}
+GET identity/mfa/method/totp/$t.data.method_id
+POST identity/mfa/method/totp/$t.data.method_id {"issuer":"w","method_name":"","max_validation_attempts":7,"qr_size":-1}
+GET identity/mfa/method/totp/$t.data.method_id
+POST identity/mfa/method/totp/6b5e5b6a-0e5e-4a53-8c0b-3d5e0a1b2c3d {"issuer":"v"}
+GET identity/mfa/method/totp/6b5e5b6a-0e5e-4a53-8c0b-3d5e0a1b2c3d
+POST identity/mfa/method/totp/6B5E5B6A-0e5e-4a53-8c0b-3d5e0a1b2c3d {"issuer":"v"}
+POST identity/mfa/method/totp {"issuer":"v","method_name":"t9"}
+SAVE t9
+POST identity/mfa/method/totp/$t.data.method_id {"issuer":"w","method_name":"t9"}
+GET identity/mfa/method/totp/$t.data.method_id
+POST identity/mfa/method/duo {"secret_key":"s","integration_key":"i","api_hostname":"h","method_name":"t9"}
+POST identity/mfa/method/duo/$t.data.method_id {"secret_key":"s","integration_key":"i","api_hostname":"h"}
+GET identity/mfa/method/totp/$t.data.method_id
+POST identity/mfa/method/duo {"secret_key":"s","integration_key":"i","api_hostname":"https://h/x","push_info":"from=x","use_passcode":true,"username_format":"{{identity.entity.name}}@x","method_name":"dd"}
+SAVE d
+GET identity/mfa/method/duo/$d.data.method_id
+POST identity/mfa/method/duo/$d.data.method_id {"secret_key":"s2","integration_key":"i2","api_hostname":"h2"}
+GET identity/mfa/method/duo/$d.data.method_id
+POST identity/mfa/method/duo/$d.data.method_id {"secret_key":"s","integration_key":"i","api_hostname":"h","push_info":"%%","username_format":"{{foo}}"}
+POST identity/mfa/method/duo/$d.data.method_id {"secret_key":"s","integration_key":"i","api_hostname":"h","username_format":"{{identity.entity.name"}
+POST identity/mfa/method/duo/$d.data.method_id {"secret_key":"s","integration_key":"i","api_hostname":"h","username_format":"{{identity.entity.aliases.$d.data.method_id.name}}"}
+POST identity/mfa/method/duo/$d.data.method_id {"secret_key":"s","integration_key":"i","api_hostname":"h","username_format":"{{alias.name}}"}
+POST identity/mfa/method/duo/$d.data.method_id {"secret_key":"s","integration_key":"i","api_hostname":"h","use_passcode":"yes"}
+GET identity/mfa/method/duo/$d.data.method_id
+POST identity/mfa/method/okta {"org_name":"o","api_token":"t","production":true,"primary_email":true,"method_name":"ok","username_format":"{{identity.entity.id}}"}
+SAVE o
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"org_name":"o","api_token":"t","production":false}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"org_name":"o","api_token":"t","base_url":"okta.example"}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"org_name":"o","api_token":"t","production":true,"base_url":"okta.example"}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"org_name":"o","api_token":"t","base_url":"http://okta.example/x"}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"org_name":"o","api_token":"t","base_url":"a b"}
+POST identity/mfa/method/okta/$o.data.method_id {"org_name":"o","api_token":"t","base_url":""}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"org_name":"o","api_token":"t","primary_email":true}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/pingid {"settings_file_base64":"I0F1dG8tR2VuZXJhdGVkCgp1c2VfYmFzZTY0X2tleT1ZV0pqWkdWbVoyaHBhbXRzYlc1dmNIRnljM1IxZG5kNGVYb3hNak0wTlRZPQp1c2Vfc2lnbmF0dXJlPXRydWUKdG9rZW49dG9rCmlkcF91cmw9aHR0cHM6Ly9pZHAuZXhhbXBsZS9waW5naWQKb3JnX2FsaWFzPW9yZwphZG1pbl91cmw9aHR0cHM6Ly9hZG1pbi5leGFtcGxlL3BpbmdpZAphdXRoZW50aWNhdG9yX3VybD1odHRwczovL2F1dGhlbnRpY2F0b3IuZXhhbXBsZS9waW5naWQvcHBtCg==","method_name":"pp","username_format":"{{identity.entity.name}}"}
+SAVE p
+GET identity/mfa/method/pingid/$p.data.method_id
+POST identity/mfa/method/pingid {"settings_file_base64":"dXNlX3NpZ25hdHVyZT1ub3BlCnRva2VuPXRvawo="}
+POST identity/mfa/method/pingid {"settings_file_base64":"IHVzZV9zaWduYXR1cmUgPSBmYWxzZSANCmZvbz1iYXIKaWRwX3VybD14PXkK"}
+SAVE p
+GET identity/mfa/method/pingid/$p.data.method_id
+POST identity/mfa/method/pingid {"settings_file_base64":"dXNlX2Jhc2U2NF9rZXk9ISEK"}
+POST identity/mfa/method/pingid {"settings_file_base64":"YQ=="}
+POST identity/mfa/method/pingid {"settings_file_base64":""}
+POST identity/mfa/login-enforcement/e {}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"]}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["nope"]}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":[]}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["6b5e5b6a-0e5e-4a53-8c0b-3d5e0a1b2c3e"],"auth_method_types":["userpass"]}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"auth_method_types":["nope"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"auth_method_types":["userpass","userpass"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"auth_method_accessors":["nope"]}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"identity_entity_ids":["nope"]}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"identity_group_ids":["nope"]}
+POST identity/mfa/login-enforcement/e {"auth_method_types":["approle"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"auth_method_types":[]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id","$t.data.method_id","$d.data.method_id"],"auth_method_types":["userpass"],"foo":1}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":"$t.data.method_id"}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":5}
+POST identity/mfa/login-enforcement/a%20b {"mfa_method_ids":["$t.data.method_id"],"auth_method_types":["userpass"]}
+POST identity/mfa/login-enforcement/a-b.c {"mfa_method_ids":["$t.data.method_id"],"auth_method_types":["userpass"]}
+ANYORDER
+LIST identity/mfa/login-enforcement
+GET identity/mfa/login-enforcement
+GET identity/mfa/login-enforcement/nope
+DELETE identity/mfa/login-enforcement/nope
+DELETE identity/mfa/method/totp/$t.data.method_id
+DELETE identity/mfa/method/duo/$t.data.method_id
+DELETE identity/mfa/login-enforcement/e
+DELETE identity/mfa/login-enforcement/e
+GET identity/mfa/login-enforcement/e
+DELETE identity/mfa/login-enforcement/a-b.c
+DELETE identity/mfa/method/totp/$t.data.method_id
+POST identity/mfa/method/totp/generate {}
+POST identity/mfa/method/totp/generate {"method_id":"$t9.data.method_id"}
+POST identity/mfa/method/totp/admin-generate {}
+POST identity/mfa/method/totp/admin-generate {"method_id":"$t9.data.method_id"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"nope"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"nope","method_id":"nope"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"nope","method_id":"$t9.data.method_id"}
+POST identity/entity {"name":"ent"}
+SAVE e
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$e.data.id","method_id":"nope"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$e.data.id","method_id":"$d.data.method_id"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$e.data.id","method_id":"$t9.data.method_id"}
+SAVE g
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$e.data.id","method_id":"$t9.data.method_id"}
+GET identity/entity/id/$e.data.id
+GET identity/entity/name/ent
+LIST identity/entity/id
+POST identity/mfa/method/totp/admin-destroy {}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"$e.data.id"}
+POST identity/mfa/method/totp/admin-destroy {"method_id":"$t9.data.method_id"}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"nope","method_id":"$t9.data.method_id"}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"$e.data.id","method_id":"nope"}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"$e.data.id","method_id":"$d.data.method_id"}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"$e.data.id","method_id":"$t9.data.method_id"}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"$e.data.id","method_id":"$t9.data.method_id"}
+GET identity/entity/id/$e.data.id
+GET identity/mfa/method/totp/generate
+GET identity/mfa/method/totp/admin-generate

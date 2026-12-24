@@ -1,0 +1,113 @@
+POST sys/auth/ldap {"type":"ldap"}
+GET auth/ldap/config
+DIFF addresses and reasons go to the log, not to anonymous callers
+POST auth/ldap/login/alice {"password":"alicepw"}
+POST auth/ldap/config {}
+GET auth/ldap/config
+POST auth/ldap/config {"url":"ldap://127.0.0.1:25850","userdn":"ou=Users,dc=example,dc=com","groupdn":"ou=Groups,dc=example,dc=com","userattr":"UID"}
+GET auth/ldap/config
+POST auth/ldap/config {"bindpass":"secret","binddn":"cn=vault,dc=example,dc=com"}
+GET auth/ldap/config
+POST auth/ldap/config {"url":"http://x"}
+POST auth/ldap/config {"url":""}
+POST auth/ldap/config {"url":"ldap://a,ldaps://b:1"}
+POST auth/ldap/config {"url":"ldapi://x"}
+POST auth/ldap/config {"url":"foo"}
+POST auth/ldap/config {"url":"LDAP://X"}
+POST auth/ldap/config {"tls_min_version":"tls13"}
+POST auth/ldap/config {"tls_min_version":"tls14"}
+POST auth/ldap/config {"tls_max_version":"x"}
+POST auth/ldap/config {"tls_min_version":""}
+POST auth/ldap/config {"certificate":"zz"}
+POST auth/ldap/config {"client_tls_cert":"zz"}
+POST auth/ldap/config {"client_tls_key":"zz"}
+DIFF own wording: the real text names internals
+POST auth/ldap/config {"client_tls_cert":"zz","client_tls_key":"zz"}
+POST auth/ldap/config {"userfilter":"zz"}
+POST auth/ldap/config {"userfilter":"({{.Foo}}=1)"}
+POST auth/ldap/config {"userfilter":"({{.UserAttr}}=1"}
+POST auth/ldap/config {"userfilter":"(cn=1)"}
+POST auth/ldap/config {"groupfilter":"zz"}
+DIFF own wording: the real text names internals
+POST auth/ldap/config {"groupfilter":"{{.Bad"}
+POST auth/ldap/config {"userfilter":"","groupfilter":""}
+GET auth/ldap/config
+POST auth/ldap/config {"dereference_aliases":"foo"}
+POST auth/ldap/config {"schema":"foo"}
+POST auth/ldap/config {"schema":"ad"}
+POST auth/ldap/config {"schema":"racf"}
+POST auth/ldap/config {"max_page_size":-1}
+POST auth/ldap/config {"request_timeout":0,"connection_timeout":0}
+POST auth/ldap/config {"request_timeout":"5s","connection_timeout":"3s"}
+DIFF own wording: automatic rotation is not part of the free edition
+POST auth/ldap/config {"rotation_period":60}
+DIFF own wording: automatic rotation is not part of the free edition
+POST auth/ldap/config {"rotation_schedule":"* * * * *"}
+POST auth/ldap/config {"rotation_window":60}
+POST auth/ldap/config {"disable_automated_rotation":true}
+POST auth/ldap/config {"rotation_url":"ldap://x"}
+POST auth/ldap/config {"rotation_policy":"x"}
+POST auth/ldap/config {"password_policy":"nope"}
+POST auth/ldap/config {"case_sensitive_names":true,"alias_metadata":{"a":"b"},"username_as_alias":true,"use_token_groups":true,"anonymous_group_search":true,"deny_null_bind":false,"discoverdn":true,"insecure_tls":true,"starttls":true,"upndomain":"example.com","enable_samaccountname_login":true,"use_pre111_group_cn_behavior":true}
+GET auth/ldap/config
+POST auth/ldap/config {"token_ttl":10,"token_policies":"a,b"}
+DIFF alias_metadata stays when a write does not mention it
+GET auth/ldap/config
+DELETE auth/ldap/config
+LIST auth/ldap/config
+PATCH auth/ldap/config {"url":"ldap://q"}
+POST sys/auth/ld4 {"type":"ldap"}
+POST auth/ld4/config {"request_timeout":0,"connection_timeout":0,"username_as_alias":false,"case_sensitive_names":false,"groupattr":"","userattr":"","dereference_aliases":"","schema":"","tls_max_version":""}
+POST auth/ld4/config {"request_timeout":0,"connection_timeout":0,"username_as_alias":false,"case_sensitive_names":false,"groupattr":"","userattr":"","dereference_aliases":"","schema":""}
+GET auth/ld4/config
+POST auth/ld4/config {"request_timeout":-1}
+POST auth/ld4/config {"userattr":"sAMAccountName","userfilter":"(sAMAccountName={{.Username}})"}
+POST auth/ld4/config {"userattr":"uid","userfilter":"(uid={{.Username}})","upndomain":"a.b"}
+POST auth/ld4/config {"userattr":"uid","userfilter":"(UID={{.Username}})","upndomain":""}
+POST auth/ld4/config {"userattr":"uid","userfilter":"({{ .UserAttr }}={{ .Username }})","upndomain":""}
+POST auth/ld4/config {"rotation_period":60,"rotation_schedule":"* * * * *"}
+POST auth/ld4/config {"rotation_schedule":"bad"}
+POST auth/ld4/config {"rotation_window":60,"rotation_period":60}
+DIFF own wording: automatic rotation is not part of the free edition
+POST auth/ld4/config {"rotation_window":60,"rotation_schedule":"* * * * *"}
+POST auth/ld4/config {"rotation_period":60,"disable_automated_rotation":true}
+GET auth/ld4/config
+POST auth/ld4/config {"password_policy":["x"],"certificate":"-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"}
+DIFF own wording: the real text names internals
+POST auth/ld4/config {"certificate":"-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"}
+POST auth/ld4/users/zed {"groups":"","policies":""}
+GET auth/ld4/users/zed
+POST auth/ld4/users/zed {"groups":["b","a","b","A"],"policies":["b","a","b","A","root"]}
+GET auth/ld4/users/zed
+DIFF own wording: the real text names internals
+POST auth/ld4/config {"url":"ldap://127.0.0.1:25850","userattr":"uid","userdn":"ou=Users,dc=example,dc=com","groupfilter":"(&(objectClass=*)({{ .Bad"}
+DIFF only plain fields are supported in filters
+POST auth/ld4/config {"groupfilter":"({{ .UserDN | len }}=1)"}
+DIFF own wording: the real text names internals
+POST auth/ld4/config {"groupfilter":"({{ foo .UserDN }}=1)"}
+DIFF own wording: the real text names internals
+POST auth/ld4/config {"userfilter":"({{ foo .UserDN }}=1)"}
+DIFF own wording: the real text names internals
+POST auth/ld4/config {"userfilter":"({{.UserAttr"}
+POST sys/auth/ld3 {"type":"ldap"}
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"url":"ldap://127.0.0.1:25850"}
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"binddn":"cn=vault,dc=example,dc=com"}
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"bindpass":"bad"}
+DIFF own wording: the real text names internals
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"bindpass":"vaultpw","password_policy":"nope"}
+DIFF own wording: the real text names internals
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"password_policy":"","schema":"ad"}
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"schema":"racf"}
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"schema":"foo"}
+POST auth/ld3/config/rotate-root
+POST auth/ld3/config {"schema":"","rotation_url":"ldap://127.0.0.1:25859"}
+DIFF own wording: the real text names internals
+POST auth/ld3/config/rotate-root
+GET auth/ld3/config/rotate-root

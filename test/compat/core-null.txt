@@ -1,0 +1,53 @@
+POST sys/auth/userpass {"type":"userpass"}
+POST sys/auth/approle {"type":"approle"}
+POST sys/auth/cert {"type":"cert"}
+POST sys/auth/ldap {"type":"ldap"}
+POST auth/userpass/users/a {"password":"x","token_policies":["p","q"],"token_ttl":"1h","token_max_ttl":"2h","token_num_uses":3,"token_bound_cidrs":["10.0.0.0/8"],"token_no_default_policy":true,"token_type":"service","token_period":60,"token_explicit_max_ttl":100}
+GET auth/userpass/users/a
+POST auth/userpass/users/a {"token_policies":null,"token_ttl":null,"token_max_ttl":null,"token_num_uses":null,"token_bound_cidrs":null,"token_no_default_policy":null,"token_type":null,"token_period":null,"token_explicit_max_ttl":null}
+GET auth/userpass/users/a
+POST auth/userpass/users/b {"password":"x","policies":["p","q"],"ttl":"1h","max_ttl":"2h","bound_cidrs":["10.0.0.0/8"]}
+POST auth/userpass/users/b {"policies":null,"ttl":null,"max_ttl":null,"bound_cidrs":null}
+GET auth/userpass/users/b
+POST auth/userpass/users/b/policies {"token_policies":["z"]}
+POST auth/userpass/users/b/policies {"token_policies":null}
+GET auth/userpass/users/b
+POST auth/userpass/users/b/policies {"policies":["z"]}
+POST auth/userpass/users/b/policies {"policies":null}
+GET auth/userpass/users/b
+POST auth/approle/role/a {"token_policies":["p","q"],"token_ttl":"1h","token_max_ttl":"2h","token_num_uses":3,"token_bound_cidrs":["10.0.0.0/8"],"token_no_default_policy":true,"token_type":"service","token_period":60,"token_explicit_max_ttl":100,"secret_id_bound_cidrs":["10.0.0.0/8"],"secret_id_num_uses":4,"secret_id_ttl":"3h","bind_secret_id":true}
+DIFF the reference crashes here
+POST auth/approle/role/a {"token_policies":null,"token_num_uses":null,"token_bound_cidrs":null,"token_no_default_policy":null,"token_type":null}
+DIFF the reference crashed and kept the role as it was
+GET auth/approle/role/a
+POST auth/approle/role/a {"secret_id_bound_cidrs":null,"secret_id_num_uses":null,"secret_id_ttl":null}
+DIFF the reference crashed and kept the role as it was
+GET auth/approle/role/a
+POST auth/approle/role/b {"policies":["p","q"],"period":60,"bound_cidr_list":["10.0.0.0/8"]}
+POST auth/approle/role/b {"policies":null,"period":null,"bound_cidr_list":null}
+GET auth/approle/role/b
+POST auth/approle/role/b/policies {"token_policies":["m"]}
+POST auth/approle/role/b/policies {"token_policies":null}
+GET auth/approle/role/b
+POST auth/approle/role/b/token-num-uses {"token_num_uses":5}
+POST auth/approle/role/b/token-num-uses {"token_num_uses":null}
+GET auth/approle/role/b
+POST auth/approle/role/b/bind-secret-id {"bind_secret_id":null}
+GET auth/approle/role/b
+POST auth/ldap/config {"url":"ldap://127.0.0.1:1","token_policies":["p"],"token_ttl":"1h","token_num_uses":2,"token_bound_cidrs":["10.0.0.0/8"],"token_no_default_policy":true,"token_type":"batch"}
+GET auth/ldap/config
+POST auth/ldap/config {"token_policies":null,"token_ttl":null,"token_num_uses":null,"token_bound_cidrs":null,"token_no_default_policy":null,"token_type":null}
+GET auth/ldap/config
+POST auth/ldap/groups/g {"policies":["p"]}
+POST auth/ldap/groups/g {"policies":null}
+GET auth/ldap/groups/g
+POST auth/ldap/users/u {"policies":["p"],"groups":"a,b"}
+POST auth/ldap/users/u {"policies":null,"groups":null}
+GET auth/ldap/users/u
+POST auth/token/roles/r {"allowed_policies":["a"],"disallowed_policies":["b"],"orphan":true,"token_period":60,"path_suffix":"x","token_num_uses":3,"token_bound_cidrs":["10.0.0.0/8"],"token_no_default_policy":true,"token_type":"service","allowed_entity_aliases":["e"],"renewable":false}
+GET auth/token/roles/r
+POST auth/token/roles/r {"allowed_policies":null,"disallowed_policies":null,"orphan":null,"token_period":null,"path_suffix":null,"token_num_uses":null,"token_bound_cidrs":null,"token_no_default_policy":null,"token_type":null,"allowed_entity_aliases":null,"renewable":null}
+GET auth/token/roles/r
+POST sys/auth/userpass/tune {"default_lease_ttl":"1h","description":"d","token_type":"batch","passthrough_request_headers":["a"],"listing_visibility":"unauth"}
+POST sys/auth/userpass/tune {"default_lease_ttl":null,"description":null,"token_type":null,"passthrough_request_headers":null,"listing_visibility":null}
+GET sys/auth/userpass/tune

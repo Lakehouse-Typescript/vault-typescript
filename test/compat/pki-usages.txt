@@ -1,0 +1,50 @@
+LET f_v_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIB+TCCAZ4CAQAwgYgxCzAJBgNVBAYTAkRFMRAwDgYDVQQIDAdCYXZhcmlhMQ0w\nCwYDVQQKDARBY21lMQ0wCwYDVQQLDARVbml0MRgwFgYDVQQDDA9jc3IuZXhhbXBs\nZS5jb20xDjAMBgNVBAUTBUNTUlNOMR8wHQYJKoZIhvcNAQkBFhBtYWlsQGV4YW1w\nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJ/+LJFtozaE9LQD3yPg9\nehS8uu09gICTD/NnvfS3DGJWnW/zYs1j/XsVayJcyNQMp9JOJdnQsrhU7YaoW5Uq\nqqCBsjCBrwYJKoZIhvcNAQkOMYGhMIGeMFwGA1UdEQRVMFOCD2Nzci5leGFtcGxl\nLmNvbYIPYWx0LmV4YW1wbGUuY29tgQ14QGV4YW1wbGUuY29thwQKAQEBhgxzcGlm\nZmU6Ly94L3mgDAYDKgMEoAUMA2ZvbzAOBgNVHQ8BAf8EBAMCAoQwHQYDVR0lBBYw\nFAYIKwYBBQUHAwEGCCsGAQUFBwMDMA8GBCoDBAUEBwwFaGVsbG8wCgYIKoZIzj0E\nAwIDSQAwRgIhAOffZkcg9OoE9RmwTV7q/aIieVFJr6SUiwKzC+ml1PEzAiEA7+b7\ncmrQzwgDySg0gwNgGz5DgiTGc0t7DvHAZJ4daHU=\n-----END CERTIFICATE REQUEST-----\n"
+LET f_ecs_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIHWMH8CAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAECcnbQtYpk+OQQHMkbz/H5crsxseXcr/bUX21AA81\n93+eGTOt4GK7n5K2M2nGgifzhaJs91YnKj03yG1QLpBZfaAAMAoGCCqGSM49BAMC\nA0cAMEQCIE7uaQcf+dUpxtLIfePHlP0Xqace1Acm2+6Mz5t9jTF2AiAE+802Dvov\n6SLGrliPau6CZvJXROn+q1Az2314bPtAMA==\n-----END CERTIFICATE REQUEST-----\n"
+LET f_ec_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIICCTCCAa8CAQAwgYgxCzAJBgNVBAYTAkRFMRAwDgYDVQQIDAdCYXZhcmlhMQ0w\nCwYDVQQKDARBY21lMQ0wCwYDVQQLDARVbml0MRgwFgYDVQQDDA9jc3IuZXhhbXBs\nZS5jb20xDjAMBgNVBAUTBUNTUlNOMR8wHQYJKoZIhvcNAQkBFhBtYWlsQGV4YW1w\nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBFsTmm6MI2QOea/5Jabu\nhn+oZZI2nUWXignHYEDDrFd8aau4m+slFe1DHiJwu96255Rsm0bS+7ZYbh8bIa1h\nGKCBwzCBwAYJKoZIhvcNAQkOMYGyMIGvMFwGA1UdEQRVMFOCD2Nzci5leGFtcGxl\nLmNvbYIPYWx0LmV4YW1wbGUuY29tgQ14QGV4YW1wbGUuY29thwQKAQEBhgxzcGlm\nZmU6Ly94L3mgDAYDKgMEoAUMA2ZvbzAOBgNVHQ8BAf8EBAMCAoQwHQYDVR0lBBYw\nFAYIKwYBBQUHAwEGCCsGAQUFBwMDMA8GA1UdEwEB/wQFMAMBAf8wDwYEKgMEBQQH\nDAVoZWxsbzAKBggqhkjOPQQDAgNIADBFAiAC3bOdAmS2KFbWhI23PyXfMEav4yFp\nUQJdLQWNjox9wQIhAIGxgjNi8P1AbpgjiIDgvvvUcz9Px6p+wAEhYlpd5kDb\n-----END CERTIFICATE REQUEST-----\n"
+LET f_rsa1_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIBXDCBxgIBADAdMRswGQYDVQQDDBJzaW1wbGUuZXhhbXBsZS5jb20wgZ8wDQYJ\nKoZIhvcNAQEBBQADgY0AMIGJAoGBANC3m6nlGio14mFj1H5N0Y840B6aSjb91hs3\nwr6db8+buIMjsMfbUXcjx0oer3gnZFuNJkFYe2LWgglYYsEtWUNHub4H222h7Yd0\nuSCvjCfZQCyGGp0uzPK/uLHctqJx2uYORu8XjQM+SKVZGaov5hEtoRtB2kQM9rxd\nKpqnuOsnAgMBAAGgADANBgkqhkiG9w0BAQsFAAOBgQDCcavv9JHmM1N6VgMp8vhD\neejhQG3Mk+Q6Zb8rpsxsXUIBiG8OoorNpUBsNtSgVEqbzJAmXU5tzKiu2HBoHSES\njULI37xYuqZrNkhgf/aAPwHL5wVG4J+bAT7ufNv5IJHhWzE5aQ7Vj0saslJaXOag\nMoh7ofRaSWxIlz3v7tPW2A==\n-----END CERTIFICATE REQUEST-----\n"
+LET f_ss_crt "-----BEGIN CERTIFICATE-----\nMIIBmDCCAT2gAwIBAgIULyHN2XsgSgNYImj5GpOE/LP1h94wCgYIKoZIzj0EAwIw\nITEfMB0GA1UEAwwWc2VsZnNpZ25lZC5leGFtcGxlLmNvbTAeFw0yNjEyMjMyMDA1\nNTlaFw0yNzAxMjIyMDA1NTlaMCExHzAdBgNVBAMMFnNlbGZzaWduZWQuZXhhbXBs\nZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQNrdeRAUa7f5nCgVlfPbX5\n8fjJBZDTn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\no1MwUTAdBgNVHQ4EFgQUZT8u+sJiLSXuWwucoJIjMDWQApowHwYDVR0jBBgwFoAU\nZT8u+sJiLSXuWwucoJIjMDWQApowDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQD\nAgNJADBGAiEAuNZMfomopJHziFeOsE2GLEhJxtALdUMC//7B9Hn0MT4CIQCaS5A5\nAXbSXoXm3SQUEFbv+k6ngiF9tyIJSlpl4nTxew==\n-----END CERTIFICATE-----\n"
+LET f_ssn_crt "-----BEGIN CERTIFICATE-----\nMIIBkDCCATWgAwIBAgIUCeHgrTVd4jv3KCNIfqYt3YiS3hwwCgYIKoZIzj0EAwIw\nIDEeMBwGA1UEAwwVc2VsZm5vdGNhLmV4YW1wbGUuY29tMB4XDTI2MTIyMzIwMDU1\nOVoXDTI3MDEyMjIwMDU1OVowIDEeMBwGA1UEAwwVc2VsZm5vdGNhLmV4YW1wbGUu\nY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZyZoM8nuZopzzaKIOAft+n1K\nGXQeGrvqsHe9R8E0+UpJKfPPN58DUIYtT7v++WwzxCYizMoFWJfQlYVGLrTw8KNN\nMEswHQYDVR0OBBYEFEu2KPHbfDwcF6qD87eoZ2IdjUkgMB8GA1UdIwQYMBaAFEu2\nKPHbfDwcF6qD87eoZ2IdjUkgMAkGA1UdEwQCMAAwCgYIKoZIzj0EAwIDSQAwRgIh\nAK1N//NKGsEAxK9YIOOShVB9ZfDVLKFdBoxREUEUbdBNAiEAqSDvdnKBj87qZXBT\noe63SiwrLk5S/M9MA9EAYsX3kV8=\n-----END CERTIFICATE-----\n"
+X509
+POST sys/mounts/p6 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST p6/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root","max_path_length":3}
+SAVE root
+POST p6/sign-verbatim {"csr":"${f_v_csr}"}
+POST p6/sign-verbatim {"csr":"${f_v_csr}","common_name":"foo","alt_names":"a.b","key_usage":"","ext_key_usage":"ClientAuth","ext_key_usage_oids":"1.2.3.4","ttl":"2h"}
+POST p6/roles/lim {"key_type":"rsa","allowed_domains":"x.com","ttl":"3h","no_store":true,"ou":"RoleOU","key_usage":"KeyAgreement","ext_key_usage":"CodeSigning","server_flag":false,"policy_identifiers":"1.2.3","basic_constraints_valid_for_non_ca":true,"not_before_duration":"10m"}
+POST p6/sign-verbatim/lim {"csr":"${f_v_csr}"}
+POST p6/roles/full {"key_type":"ec","allow_any_name":true,"ttl":"3h","ou":["B","A"],"organization":"O1","country":"DE","locality":"L","province":"P","street_address":"S","postal_code":"1","key_usage":"KeyAgreement,CRLSign,EncipherOnly,DecipherOnly,ContentCommitment,DataEncipherment,foo","ext_key_usage":"CodeSigning,EmailProtection,TimeStamping,OCSPSigning,IPSECUser,any,foo","ext_key_usage_oids":"1.2.3.4","server_flag":false,"client_flag":false,"code_signing_flag":true,"email_protection_flag":true,"policy_identifiers":["1.2.3","{\"oid\":\"1.2.4\",\"cps\":\"http://x.y\",\"notice\":\"hey\"}"],"basic_constraints_valid_for_non_ca":true,"not_before_duration":"10m"}
+GET p6/roles/full
+POST p6/issue/full {"common_name":"a.b"}
+POST p6/issue/full {"common_name":"a.b","not_after":"9999-12-31T23:59:59Z"}
+POST p6/roles/noku {"key_type":"ec","allow_any_name":true,"key_usage":[],"client_flag":false,"server_flag":false,"require_cn":false,"ttl":"1h"}
+POST p6/issue/noku {"common_name":"a.b"}
+POST p6/issue/noku {"alt_names":"a.b"}
+POST p6/issue/noku {"ip_sans":"1.2.3.4"}
+POST p6/issue/noku {}
+POST p6/issue/noku {"common_name":"a@b.c, d"}
+POST p6/roles/cn1 {"key_type":"ec","allow_any_name":true,"cn_validations":"email","ttl":"1h"}
+POST p6/issue/cn1 {"common_name":"a.b"}
+POST p6/issue/cn1 {"common_name":"x@a.b"}
+POST p6/roles/cn2 {"key_type":"ec","allowed_domains":"foo","cn_validations":"disabled","ttl":"1h"}
+POST p6/issue/cn2 {"common_name":"What ever"}
+POST p6/issue/cn2 {"common_name":"What ever","alt_names":"a.b"}
+POST p6/issue/cn2 {"common_name":"a.b"}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}"}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"Int One","ttl":"100h"}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"Int One","ttl":"9000h"}
+POST p6/root/sign-intermediate {"csr":"${f_ec_csr}","use_csr_values":true,"ttl":"100h"}
+POST p6/root/sign-intermediate {"csr":"${f_ec_csr}","common_name":"X","ttl":"100h","max_path_length":1,"permitted_dns_domains":"a.b","skid":"aa:bb:cc","ou":"foo","key_usage":"DigitalSignature","issuer_name":"zz"}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","max_path_length":5}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"20h","format":"pem_bundle"}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"20h","format":"der"}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"20h","skid":"zz"}
+POST p6/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"9000h","enforce_leaf_not_after_behavior":true}
+POST p6/root/sign-intermediate {"csr":"${f_rsa1_csr}","common_name":"X","ttl":"20h"}
+POST p6/root/sign-intermediate {"csr":"","common_name":"X","ttl":"20h"}
+POST p6/issuer/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"20h"}
+POST p6/root/sign-self-issued {"certificate":"${f_ss_crt}"}
+POST p6/root/sign-self-issued {"certificate":"${f_ssn_crt}"}
+POST p6/root/sign-self-issued {"certificate":"foo"}
+DIFF the other server quotes its parser
+POST p6/root/sign-self-issued {"certificate":"${f_ec_csr}"}
+POST p6/issuer/root/sign-self-issued {"certificate":"${f_ss_crt}","require_matching_certificate_algorithms":true}

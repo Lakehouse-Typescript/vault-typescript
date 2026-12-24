@@ -1,0 +1,118 @@
+# Names of policies in capitals, with policies that tell them apart
+POST sys/policies/acl/boss {"policy":"path \"x\" { capabilities=[\"read\"] }"}
+POST sys/policies/acl/r1 {"policy":"path \"sys/policies/acl/boss\" { capabilities=[\"read\",\"update\",\"delete\"] }\npath \"sys/policy/boss\" { capabilities=[\"read\",\"update\"] }"}
+POST sys/policies/acl/r2 {"policy":"path \"sys/policies/acl/BOSS\" { capabilities=[\"read\",\"update\"] }\npath \"sys/policy/BOSS\" { capabilities=[\"read\",\"update\"] }"}
+POST sys/policies/acl/r3 {"policy":"path \"sys/policies/acl/*\" { capabilities=[\"read\",\"update\",\"delete\"] }\npath \"sys/policies/acl/boss\" { capabilities=[\"deny\"] }\npath \"sys/policy/*\" { capabilities=[\"read\",\"update\",\"delete\"] }\npath \"sys/policy/boss\" { capabilities=[\"deny\"] }"}
+POST sys/policies/acl/r4 {"policy":"path \"sys/policies/acl/B*\" { capabilities=[\"read\",\"update\",\"delete\"] }\npath \"sys/policies/password/P*\" { capabilities=[\"read\",\"update\",\"delete\"] }"}
+POST auth/token/create {"policies":["r1"]}
+SAVE r1
+POST auth/token/create {"policies":["r2"]}
+SAVE r2
+POST auth/token/create {"policies":["r3"]}
+SAVE r3
+POST auth/token/create {"policies":["r4"]}
+SAVE r4
+TOKEN $r1.auth.client_token
+GET sys/policies/acl/boss
+POST sys/policies/acl/boss {"policy":""}
+GET sys/policies/acl/boss/
+POST sys/policies/acl/boss/ {"policy":""}
+GET sys/policies/acl/BOSS
+POST sys/policies/acl/BOSS {"policy":""}
+GET sys/policies/acl/BOSS/
+POST sys/policies/acl/BOSS/ {"policy":""}
+GET sys/policies/acl/Boss
+POST sys/policies/acl/Boss {"policy":""}
+DELETE sys/policies/acl/BOSS/
+GET sys/policy/boss
+POST sys/policy/boss {"policy":""}
+GET sys/policy/boss/
+POST sys/policy/boss/ {"policy":""}
+GET sys/policy/BOSS
+POST sys/policy/BOSS {"policy":""}
+GET sys/policy/BOSS/
+POST sys/policy/BOSS/ {"policy":""}
+GET sys/policy/Boss
+POST sys/policy/Boss {"policy":""}
+DELETE sys/policy/BOSS/
+POST sys/capabilities-self {"paths":["sys/policies/acl/BOSS","sys/policies/acl/BOSS/","sys/policies/acl/boss/","sys/policy/BOSS/"]}
+TOKEN root
+POST sys/policies/acl/boss {"policy":"path \"x\" { capabilities=[\"read\"] }"}
+TOKEN $r2.auth.client_token
+GET sys/policies/acl/boss
+POST sys/policies/acl/boss {"policy":""}
+GET sys/policies/acl/boss/
+POST sys/policies/acl/boss/ {"policy":""}
+GET sys/policies/acl/BOSS
+POST sys/policies/acl/BOSS {"policy":""}
+GET sys/policies/acl/BOSS/
+POST sys/policies/acl/BOSS/ {"policy":""}
+GET sys/policies/acl/Boss
+POST sys/policies/acl/Boss {"policy":""}
+DELETE sys/policies/acl/BOSS/
+GET sys/policy/boss
+POST sys/policy/boss {"policy":""}
+GET sys/policy/boss/
+POST sys/policy/boss/ {"policy":""}
+GET sys/policy/BOSS
+POST sys/policy/BOSS {"policy":""}
+GET sys/policy/BOSS/
+POST sys/policy/BOSS/ {"policy":""}
+GET sys/policy/Boss
+POST sys/policy/Boss {"policy":""}
+DELETE sys/policy/BOSS/
+POST sys/capabilities-self {"paths":["sys/policies/acl/BOSS","sys/policies/acl/BOSS/","sys/policies/acl/boss/","sys/policy/BOSS/"]}
+TOKEN root
+POST sys/policies/acl/boss {"policy":"path \"x\" { capabilities=[\"read\"] }"}
+TOKEN $r3.auth.client_token
+GET sys/policies/acl/boss
+POST sys/policies/acl/boss {"policy":""}
+GET sys/policies/acl/boss/
+POST sys/policies/acl/boss/ {"policy":""}
+GET sys/policies/acl/BOSS
+POST sys/policies/acl/BOSS {"policy":""}
+GET sys/policies/acl/BOSS/
+POST sys/policies/acl/BOSS/ {"policy":""}
+GET sys/policies/acl/Boss
+POST sys/policies/acl/Boss {"policy":""}
+DELETE sys/policies/acl/BOSS/
+GET sys/policy/boss
+POST sys/policy/boss {"policy":""}
+GET sys/policy/boss/
+POST sys/policy/boss/ {"policy":""}
+GET sys/policy/BOSS
+POST sys/policy/BOSS {"policy":""}
+GET sys/policy/BOSS/
+POST sys/policy/BOSS/ {"policy":""}
+GET sys/policy/Boss
+POST sys/policy/Boss {"policy":""}
+DELETE sys/policy/BOSS/
+POST sys/capabilities-self {"paths":["sys/policies/acl/BOSS","sys/policies/acl/BOSS/","sys/policies/acl/boss/","sys/policy/BOSS/"]}
+TOKEN root
+POST sys/policies/acl/boss {"policy":"path \"x\" { capabilities=[\"read\"] }"}
+TOKEN $r4.auth.client_token
+GET sys/policies/acl/boss
+POST sys/policies/acl/boss {"policy":""}
+GET sys/policies/acl/boss/
+POST sys/policies/acl/boss/ {"policy":""}
+GET sys/policies/acl/BOSS
+POST sys/policies/acl/BOSS {"policy":""}
+GET sys/policies/acl/BOSS/
+POST sys/policies/acl/BOSS/ {"policy":""}
+GET sys/policies/acl/Boss
+POST sys/policies/acl/Boss {"policy":""}
+DELETE sys/policies/acl/BOSS/
+GET sys/policy/boss
+POST sys/policy/boss {"policy":""}
+GET sys/policy/boss/
+POST sys/policy/boss/ {"policy":""}
+GET sys/policy/BOSS
+POST sys/policy/BOSS {"policy":""}
+GET sys/policy/BOSS/
+POST sys/policy/BOSS/ {"policy":""}
+GET sys/policy/Boss
+POST sys/policy/Boss {"policy":""}
+DELETE sys/policy/BOSS/
+POST sys/capabilities-self {"paths":["sys/policies/acl/BOSS","sys/policies/acl/BOSS/","sys/policies/acl/boss/","sys/policy/BOSS/"]}
+TOKEN root
+POST sys/policies/acl/boss {"policy":"path \"x\" { capabilities=[\"read\"] }"}

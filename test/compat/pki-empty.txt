@@ -1,0 +1,40 @@
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"root.example.com","ttl":"8760h"}
+SAVE r
+GET pki/issuer/default
+GET pki/issuer/$r.data.issuer_id
+GET pki/issuer/default/json
+GET pki/issuer/default/pem
+GET pki/issuer/default/der
+GET pki/cert/ca
+GET pki/cert/ca_chain
+GET pki/cert/crl
+GET pki/cert/delta-crl
+GET pki/ca
+GET pki/ca/pem
+GET pki/ca_chain
+GET pki/crl
+GET pki/crl/pem
+GET pki/crl/delta
+GET pki/crl/delta/pem
+GET pki/issuer/default/crl
+GET pki/issuer/default/crl/pem
+GET pki/issuer/default/crl/der
+GET pki/issuer/default/crl/delta
+GET pki/issuer/default/crl/delta/pem
+GET pki/issuer/default/crl/delta/der
+GET pki/cert/$r.data.serial_number
+GET pki/cert/$r.data.serial_number/raw
+GET pki/cert/$r.data.serial_number/raw/pem
+LIST pki/certs
+LIST pki/issuers
+LIST pki/keys
+GET pki/key/default
+GET pki/key/$r.data.key_id
+GET pki/config/issuers
+GET pki/config/keys
+DELETE pki/issuer/default
+GET pki/config/issuers
+DELETE pki/key/default
+DELETE pki/key/default

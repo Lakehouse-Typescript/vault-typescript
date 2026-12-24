@@ -1,0 +1,59 @@
+POST sys/auth/up {"type":"userpass"}
+POST auth/up/users/joe {"password":"pw"}
+GET sys/auth
+SAVE m
+POST identity/entity {"name":"joe"}
+SAVE joe
+POST identity/entity-alias {"name":"joe","canonical_id":"$joe.data.id","mount_accessor":"${m.up/.accessor}"}
+POST identity/mfa/method/totp {"issuer":"v","method_name":"t1","period":"10s","max_validation_attempts":2}
+SAVE t
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"identity_entity_ids":["$joe.data.id"]}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$joe.data.id","method_id":"$t.data.method_id"}
+SAVE k
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000001"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000002"]}}
+WAIT 6000
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000003"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000004"]}}
+WAIT 5000
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000005"]}}
+CODE c $k.data.url
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}
+WAIT 6000
+CODE c $k.data.url
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000001"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000002"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["00001x"]}}
+WAIT 100
+NEXTCODE c $k.data.url
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000001"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000002"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":[""]}}
+WAIT 21000
+CODE c $k.data.url
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000001"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000002"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000003"]}}
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000001"]}}
+POST identity/mfa/method/totp/$t.data.method_id {"issuer":"v","max_validation_attempts":9}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000001"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000002"]}}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"$joe.data.id","method_id":"$t.data.method_id"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$joe.data.id","method_id":"$t.data.method_id"}
+SAVE k
+CODE c $k.data.url
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}

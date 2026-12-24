@@ -1,0 +1,129 @@
+# Odd values for transit, versions of key-value data, groups and issuers.
+POST sys/mounts/transit {"type":"transit"}
+POST transit/encrypt/a {"plaintext":"YWJj","type":"x"}
+POST transit/encrypt/a {"plaintext":"YWJj","type":null}
+POST transit/encrypt/a {"plaintext":"YWJj","type":""}
+POST transit/encrypt/a {"plaintext":"YWJj","convergent_encryption":true}
+POST transit/encrypt/a {"plaintext":"YWJj","type":"rsa-2048"}
+GET transit/keys/a
+POST transit/encrypt/b {"plaintext":"!!","type":"x"}
+POST transit/encrypt/b {"plaintext":"!!"}
+GET transit/keys/b
+POST transit/encrypt/c {"type":"x"}
+POST transit/encrypt/d {"plaintext":"YWJj","type":"ed25519"}
+GET transit/keys/d
+POST transit/encrypt/e {"plaintext":"YWJj","type":"hmac"}
+GET transit/keys/e
+POST transit/encrypt/f {"plaintext":"YWJj","key_version":5}
+GET transit/keys/f
+POST transit/encrypt/g {"batch_input":[{"plaintext":"YWJj"}],"type":"x"}
+POST transit/encrypt/g {"batch_input":[],"type":"x"}
+POST transit/encrypt/g {"plaintext":"YWJj","associated_data":"!!"}
+GET transit/keys/g
+POST identity/entity {"name":"e1"}
+POST identity/group {"name":"g","member_group_ids":["b","a"]}
+POST identity/group {"name":"g","member_group_ids":["b","a","b"]}
+POST identity/group {"name":"g","member_entity_ids":["b","a"]}
+POST identity/group {"name":"g","member_entity_ids":["zz","Yy"," a "]}
+POST identity/group {"name":"g"}
+GET identity/group/name/g
+POST identity/group {"name":"g","metadata":{"a":"b"}}
+GET identity/group/name/g
+POST identity/group {"name":"g","member_entity_ids":[]}
+DIFF a group without members reads the same after every kind of write
+GET identity/group/name/g
+POST identity/group {"name":"g","member_entity_ids":null}
+DIFF a group without members reads the same after every kind of write
+GET identity/group/name/g
+POST identity/group {"name":"g","member_entity_ids":""}
+DIFF a group without members reads the same after every kind of write
+GET identity/group/name/g
+POST identity/group {"name":"g","member_group_ids":[]}
+GET identity/group/name/g
+POST identity/group {"name":"g","policies":["p"]}
+GET identity/group/name/g
+POST identity/group {"name":"h","member_entity_ids":[]}
+DIFF a group without members reads the same after every kind of write
+GET identity/group/name/h
+POST identity/group {"name":"i","type":"external"}
+GET identity/group/name/i
+POST identity/group {"name":"i","type":"external","metadata":{"a":"b"}}
+GET identity/group/name/i
+POST identity/group {"name":"i","type":"external","member_entity_ids":[]}
+GET identity/group/name/i
+POST identity/group {"name":"i","member_group_ids":[]}
+GET identity/group/name/i
+POST identity/group {"name":"i","type":"internal"}
+GET identity/group/name/i
+POST identity/group {"name":"i","member_entity_ids":["x"]}
+POST identity/lookup/group {"name":"i"}
+POST sys/mounts/kv2 {"type":"kv","options":{"version":"2"}}
+WAIT 1500
+POST kv2/data/a {"data":{"a":"b"}}
+POST kv2/data/a {"data":{"a":"b"}}
+POST kv2/delete/a {"versions":" 1 "}
+POST kv2/delete/a {"versions":"1, 2"}
+POST kv2/delete/a {"versions":"1 ,2"}
+POST kv2/delete/a {"versions":"1,,2"}
+POST kv2/delete/a {"versions":"1,2,"}
+POST kv2/delete/a {"versions":" "}
+POST kv2/delete/a {"versions":","}
+POST kv2/delete/a {"versions":[" 1 "]}
+POST kv2/delete/a {"versions":["1,2"]}
+POST kv2/delete/a {"versions":"0x1"}
+POST kv2/delete/a {"versions":"1.0"}
+POST kv2/delete/a {"versions":"\t1\n"}
+GET kv2/metadata/a
+POST kv2/metadata/b {"custom_metadata":[]}
+GET kv2/metadata/b
+POST kv2/metadata/b {"custom_metadata":[{"a":"b"}]}
+GET kv2/metadata/b
+POST kv2/metadata/b {"custom_metadata":[{"a":"b"},{"c":"d"}]}
+GET kv2/metadata/b
+POST kv2/metadata/b {"custom_metadata":["a=b"]}
+POST kv2/metadata/b {"custom_metadata":"a=b"}
+POST kv2/metadata/b {"custom_metadata":""}
+POST kv2/metadata/b {"custom_metadata":{}}
+GET kv2/metadata/b
+POST kv2/metadata/b {"custom_metadata":[]}
+GET kv2/metadata/b
+PATCH kv2/metadata/b {"custom_metadata":[]}
+PATCH kv2/metadata/b {"custom_metadata":["a=b"]}
+GET kv2/metadata/b
+PATCH kv2/metadata/zz {"custom_metadata":{"a":["b"]}}
+PATCH kv2/metadata/zz {"custom_metadata":{"a":"b"}}
+PATCH kv2/metadata/zz {"max_versions":-5}
+PATCH kv2/metadata/zz {"custom_metadata":"x"}
+PATCH kv2/metadata/zz {"custom_metadata":{"":"b"}}
+PATCH kv2/metadata/zz {}
+POST sys/auth/kubernetes {"type":"kubernetes"}
+POST auth/kubernetes/role/a {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_name_source":"serviceaccount_name"}
+POST auth/kubernetes/role/a {"alias_name_source":""}
+GET auth/kubernetes/role/a
+POST auth/kubernetes/role/a {"alias_name_source":" "}
+POST sys/auth/jwt {"type":"jwt"}
+POST auth/jwt/role/a {"role_type":"jwt","user_claim":"sub","bound_audiences":"x","claim_mappings":null}
+DIFF a list without content is an empty map
+GET auth/jwt/role/a
+POST auth/jwt/role/a {"role_type":"jwt","user_claim":"sub","bound_audiences":"x","claim_mappings":{},"bound_claims":null}
+GET auth/jwt/role/a
+POST auth/jwt/role/a {"role_type":"jwt","user_claim":"sub","bound_audiences":"x","claim_mappings":[],"bound_claims":[]}
+GET auth/jwt/role/a
+POST auth/token/create {"meta":null,"ttl":"1h"}
+POST auth/token/create {"meta":{},"ttl":"1h"}
+POST auth/token/create {"meta":[],"ttl":"1h"}
+POST auth/token/create {"meta":"","ttl":"1h"}
+POST sys/auth/ldap {"type":"ldap"}
+POST auth/ldap/config {"url":" LDAP://a.b ","schema":" AD ","userattr":" CN ","userdn":" a ","groupattr":" b ","upndomain":" c "}
+GET auth/ldap/config
+POST sys/mounts/pki {"type":"pki"}
+POST pki/issuer/a/sign-revocation-list {"revoked_certs":{},"crl_number":0}
+POST pki/issuer/a/sign-revocation-list {"crl_number":-5}
+POST pki/issuer/a/sign-revocation-list {"next_update":"x"}
+POST pki/issuer/a/sign-revocation-list {"format":"x"}
+POST pki/issuer/a/sign-revocation-list {"extensions":{}}
+POST pki/issuer/a/sign-revocation-list {"delta_crl_base_number":99}
+POST pki/issuer/a/resign-crls {"crls":[]}
+POST pki/issuer/a/resign-crls {"crls":["x"]}
+POST pki/issuer/a/resign-crls {"crl_number":-5}
+POST pki/issuer/a/resign-crls {"format":"x","crls":["x"]}

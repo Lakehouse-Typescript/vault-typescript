@@ -1,0 +1,134 @@
+vault kv put secret/a x=1 y=@f.txt
+vault kv put -mount=secret a x=2
+vault kv put -mount=secret secret/a x=2
+vault kv put -mount=secret/ /a/ x=3
+vault kv put secret/data/a x=1
+vault kv put secret/a
+vault kv put secret/a x
+vault kv put secret x=1
+vault kv put -cas=0 secret/a x=1
+vault kv put -cas=3 secret/a x=1 z=2
+vault kv put -format=json secret/b x=1
+vault kv put -field=version secret/b x=1
+vault kv put nope/b x=1
+vault kv put -mount=nope b x=1
+vault kv put secret/deep/er/k x=1
+echo '{"a":{"b":[1,2.50]},"n":null}' | vault kv put secret/j -
+vault kv put secret/j @j.json
+vault kv get secret/a
+vault kv get -version=1 secret/a
+vault kv get -version=99 secret/a
+vault kv get secret/none
+vault kv get -mount=secret a
+vault kv get -field=x secret/a
+vault kv get -field=nope secret/a
+vault kv get -field=data secret/a
+vault kv get -field=metadata secret/a
+vault kv get -format=json secret/a
+vault kv get -format=yaml secret/a
+vault kv get -format=json -field=x secret/a
+vault kv get secret
+vault kv get secret/
+vault kv get a b
+vault kv get -wrap-ttl=60 secret/a
+vault kv list secret
+vault kv list secret/
+vault kv list -mount=secret
+vault kv list -mount=secret deep
+vault kv list secret/none
+vault kv list -format=json secret/
+vault kv list
+vault kv patch secret/a w=1
+vault kv patch -method=patch secret/a w=2
+vault kv patch -method=rw secret/a w=3
+vault kv patch -method=patch -cas=2 secret/a w=3
+vault kv patch -method=rw -cas=2 secret/a w=3
+vault kv patch -method=bad secret/a w=3
+vault kv patch -remove-data=w,x secret/a q=1
+vault kv patch -remove-data=q secret/a
+DIFF the reference stores null instead of removing the field
+vault kv patch -method=rw -remove-data=y secret/a
+vault kv patch secret/none w=1
+vault kv patch -method=rw secret/none w=1
+vault kv patch -format=json secret/a w=1
+vault kv patch -field=version secret/a w=1
+vault kv patch secret/a
+vault kv delete secret/a
+vault kv get secret/a
+vault kv get -field=x secret/a
+vault kv get -format=json secret/a
+vault kv undelete secret/a
+vault kv undelete -versions=1,2 -versions=3 secret/a
+vault kv undelete -versions=x secret/a
+vault kv undelete -mount=secret -versions=9 a
+vault kv delete -versions=1,2 secret/a
+vault kv delete -versions=1 -mount=secret a
+vault kv destroy secret/a
+vault kv destroy -versions=1 secret/a
+vault kv destroy -mount=secret -versions=2 a
+vault kv get -version=1 secret/a
+vault kv metadata get secret/a
+vault kv metadata get -mount=secret a
+vault kv metadata get secret/none
+vault kv metadata get -format=json secret/a
+vault kv metadata put secret/a
+vault kv metadata put -cas-required=true -max-versions=5 -delete-version-after=3h -custom-metadata=a=b -custom-metadata=c=d secret/m
+vault kv metadata get secret/m
+vault kv metadata patch -remove-custom-metadata=a -custom-metadata=e=f secret/m
+vault kv metadata patch -cas-required=false -max-versions=0 -delete-version-after=-1s secret/m
+vault kv metadata patch secret/m
+vault kv metadata patch secret/none
+vault kv metadata put -format=json secret/m
+vault kv metadata put -mount=secret m
+vault kv metadata get
+vault kv metadata delete secret/m
+vault kv metadata delete -mount=secret m
+vault kv metadata delete secret/none
+vault kv rollback secret/a
+vault kv rollback -version=99 secret/a
+vault kv rollback -version=2 secret/a
+vault kv rollback -version=3 secret/a
+vault kv rollback -version=3 -format=json -mount=secret a
+vault kv rollback -version=1 secret/none
+vault kv rollback -version=0 secret/a
+vault secrets enable -path=kv1 -version=1 kv
+vault secrets enable -path=kv/a/b -version=2 kv
+vault kv put kv1/a x=1 y=2
+vault kv put -cas=1 kv1/a x=1 y=2
+vault kv put -format=json kv1/a x=1 y=2
+vault kv get kv1/a
+vault kv get -format=json kv1/a
+vault kv get -version=1 kv1/a
+vault kv get kv1/none
+vault kv get -mount=kv1 a
+vault kv list kv1
+vault kv list -mount=kv1
+vault kv delete kv1/a
+vault kv delete -versions=1 kv1/a
+vault kv patch kv1/a x=1
+vault kv rollback -version=1 kv1/a
+vault kv destroy -versions=1 kv1/a
+vault kv undelete -versions=1 kv1/a
+vault kv metadata get kv1/a
+vault kv metadata put kv1/a
+vault kv metadata patch kv1/a
+vault kv metadata delete kv1/a
+vault kv put kv/a/b/c x=1
+vault kv get kv/a/b/c
+vault kv get -mount=kv/a/b c
+vault kv get -mount=kv/a b/c
+vault kv list kv/a/b
+vault kv get cubbyhole/x
+vault kv put cubbyhole/x a=1
+vault kv get cubbyhole/x
+vault kv enable-versioning kv1
+vault kv enable-versioning kv1/ x
+vault kv enable-versioning none/
+vault kv enable-versioning
+VAULT_TOKEN=bad vault kv get secret/a
+VAULT_TOKEN=bad vault kv get -mount=secret a
+vault kv get -output-curl-string secret/a
+vault kv put -output-curl-string secret/a x=1
+vault kv patch -output-curl-string secret/a x=1
+vault kv get -output-policy secret/a
+VAULT_NAMESPACE=x vault kv get secret/a

@@ -1,0 +1,272 @@
+# How logins treat the default policy.
+POST sys/auth/userpass {"type":"userpass"}
+POST sys/auth/approle {"type":"approle"}
+POST sys/policies/acl/p {"policy":""}
+POST auth/userpass/users/u1 {"password": "x"}
+POST auth/userpass/login/u1 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r1 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"]}
+GET auth/approle/role/r1/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u2 {"password": "x", "token_type": "batch"}
+POST auth/userpass/login/u2 {"password":"x"}
+SAVE l
+POST auth/approle/role/r2 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_type": "batch"}
+GET auth/approle/role/r2/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u3 {"password": "x", "token_no_default_policy": true}
+POST auth/userpass/login/u3 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r3 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_no_default_policy": true}
+GET auth/approle/role/r3/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u4 {"password": "x", "token_no_default_policy": true, "token_type": "batch"}
+POST auth/userpass/login/u4 {"password":"x"}
+SAVE l
+POST auth/approle/role/r4 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_no_default_policy": true, "token_type": "batch"}
+GET auth/approle/role/r4/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u5 {"password": "x", "token_policies": []}
+POST auth/userpass/login/u5 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r5 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": []}
+GET auth/approle/role/r5/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u6 {"password": "x", "token_policies": [], "token_type": "batch"}
+POST auth/userpass/login/u6 {"password":"x"}
+SAVE l
+POST auth/approle/role/r6 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": [], "token_type": "batch"}
+GET auth/approle/role/r6/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u7 {"password": "x", "token_policies": [], "token_no_default_policy": true}
+POST auth/userpass/login/u7 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r7 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": [], "token_no_default_policy": true}
+GET auth/approle/role/r7/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u8 {"password": "x", "token_policies": [], "token_no_default_policy": true, "token_type": "batch"}
+POST auth/userpass/login/u8 {"password":"x"}
+SAVE l
+POST auth/approle/role/r8 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": [], "token_no_default_policy": true, "token_type": "batch"}
+GET auth/approle/role/r8/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u9 {"password": "x", "token_policies": ["p"]}
+POST auth/userpass/login/u9 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r9 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p"]}
+GET auth/approle/role/r9/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u10 {"password": "x", "token_policies": ["p"], "token_type": "batch"}
+POST auth/userpass/login/u10 {"password":"x"}
+SAVE l
+POST auth/approle/role/r10 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p"], "token_type": "batch"}
+GET auth/approle/role/r10/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u11 {"password": "x", "token_policies": ["p"], "token_no_default_policy": true}
+POST auth/userpass/login/u11 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r11 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p"], "token_no_default_policy": true}
+GET auth/approle/role/r11/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u12 {"password": "x", "token_policies": ["p"], "token_no_default_policy": true, "token_type": "batch"}
+POST auth/userpass/login/u12 {"password":"x"}
+SAVE l
+POST auth/approle/role/r12 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p"], "token_no_default_policy": true, "token_type": "batch"}
+GET auth/approle/role/r12/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u13 {"password": "x", "token_policies": ["default"]}
+POST auth/userpass/login/u13 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r13 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["default"]}
+GET auth/approle/role/r13/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u14 {"password": "x", "token_policies": ["default"], "token_type": "batch"}
+POST auth/userpass/login/u14 {"password":"x"}
+SAVE l
+POST auth/approle/role/r14 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["default"], "token_type": "batch"}
+GET auth/approle/role/r14/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u15 {"password": "x", "token_policies": ["default"], "token_no_default_policy": true}
+POST auth/userpass/login/u15 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r15 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["default"], "token_no_default_policy": true}
+GET auth/approle/role/r15/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u16 {"password": "x", "token_policies": ["default"], "token_no_default_policy": true, "token_type": "batch"}
+POST auth/userpass/login/u16 {"password":"x"}
+SAVE l
+POST auth/approle/role/r16 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["default"], "token_no_default_policy": true, "token_type": "batch"}
+GET auth/approle/role/r16/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u17 {"password": "x", "token_policies": ["p", "default"]}
+POST auth/userpass/login/u17 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r17 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p", "default"]}
+GET auth/approle/role/r17/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u18 {"password": "x", "token_policies": ["p", "default"], "token_type": "batch"}
+POST auth/userpass/login/u18 {"password":"x"}
+SAVE l
+POST auth/approle/role/r18 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p", "default"], "token_type": "batch"}
+GET auth/approle/role/r18/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u19 {"password": "x", "token_policies": ["p", "default"], "token_no_default_policy": true}
+POST auth/userpass/login/u19 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r19 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p", "default"], "token_no_default_policy": true}
+GET auth/approle/role/r19/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u20 {"password": "x", "token_policies": ["p", "default"], "token_no_default_policy": true, "token_type": "batch"}
+POST auth/userpass/login/u20 {"password":"x"}
+SAVE l
+POST auth/approle/role/r20 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["p", "default"], "token_no_default_policy": true, "token_type": "batch"}
+GET auth/approle/role/r20/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u21 {"password": "x", "token_policies": ["DEFAULT", " p "]}
+POST auth/userpass/login/u21 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r21 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["DEFAULT", " p "]}
+GET auth/approle/role/r21/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u22 {"password": "x", "token_policies": ["DEFAULT", " p "], "token_type": "batch"}
+POST auth/userpass/login/u22 {"password":"x"}
+SAVE l
+POST auth/approle/role/r22 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["DEFAULT", " p "], "token_type": "batch"}
+GET auth/approle/role/r22/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u23 {"password": "x", "token_policies": ["DEFAULT", " p "], "token_no_default_policy": true}
+POST auth/userpass/login/u23 {"password":"x"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/create {}
+POST auth/token/create {"no_default_policy":true}
+TOKEN root
+POST auth/approle/role/r23 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["DEFAULT", " p "], "token_no_default_policy": true}
+GET auth/approle/role/r23/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u24 {"password": "x", "token_policies": ["DEFAULT", " p "], "token_no_default_policy": true, "token_type": "batch"}
+POST auth/userpass/login/u24 {"password":"x"}
+SAVE l
+POST auth/approle/role/r24 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["DEFAULT", " p "], "token_no_default_policy": true, "token_type": "batch"}
+GET auth/approle/role/r24/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u25 {"password": "x", "token_policies": ["root"]}
+POST auth/userpass/login/u25 {"password":"x"}
+SAVE l
+POST auth/approle/role/r25 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["root"]}
+GET auth/approle/role/r25/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u26 {"password": "x", "token_policies": ["root"], "token_type": "batch"}
+POST auth/userpass/login/u26 {"password":"x"}
+SAVE l
+POST auth/approle/role/r26 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["root"], "token_type": "batch"}
+GET auth/approle/role/r26/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u27 {"password": "x", "token_policies": ["root"], "token_no_default_policy": true}
+POST auth/userpass/login/u27 {"password":"x"}
+SAVE l
+POST auth/approle/role/r27 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["root"], "token_no_default_policy": true}
+GET auth/approle/role/r27/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}
+POST auth/userpass/users/u28 {"password": "x", "token_policies": ["root"], "token_no_default_policy": true, "token_type": "batch"}
+POST auth/userpass/login/u28 {"password":"x"}
+SAVE l
+POST auth/approle/role/r28 {"bind_secret_id": false, "token_bound_cidrs": ["127.0.0.1/32"], "token_policies": ["root"], "token_no_default_policy": true, "token_type": "batch"}
+GET auth/approle/role/r28/role-id
+SAVE i
+POST auth/approle/login {"role_id":"$i.data.role_id"}

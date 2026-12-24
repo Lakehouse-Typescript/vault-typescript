@@ -1,0 +1,730 @@
+# Every mix of lifetimes of token roles and requests.
+POST auth/token/roles/r1 {"token_type": "service"}
+POST auth/token/roles/r4 {"renewable": false, "token_type": "service"}
+POST auth/token/roles/r7 {"token_period": "30m"}
+POST auth/token/roles/r10 {"token_period": "30m", "renewable": false}
+POST auth/token/roles/r13 {"token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r16 {"token_explicit_max_ttl": "1h", "renewable": false}
+POST auth/token/roles/r19 {"token_explicit_max_ttl": "1h", "renewable": false, "token_type": "default-batch"}
+POST auth/token/roles/r22 {"token_explicit_max_ttl": "1h", "token_period": "30m", "token_type": "default-batch"}
+POST auth/token/roles/r25 {"token_explicit_max_ttl": "1h", "token_period": "30m", "renewable": false, "token_type": "default-batch"}
+POST auth/token/create {"policies": ["default"]}
+POST auth/token/create {"policies": ["default"], "type": "batch"}
+POST auth/token/create {"policies": ["default"], "renewable": false}
+POST auth/token/create {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "period": "45m"}
+POST auth/token/create {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"]}
+POST auth/token/create/r1 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"]}
+POST auth/token/create/r4 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"]}
+POST auth/token/create/r7 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"]}
+POST auth/token/create/r10 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"]}
+POST auth/token/create/r13 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"]}
+POST auth/token/create/r16 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"]}
+POST auth/token/create/r19 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"]}
+POST auth/token/create/r22 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"]}
+POST auth/token/create/r25 {"policies": ["default"], "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "10m", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "2h", "period": "45m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "renewable": false, "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "type": "batch"}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false}
+POST auth/token/create/r25 {"policies": ["default"], "ttl": "3h", "explicit_max_ttl": "20m", "period": "45m", "renewable": false, "type": "batch"}

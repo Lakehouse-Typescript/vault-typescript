@@ -1,0 +1,84 @@
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/a {"exportable":true}
+POST transit/keys/k128 {"type":"aes128-gcm96","exportable":true,"allow_plaintext_backup":true}
+POST transit/keys/cc {"type":"chacha20-poly1305","allow_plaintext_backup":true}
+POST transit/keys/ed {"type":"ed25519"}
+POST transit/keys/edd {"type":"ed25519","derived":true}
+POST transit/keys/p256 {"type":"ecdsa-p256"}
+POST transit/keys/p384 {"type":"ecdsa-p384"}
+POST transit/keys/p521 {"type":"ecdsa-p521"}
+POST transit/keys/r2 {"type":"rsa-2048"}
+POST transit/keys/h2 {"type":"hmac","key_size":512}
+POST transit/keys/d {"derived":true}
+POST transit/keys/conv {"derived":true,"convergent_encryption":true}
+POST transit/keys/a/rotate
+POST transit/keys/a/rotate {}
+POST transit/keys/none/rotate
+GET transit/keys/a
+POST transit/keys/a/config {"min_decryption_version":2}
+POST transit/keys/a/config {"min_decryption_version":0}
+POST transit/keys/a/config {"min_decryption_version":-1}
+POST transit/keys/a/config {"min_decryption_version":9}
+POST transit/keys/a/config {"min_decryption_version":3,"min_encryption_version":2}
+POST transit/keys/a/config {"min_encryption_version":2}
+POST transit/keys/a/config {"min_encryption_version":9}
+POST transit/keys/a/config {"min_encryption_version":-1}
+POST transit/keys/a/config {"min_encryption_version":2,"min_decryption_version":2}
+POST transit/keys/a/config {"min_decryption_version":3}
+POST transit/keys/a/config {}
+POST transit/keys/a/config {"foo":1}
+POST transit/keys/a/config {"deletion_allowed":true,"auto_rotate_period":"1h"}
+POST transit/keys/a/config {"auto_rotate_period":"59m"}
+POST transit/keys/a/config {"auto_rotate_period":"0"}
+POST transit/keys/a/config {"allow_plaintext_backup":true}
+POST transit/keys/a/config {"allow_plaintext_backup":false}
+POST transit/keys/a/config {"key_usages":["x"]}
+POST transit/keys/a/config {"key_usages":["aead-encryption"]}
+POST transit/keys/none/config {"key_usages":["x"]}
+GET transit/keys/a/config
+POST transit/encrypt/a {"plaintext":"aGk=","key_version":1}
+POST transit/encrypt/a {"plaintext":"aGk=","key_version":2}
+SAVE c2
+POST transit/encrypt/a {"plaintext":"aGk="}
+POST transit/decrypt/a {"ciphertext":"vault:v1:YWJjYWJjYWJjYWJjYWJjYWJjYWJjYWJjYWJjYWJj"}
+POST transit/hmac/a {"input":"aGk=","key_version":1}
+POST transit/verify/a {"input":"aGk=","hmac":"vault:v1:aGk="}
+POST transit/keys/a/trim
+POST transit/keys/a/trim {"min_available_version":1}
+POST transit/keys/a/trim {"min_available_version":0}
+POST transit/keys/a/trim {"min_available_version":-1}
+POST transit/keys/a/trim {"min_available_version":4}
+POST transit/keys/a/trim {"min_available_version":3}
+POST transit/keys/a/trim {"min_available_version":2}
+POST transit/keys/a/trim {"min_available_version":1}
+POST transit/keys/none/trim {"min_available_version":1}
+GET transit/keys/a
+POST transit/keys/a/config {"min_decryption_version":1}
+POST transit/keys/a/config {"min_encryption_version":1}
+POST transit/keys/a/config {"min_encryption_version":0}
+POST transit/keys/a/trim {"min_available_version":3}
+GET transit/export/encryption-key/a
+GET transit/export/encryption-key/a/1
+POST transit/keys/d/trim {"min_available_version":1}
+POST transit/decrypt/a {"ciphertext":"vault:v1:YWJjYWJjYWJjYWJjYWJjYWJjYWJjYWJjYWJjYWJj"}
+GET transit/backup/a
+GET transit/backup/cc
+GET transit/backup/none
+GET transit/backup/k128
+POST transit/keys/k128/config {"allow_plaintext_backup":true}
+GET transit/backup/k128
+SAVE b
+POST transit/restore {"backup":"$b.data.backup"}
+POST transit/restore/new20 {"backup":"$b.data.backup"}
+GET transit/keys/new20
+POST transit/restore {"backup":"$b.data.backup","force":true}
+POST transit/restore {}
+POST transit/restore {"backup":""}
+POST transit/restore {"backup":"!"}
+POST transit/restore {"backup":"aGk="}
+POST transit/restore {"backup":"e30="}
+POST transit/restore/zz {"backup":"e30="}
+POST transit/restore/a/b {"backup":"$b.data.backup"}
+GET transit/keys/a/b
+DELETE transit/keys/a
+GET transit/keys/a

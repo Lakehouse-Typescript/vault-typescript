@@ -1,0 +1,56 @@
+vault ssh
+vault ssh user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp user@127.0.0.1 2>/dev/null
+vault ssh -mode=nope -role=r user@127.0.0.1
+DIFF the mode dynamic is gone
+vault ssh -mode=dynamic -role=r user@127.0.0.1
+vault ssh -role=r user@127.0.0.1 2>/dev/null
+vault secrets enable ssh
+vault write ssh/roles/otp key_type=otp default_user=ubuntu cidr_list=127.0.0.0/8
+vault write -f ssh/config/ca > /dev/null
+vault write ssh/roles/ca key_type=ca allow_user_certificates=true allowed_users='*' default_user=ubuntu default_extensions=permit-pty=
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -no-exec user@127.0.0.1
+vault ssh -mode=otp -role=otp -no-exec -format=json user@127.0.0.1
+vault ssh -mode=otp -role=otp -no-exec -format=yaml user@127.0.0.1
+vault ssh -mode=otp -role=otp -no-exec -field=key user@127.0.0.1
+vault ssh -mode=otp -role=otp -no-exec -field=ip user@127.0.0.1
+vault ssh -mode=otp -role=otp -no-exec -field=nope user@127.0.0.1
+vault ssh -role=otp -ssh-executable=./fakessh user@127.0.0.1 2>/dev/null
+vault ssh -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh 127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 ls -l /tmp 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 -p 2222 -- uname 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh -- user@127.0.0.1 uname -a 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh -strict-host-key-checking=no -user-known-hosts-file=/dev/null user@127.0.0.1 2>/dev/null
+VAULT_SSH_STRICT_HOST_KEY_CHECKING=no VAULT_SSH_USER_KNOWN_HOSTS_FILE=/dev/null VAULT_SSH_EXECUTABLE=./fakessh vault ssh -mode=otp -role=otp user@127.0.0.1 2>/dev/null
+FAKE_EXIT=7 vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./none user@127.0.0.1
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@10.0.0.1
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@localhost 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@no-such-host.invalid 2>/dev/null
+vault ssh -mode=otp -role=nope -ssh-executable=./fakessh user@127.0.0.1
+vault ssh -mode=otp -role=otp -mount-point=nope -ssh-executable=./fakessh user@127.0.0.1
+vault ssh -mode=otp -role=otp -mount-point=ssh -ssh-executable=./fakessh user@127.0.0.1 2>/dev/null
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub 127.0.0.1 ls
+vault ssh -mode=ca -role=ca -no-exec -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -no-exec -format=json -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -no-exec -field=signed_key -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -valid-principals=a,b -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -host-key-mount-point=ssh -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -host-key-mount-point=ssh -host-key-hostnames=a.com,b.com -strict-host-key-checking=no -user-known-hosts-file=/dev/null -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -host-key-mount-point=nope -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=none -public-key-path=id.pub user@127.0.0.1
+FAKE_EXIT=9 vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub user@127.0.0.1 -p 22 -o Foo=bar
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub -p 22 user@127.0.0.1
+VAULT_TOKEN=bad vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=otp -role=otp -format=json -ssh-executable=./fakessh user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh -strict-host-key-checking=no -user-known-hosts-file=/dev/null user@127.0.0.1 2>/dev/null
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -host-key-mount-point=ssh -host-key-hostnames=a.com,b.com -strict-host-key-checking=no -user-known-hosts-file=/dev/null -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault write ssh/roles/otp2 key_type=otp default_user=user cidr_list=127.0.0.0/8
+vault ssh -mode=ca -role=ca -strict-host-key-checking=no -user-known-hosts-file=/dev/null -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -no-exec -format=yaml -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+SSH_AUTH_SOCK= vault ssh -mode=ca -role=ca -ssh-executable=ssh -private-key-path=id -public-key-path=id.pub user@127.0.0.1 -p 1

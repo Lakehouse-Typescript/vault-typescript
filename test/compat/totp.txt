@@ -1,0 +1,346 @@
+# One-time passwords: keys from fields, addresses and generated, codes, replays, wrong input.
+POST sys/mounts/totp {"type":"totp"}
+LIST totp/keys
+GET totp/keys/a
+GET totp/code/a
+SAVE c
+POST totp/code/a {"code":"123456"}
+POST totp/keys/a {}
+POST totp/keys/a {"generate":true}
+POST totp/keys/a {"generate":true,"issuer":"I"}
+POST totp/keys/a {"generate":true,"account_name":"I"}
+POST totp/keys/a {"generate":true,"issuer":"Google","account_name":"test@gmail.com"}
+GET totp/keys/a
+POST totp/keys/a {"generate":true,"issuer":"Goo gle","account_name":"te st@gmail.com","algorithm":"SHA512","digits":8,"period":"1m","skew":0,"key_size":32,"qr_size":0}
+GET totp/keys/a
+POST totp/keys/b {"generate":true,"issuer":"Goo gle/x","account_name":"te&s+t:=@gmail.com","exported":false}
+POST totp/keys/b {"generate":true,"issuer":"Goo gle/x&?ü'","account_name":"te&s+t:=@gmail.com?x=1#é'(){}","qr_size":40}
+POST totp/keys/b {"generate":true,"issuer":"A:B","account_name":"te","qr_size":0}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","qr_size":1}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","qr_size":33}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","qr_size":50}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","qr_size":-1}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","digits":7}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","digits":0}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","period":0}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","period":-5}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","skew":2}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","skew":-1}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","key_size":0}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","key_size":-1}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","key_size":1,"qr_size":0}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","algorithm":"MD5"}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","algorithm":"sha1"}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","key":"JBSWY3DPEHPK3PXP"}
+POST totp/keys/b {"generate":true,"issuer":"A","account_name":"te","url":"otpauth://totp/x"}
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP"}
+GET totp/keys/c
+GET totp/code/c
+SAVE c
+POST totp/code/c {}
+POST totp/code/c {"code":""}
+POST totp/code/c {"code":"12"}
+POST totp/code/c {"code":"abcdef"}
+POST totp/code/c {"code":"000000"}
+POST totp/keys/c {"key":"jbswy3dpehpk3pxp"}
+GET totp/code/c
+SAVE c
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PX"}
+POST totp/keys/c {"key":"JBSWY3DPEHPK3P"}
+POST totp/keys/c {"key":"JBSWY3DP EHPK3PXP"}
+GET totp/code/c
+SAVE c
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP===="}
+POST totp/keys/c {"key":"JBSWY3DPEE======"}
+POST totp/keys/c {"key":"JBSWY3DPE1"}
+POST totp/keys/c {"key":""}
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP","issuer":"x","account_name":"y","period":60,"algorithm":"SHA256","digits":8,"skew":0}
+GET totp/keys/c
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP","digits":5}
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP","qr_size":5,"exported":false,"key_size":3}
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP","skew":3}
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP","period":0}
+POST totp/keys/c {"key":"JBSWY3DPEHPK3PXP","algorithm":"x"}
+POST totp/keys/u {"url":"otpauth://totp/Google:test@gmail.com?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&issuer=Google"}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp/Google:test@gmail.com?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp/Google:test@gmail.com?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&issuer=Other"}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp/test@gmail.com?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&issuer=Other&algorithm=SHA256&digits=8&period=60"}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp/test@gmail.com?issuer=Other"}
+POST totp/keys/u {"url":"otpauth://hotp/test@gmail.com?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&issuer=Other"}
+POST totp/keys/u {"url":"http://totp/test@gmail.com?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&issuer=Other"}
+POST totp/keys/u {"url":"foo"}
+POST totp/keys/u {"url":"otpauth://totp/%zz"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&digits=7"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&digits=x"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&period=x"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&period=0"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&period=-3"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&algorithm=MD5"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&algorithm=sha256"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=bad1"}
+POST totp/keys/u {"url":"otpauth://totp/?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+POST totp/keys/u {"url":"otpauth://totp/a%20b:%20c%3Ad?secret=y64vevmbtsxcyiwrshrndzw62mpgvu2g&issuer=x%20y+z","digits":8,"period":10,"algorithm":"SHA512","issuer":"zzz","account_name":"mmm","skew":0}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp/a:b:c?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp/a/b/c?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+GET totp/keys/u
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G","key":"JBSWY3DPEHPK3PXP"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G","skew":5}
+POST totp/keys/u {"url":"otpauth://TOTP/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+POST totp/keys/u {"url":"OTPAUTH://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+POST totp/keys/u {"url":"otpauth://totp/a?SECRET=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&digits=8.0"}
+POST totp/keys/u {"url":"otpauth://totp/a?secret=Y64VEVMBTSXCYIWRSHRNDZW62MPGVU2G&digits=&period=&algorithm="}
+GET totp/keys/u
+POST totp/keys/bad!name {"key":"JBSWY3DPEHPK3PXP"}
+POST totp/keys/a@b.c {"key":"JBSWY3DPEHPK3PXP"}
+POST totp/keys/a-b.c {"key":"JBSWY3DPEHPK3PXP","foo":1}
+POST totp/keys/a-b.c {"key":"JBSWY3DPEHPK3PXP","digits":"x"}
+POST totp/keys/a-b.c {"key":"JBSWY3DPEHPK3PXP","period":"x"}
+POST totp/keys/a-b.c {"key":["JBSWY3DPEHPK3PXP"]}
+POST totp/keys/a-b.c {"generate":"maybe"}
+LIST totp/keys
+LIST totp/keys/
+GET totp/keys?list=true
+GET totp/keys
+DELETE totp/keys/u
+DELETE totp/keys/u
+DELETE totp/code/u
+LIST totp/code
+GET totp/
+GET totp/x
+PATCH totp/keys/a-b.c {"key":"JBSWY3DPEHPK3PXP","period":36000}
+PUT totp/keys/a-b.c {"key":"JBSWY3DPEHPK3PXP","period":36000}
+GET totp/code/a-b.c
+SAVE c
+POST totp/code/a-b.c {"code":"$c.data.code"}
+GET totp/code/a-b.c
+SAVE c
+POST totp/code/a-b.c {"code":"$c.data.code"}
+GET totp/code/a-b.c
+SAVE c
+POST totp/code/a-b.c {"code":"$c.data.code","x":1}
+POST totp/code/a-b.c {"code":123456}
+POST totp/keys/q {"key":"JBSWY3DPEHPK3PXP","period":36000}
+GET totp/code/q
+SAVE c
+POST totp/code/q {"code":" $c.data.code"}
+GET totp/code/q
+SAVE c
+POST totp/code/q {"code":"$c.data.code "}
+GET totp/code/q
+SAVE c
+POST totp/code/q {"code":"$c.data.code\n"}
+POST totp/keys/q {"key":"JBSWY3DPEHPK3PXP","period":36000}
+GET totp/code/q
+SAVE c
+POST totp/code/q {"code":"$c.data.code"}
+DELETE totp/keys/q
+POST totp/keys/q {"key":"JBSWY3DPEHPK3PXP","period":36000}
+GET totp/code/q
+SAVE c
+POST totp/code/q {"code":"$c.data.code"}
+POST totp/keys/r {"key":" JBSWY3DPEHPK3PXP "}
+POST totp/keys/r {"key":"JBSWY3DP=EHPK3PXP"}
+POST totp/keys/r {"key":"JBSWY3DP="}
+POST totp/keys/r {"key":"JBSWY3DP========"}
+POST totp/keys/r {"key":"="}
+POST totp/keys/r {"key":"A"}
+POST totp/keys/r {"key":"AA"}
+POST totp/keys/r {"key":"AAA"}
+POST totp/keys/r {"key":"AAAA"}
+POST totp/keys/r {"key":"AAAAA"}
+POST totp/keys/r {"key":"AAAAAA"}
+POST totp/keys/r {"key":"AAAAAAA"}
+POST totp/keys/r {"key":"AAAAAAA="}
+POST totp/keys/r {"key":"AAAAA=="}
+POST totp/keys/r {"key":"AAAAA="}
+POST totp/keys/r {"key":"AA=A"}
+POST totp/keys/r {"key":"AA=A===="}
+POST totp/keys/r {"key":"AAAAAAA=AAAAAAAA"}
+POST totp/keys/r {"key":"AAAAAAA=B"}
+POST totp/keys/r {"key":"AAA====="}
+POST totp/keys/r {"key":"AAAAAA=="}
+POST totp/keys/r {"key":"A======="}
+POST totp/keys/r {"key":"AAAA\nAAAA"}
+POST totp/keys/r {"key":"AA\nAA"}
+POST totp/keys/r {"key":"ß"}
+POST totp/keys/r {"key":"AAAAAAAAA"}
+POST totp/keys/r {"key":"AAAAAAAA1AAA"}
+POST totp/keys/r {"key":"JBSWY3DP EHPK3PXP "}
+GET totp/code/r
+SAVE c
+POST totp/keys/r {"generate":true,"exported":false}
+POST totp/keys/r {"generate":true,"key":"x","url":"y"}
+POST totp/keys/r {"generate":true,"key":"x","digits":1,"period":0}
+POST totp/keys/r {"digits":1,"period":0,"skew":4,"algorithm":"x","qr_size":-1,"key_size":-1}
+POST totp/keys/r {"key":"AA","digits":1,"skew":4,"algorithm":"x","qr_size":-1,"key_size":-1,"period":0}
+POST totp/keys/r {"key":"AA","digits":1,"skew":4,"qr_size":-1,"key_size":-1,"period":0}
+POST totp/keys/r {"key":"AA","skew":4,"qr_size":-1,"key_size":-1,"period":0}
+POST totp/keys/r {"key":"AA","skew":4,"qr_size":-1,"key_size":-1}
+POST totp/keys/r {"key":"AA","qr_size":-1,"key_size":-1}
+POST totp/keys/r {"key":"AA","qr_size":-1}
+POST totp/keys/r {"key":"A1","digits":1}
+POST totp/keys/r {"key":"A1","digits":1,"skew":4,"algorithm":"x"}
+POST totp/keys/r {"key":"A1","digits":1,"skew":4,"algorithm":"x","period":0}
+POST totp/keys/r {"generate":true,"digits":1,"skew":4,"algorithm":"x","period":0,"qr_size":-1,"key_size":-1}
+POST totp/keys/r {"generate":true,"digits":1,"skew":4,"algorithm":"x","period":0,"qr_size":-1}
+POST totp/keys/r {"generate":true,"digits":1,"skew":4,"algorithm":"x","period":0,"qr_size":-1,"key_size":-1,"issuer":"x","account_name":"y"}
+POST totp/keys/r {"generate":true,"digits":1,"skew":4,"algorithm":"x","period":0,"qr_size":-1,"issuer":"x","account_name":"y"}
+POST totp/keys/r {"generate":true,"digits":1,"skew":4,"algorithm":"x","period":0,"issuer":"x","account_name":"y"}
+POST totp/keys/r {"generate":true,"issuer":"x","account_name":"y","qr_size":"a"}
+POST totp/keys/r {"key":"AA","period":"1500ms"}
+GET totp/keys/r
+POST totp/keys/r {"key":"AA","period":"500ms"}
+POST totp/keys/r {"key":"AA","period":"1h"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/a?secret=AA&digits=1&period=x&algorithm=x"}
+POST totp/keys/r {"url":"otpauth://totp/a?digits=x&period=x"}
+POST totp/keys/r {"url":" otpauth://totp/a?digits=x&period=x"}
+POST totp/keys/r {"url":"otpauth://totp/a?secret=AA&issuer=%zz"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/a?secret=AA;issuer=b"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/a:b%3Ac?secret=AA&issuer=b&issuer=c#frag"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/:b?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/a:?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/a?secret=AA&period=1m"}
+POST totp/keys/r {"url":"otpauth://totp//a:b/?secret=AA&period=+5&digits=%2B8"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/a%3Ab?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"key":"AA","skew":4,"algorithm":"x","period":0}
+POST totp/keys/r {"key":"AA","skew":4,"algorithm":"x"}
+POST totp/keys/r {"skew":4}
+POST totp/keys/r {"algorithm":"x"}
+POST totp/keys/r {"qr_size":-1}
+POST totp/keys/r {"key_size":-1}
+POST totp/keys/r {"key":"A1","key_size":-1}
+POST totp/keys/r {"generate":true,"key_size":-1}
+POST totp/keys/r {"generate":true,"issuer":"x","account_name":"y","key_size":-1}
+POST totp/keys/r {"url":"otpauth://totp/a?issuer=x","key":"AAAA","issuer":"u","account_name":"v"}
+POST totp/keys/r {"url":"otpauth://totp/?secret=AA","key":"AAAA","issuer":"u","account_name":"v"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/x?secret=AA","key":"AAAA","issuer":"u","account_name":"v"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp//a:b/?secret=AA&issuer="}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp///a:b//?secret=AA&issuer="}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth:totp/a?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"/a:b?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"a:b?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"a/b?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":":b?secret=AA"}
+POST totp/keys/r {"url":"1a:b?secret=AA"}
+POST totp/keys/r {"url":"a b/c:d?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://to tp/a?secret=AA"}
+POST totp/keys/r {"url":"otpauth://totp:80/a?secret=AA"}
+POST totp/keys/r {"url":"otpauth://totp:8a/a?secret=AA"}
+POST totp/keys/r {"url":"otpauth://user@totp/a?secret=AA"}
+POST totp/keys/r {"url":"otpauth://[::1]/a?secret=AA"}
+POST totp/keys/r {"url":"otpauth://[::1/a?secret=AA"}
+POST totp/keys/r {"url":"otpauth://totp/a\nb?secret=AA"}
+POST totp/keys/r {"url":"otpauth://totp/a?secret=AA\n"}
+POST totp/keys/r {"url":"otpauth://totp/a?secret=AA#%zz"}
+POST totp/keys/r {"url":"otpauth://totp/ab?secret=AA#b"}
+POST totp/keys/r {"url":"otpauth://totp/é x?secret=AA"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/x?secret=AA&secret=A1&&=5&digits"}
+POST totp/keys/r {"url":"otpauth://totp/x?secret=A%41&%73kew=7&period=99999999999999999999"}
+POST totp/keys/r {"url":"otpauth://totp/x?secret=A%41&algorithm=%zz&digits=%zz"}
+POST totp/keys/r {"url":"otpauth://totp/x?secret=A A"}
+POST totp/keys/r {"url":"otpauth://totp/x?secret=AA&digits=0x8"}
+POST totp/keys/r {"url":"otpauth://totp/x?secret=AA&digits=06"}
+POST totp/keys/r {"url":"otpauth://totp/x?secret=AA&digits=6_0"}
+POST totp/keys/r {"url":"otpauth://totp/x?secret=AA&algorithm=SHA512&digits=8&period=45","digits":6,"period":3,"algorithm":"SHA1"}
+GET totp/keys/r
+POST totp/keys/r {"url":"otpauth://totp/x?secret=AA&digits=8&period=45","digits":7,"period":3}
+POST totp/keys/r {"url":"otpauth://%74otp/x?secret=AA"}
+POST totp/keys/r {"url":"otpauth://%zz/x?secret=AA"}
+POST totp/keys/r {"url":"otpauth://to<tp/x?secret=AA"}
+POST totp/keys/r {"url":"otpauth://tötp/x?secret=AA"}
+POST totp/keys/r {"key":{"a":1,"b":[1,"x",null,true,1.50]}}
+POST totp/keys/r {"key":[]}
+POST totp/keys/r {"key":{}}
+POST totp/keys/r {"key":1.50}
+POST totp/keys/r {"digits":[1]}
+POST totp/keys/r {"digits":{"a":1}}
+POST totp/keys/r {"digits":1.5}
+POST totp/keys/r {"digits":1e2}
+POST totp/keys/r {"generate":[true]}
+POST totp/keys/r {"generate":{"a":1}}
+POST totp/keys/r {"generate":2}
+POST totp/keys/r {"generate":1.5}
+POST totp/keys/r {"period":[1]}
+POST totp/keys/r {"period":{"a":1}}
+POST totp/keys/r {"period":true}
+POST totp/keys/r {"period":1.5}
+POST totp/keys/r {"digits":"0x8"}
+POST totp/keys/r {"digits":"99999999999999999999"}
+POST totp/keys/r {"digits":99999999999999999999}
+POST totp/keys/r {"digits":true}
+POST totp/keys/r {"key":null,"digits":null,"generate":null}
+# codes of every algorithm and length
+POST totp/keys/s1 {"key":"GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ","algorithm":"SHA256","digits":8,"period":7200}
+GET totp/code/s1
+SAVE c
+POST totp/code/s1 {"code":"$c.data.code"}
+POST totp/code/s1 {"code":"$c.data.code"}
+POST totp/keys/s2 {"key":"GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ","algorithm":"SHA512","digits":8,"period":"3h","skew":0}
+GET totp/code/s2
+SAVE c
+POST totp/code/s2 {"code":"$c.data.code"}
+POST totp/keys/s3 {"key":"GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ","algorithm":"SHA1","digits":8,"period":7200}
+GET totp/code/s3
+POST totp/keys/s4 {"key":"GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ","algorithm":"SHA512","digits":6,"period":7200}
+GET totp/code/s4
+POST totp/keys/s5 {"key":"AA","period":7200}
+GET totp/code/s5
+# the skew window: a code of the step before is good with a skew of 1 and wrong with 0
+POST totp/keys/w1 {"key":"GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ","period":4,"skew":1}
+GET totp/code/w1
+SAVE c
+WAIT 4050
+POST totp/code/w1 {"code":"$c.data.code"}
+WAIT 8100
+POST totp/code/w1 {"code":"$c.data.code"}
+POST totp/keys/w0 {"key":"GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ","period":4,"skew":0}
+GET totp/code/w0
+SAVE c
+WAIT 4050
+POST totp/code/w0 {"code":"$c.data.code"}
+# rights and wrapping
+POST sys/policies/acl/onlycode {"policy":"path \"totp/code/*\" { capabilities = [\"update\"] }"}
+POST auth/token/create {"policies":["onlycode"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET totp/code/s1
+POST totp/code/s1 {"code":"1"}
+GET totp/keys/s1
+POST totp/keys/s1 {"key":"AA"}
+TOKEN root
+HDR X-Vault-Wrap-TTL 60
+GET totp/code/s1
+HDR X-Vault-Wrap-TTL
+POST totp/code/s1 {"code":["1"]}
+POST totp/code/s1
+DELETE sys/mounts/totp
+GET totp/keys/s1

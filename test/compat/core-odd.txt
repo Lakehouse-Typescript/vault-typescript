@@ -1,0 +1,86 @@
+# Small things the command line runs into
+POST cubbyhole/n {"big":12345678901234567890,"f":1.50,"n":null,"t":true}
+GET cubbyhole/n
+POST sys/mounts/k1 {"type":"kv"}
+POST k1/n {"big":12345678901234567890,"f":1.50}
+GET k1/n
+GET k1/n?read_snapshot_id=x
+GET cubbyhole/n?read_snapshot_id=x
+LIST cubbyhole?read_snapshot_id=x
+GET sys/mounts?read_snapshot_id=x
+GET k1/n?read_snapshot_id=
+GET k1/nope?read_snapshot_id=x
+GET nope/x?read_snapshot_id=x
+POST k1/n?recover_snapshot_id=x {"a":1}
+POST k1/n?recover_snapshot_id=x {}
+GET k1/n
+HDR X-Vault-Recover-Snapshot-Id x
+POST k1/n {}
+GET k1/n
+HDR X-Vault-Recover-Snapshot-Id
+POST sys/mounts/a1 {"type":"KV"}
+POST sys/mounts/a1 {"type":"KV","options":{"version":"2"}}
+POST sys/mounts/a1 {"type":"kv","options":{"version":"2"},"config":{"plugin_version":"v1"}}
+POST sys/mounts/a1 {"type":"kv","plugin_version":"v1"}
+POST sys/mounts/a1 {"type":"kv","plugin_version":"v1","config":{"identity_token_key":"k"}}
+POST sys/mounts/a1 {"type":"kv","config":{"identity_token_key":"k"}}
+POST sys/mounts/a1 {"type":"transit","options":{"version":"2"}}
+POST sys/mounts/a2 {"type":"transit","options":{"version":"1"}}
+POST sys/mounts/a3 {"type":"nope","options":{"version":"1"}}
+POST sys/mounts/a4 {"type":"transit","plugin_version":"v1"}
+POST sys/mounts/a5 {"type":"nope","plugin_version":"v1"}
+POST sys/mounts/a5 {"type":"kv","plugin_version":"v2.2.3+builtin.vault"}
+POST sys/mounts/a6 {"type":"kv","plugin_version":"2.2.3"}
+POST sys/auth/a6 {"type":"userpass","options":{"version":"1"}}
+POST sys/auth/a7 {"type":"userpass","plugin_version":"v1"}
+POST sys/auth/a8 {"type":"USERPASS"}
+TOKEN bad
+GET sys/internal/ui/mounts
+GET sys/internal/ui/mounts/k1/n
+GET sys/internal/ui/resultant-acl
+GET sys/internal/ui/namespaces
+TOKEN none
+GET sys/internal/ui/mounts
+GET sys/internal/ui/mounts/k1/n
+GET sys/internal/ui/resultant-acl
+GET sys/internal/ui/namespaces
+TOKEN root
+POST auth/token/create {"policies":["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET sys/internal/ui/mounts/k1/n
+GET sys/internal/ui/mounts/none
+GET sys/internal/ui/mounts/cubbyhole/x
+TOKEN root
+POST sys/mounts/b1 {"type":"kv","config":{"plugin_version":"v1"}}
+POST sys/mounts/b2 {"type":"kv","config":{"plugin_version":"v2.2.3+builtin.vault"}}
+POST sys/mounts/b3 {"type":"transit","config":{"plugin_version":"v1.0.0"}}
+POST sys/mounts/b3 {"type":"transit","config":{"plugin_version":"1.0.0"}}
+POST sys/mounts/b3 {"type":"transit","config":{"plugin_version":"v1.0.0+builtin"}}
+POST sys/mounts/b3 {"type":"transit","config":{"plugin_version":"v1.0.0+builtin.vault"}}
+POST sys/mounts/b3 {"type":"transit","config":{"plugin_version":"junk"}}
+POST sys/mounts/b4 {"type":"nope","config":{"plugin_version":"v1.0.0"}}
+POST sys/mounts/b4 {"type":"nope","config":{"plugin_version":"junk"}}
+POST sys/mounts/b5 {"type":"plugin","config":{"plugin_version":"v1.0.0","plugin_name":"kv"}}
+POST sys/mounts/b6 {"type":"plugin","plugin_name":"kv"}
+POST sys/mounts/b7 {"type":"kv-v2","options":{"version":"1"}}
+POST sys/mounts/b8 {"type":"kv-v1","options":{"version":"2"}}
+POST sys/mounts/b9 {"type":"transit","options":{"version":""}}
+POST sys/mounts/c1 {"type":"generic","options":{"version":"2"}}
+DIFF own words
+POST sys/mounts/c2 {"type":"kv","options":{"version":"3"}}
+POST sys/mounts/c3 {"type":"pki","plugin_version":"v1.0.0"}
+POST sys/mounts/c3 {"type":"pki","plugin_version":"v1.0.0+builtin.vault"}
+POST sys/mounts/c3 {"type":"pki","plugin_version":"junk"}
+GET sys/mounts/c3
+POST sys/auth/b1 {"type":"userpass","config":{"plugin_version":"v1.0.0"}}
+POST sys/auth/b2 {"type":"userpass","config":{"plugin_version":"v2.2.3+builtin.vault"}}
+POST sys/auth/b3 {"type":"nope","config":{"plugin_version":"v1.0.0"}}
+POST sys/auth/b3 {"type":"userpass","plugin_version":"v1.0.0"}
+POST sys/auth/b4 {"type":"nope","options":{"version":"1"}}
+POST sys/mounts/b1/tune {"plugin_version":"v1.0.0"}
+POST sys/mounts/transitx {"type":"transit"}
+POST sys/mounts/transitx/tune {"plugin_version":"v1.0.0"}
+POST sys/mounts/transitx/tune {"plugin_version":"v2.2.3+builtin.vault"}
+POST sys/mounts/transitx/tune {"options":{"version":"2"}}
+POST sys/auth/b2/tune {"options":{"version":"2"}}

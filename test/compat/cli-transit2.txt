@@ -1,0 +1,23 @@
+vault secrets enable transit
+vault write -f transit/keys/k
+vault transit envelope encrypt transit/keys/k
+vault transit envelope encrypt k aes.b64
+vault transit envelope encrypt transit/keys/k none
+vault transit envelope encrypt transit/keys/k none aes.b64
+vault transit envelope encrypt transit/keys/nope aes.b64
+vault transit envelope encrypt nope/keys/k aes.b64
+vault transit envelope encrypt transit/keys/k - < aes.b64
+vault transit envelope decrypt transit/keys/k
+vault transit envelope decrypt transit/keys/k none
+DIFF no such files can be read
+vault transit envelope decrypt transit/keys/k - < aes.b64
+vault transit envelope header none
+vault transit envelope header - < aes.b64
+vault transit envelope header /dev/null
+VAULT_TOKEN=bad vault transit import transit/keys/c5 @aes.b64
+vault transit import transit/keys/c5 YWI=YWI=
+vault transit import transit/keys/c5 YWI
+DIFF own words
+vault transit import transit/keys/c5 YW==
+vault transit import transit/keys/c5 "YWJj YWJj"
+vault transit import a/b/c/keys/c5 YWJj

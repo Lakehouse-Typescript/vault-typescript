@@ -1,0 +1,148 @@
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/c1 {"role_id":"c1","token_bound_cidrs":["10.0.0.0/8"]}
+POST auth/approle/role/c1/secret-id
+SAVE s
+POST auth/approle/login {"role_id":"c1","secret_id":"$s.data.secret_id"}
+POST auth/approle/role/c1 {"token_bound_cidrs":["127.0.0.0/8"],"secret_id_bound_cidrs":["10.0.0.0/8"]}
+DIFF the real text ends in a formatting mistake
+POST auth/approle/login {"role_id":"c1","secret_id":"$s.data.secret_id"}
+POST auth/approle/role/c1 {"secret_id_bound_cidrs":["127.0.0.0/8"]}
+POST auth/approle/login {"role_id":"c1","secret_id":"$s.data.secret_id"}
+DIFF the real text ends in a formatting mistake
+POST auth/approle/role/c1/secret-id {"cidr_list":["10.0.0.0/8"]}
+POST auth/approle/role/c1/secret-id {"cidr_list":["127.0.0.1/32"]}
+SAVE s
+POST auth/approle/login {"role_id":"c1","secret_id":"$s.data.secret_id"}
+POST auth/approle/role/c1/secret-id {"cidr_list":["127.0.0.1"]}
+POST auth/approle/role/c1/secret-id {"cidr_list":["zz"]}
+DIFF the real text ends in a formatting mistake
+POST auth/approle/role/c1/secret-id {"token_bound_cidrs":["10.0.0.0/8"]}
+POST auth/approle/role/c1/secret-id {"token_bound_cidrs":["127.0.0.0/16"]}
+SAVE s
+POST auth/approle/login {"role_id":"c1","secret_id":"$s.data.secret_id"}
+SAVE l
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+POST auth/approle/role/c1/secret-id/lookup {"secret_id":"$s.data.secret_id"}
+POST auth/approle/role/c1/secret-id {"token_bound_cidrs":["127.0.0.0/33"]}
+POST auth/approle/role/c1/secret-id {"metadata":"zz"}
+POST auth/approle/role/c1/secret-id {"metadata":"{\"a\":1}"}
+POST auth/approle/role/c1/secret-id {"metadata":{"a":"b"}}
+POST auth/approle/role/c1/secret-id {"metadata":"a=b"}
+POST auth/approle/role/c1/secret-id {"metadata":"{}"}
+POST auth/approle/role/c1/secret-id {"metadata":""}
+POST auth/approle/role/c1/secret-id {"num_uses":-1}
+POST auth/approle/role/c1/secret-id {"ttl":-1}
+POST auth/approle/role/c1/secret-id {"ttl":"1h"}
+POST auth/approle/role/c1 {"secret_id_num_uses":5,"secret_id_ttl":600}
+POST auth/approle/role/c1/secret-id {"num_uses":6}
+POST auth/approle/role/c1/secret-id {"num_uses":0}
+POST auth/approle/role/c1/secret-id {"num_uses":4}
+POST auth/approle/role/c1/secret-id {"ttl":601}
+POST auth/approle/role/c1/secret-id {"ttl":0}
+POST auth/approle/role/c1/secret-id {"ttl":500}
+POST auth/approle/role/c1/custom-secret-id {"secret_id":"dup","ttl":500}
+POST auth/approle/role/c2 {"role_id":"c2"}
+POST auth/approle/role/c2/custom-secret-id {"secret_id":"dup"}
+SAVE s2
+POST auth/approle/role/c1/secret-id-accessor/lookup {"secret_id_accessor":"$s2.data.secret_id_accessor"}
+POST auth/approle/role/c1/secret-id-accessor/destroy {"secret_id_accessor":"$s2.data.secret_id_accessor"}
+POST auth/approle/role/c2/secret-id-accessor/lookup {"secret_id_accessor":"$s2.data.secret_id_accessor"}
+POST auth/approle/role/nope/secret-id-accessor/lookup {"secret_id_accessor":"$s2.data.secret_id_accessor"}
+POST auth/approle/role/nope/secret-id-accessor/destroy {"secret_id_accessor":"$s2.data.secret_id_accessor"}
+POST auth/approle/role/nope/secret-id/lookup {"secret_id":"dup"}
+POST auth/approle/role/nope/secret-id/destroy {"secret_id":"dup"}
+POST auth/approle/role/c2 {"bind_secret_id":false,"secret_id_bound_cidrs":["127.0.0.0/8"]}
+POST auth/approle/role/c2/secret-id
+POST auth/approle/role/c2/custom-secret-id {"secret_id":"dupx"}
+POST auth/approle/login {"role_id":"c2"}
+GET auth/approle/login?role_id=c2
+POST sys/auth/ar {"type":"approle"}
+POST auth/ar/role/d1 {"role_id":"d1","secret_id_num_uses":3}
+POST auth/ar/role/d1/custom-secret-id {"secret_id":"s1","cidr_list":"10.0.0.0/8"}
+DIFF the real text ends in a formatting mistake
+POST auth/ar/login {"role_id":"d1","secret_id":"s1"}
+POST auth/ar/role/d1/secret-id/lookup {"secret_id":"s1"}
+DIFF the real text ends in a formatting mistake
+POST auth/ar/login {"role_id":"d1","secret_id":"s1"}
+DIFF the real text ends in a formatting mistake
+POST auth/ar/login {"role_id":"d1","secret_id":"s1"}
+DIFF the real text ends in a formatting mistake
+POST auth/ar/login {"role_id":"d1","secret_id":"s1"}
+DIFF the real text ends in a formatting mistake
+POST auth/ar/login {"role_id":"d1","secret_id":"s1"}
+DIFF the real text ends in a formatting mistake
+POST auth/ar/login {"role_id":"d1","secret_id":"s1"}
+POST auth/ar/login {"role_id":"unk","secret_id":"s1"}
+POST auth/ar/login {"role_id":"unk","secret_id":"s1"}
+POST auth/ar/login {"role_id":"unk","secret_id":"s1"}
+POST auth/ar/login {"role_id":"unk","secret_id":"s1"}
+POST auth/ar/login {"role_id":"unk","secret_id":"s1"}
+POST auth/ar/login {"role_id":"unk","secret_id":"s1"}
+POST auth/ar/login {"role_id":"unk"}
+POST auth/ar/role/d2 {"role_id":"d2"}
+POST auth/ar/login {"role_id":"d2"}
+POST auth/ar/login {"role_id":"d2"}
+POST auth/ar/login {"role_id":"d2"}
+POST auth/ar/login {"role_id":"d2"}
+POST auth/ar/login {"role_id":"d2"}
+POST auth/ar/login {"role_id":"d2"}
+POST auth/ar/role/d3 {"role_id":"d3","token_policies":"a"}
+POST auth/ar/role/d3/custom-secret-id {"secret_id":"s1","metadata":"{\"role_name\":\"evil\",\"x\":\"y\"}"}
+POST auth/ar/login {"role_id":"d3","secret_id":"s1"}
+SAVE l
+POST auth/ar/role/d3 {"token_policies":"b","token_ttl":60,"token_max_ttl":100}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ar/role/d3 {"token_period":44}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ar/role/d3 {"local_secret_ids":true}
+POST auth/ar/role/d3 {"local_secret_ids":false}
+POST auth/ar/role/d3 {"role_id":"d1"}
+POST auth/ar/role/d3 {"role_id":""}
+GET auth/ar/role/d3/role-id
+POST auth/ar/role/d3 {"secret_id_num_uses":-1}
+POST auth/ar/role/d3 {"secret_id_ttl":-1}
+POST auth/ar/role/d3 {"bind_secret_id":false}
+POST auth/ar/role/d3 {"secret_id_bound_cidrs":"zz"}
+POST auth/ar/role/d3 {"secret_id_bound_cidrs":"127.0.0.1"}
+POST auth/ar/role/d3 {"bound_cidr_list":"zz"}
+POST auth/ar/role/d3 {"bound_cidr_list":"10.0.0.0/8","secret_id_bound_cidrs":"11.0.0.0/8"}
+GET auth/ar/role/d3
+POST auth/ar/role/d3 {"secret_id_bound_cidrs":""}
+GET auth/ar/role/d3
+POST auth/ar/role/d3 {"bound_cidr_list":"10.0.0.1/8,fe80::1/64"}
+GET auth/ar/role/d3
+DELETE auth/ar/role/d3/secret-id-bound-cidrs
+GET auth/ar/role/d3
+POST auth/ar/role/d3/secret-id-bound-cidrs {"secret_id_bound_cidrs":""}
+POST auth/ar/role/d3/secret-id-bound-cidrs {}
+POST auth/ar/role/d3/secret-id-bound-cidrs {"secret_id_bound_cidrs":"zz"}
+POST auth/ar/role/d3/token-bound-cidrs {}
+POST auth/ar/role/d3/token-bound-cidrs {"token_bound_cidrs":"zz"}
+POST auth/ar/role/d3/token-bound-cidrs {"token_bound_cidrs":""}
+DELETE auth/ar/role/d3/token-bound-cidrs
+DELETE auth/ar/role/d3/token-num-uses
+DELETE auth/ar/role/d3/secret-id-ttl
+POST auth/ar/role/d3 {"policies":"pp","token_type":"batch"}
+POST auth/ar/role/d3 {"policies":"pp","token_period":0,"token_type":"batch"}
+POST auth/ar/login {"role_id":"d3","secret_id":"s1"}
+POST auth/ar/role/d3/token-num-uses {"token_num_uses":5}
+POST auth/ar/role/d3/period {"token_period":5}
+GET auth/ar/role/d3
+POST auth/ar/role/d3/custom-secret-id {"secret_id":"exp","ttl":1}
+POST auth/ar/role/d3/custom-secret-id {"secret_id":"a","num_uses":1,"cidr_list":["127.0.0.1/8","::1/128"],"token_bound_cidrs":["127.0.0.1/32"]}
+SAVE x
+POST auth/ar/role/d3/secret-id/lookup {"secret_id":"a"}
+POST auth/ar/role/d3/secret-id/destroy {"secret_id":"a"}
+POST auth/ar/role/d3/secret-id-accessor/lookup {"secret_id_accessor":"$x.data.secret_id_accessor"}
+DELETE auth/ar/role/d3/secret-id/destroy?secret_id=s1
+POST auth/ar/role/d3/secret-id/lookup {"secret_id":"s1"}
+LIST auth/ar/role/d3/secret-id
+POST auth/ar/role/d3/secret-id {"foo":"bar"}
+POST auth/ar/role/a@b {}
+POST auth/ar/role/a%20b {}
+POST auth/ar/role/-a {}
+POST auth/ar/role/a- {}
+POST auth/ar/role/a/b {}
+GET auth/ar/role/d3/nope
+GET auth/ar/role/d3/secret-id
+GET auth/ar/role/d3/secret-id/lookup

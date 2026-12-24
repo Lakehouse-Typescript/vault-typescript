@@ -1,0 +1,94 @@
+LET f_ssn_crt "-----BEGIN CERTIFICATE-----\nMIIBkDCCATWgAwIBAgIUCeHgrTVd4jv3KCNIfqYt3YiS3hwwCgYIKoZIzj0EAwIw\nIDEeMBwGA1UEAwwVc2VsZm5vdGNhLmV4YW1wbGUuY29tMB4XDTI2MTIyMzIwMDU1\nOVoXDTI3MDEyMjIwMDU1OVowIDEeMBwGA1UEAwwVc2VsZm5vdGNhLmV4YW1wbGUu\nY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZyZoM8nuZopzzaKIOAft+n1K\nGXQeGrvqsHe9R8E0+UpJKfPPN58DUIYtT7v++WwzxCYizMoFWJfQlYVGLrTw8KNN\nMEswHQYDVR0OBBYEFEu2KPHbfDwcF6qD87eoZ2IdjUkgMB8GA1UdIwQYMBaAFEu2\nKPHbfDwcF6qD87eoZ2IdjUkgMAkGA1UdEwQCMAAwCgYIKoZIzj0EAwIDSQAwRgIh\nAK1N//NKGsEAxK9YIOOShVB9ZfDVLKFdBoxREUEUbdBNAiEAqSDvdnKBj87qZXBT\noe63SiwrLk5S/M9MA9EAYsX3kV8=\n-----END CERTIFICATE-----\n"
+LET f_ssb_pem "-----BEGIN CERTIFICATE-----\nMIIBmDCCAT2gAwIBAgIULyHN2XsgSgNYImj5GpOE/LP1h94wCgYIKoZIzj0EAwIw\nITEfMB0GA1UEAwwWc2VsZnNpZ25lZC5leGFtcGxlLmNvbTAeFw0yNjEyMjMyMDA1\nNTlaFw0yNzAxMjIyMDA1NTlaMCExHzAdBgNVBAMMFnNlbGZzaWduZWQuZXhhbXBs\nZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQNrdeRAUa7f5nCgVlfPbX5\n8fjJBZDTn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\no1MwUTAdBgNVHQ4EFgQUZT8u+sJiLSXuWwucoJIjMDWQApowHwYDVR0jBBgwFoAU\nZT8u+sJiLSXuWwucoJIjMDWQApowDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQD\nAgNJADBGAiEAuNZMfomopJHziFeOsE2GLEhJxtALdUMC//7B9Hn0MT4CIQCaS5A5\nAXbSXoXm3SQUEFbv+k6ngiF9tyIJSlpl4nTxew==\n-----END CERTIFICATE-----\n-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg+kkbpr54PWwsBuZ2\nN2aXoXDXki4IsBHCFV1n2sg/Cc2hRANCAAQNrdeRAUa7f5nCgVlfPbX58fjJBZDT\nn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\n-----END PRIVATE KEY-----\n"
+LET f_xr_crt "-----BEGIN CERTIFICATE-----\nMIIDBzCCAe+gAwIBAgIUX1fz7XCv/lsnr08pv73IovBmtpwwDQYJKoZIhvcNAQEL\nBQAwEzERMA8GA1UEAwwIZXh0IHJvb3QwHhcNMjYxMjIzMjAwNzA4WhcNMjcxMDE5\nMjAwNzA4WjATMREwDwYDVQQDDAhleHQgcm9vdDCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBALVozAapIsjKWHVgzr6QB6zryjVwrJrqgK4u1UW9zH2FaGvd\ntTUMcWWVxTqjkNxjLhRCn6z8tDb29A/0FSnahSIhPdFxMiTlH+bZyWIhMMflNby2\nVefEZmESKrmYfjgB294ffLXwMDpCzb+ohKqe9OQxrbSZ4Gx5A+fEKr/dhoZhyxZL\nXV0WxEK+5J6SyrnjUQx0DkfAUexaq4qvQH+qRpwlzTb6ZvtmZrk5hdaeheVrJTdc\ntwjeiOITELyUeWyipfQy6WPzY3MjlvuZwvPX7OhfKkz/VJqKGNUA3cW/QdCfM8Qy\nHI1APIy68neoM7hPfufHmKWSQjky9lE7tu5GtjMCAwEAAaNTMFEwHQYDVR0OBBYE\nFHWlwvnl190Q0P/ZpHaWRDe5rp8CMB8GA1UdIwQYMBaAFHWlwvnl190Q0P/ZpHaW\nRDe5rp8CMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBACGGS6TL\nXPHRPMjmmrVM2Lf0rCvXHtrrEca3PgDip7DS/q15mHR5Ifa0I1+tgPdX8+KK9dwV\nQTcU06mSwltPHOR5lnj5Jest6C+30wbO0wLctcp8gxNkHtZ3IsGvX8/rnWEN48G3\nQ7dNW4hYJlFCKJaPF2YMkn3PiIdBs4C1WkcqNsY0hnV9eaYo4kEGCg878gc8bJl2\nk+O26kcs2U/KlO68wfMwU4gX3Pq2whCj+UoEPNHbngodNJSSnMPfBUBDz+YYs1uJ\n+K/+/0cBpjR9pVp3L1LySlH6IEGWpwjEk/QAfIjPGQDqOuxKaGqoLIJOlwkTAL33\nkQPsM2IYCv3qz7U=\n-----END CERTIFICATE-----\n"
+LET f_two_pem "-----BEGIN CERTIFICATE-----\nMIIDBzCCAe+gAwIBAgIUX1fz7XCv/lsnr08pv73IovBmtpwwDQYJKoZIhvcNAQEL\nBQAwEzERMA8GA1UEAwwIZXh0IHJvb3QwHhcNMjYxMjIzMjAwNzA4WhcNMjcxMDE5\nMjAwNzA4WjATMREwDwYDVQQDDAhleHQgcm9vdDCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBALVozAapIsjKWHVgzr6QB6zryjVwrJrqgK4u1UW9zH2FaGvd\ntTUMcWWVxTqjkNxjLhRCn6z8tDb29A/0FSnahSIhPdFxMiTlH+bZyWIhMMflNby2\nVefEZmESKrmYfjgB294ffLXwMDpCzb+ohKqe9OQxrbSZ4Gx5A+fEKr/dhoZhyxZL\nXV0WxEK+5J6SyrnjUQx0DkfAUexaq4qvQH+qRpwlzTb6ZvtmZrk5hdaeheVrJTdc\ntwjeiOITELyUeWyipfQy6WPzY3MjlvuZwvPX7OhfKkz/VJqKGNUA3cW/QdCfM8Qy\nHI1APIy68neoM7hPfufHmKWSQjky9lE7tu5GtjMCAwEAAaNTMFEwHQYDVR0OBBYE\nFHWlwvnl190Q0P/ZpHaWRDe5rp8CMB8GA1UdIwQYMBaAFHWlwvnl190Q0P/ZpHaW\nRDe5rp8CMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBACGGS6TL\nXPHRPMjmmrVM2Lf0rCvXHtrrEca3PgDip7DS/q15mHR5Ifa0I1+tgPdX8+KK9dwV\nQTcU06mSwltPHOR5lnj5Jest6C+30wbO0wLctcp8gxNkHtZ3IsGvX8/rnWEN48G3\nQ7dNW4hYJlFCKJaPF2YMkn3PiIdBs4C1WkcqNsY0hnV9eaYo4kEGCg878gc8bJl2\nk+O26kcs2U/KlO68wfMwU4gX3Pq2whCj+UoEPNHbngodNJSSnMPfBUBDz+YYs1uJ\n+K/+/0cBpjR9pVp3L1LySlH6IEGWpwjEk/QAfIjPGQDqOuxKaGqoLIJOlwkTAL33\nkQPsM2IYCv3qz7U=\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIBmDCCAT2gAwIBAgIULyHN2XsgSgNYImj5GpOE/LP1h94wCgYIKoZIzj0EAwIw\nITEfMB0GA1UEAwwWc2VsZnNpZ25lZC5leGFtcGxlLmNvbTAeFw0yNjEyMjMyMDA1\nNTlaFw0yNzAxMjIyMDA1NTlaMCExHzAdBgNVBAMMFnNlbGZzaWduZWQuZXhhbXBs\nZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQNrdeRAUa7f5nCgVlfPbX5\n8fjJBZDTn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\no1MwUTAdBgNVHQ4EFgQUZT8u+sJiLSXuWwucoJIjMDWQApowHwYDVR0jBBgwFoAU\nZT8u+sJiLSXuWwucoJIjMDWQApowDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQD\nAgNJADBGAiEAuNZMfomopJHziFeOsE2GLEhJxtALdUMC//7B9Hn0MT4CIQCaS5A5\nAXbSXoXm3SQUEFbv+k6ngiF9tyIJSlpl4nTxew==\n-----END CERTIFICATE-----\n-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg+kkbpr54PWwsBuZ2\nN2aXoXDXki4IsBHCFV1n2sg/Cc2hRANCAAQNrdeRAUa7f5nCgVlfPbX58fjJBZDT\nn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\n-----END PRIVATE KEY-----\n-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAtWjMBqkiyMpYdWDOvpAHrOvKNXCsmuqAri7VRb3MfYVoa921\nNQxxZZXFOqOQ3GMuFEKfrPy0Nvb0D/QVKdqFIiE90XEyJOUf5tnJYiEwx+U1vLZV\n58RmYRIquZh+OAHb3h98tfAwOkLNv6iEqp705DGttJngbHkD58Qqv92GhmHLFktd\nXRbEQr7knpLKueNRDHQOR8BR7Fqriq9Af6pGnCXNNvpm+2ZmuTmF1p6F5WslN1y3\nCN6I4hMQvJR5bKKl9DLpY/NjcyOW+5nC89fs6F8qTP9UmooY1QDdxb9B0J8zxDIc\njUA8jLryd6gzuE9+58eYpZJCOTL2UTu27ka2MwIDAQABAoIBACoTXvMSirNYn1DG\nPd2cKXOVkuZ3NkmOJ39+9E+DOKlKZpBSMYPW2XxO0xqJMoGzbU4cr81fJWt0NuJ2\nYew9t1BVtnFcGF3PWOlhzSA6A4bxpleZUO57MqXEIW2/rVLPN5Ba7EGErqLsuK0B\n6JdsW++LiDcR06hFHz9D1AiBWIDVTKwPLkMo54Me3uQFCzIup4rXXbKMHo7nAwka\nN/K5FkJhzB1x/Y0zuJgaWTFpbXcKFa4dOeJPN3tVh6NREjtI0tZm9qKkCZijmSui\nhljkvCAXXdEMvloZ3DXDVLXgGYZCGG0T63ucH50wLPoTdBld25ChnnNmvSwT7xoO\naJjbMWkCgYEA5W5Nq8PUECGyQjii7iroxEV2fMMkBBlSvp3yD2KWIEck36uWOhvu\n5SUhUMLodjxOUgIuQtoHf+ekMjdLkd3mh//dmpUSFHYz7r4HGzUqMSSy6UpYYi7f\nfZXeT+Ka1r1chU2d9riDAWViGsGdXbzv0X9PGYU7Hk8CD9FurRcuhgkCgYEAymrZ\np+Rnng7NsoJMmrZw5EcUmT3HMHGilR6Ro4TsUdwL8Ty0r7YxJ227AE7bTu9S/f+v\nk/quFHadM2eW8GS0sBWzH4HCfjEiHiCgm9kAJ9s51YD0T24/f1I9tAnQS+DvlzGU\n2qZbEyIHVcyv3P/c3J1587YtLab9zvrrwT2AyVsCgYBa0iJPB1MwG5asHi1pKHVC\nFNlFpB3ivX+C05VZv8X7+w2+uPbcA+i6rssUZEOPYmoCjrhvYE2ttS3LbxYsJPI4\nDfJUWgRxMyV1saWwgIg2Mffc38BDBZkU5rm9V8/Bh+5TGpmYbAv4BoEiZFh+Hee1\nP7c5PANeCRqg1mAAhve0uQKBgCqyXzcK9tBgTwNYeNApq6Z7V9z7KwkM7z6FNDNJ\n1o9t2xcHtxVZWQT4IHnwKFJ+KQNq655LQm0OmBo/v5b1pyd9bEs5E82Kj6fLOhWl\nsGK323stuFsI5lv0/Q79AvL+f4tk6gE1FgDzLJjslCwJzIy8qvy9cMowb1k5lIEu\nd/wBAoGBANOBJKg68ByC4Immew7XO2fuEIhn1RVaIMaiPbL0E4NNLcS8KepmEMro\nreeWVBkY3otzOEMenTT4hSni9LqfJjUuq78I6J2mVY3Lm1PMrEGCBDupIga4zgJy\nyFQGJQnabRgA3r0ZLiUEwODI/EH8/X7bWlui9PuRf8ALMIn+0HEM\n-----END RSA PRIVATE KEY-----\n"
+LET f_mix_pem "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAtWjMBqkiyMpYdWDOvpAHrOvKNXCsmuqAri7VRb3MfYVoa921\nNQxxZZXFOqOQ3GMuFEKfrPy0Nvb0D/QVKdqFIiE90XEyJOUf5tnJYiEwx+U1vLZV\n58RmYRIquZh+OAHb3h98tfAwOkLNv6iEqp705DGttJngbHkD58Qqv92GhmHLFktd\nXRbEQr7knpLKueNRDHQOR8BR7Fqriq9Af6pGnCXNNvpm+2ZmuTmF1p6F5WslN1y3\nCN6I4hMQvJR5bKKl9DLpY/NjcyOW+5nC89fs6F8qTP9UmooY1QDdxb9B0J8zxDIc\njUA8jLryd6gzuE9+58eYpZJCOTL2UTu27ka2MwIDAQABAoIBACoTXvMSirNYn1DG\nPd2cKXOVkuZ3NkmOJ39+9E+DOKlKZpBSMYPW2XxO0xqJMoGzbU4cr81fJWt0NuJ2\nYew9t1BVtnFcGF3PWOlhzSA6A4bxpleZUO57MqXEIW2/rVLPN5Ba7EGErqLsuK0B\n6JdsW++LiDcR06hFHz9D1AiBWIDVTKwPLkMo54Me3uQFCzIup4rXXbKMHo7nAwka\nN/K5FkJhzB1x/Y0zuJgaWTFpbXcKFa4dOeJPN3tVh6NREjtI0tZm9qKkCZijmSui\nhljkvCAXXdEMvloZ3DXDVLXgGYZCGG0T63ucH50wLPoTdBld25ChnnNmvSwT7xoO\naJjbMWkCgYEA5W5Nq8PUECGyQjii7iroxEV2fMMkBBlSvp3yD2KWIEck36uWOhvu\n5SUhUMLodjxOUgIuQtoHf+ekMjdLkd3mh//dmpUSFHYz7r4HGzUqMSSy6UpYYi7f\nfZXeT+Ka1r1chU2d9riDAWViGsGdXbzv0X9PGYU7Hk8CD9FurRcuhgkCgYEAymrZ\np+Rnng7NsoJMmrZw5EcUmT3HMHGilR6Ro4TsUdwL8Ty0r7YxJ227AE7bTu9S/f+v\nk/quFHadM2eW8GS0sBWzH4HCfjEiHiCgm9kAJ9s51YD0T24/f1I9tAnQS+DvlzGU\n2qZbEyIHVcyv3P/c3J1587YtLab9zvrrwT2AyVsCgYBa0iJPB1MwG5asHi1pKHVC\nFNlFpB3ivX+C05VZv8X7+w2+uPbcA+i6rssUZEOPYmoCjrhvYE2ttS3LbxYsJPI4\nDfJUWgRxMyV1saWwgIg2Mffc38BDBZkU5rm9V8/Bh+5TGpmYbAv4BoEiZFh+Hee1\nP7c5PANeCRqg1mAAhve0uQKBgCqyXzcK9tBgTwNYeNApq6Z7V9z7KwkM7z6FNDNJ\n1o9t2xcHtxVZWQT4IHnwKFJ+KQNq655LQm0OmBo/v5b1pyd9bEs5E82Kj6fLOhWl\nsGK323stuFsI5lv0/Q79AvL+f4tk6gE1FgDzLJjslCwJzIy8qvy9cMowb1k5lIEu\nd/wBAoGBANOBJKg68ByC4Immew7XO2fuEIhn1RVaIMaiPbL0E4NNLcS8KepmEMro\nreeWVBkY3otzOEMenTT4hSni9LqfJjUuq78I6J2mVY3Lm1PMrEGCBDupIga4zgJy\nyFQGJQnabRgA3r0ZLiUEwODI/EH8/X7bWlui9PuRf8ALMIn+0HEM\n-----END RSA PRIVATE KEY-----\n-----BEGIN CERTIFICATE-----\nMIIDBzCCAe+gAwIBAgIUX1fz7XCv/lsnr08pv73IovBmtpwwDQYJKoZIhvcNAQEL\nBQAwEzERMA8GA1UEAwwIZXh0IHJvb3QwHhcNMjYxMjIzMjAwNzA4WhcNMjcxMDE5\nMjAwNzA4WjATMREwDwYDVQQDDAhleHQgcm9vdDCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBALVozAapIsjKWHVgzr6QB6zryjVwrJrqgK4u1UW9zH2FaGvd\ntTUMcWWVxTqjkNxjLhRCn6z8tDb29A/0FSnahSIhPdFxMiTlH+bZyWIhMMflNby2\nVefEZmESKrmYfjgB294ffLXwMDpCzb+ohKqe9OQxrbSZ4Gx5A+fEKr/dhoZhyxZL\nXV0WxEK+5J6SyrnjUQx0DkfAUexaq4qvQH+qRpwlzTb6ZvtmZrk5hdaeheVrJTdc\ntwjeiOITELyUeWyipfQy6WPzY3MjlvuZwvPX7OhfKkz/VJqKGNUA3cW/QdCfM8Qy\nHI1APIy68neoM7hPfufHmKWSQjky9lE7tu5GtjMCAwEAAaNTMFEwHQYDVR0OBBYE\nFHWlwvnl190Q0P/ZpHaWRDe5rp8CMB8GA1UdIwQYMBaAFHWlwvnl190Q0P/ZpHaW\nRDe5rp8CMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBACGGS6TL\nXPHRPMjmmrVM2Lf0rCvXHtrrEca3PgDip7DS/q15mHR5Ifa0I1+tgPdX8+KK9dwV\nQTcU06mSwltPHOR5lnj5Jest6C+30wbO0wLctcp8gxNkHtZ3IsGvX8/rnWEN48G3\nQ7dNW4hYJlFCKJaPF2YMkn3PiIdBs4C1WkcqNsY0hnV9eaYo4kEGCg878gc8bJl2\nk+O26kcs2U/KlO68wfMwU4gX3Pq2whCj+UoEPNHbngodNJSSnMPfBUBDz+YYs1uJ\n+K/+/0cBpjR9pVp3L1LySlH6IEGWpwjEk/QAfIjPGQDqOuxKaGqoLIJOlwkTAL33\nkQPsM2IYCv3qz7U=\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIBkDCCATWgAwIBAgIUCeHgrTVd4jv3KCNIfqYt3YiS3hwwCgYIKoZIzj0EAwIw\nIDEeMBwGA1UEAwwVc2VsZm5vdGNhLmV4YW1wbGUuY29tMB4XDTI2MTIyMzIwMDU1\nOVoXDTI3MDEyMjIwMDU1OVowIDEeMBwGA1UEAwwVc2VsZm5vdGNhLmV4YW1wbGUu\nY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZyZoM8nuZopzzaKIOAft+n1K\nGXQeGrvqsHe9R8E0+UpJKfPPN58DUIYtT7v++WwzxCYizMoFWJfQlYVGLrTw8KNN\nMEswHQYDVR0OBBYEFEu2KPHbfDwcF6qD87eoZ2IdjUkgMB8GA1UdIwQYMBaAFEu2\nKPHbfDwcF6qD87eoZ2IdjUkgMAkGA1UdEwQCMAAwCgYIKoZIzj0EAwIDSQAwRgIh\nAK1N//NKGsEAxK9YIOOShVB9ZfDVLKFdBoxREUEUbdBNAiEAqSDvdnKBj87qZXBT\noe63SiwrLk5S/M9MA9EAYsX3kV8=\n-----END CERTIFICATE-----\n"
+LET f_ecs_key "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6IyQMXtFJuK5RqRA\nHHcoX2Gc47vO6vSI+PkDsrb2mgihRANCAAQJydtC1imT45BAcyRvP8flyuzGx5dy\nv9tRfbUADzX3f54ZM63gYrufkrYzacaCJ/OFomz3VicqPTfIbVAukFl9\n-----END PRIVATE KEY-----\n"
+LET f_ecs_sec1 "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIOiMkDF7RSbiuUakQBx3KF9hnOO7zur0iPj5A7K29poIoAoGCCqGSM49\nAwEHoUQDQgAECcnbQtYpk+OQQHMkbz/H5crsxseXcr/bUX21AA8193+eGTOt4GK7\nn5K2M2nGgifzhaJs91YnKj03yG1QLpBZfQ==\n-----END EC PRIVATE KEY-----\n"
+LET f_ed_key "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIH9Gjop4tiIsXmIyfIdc9P1SaXpHMCudvEsnjf5vlU5k\n-----END PRIVATE KEY-----\n"
+LET f_rsa1_key "-----BEGIN PRIVATE KEY-----\nMIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBANC3m6nlGio14mFj\n1H5N0Y840B6aSjb91hs3wr6db8+buIMjsMfbUXcjx0oer3gnZFuNJkFYe2LWgglY\nYsEtWUNHub4H222h7Yd0uSCvjCfZQCyGGp0uzPK/uLHctqJx2uYORu8XjQM+SKVZ\nGaov5hEtoRtB2kQM9rxdKpqnuOsnAgMBAAECgYAqroF8uscg/qfutpWLxqomGb4l\no/OtTzdrlXmTtWpaEEQpPTE3jZgZPw3QEHpdneCeAD1ke42v5qHs+1AmpPlttB82\n3H/9zADkuVMmcDjm1Hk65Gu72tzB5PMzo613ZYgs5HtQ8+Nx4E2xlU6TJTUX8uTA\ngnT4sHgq33geGx+XIQJBAPOo5MB3oXJhuk3HZQvjxvkeE3dgZqAYHPVtdW6zKHcv\nDBEZjFnWYRj/7vtFzUtNBqXZDeC12Tat8BEtWQ3IHj8CQQDbSa0o2WGs1u7rbQ6+\nTEnZ1BlU5RJn4VPUDZCTIELe+2u4yhszmd7ujAdWmqn44RIEuxzd7IrS5/chLsaZ\n8kkZAkAkdSr1GXFQugq0RJd79fL5p2RmQkhYwALlPiGKFMiDPMjjbh0v/AG/Sdwq\nQMF8+ON7wURwUQVVRyVajJx8kWrlAj8KR2nWgFoTv/9zCamnQew0SbzmPdafB/Dl\n/7zHKLv5t89U2iRsRsosZGPzq0xMXkB5+EtiG7RmLnlnFMo6bSECQQDo/6dsf6Cn\nMNmXsGE82Up9NLBmTm9ZFcxCsQUHtrVqxX4wBOMd2mlkePFauX7pqeEnhct9zwxg\npPNiNOk81gcm\n-----END PRIVATE KEY-----\n"
+LET f_ss_crt "-----BEGIN CERTIFICATE-----\nMIIBmDCCAT2gAwIBAgIULyHN2XsgSgNYImj5GpOE/LP1h94wCgYIKoZIzj0EAwIw\nITEfMB0GA1UEAwwWc2VsZnNpZ25lZC5leGFtcGxlLmNvbTAeFw0yNjEyMjMyMDA1\nNTlaFw0yNzAxMjIyMDA1NTlaMCExHzAdBgNVBAMMFnNlbGZzaWduZWQuZXhhbXBs\nZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQNrdeRAUa7f5nCgVlfPbX5\n8fjJBZDTn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\no1MwUTAdBgNVHQ4EFgQUZT8u+sJiLSXuWwucoJIjMDWQApowHwYDVR0jBBgwFoAU\nZT8u+sJiLSXuWwucoJIjMDWQApowDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQD\nAgNJADBGAiEAuNZMfomopJHziFeOsE2GLEhJxtALdUMC//7B9Hn0MT4CIQCaS5A5\nAXbSXoXm3SQUEFbv+k6ngiF9tyIJSlpl4nTxew==\n-----END CERTIFICATE-----\n"
+X509
+POST sys/mounts/p8 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST p8/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root"}
+SAVE root
+POST sys/mounts/i8 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST i8/intermediate/generate/internal {"common_name":"Int A","key_type":"ec","key_name":"ka"}
+SAVE csr
+GET i8/config/keys
+POST i8/intermediate/generate/exported {"common_name":"int.example.com","key_type":"ec","add_basic_constraints":true,"alt_names":"a.b,c@d.e","ip_sans":"1.2.3.4","uri_sans":"spiffe://a","other_sans":"1.2.3;UTF8:x","ou":"OU1","country":"DE","format":"pem_bundle","serial_number":"12"}
+POST i8/intermediate/generate/exported {"common_name":"int.example.com","key_type":"rsa","signature_bits":512,"format":"der"}
+POST i8/intermediate/generate/exported {"common_name":"int.example.com","key_type":"ec","key_usage":"CertSign"}
+POST i8/intermediate/generate/exported {"common_name":"int.example.com","key_type":"ec","key_usage":"DigitalSignature,foo"}
+POST i8/intermediate/generate/exported {"common_name":"int.example.com","key_type":"ec","ttl":"1h","not_after":"foo","format":"pkcs12_bundle"}
+POST i8/intermediate/generate/existing {"common_name":"int.example.com","key_ref":"ka"}
+POST i8/intermediate/generate/internal {}
+POST i8/intermediate/generate/internal {"common_name":"x","key_name":"ka"}
+POST i8/intermediate/generate/foo {"common_name":"x"}
+POST i8/intermediate/generate/kms {"common_name":"x"}
+POST i8/issuers/generate/intermediate/internal {"common_name":"x","key_type":"ec"}
+POST i8/intermediate/cross-sign {"common_name":"x","key_ref":"ka"}
+POST i8/intermediate/cross-sign {"common_name":"x","key_ref":"ka","exported":"existing"}
+POST i8/intermediate/cross-sign {"common_name":"x","key_ref":"none"}
+POST p8/root/sign-intermediate {"csr":"$csr.data.csr","common_name":"Int A","ttl":"4000h"}
+SAVE s
+POST i8/intermediate/set-signed {"certificate":"$s.data.certificate"}
+SAVE set
+POST i8/intermediate/set-signed {"certificate":"$s.data.certificate"}
+POST i8/intermediate/set-signed {"certificate":"$s.data.certificate\n$root.data.certificate"}
+SAVE set2
+POST i8/intermediate/set-signed {"certificate":"foo"}
+POST i8/intermediate/set-signed {"certificate":""}
+POST i8/intermediate/set-signed {}
+POST i8/intermediate/set-signed {"certificate":"${f_ssn_crt}"}
+POST i8/intermediate/set-signed {"certificate":"${f_ssb_pem}"}
+LIST i8/issuers
+GET i8/config/issuers
+GET i8/issuer/default
+GET i8/ca_chain
+GET i8/ca/pem
+GET i8/cert/ca_chain
+POST i8/issuers/import/cert {"pem_bundle":"${f_xr_crt}"}
+POST i8/issuers/import/cert {"pem_bundle":"${f_two_pem}"}
+POST i8/issuers/import/bundle {"pem_bundle":"${f_two_pem}"}
+POST i8/issuers/import/bundle {"pem_bundle":"${f_two_pem}"}
+POST i8/issuers/import/bundle {"pem_bundle":"${f_mix_pem}"}
+POST i8/issuers/import/bundle {"pem_bundle":"foo"}
+POST i8/issuers/import/bundle {"pem_bundle":""}
+POST i8/issuers/import/bundle {"pem_bundle":"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----"}
+POST i8/config/ca {"pem_bundle":"${f_ssb_pem}"}
+POST i8/config/ca {}
+POST i8/keys/import {"pem_bundle":"${f_ecs_key}","key_name":"imp"}
+POST i8/keys/import {"pem_bundle":"${f_ecs_sec1}"}
+POST i8/keys/import {"pem_bundle":"${f_ecs_sec1}","key_name":"imp2"}
+POST i8/keys/import {"pem_bundle":"${f_ed_key}","key_name":"imp"}
+POST i8/keys/import {"pem_bundle":"${f_ed_key}"}
+POST i8/keys/import {"pem_bundle":"${f_rsa1_key}"}
+DIFF the other server quotes its parser
+POST i8/keys/import {"pem_bundle":"${f_ss_crt}"}
+POST i8/keys/import {"pem_bundle":"${f_two_pem}"}
+POST i8/keys/import {"pem_bundle":""}
+POST i8/keys/import {}
+POST i8/keys/import {"pem_bundle":"foo"}
+POST i8/keys/import {"wrapped_key":"foo","export_key_hmac":"x"}
+POST i8/keys/import {"wrapped_key":"foo"}
+POST i8/keys/generate/internal {"key_type":"ec","key_name":"g1"}
+POST i8/keys/generate/internal {"key_type":"ec","key_name":"g1"}
+POST i8/keys/generate/exported {"key_type":"ec","key_bits":521}
+POST i8/keys/generate/exported {"key_type":"rsa","key_bits":2048}
+POST i8/keys/generate/exported {"key_type":"ed25519"}
+POST i8/keys/generate/exported {"key_type":"foo"}
+POST i8/keys/generate/exported {"key_type":"rsa","key_bits":1000}
+POST i8/keys/generate/kms {"key_type":"rsa","key_bits":1000}
+POST i8/keys/generate/foo {}
+GET i8/key/g1
+POST i8/key/g1 {"key_name":"g2"}
+POST i8/key/g2 {"key_name":"imp"}
+POST i8/key/g2 {"key_name":"default"}
+POST i8/key/g2 {"key_name":"a b"}
+POST i8/key/g2 {}
+POST i8/key/nope {"key_name":"x"}
+POST i8/config/keys {"default":"imp"}
+POST i8/config/keys {"default":"nope"}
+POST i8/config/keys {}
+DELETE i8/key/ka

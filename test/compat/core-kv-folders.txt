@@ -1,0 +1,79 @@
+# Requests on folders, and operations that a path does not have
+POST secret/data/a {"data":{"x":1}}
+DELETE secret/metadata/
+DELETE secret/metadata
+DELETE secret/data/
+GET secret/data/
+GET secret/metadata/
+POST secret/data/ {"data":{"x":1}}
+POST secret/metadata/ {"max_versions":2}
+POST secret/delete/ {"versions":[1]}
+POST secret/undelete/ {"versions":[1]}
+POST secret/destroy/ {"versions":[1]}
+PATCH secret/data/ {"data":{"x":1}}
+DELETE secret/metadata/zz
+DIFF a slash at the end is another path, so that policies hold
+DELETE secret/metadata/zz/
+GET secret/subkeys/
+GET secret/data/a/
+DELETE secret/data/a/
+GET secret/data/a
+GET secret/subkeys
+DIFF a slash at the end is an internal error there
+GET secret/subkeys/a/
+GET secret/subkeys/none
+DELETE secret/subkeys/
+DELETE secret/subkeys/a
+POST secret/subkeys/ {"a":1}
+PATCH secret/subkeys/ {"a":1}
+LIST secret/subkeys/
+LIST secret/data/
+LIST secret/data/a/
+LIST secret/delete/
+GET secret/delete/
+GET secret/delete/a
+DELETE secret/delete/a
+DELETE secret/destroy/
+PATCH secret/metadata/ {"max_versions":1}
+POST secret/data/a {"data":{"x":1}}
+DELETE secret/metadata/a
+GET secret/metadata/a
+POST secret/data/a {"data":{"x":1}}
+LIST secret/data/a
+LIST secret/data/a/
+LIST secret/data
+PATCH secret/delete/a {"versions":[1]}
+PATCH secret/undelete/a {"versions":[1]}
+PATCH secret/destroy/a {"versions":[1]}
+PATCH secret/destroy/ {"versions":[1]}
+GET secret/undelete/a
+GET secret/destroy/a
+LIST secret/undelete/a
+LIST secret/destroy/a
+DELETE secret/undelete/a
+DELETE secret/destroy/a
+POST secret/subkeys/a {"a":1}
+PATCH secret/subkeys/a {"a":1}
+LIST secret/subkeys/a
+GET secret/config/
+GET secret/config/a
+DELETE secret/config
+LIST secret/config
+PATCH secret/config {"max_versions":1}
+DIFF a slash at the end is another path, so that policies hold
+GET secret/metadata/a/
+GET secret/metadata
+GET secret/detailed-metadata/a
+GET secret/other/a
+DELETE secret/other/a
+LIST secret/other
+LIST secret
+LIST secret/
+GET secret
+GET secret/
+DELETE secret/
+POST secret/data/lo {"data":{"x":1}}
+DIFF a slash at the end is another path, so that policies hold
+DELETE secret/metadata/lo/
+DIFF still there
+GET secret/data/lo

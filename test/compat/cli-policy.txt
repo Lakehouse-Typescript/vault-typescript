@@ -1,0 +1,97 @@
+DIFF help in own words
+vault policy
+vault policy list
+vault policy list -format=json
+vault policy list -format=yaml
+vault policy list -detailed
+vault policy list x
+vault policy read
+vault policy read default
+vault policy read -format=json default
+vault policy read -format=yaml default | head -12
+vault policy read -format=raw default
+vault policy read -format=pretty default
+vault policy read -field=policy default
+vault policy read -field=name default
+vault policy read DEFAULT | head -3
+vault policy read root
+vault policy read none
+vault policy read -format=json none
+vault policy write
+vault policy write a
+vault policy write a p.hcl
+vault policy write A-B p.hcl
+vault policy read a-b
+vault policy read -format=json a-b
+vault policy write a none.hcl
+vault policy write a bad.hcl
+vault policy write a - < p.hcl
+vault policy write a "" 
+printf '' | vault policy write empty -
+printf ' path "x/*" { policy = "write" }  \n\n' | vault policy write ws -; vault policy read ws; vault policy read -format=json ws
+vault policy write root p.hcl
+vault policy write -format=json a p.hcl
+vault policy write "" p.hcl
+vault policy write "a b" p.hcl; vault policy read "a b"
+vault policy write a/b p.hcl; vault policy read a/b
+vault policy write a%b p.hcl; vault policy read a%b
+vault policy list
+vault policy delete
+vault policy delete a
+vault policy delete a
+vault policy delete root
+vault policy delete default
+vault policy delete A-B
+vault policy delete -format=json none
+vault policy fmt
+vault policy fmt none.hcl
+vault policy fmt bad.hcl
+vault policy fmt p.hcl; cat p.hcl
+vault policy fmt -format=json p.hcl
+vault policy fmt j.json
+chmod 400 p.hcl; vault policy fmt p.hcl; ls -l p.hcl | cut -c1-10
+VAULT_TOKEN=bad vault policy list
+VAULT_TOKEN=bad vault policy read default
+VAULT_TOKEN=bad vault policy write x p.hcl
+VAULT_TOKEN=bad vault policy delete x
+DIFF help in own words
+vault print
+vault print token
+vault print token x
+VAULT_TOKEN= vault print token
+echo -n stored > ~/.vault-token; VAULT_TOKEN= vault print token
+printf 'stored\n\n' > ~/.vault-token; VAULT_TOKEN= vault print token; rm ~/.vault-token
+DIFF help in own words
+vault print -format=json token
+vault secrets enable ssh
+vault write ssh/roles/otp key_type=otp default_user=user cidr_list=127.0.0.0/8
+vault secrets enable pki; vault write -field=issuer_id pki/root/generate/internal common_name=R ttl=700h > /dev/null; vault write pki/roles/r allow_any_name=true generate_lease=true max_ttl=10h
+vault write -format=json pki/issue/r common_name=a ttl=2h > cert.json; grep -c lease_id cert.json
+vault write pki/issue/r common_name=a ttl=2h | grep -E '^(lease|Key|---|expir|serial|private_key_type)'
+vault lease lookup $(vault write -field=lease_id pki/issue/r common_name=b ttl=1h) | grep -v ^ttl | sed -E 's#(issue/r/).*#\1ID#'
+vault lease lookup -format=json $(vault write -field=lease_id pki/issue/r common_name=b ttl=1h) | sed -E 's#(issue/r/)[^"]*#\1ID#'
+vault lease lookup -field=renewable $(vault write -field=lease_id pki/issue/r common_name=b ttl=1h)
+vault lease renew $(vault write -field=lease_id pki/issue/r common_name=c ttl=1h)
+L=$(vault write -field=lease_id pki/issue/r common_name=d ttl=1h); vault lease revoke $L > r; sed -E 's#(issue/r/).*#\1ID#' r; vault lease lookup $L; vault lease revoke $L | sed -E 's#(issue/r/).*#\1ID#'
+L=$(vault write -field=lease_id pki/issue/r common_name=d ttl=1h); vault lease revoke -sync $L | sed -E 's#(issue/r/).*#\1ID#'; vault lease lookup $L
+vault write ssh/creds/otp ip=127.0.0.1 | sed -E 's#(creds/otp/).*#\1ID#'
+vault write -format=json ssh/creds/otp ip=127.0.0.1 | sed -E 's#(creds/otp/)[^"]*#\1ID#'
+vault lease renew -increment=1h $(vault write -field=lease_id ssh/creds/otp ip=127.0.0.1)
+vault list sys/leases/lookup
+vault list sys/leases/lookup/pki/issue/r | sed -E 's/^[A-Za-z0-9]{24}$/ID/' | sort | uniq -c
+vault lease revoke -prefix pki/issue/r
+vault lease revoke -force -prefix ssh/creds
+vault lease revoke -force ssh/creds/x
+vault lease revoke -prefix none/
+vault lease lookup x
+vault lease renew x
+vault lease revoke x
+sleep 1; vault list sys/leases/lookup/pki/issue/r
+vault token create -policy=default -ttl=1h -format=json > t.json; T=$(sed -n 's/.*"client_token": "\(.*\)",/\1/p' t.json); vault token lookup $T | sed -E 's/^(ttl +).*/\1N/'; vault token renew $T; vault token renew -increment=2h -format=json $T; VAULT_TOKEN=$T vault token renew; VAULT_TOKEN=$T vault token revoke -self
+vault token create -policy=default -ttl=1h -format=json > t.json; A=$(sed -n 's/.*"accessor": "\(.*\)",/\1/p' t.json); vault token lookup -accessor $A | sed -E 's/^(ttl +).*/\1N/'; vault token renew -accessor $A; vault token capabilities -accessor $A cubbyhole/x; vault token revoke -accessor $A; vault token lookup -accessor $A
+vault operator rotate
+vault operator rotate -format=json
+vault operator rotate x
+vault operator utilization
+vault operator utilization -message=x -today-only -output=u.json; ls u.json
+vault operator utilization x

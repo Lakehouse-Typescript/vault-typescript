@@ -1,0 +1,13 @@
+START inmem
+vault operator init -key-shares=1 -key-threshold=1 -format=json > init.json; vault operator unseal $(sed -n '/unseal_keys_b64/{n;s/[^"]*"\(.*\)"/\1/p}' init.json) | grep Sealed; sed -n 's/.*"root_token": "\(.*\)"/\1/p' init.json | tr -d '\n' > ~/.vault-token
+ENV VAULT_TOKEN=
+vault operator rekey -init -key-shares=1 -key-threshold=1 -pgp-keys=k.b64 -backup
+vault operator rekey -status
+vault operator rekey -nonce=$(vault operator rekey -status -format=json | sed -n 's/.*"nonce": "\(.*\)",/\1/p') $(sed -n '/unseal_keys_b64/{n;s/[^"]*"\(.*\)"/\1/p}' init.json) | sed -E 's/(value|Key 1 .*): .*/\1/'
+vault operator rekey -backup-retrieve | sed -E 's/:\[[^]]*\]/:[X]/'
+vault operator rekey -backup-retrieve -format=json | sed -E 's/"w[^"]*"/"X"/;s/"[0-9a-f]{100,}"/"X"/'
+vault operator rekey -backup-delete
+vault operator rekey -backup-retrieve
+vault operator generate-root -init -pgp-key=k.b64
+vault operator generate-root -status
+vault operator generate-root -cancel

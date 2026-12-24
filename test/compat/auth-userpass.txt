@@ -1,0 +1,163 @@
+POST sys/auth/userpass {"type":"userpass"}
+LIST auth/userpass/users
+GET auth/userpass/users/bob
+POST auth/userpass/users/bob {}
+POST auth/userpass/users/bob {"password":""}
+POST auth/userpass/users/bob {"password":"pw","password_hash":"$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/bob {"password_hash":"abc"}
+POST auth/userpass/users/bob {"password":"pw","token_policies":"b,A,a"}
+GET auth/userpass/users/bob
+POST auth/userpass/login/bob {"password":"pw"}
+POST auth/userpass/login/bob {"password":"no"}
+POST auth/userpass/login/bob {}
+POST auth/userpass/login/nobody {"password":"no"}
+POST auth/userpass/login/nobody {}
+POST auth/userpass/login/BOB {"password":"pw"}
+GET auth/userpass/login/bob
+POST auth/userpass/users/bob {"password":"","token_ttl":60}
+POST auth/userpass/login/bob {"password":"pw"}
+POST auth/userpass/users/bob {"policies":"x,y","ttl":100,"max_ttl":200,"bound_cidrs":"127.0.0.0/8"}
+GET auth/userpass/users/bob
+POST auth/userpass/login/bob {"password":"pw"}
+POST auth/userpass/users/bob {"token_policies":"z"}
+GET auth/userpass/users/bob
+POST auth/userpass/users/bob {"token_policies":"z","policies":"old"}
+GET auth/userpass/users/bob
+POST auth/userpass/users/bob {"alias_metadata":{"a":"b"}}
+GET auth/userpass/users/bob
+POST auth/userpass/login/bob {"password":"pw"}
+POST auth/userpass/users/bob/password {}
+POST auth/userpass/users/bob/password {"password":"n"}
+POST auth/userpass/users/bobx/password {"password":"n"}
+POST auth/userpass/users/bob/policies {"token_policies":"n"}
+POST auth/userpass/users/bob/policies {"policies":"n,m"}
+POST auth/userpass/users/bob/policies {}
+GET auth/userpass/users/bob
+POST auth/userpass/users/bobx/policies {"policies":"n"}
+GET auth/userpass/users/bob/policies
+GET auth/userpass/users/bob/password
+LIST auth/userpass/users
+LIST auth/userpass/users/
+DELETE auth/userpass/users/bob
+DELETE auth/userpass/users/bob
+POST auth/userpass/users/a {"password":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+POST auth/userpass/users/a {"password":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+DIFF the whole password has to match, not only its first 72 bytes
+POST auth/userpass/login/a {"password":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+POST auth/userpass/login/a {"password":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+POST auth/userpass/users/a/password {"password":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+POST auth/userpass/users/h1 {"password_hash":"$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/h2 {"password_hash":"$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/h3 {"password_hash":"$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/h4 {"password_hash":"$2x$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/h5 {"password_hash":"$1a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+DIFF a hash that takes minutes to check is refused
+POST auth/userpass/users/h6 {"password_hash":"$2a$99$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/h7 {"password_hash":"$2a$03$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/h8 {"password_hash":"$2a$xx$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/h9 {"password_hash":"x2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/ha {"password_hash":"$2a$04$N9qo8uLOickgx2ZMRZoMy!IjZAgcfl7p92ldGxad68LJZdL17lh!!"}
+POST auth/userpass/users/hb {"password_hash":"$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhW"}
+POST auth/userpass/users/hc {"password_hash":"$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWyzz"}
+POST auth/userpass/users/hd {"password_hash":"$3a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/users/he {"password_hash":"$2$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWyy"}
+DIFF a hash that takes minutes to check is refused
+POST auth/userpass/users/hf {"password_hash":"$2a$31$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"}
+POST auth/userpass/login/h1 {"password":"zzz"}
+POST auth/userpass/login/h2 {"password":"zzz"}
+POST auth/userpass/login/h3 {"password":"zzz"}
+POST auth/userpass/login/ha {"password":"zzz"}
+POST auth/userpass/users/h1/password {"password_hash":"abc"}
+POST auth/userpass/users/h1/password {"password_hash":"abc","password":"x"}
+POST auth/userpass/users/A.b-c {"password":"p"}
+POST auth/userpass/users/a@b {"password":"p"}
+POST auth/userpass/users/-ab {"password":"p"}
+POST auth/userpass/users/ab. {"password":"p"}
+POST auth/userpass/users/ab- {"password":"p"}
+POST auth/userpass/users/_x_ {"password":"p"}
+POST auth/userpass/users/a%20b {"password":"p"}
+POST auth/userpass/users/%C3%A9 {"password":"p"}
+DIFF a hash that takes minutes to check is refused
+LIST auth/userpass/users
+GET auth/userpass/users/A.B-C
+POST auth/userpass/login/A.b-c {"password":"p"}
+POST auth/userpass/login/ab- {"password":"p"}
+POST auth/userpass/login/a@b {"password":"p"}
+POST auth/userpass/login/a/b {"password":"p"}
+POST auth/userpass/login {"password":"p"}
+POST auth/userpass/login/ {"password":"p"}
+POST auth/userpass/users/t9 {"password":"p","token_type":"batch","token_period":10}
+POST auth/userpass/users/t9 {"password":"p","token_type":"x"}
+POST auth/userpass/users/t9 {"password":"p","token_ttl":100,"token_max_ttl":50}
+POST auth/userpass/users/t9 {"password":"p","ttl":100,"max_ttl":50}
+POST auth/userpass/users/t9 {"password":"p","token_num_uses":-1}
+POST auth/userpass/users/t9 {"password":"p","token_bound_cidrs":"abc"}
+POST auth/userpass/users/t9 {"password":"p","bound_cidrs":"abc"}
+POST auth/userpass/users/t9 {"password":"p","token_ttl":"abc"}
+POST auth/userpass/users/t9 {"password":"p","ttl":-1}
+POST auth/userpass/users/t9 {"password":{"a":1}}
+POST auth/userpass/users/t9 {"password":123}
+POST auth/userpass/login/t9 {"password":123}
+POST auth/userpass/users/t9 {"nope":1}
+POST auth/userpass/users/t9 {"token_policies":"root"}
+POST auth/userpass/login/t9 {"password":123}
+POST auth/userpass/users/t9 {"token_policies":[],"token_no_default_policy":true}
+POST auth/userpass/login/t9 {"password":123}
+POST auth/userpass/users/t9 {"token_type":"batch"}
+POST auth/userpass/login/t9 {"password":123}
+POST auth/userpass/users/t9 {"token_bound_cidrs":"10.0.0.0/8"}
+POST auth/userpass/login/t9 {"password":123}
+POST auth/userpass/login/t9 {"password":"no"}
+POST auth/userpass/users/t9 {"alias_metadata":"x"}
+POST auth/userpass/users/t9 {"alias_metadata":"x=y,z=1"}
+GET auth/userpass/users/t
+POST auth/userpass/users/r {"password":"p","token_policies":"a"}
+POST auth/userpass/login/r {"password":"p"}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/userpass/users/r {"token_policies":"a,b"}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/userpass/users/r {"token_policies":"a,default"}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/userpass/users/r {"token_policies":"a","token_no_default_policy":true}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/userpass/users/r {"token_ttl":120,"token_max_ttl":300}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/token/renew {"token":"$l.auth.client_token","increment":200}
+POST auth/token/renew {"token":"$l.auth.client_token","increment":2000}
+POST auth/userpass/users/r {"token_period":77}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+DELETE auth/userpass/users/r
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/userpass/login/r {"password":"p"}
+POST auth/userpass/login/r {"password":"p"}
+POST auth/userpass/login/r {"password":"p"}
+POST auth/userpass/login/r {"password":"p"}
+POST auth/userpass/login/r {"password":"p"}
+POST auth/userpass/login/r {"password":"p"}
+GET sys/locked-users
+GET sys/locked-users?mount_accessor=xx
+POST auth/userpass/users/s {"password":"p"}
+POST auth/userpass/login/s {}
+POST auth/userpass/login/s {}
+POST auth/userpass/login/s {}
+POST auth/userpass/login/s {}
+POST auth/userpass/login/s {}
+POST auth/userpass/login/s {"password":"p"}
+POST auth/userpass/login/s {"password":"x"}
+POST auth/userpass/login/S {"password":"x"}
+POST auth/userpass/login/s {"password":"x"}
+POST auth/userpass/login/S {"password":"x"}
+POST auth/userpass/login/s {"password":"p"}
+POST auth/userpass/login/s {"password":"x"}
+POST auth/userpass/login/s {"password":"x"}
+POST auth/userpass/login/s {"password":"x"}
+POST auth/userpass/login/s {"password":"x"}
+POST auth/userpass/login/S {"password":"x"}
+POST auth/userpass/login/s {"password":"p"}
+POST auth/userpass/login/S {"password":"p"}
+GET sys/locked-users
+POST auth/userpass/users/s/password {"password":"p2"}
+POST auth/userpass/login/s {"password":"p2"}
+GET sys/auth/userpass

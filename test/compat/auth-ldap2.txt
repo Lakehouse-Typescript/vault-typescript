@@ -1,0 +1,311 @@
+POST sys/auth/ld2 {"type":"ldap"}
+POST sys/auth/ld2/tune {"user_lockout_config":{"lockout_disable":true}}
+LIST auth/ld2/users
+LIST auth/ld2/groups
+GET auth/ld2/users/x
+GET auth/ld2/groups/x
+POST auth/ld2/users/Alice {"policies":"B,a","groups":"G2,g1"}
+GET auth/ld2/users/alice
+GET auth/ld2/users/Alice
+POST auth/ld2/users/alice {"policies":"z"}
+GET auth/ld2/users/alice
+POST auth/ld2/users/alice {}
+GET auth/ld2/users/alice
+POST auth/ld2/users/alice {"groups":["Local Group","x"],"policies":["up"]}
+POST auth/ld2/groups/Admins {"policies":"Adm,default"}
+GET auth/ld2/groups/admins
+POST auth/ld2/groups/admins {}
+GET auth/ld2/groups/admins
+POST auth/ld2/groups/admins {"policies":"adm"}
+POST auth/ld2/groups/Dev%20Team {"policies":"dev"}
+POST auth/ld2/groups/a/b {"policies":"slash"}
+GET auth/ld2/groups/a/b
+POST auth/ld2/users/a/b {"policies":"slash"}
+GET auth/ld2/users/a/b
+POST auth/ld2/users/a@b,c=d {"policies":"slash"}
+POST auth/ld2/groups/Local%20Group {"policies":"loc"}
+LIST auth/ld2/users
+LIST auth/ld2/groups
+GET auth/ld2/users
+GET auth/ld2/users/
+DELETE auth/ld2/groups/a/b
+DELETE auth/ld2/groups/a/b
+POST auth/ld2/config {"url":"ldap://127.0.0.1:25850","userdn":"ou=Users,dc=example,dc=com","groupdn":"ou=Groups,dc=example,dc=com","userattr":"cn"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/login/bob {"password":"bobpw"}
+SAVE l
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/login/bob {"password":"wrong"}
+POST auth/ld2/login/bob {"password":""}
+POST auth/ld2/login/bob {}
+POST auth/ld2/login/nobody {"password":"x"}
+POST auth/ld2/login/BOB {"password":"bobpw"}
+POST auth/ld2/login/Alice%20Smith {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/config {"binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw","userattr":"uid"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/login/ALICE {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/login/alice {"password":"wrong"}
+POST auth/ld2/login/nobody {"password":"wrong"}
+POST auth/ld2/login/twin {"password":"bobpw"}
+POST auth/ld2/login/nopw {"password":"x"}
+POST auth/ld2/login/we,ird%20(x)%20*=%23+;%5C%22%3C%3E {"password":"weirdpw"}
+POST auth/ld2/login/%2A {"password":"alicepw"}
+POST auth/ld2/login/ali%2A {"password":"alicepw"}
+POST auth/ld2/login/j%C3%BCrgen {"password":"jüpw"}
+DIFF own wording: the real text names internals, and details belong in the log
+POST auth/ld2/login/many {"password":"manypw"}
+POST auth/ld2/config {"max_page_size":15}
+POST auth/ld2/login/many {"password":"manypw"}
+POST auth/ld2/config {"bindpass":"bad"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"bindpass":""}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"binddn":"","bindpass":"","discoverdn":true}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"anonymous_group_search":true}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"discoverdn":false}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"anonymous_group_search":false,"userfilter":"(&(objectClass=inetOrgPerson)({{.UserAttr}}={{.Username}})(!(employeeType=Contractor)))"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/login/bob {"password":"bobpw"}
+POST auth/ld2/config {"userfilter":""}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"userfilter":"zz"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"userfilter":"({{.Foo}}=x)"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"userfilter":"({{.UserAttr}}={{.Username}})","groupfilter":""}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"groupfilter":"zz"}
+DIFF own wording: the real text names internals, and details belong in the log
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"groupfilter":"(member={{.Foo}})"}
+DIFF own wording: the real text names internals, and details belong in the log
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"groupfilter":"(&(objectClass=inetOrgPerson)(uid={{.Username}}))","groupattr":"memberOf","groupdn":"ou=Users,dc=example,dc=com"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"use_pre111_group_cn_behavior":true}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"use_pre111_group_cn_behavior":false,"groupattr":"mail"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"groupdn":""}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"groupdn":"ou=nothing,dc=example,dc=com"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"url":"ldap://127.0.0.1:25850","binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw","userattr":"uid","userdn":"ou=Users,dc=example,dc=com","groupdn":"ou=Users,dc=example,dc=com","groupfilter":"(uid={{.Username}})","groupattr":"memberOf","userfilter":"({{.UserAttr}}={{.Username}})"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"groupattr":"cn","groupdn":"ou=Groups,dc=example,dc=com","groupfilter":"","username_as_alias":true}
+POST auth/ld2/login/ALICE {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"username_as_alias":false,"userattr":"mail"}
+POST auth/ld2/login/alice@example.com {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/config {"userattr":"uid","upndomain":"example.com"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/login/alice@example.com {"password":"alicepw"}
+POST auth/ld2/config {"enable_samaccountname_login":true}
+POST auth/ld2/login/asmith {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"binddn":"","bindpass":""}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"enable_samaccountname_login":false}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"upndomain":"","binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw","dereference_aliases":"always"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"dereference_aliases":"finding"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"dereference_aliases":"searching"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"dereference_aliases":"never","use_token_groups":true}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"url":"ldap://127.0.0.1:25850","binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw","tls_min_version":"tls12"}
+POST auth/ld2/login/alice {"password":"alicepw"}
+POST auth/ld2/config {"use_token_groups":false,"userfilter":"(|(uid={{.Username}})(sAMAccountName={{.Username}}))"}
+POST auth/ld2/login/ASmith {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/config {"username_as_alias":true}
+DIFF one person stays one identity, whatever name they type
+POST auth/ld2/login/ASmith {"password":"alicepw"}
+SAVE l
+DIFF one person stays one identity, whatever name they type
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld2/config {"username_as_alias":false,"userattr":"employeeNumber"}
+POST auth/ld2/login/ASmith {"password":"alicepw"}
+SAVE l
+POST auth/ld2/config {"userattr":"cn","userfilter":"","binddn":"","bindpass":""}
+POST auth/ld2/login/bob {"password":"bobpw"}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"discoverdn":true}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw","discoverdn":false}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"url":"ldap://127.0.0.1:25859"}
+DIFF a directory that is down is a 500 here, so that clients try again
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"url":"ldap://127.0.0.1:25850","userattr":"cn","userfilter":"","binddn":"","bindpass":"","discoverdn":false}
+POST auth/ld2/login/bob {"password":"bobpw"}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"discoverdn":true}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw","discoverdn":false}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"url":"ldap://127.0.0.1:25859"}
+DIFF a directory that is down is a 500 here, so that clients try again
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"url":"ldap://127.0.0.1:25850","token_max_ttl":"1s"}
+WAIT 1100
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"token_max_ttl":"0s","token_bound_cidrs":"10.0.0.0/8"}
+POST auth/ld2/login/bob {"password":"bobpw"}
+POST auth/ld2/config {"token_bound_cidrs":"127.0.0.0/8","token_period":600}
+POST auth/ld2/login/bob {"password":"bobpw"}
+SAVE l
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+POST auth/ld2/config {"token_type":"default-batch","token_period":0}
+POST auth/ld2/login/bob {"password":"bobpw"}
+POST auth/ld2/config {"token_type":"x"}
+POST auth/ld2/config {"token_type":"default-service","token_ttl":20,"token_max_ttl":10}
+POST auth/ld2/config {"token_type":"default-service","token_ttl":0,"token_max_ttl":0,"token_no_default_policy":true}
+POST auth/ld2/groups/devteam {"policies":"dt"}
+POST auth/ld2/login/bob {"password":"bobpw"}
+DELETE auth/ld2/groups/Dev%20Team
+DELETE auth/ld2/groups/devteam
+POST auth/ld2/login/bob {"password":"bobpw"}
+POST auth/ld2/users/bob {"policies":"root"}
+POST auth/ld2/login/bob {"password":"bobpw"}
+POST auth/ld2/login/a/b {"password":"x"}
+GET auth/ld2/login/bob
+GET auth/ld2/login
+POST auth/ld2/login {"password":"x"}
+LIST auth/ld2/login
+GET auth/ld2/login/
+POST auth/ld2/login/%20bob%20 {"password":"bobpw"}
+POST auth/ld2/login/bob {"password":["a"]}
+POST auth/ld2/login/bob {"password":"bobpw","username":"alice"}
+POST sys/auth/ld3 {"type":"ldap"}
+POST auth/ld3/config {"rotation_url":"","url":"ldap://127.0.0.1:25850","userattr":"uid","userdn":"ou=Users,dc=example,dc=com","discoverdn":true,"schema":"openldap"}
+POST sys/auth/ld3 {"type":"ldap"}
+POST sys/auth/ld3/tune {"user_lockout_config":{"lockout_threshold":2,"lockout_duration":"3s","lockout_counter_reset_duration":"2s"}}
+POST auth/ld3/login/bob {"password":"no"}
+POST auth/ld3/login/BOB {"password":"no"}
+POST auth/ld3/login/bob {"password":"bobpw"}
+GET sys/locked-users
+WAIT 3200
+POST auth/ld3/login/bob {"password":"bobpw"}
+POST auth/ld3/login/nobody {"password":"no"}
+POST auth/ld3/login/nobody {"password":"no"}
+POST auth/ld3/login/nobody {"password":"no"}
+POST auth/ld3/login/bob {}
+POST auth/ld3/login/bob {}
+POST auth/ld3/login/bob {"password":"bobpw"}
+POST auth/ld3/login/twin {"password":"no"}
+WAIT 2200
+POST auth/ld3/login/twin {"password":"no"}
+POST auth/ld3/login/twin {"password":"no"}
+DIFF expired locks are gone from the list at once
+GET sys/locked-users
+POST sys/auth/ld4 {"type":"ldap"}
+POST auth/ld4/groups/admins {"policies":"p_admins"}
+POST auth/ld4/groups/cn=admins,ou=groups,dc=example,dc=com {"policies":"p_dn"}
+POST auth/ld4/groups/alice@example.com {"policies":"p_mail"}
+POST auth/ld4/groups/alice%20smith {"policies":"p_cn"}
+POST auth/ld4/groups/cn=alice%20smith,ou=users,dc=example,dc=com {"policies":"p_userdn"}
+POST auth/ld4/groups/smith {"policies":"p_sn"}
+POST auth/ld4/groups/odd,group {"policies":"p_odd"}
+POST auth/ld4/groups/odd%5C,group {"policies":"p_oddesc"}
+POST auth/ld4/groups/x=y {"policies":"p_xy"}
+POST auth/ld4/config {"url":"ldap://127.0.0.1:25850","binddn":"cn=vault,dc=example,dc=com","bindpass":"vaultpw","userattr":"uid","userdn":"ou=Users,dc=example,dc=com","groupdn":"ou=Users,dc=example,dc=com","groupfilter":"(uid={{.Username}})","groupattr":"memberOf"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"use_pre111_group_cn_behavior":true}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"use_pre111_group_cn_behavior":false,"groupattr":"mail"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"groupattr":"nonexist"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"groupattr":"sn"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"groupattr":"dn"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"groupattr":""}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"groupattr":"CN","groupdn":"ou=Groups,dc=example,dc=com","groupfilter":"(cn=odd,group)"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"groupattr":"member","groupdn":"ou=Groups,dc=example,dc=com","groupfilter":"(cn=admins)"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"url":""}
+GET auth/ld4/config
+POST auth/ld4/config {"url":"ldap://127.0.0.1:25850/dc=foo","userdn":"","groupdn":"ou=Groups,dc=example,dc=com","groupfilter":"","groupattr":"cn"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"userattr":""}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"url":"ldap://127.0.0.1:25850","groupattr":"cn","userattr":"uid","userdn":"ou=Users,dc=example,dc=com","groupdn":"ou=Groups,dc=example,dc=com","groupfilter":"","userfilter":""}
+GET sys/auth/ld4
+SAVE m
+POST auth/ld4/users/alice {"groups":"loconly,Xy"}
+POST sys/policies/acl/i1 {"policy":"path \"a\" { capabilities=[\"read\"] }"}
+POST identity/group {"name":"g1","type":"external","policies":["i-devteam"]}
+SAVE g
+POST identity/group-alias {"name":"Dev Team","mount_accessor":"$m.data.accessor","canonical_id":"$g.data.id"}
+POST identity/group {"name":"g2","type":"external","policies":["i-dev-low"]}
+SAVE g
+POST identity/group-alias {"name":"dev team","mount_accessor":"$m.data.accessor","canonical_id":"$g.data.id"}
+POST identity/group {"name":"g3","type":"external","policies":["i-loconly"]}
+SAVE g
+POST identity/group-alias {"name":"loconly","mount_accessor":"$m.data.accessor","canonical_id":"$g.data.id"}
+POST identity/group {"name":"g4","type":"external","policies":["i-devteam2"]}
+SAVE g
+POST identity/group-alias {"name":"devteam","mount_accessor":"$m.data.accessor","canonical_id":"$g.data.id"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"case_sensitive_names":true}
+POST auth/ld4/login/alice {"password":"alicepw"}
+SAVE l
+POST auth/ld4/config {"username_as_alias":true}
+DIFF one person stays one identity, whatever name they type
+POST auth/ld4/login/ALICE {"password":"alicepw"}
+SAVE l
+DIFF the alias metadata follows the latest login
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld4/config {"request_timeout":0,"connection_timeout":0,"username_as_alias":false,"case_sensitive_names":false,"groupattr":"","userattr":"","dereference_aliases":"","schema":""}
+GET auth/ld4/config
+POST auth/ld4/config {"request_timeout":-1}
+POST auth/ld4/config {"userattr":"sAMAccountName","userfilter":"(sAMAccountName={{.Username}})"}
+POST auth/ld4/config {"userattr":"uid","userfilter":"(uid={{.Username}})","upndomain":"a.b"}
+POST auth/ld4/config {"userattr":"uid","userfilter":"(UID={{.Username}})","upndomain":""}
+POST auth/ld4/config {"userattr":"uid","userfilter":"({{ .UserAttr }}={{ .Username }})","upndomain":""}
+GET auth/ld4/config
+POST auth/ld4/config {"userattr":"uid","userfilter":"","userdn":"ou=nope,dc=example,dc=com"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"upndomain":"example.com","userdn":"ou=Users,dc=example,dc=com","groupdn":"bad dn"}
+DIFF own wording: the real text names internals, and details belong in the log
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"userdn":"bad dn","upndomain":""}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"binddn":"bad dn","bindpass":"x"}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/config {"binddn":"","bindpass":""}
+POST auth/ld4/login/alice {"password":"alicepw"}
+POST auth/ld4/users/zed {"groups":"","policies":""}
+GET auth/ld4/users/zed
+POST auth/ld4/users/zed {"groups":["b","a","b","A"],"policies":["b","a","b","A","root"]}
+GET auth/ld4/users/zed

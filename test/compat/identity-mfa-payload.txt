@@ -1,0 +1,72 @@
+POST sys/auth/up {"type":"userpass"}
+POST sys/auth/ar {"type":"approle"}
+POST auth/up/users/joe {"password":"pw","token_type":"batch","token_ttl":"1h"}
+GET sys/auth
+SAVE m
+POST identity/entity {"name":"joe"}
+SAVE joe
+POST identity/entity-alias {"name":"joe","canonical_id":"$joe.data.id","mount_accessor":"${m.up/.accessor}"}
+POST identity/mfa/method/totp {"issuer":"v","method_name":"t1"}
+SAVE a
+POST identity/mfa/method/totp {"issuer":"v"}
+SAVE b
+POST identity/mfa/method/duo {"secret_key":"s","integration_key":"i","api_hostname":"127.0.0.1:1","method_name":"dd","use_passcode":true}
+SAVE d
+POST identity/mfa/method/okta {"org_name":"o","api_token":"t","base_url":"127.0.0.1:1","method_name":"ok"}
+SAVE o
+POST identity/mfa/method/pingid {"settings_file_base64":"dXNlX2Jhc2U2NF9rZXk9ISEK","method_name":"pi"}
+SAVE p
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$a.data.method_id","$b.data.method_id"],"identity_entity_ids":["$joe.data.id"]}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$joe.data.id","method_id":"$a.data.method_id"}
+SAVE k
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":["000001"],"$b.data.method_id":["000001"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$b.data.method_id":["000001"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"t1":["000001"],"$a.data.method_id":["000002"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"":["1"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":["000001"],"zz":["1"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":["a=b","c"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":["passcode="]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":["passcode=1","2"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":["passcode=000001=2"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":[" 000001 "]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":5}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":[5]}}
+DIFF null is refused as a payload, the reference refuses the login
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":null}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":[]}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":"x"}
+POST sys/mfa/validate {"mfa_request_id":["x"]}
+GET sys/mfa/validate
+TOKEN -
+POST sys/mfa/validate {"mfa_request_id":"x"}
+CODE c $k.data.url
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$a.data.method_id":["passcode=$c"],"$b.data.method_id":["000001"]}}
+TOKEN root
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$d.data.method_id","$o.data.method_id","$p.data.method_id"],"identity_entity_ids":["$joe.data.id"]}
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"dd":["a=b"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"dd":["passcode=12"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"ok":["a=b"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"pi":["a=b"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"pi":[""]}}
+HDR X-Vault-MFA t1:a:b
+GET sys/health
+GET auth/token/lookup-self
+HDR X-Vault-MFA t1:a=b
+GET sys/health
+HDR X-Vault-MFA t1:passcode=
+GET sys/health
+HDR X-Vault-MFA t1:passcode=x
+GET sys/health
+HDR X-Vault-MFA :x
+GET sys/health
+GET sys/nope
+HDR X-Vault-MFA t1:
+GET sys/health
+GET auth/token/lookup-self
+POST auth/up/login/joe {"password":"pw"}

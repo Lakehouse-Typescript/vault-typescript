@@ -1,0 +1,56 @@
+vault login root
+vault login token=root lookup=false
+vault login lookup=false root
+vault login -format=json token=root lookup=false
+vault login root lookup=bad
+vault login a b
+vault login -method=token x=y
+echo root | vault login -
+echo root | vault login token=-
+vault login -field=token root
+vault login -field=token_policies -format=json root
+vault login -no-print root
+vault login -no-print bad
+vault login -no-store -token-only root
+vault login -token-only -no-print root
+vault login -token-only -format=json root
+vault login -format=yaml root
+vault login -no-store root
+vault auth enable userpass
+vault write auth/userpass/users/sally password=pw policies=a,b
+vault login -method=userpass username=sally password=pw
+VAULT_TOKEN= vault login -method=userpass username=sally password=pw && cat ~/.vault-token | wc -c
+VAULT_TOKEN= vault login -method=userpass username=sally password=bad
+echo pw | vault login -method=userpass username=sally password=-
+echo pw | vault login -method=userpass username=sally
+DIFF wrapped with the longer name of our command
+vault login -method=USERPASS username=sally password=pw
+vault login -method=userpass sally
+vault login -method=userpass password=pw
+vault login -method=userpass -path=nope username=sally password=pw
+vault login -method=userpass -path=auth/userpass/ username=sally password=pw
+vault login -method=userpass username=sally password=pw mount=x
+vault login -method=userpass -field=token_meta_username username=sally password=pw
+vault login -method=userpass -format=json username=sally password=pw
+vault login -method=userpass -wrap-ttl=60 username=sally password=pw
+vault login -method=userpass -no-store username=sally password=pw
+vault login -method=userpass -token-only username=sally password=pw
+vault login -method=ldap username=a password=b
+VAULT_LDAP_PASSWORD=x vault login -method=ldap username=a
+vault login -method=okta username=a password=b
+vault login -method=radius username=a password=b
+vault login -method=github token=x
+VAULT_AUTH_GITHUB_TOKEN=y vault login -method=github
+vault login -method=github token=x mount=gh
+vault login -method=github
+vault login -method=cert
+vault login -method=cert name=x
+vault login -method=cert name=x mount=y
+vault login -method=cert -path=c2 name=x
+vault login -method=aws role=r aws_access_key_id=AKIA aws_secret_access_key=s
+DIFF wrapped with the longer name of our command
+vault login -method=approle role_id=x
+vault login -method=jwt role=x
+vault login -method=
+VAULT_TOKEN= vault login hvs.unknown
+vault login -method=token -path=x root

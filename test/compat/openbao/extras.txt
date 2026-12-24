@@ -1,0 +1,180 @@
+# What OpenBao has on top of Vault: pages, scans, detailed metadata, rotation paths, pagination limits
+OPENBAO
+POST sys/mounts/k1 {"type":"kv"}
+POST sys/mounts/k2 {"type":"kv","options":{"version":"2"}}
+WAIT 500
+POST k1/a {"v":1}
+POST k1/b {"v":1}
+POST k1/b/c {"v":1}
+POST k1/b/d/e {"v":1}
+POST k1/f {"v":1}
+LIST k1/
+DIFF pages work for kv version 1 too
+LIST k1/?limit=2
+DIFF pages work for kv version 1 too
+LIST k1/?after=b
+DIFF pages work for kv version 1 too
+LIST k1/?after=b&limit=1
+DIFF pages work for kv version 1 too
+LIST k1/?after=b/&limit=1
+DIFF pages work for kv version 1 too
+LIST k1/?after=zz
+DIFF pages work for kv version 1 too
+LIST k1/?limit=0
+DIFF pages work for kv version 1 too
+LIST k1/?limit=-1
+DIFF pages work for kv version 1 too
+LIST k1/?limit=x
+DIFF pages work for kv version 1 too
+LIST k1/b/?limit=1
+DIFF names come sorted
+SCAN k1/
+DIFF names come sorted
+SCAN k1
+DIFF names come sorted
+SCAN k1/b
+DIFF names come sorted
+SCAN k1/b/
+DIFF names come sorted
+SCAN k1/?limit=2
+DIFF names come sorted
+SCAN k1/?after=b/c
+DIFF nothing found is 404, as for LIST
+SCAN k1/nope
+DIFF names come sorted
+GET k1/?scan=true
+DIFF pages work for kv version 1 too
+GET k1/?list=true&limit=1
+POST k2/data/a {"data":{"v":1}}
+POST k2/data/b/c {"data":{"v":1}}
+POST k2/data/b/d/e {"data":{"v":1}}
+POST k2/data/f {"data":{"v":1}}
+POST k2/metadata/f {"custom_metadata":{"x":"y"}}
+LIST k2/metadata/
+LIST k2/metadata/?limit=1
+LIST k2/metadata/?after=a&limit=1
+DIFF names come sorted
+SCAN k2/metadata/
+DIFF names come sorted
+SCAN k2/metadata/b
+DIFF names come sorted
+SCAN k2/metadata/?limit=2
+DIFF authors of a version, as in Vault
+LIST k2/detailed-metadata/
+DIFF authors of a version, as in Vault
+LIST k2/detailed-metadata/b/
+DIFF authors of a version, as in Vault
+LIST k2/detailed-metadata/?limit=1
+DIFF authors of a version, as in Vault
+LIST k2/detailed-metadata/?after=a
+DIFF names come sorted
+SCAN k2/detailed-metadata/
+DIFF names come sorted
+SCAN k2/detailed-metadata/b
+DIFF 404 or 405
+GET k2/detailed-metadata/a
+SCAN k2/data/
+GET k2/config
+DIFF check-and-set of metadata is not offered
+POST k2/config {"metadata_cas_required":true}
+GET k2/config
+DIFF check-and-set of metadata is not offered
+POST k2/metadata/f {"custom_metadata":{"x":"z"}}
+DIFF check-and-set of metadata is not offered
+POST k2/metadata/f {"custom_metadata":{"x":"z"},"metadata_cas":1}
+POST sys/policies/acl/p1 {"policy":"path \"k1/*\" { capabilities = [\"list\",\"scan\"] pagination_limit = 2 }"}
+POST sys/policies/acl/p2 {"policy":"path \"k1/*\" { capabilities = [\"list\"] }"}
+POST sys/policies/acl/p3 {"policy":"path \"k1/*\" { capabilities = [\"scan\"] }"}
+POST sys/policies/acl/p4 {"policy":"path \"k1/*\" { capabilities = [\"list\"] pagination_limit = -1 }"}
+DIFF own words
+POST sys/policies/acl/p5 {"policy":"path \"k1/*\" { capabilities = [\"list\"] pagination_limit = \"x\" }"}
+DIFF pages work here too
+LIST sys/policies/acl?limit=2
+DIFF pages work here too
+LIST sys/policies/acl?after=p1&limit=2
+DIFF pages work here too
+LIST sys/policy?limit=1
+DIFF 404 or 405
+SCAN sys/policies/acl
+POST auth/token/create {"policies":["p1"]}
+SAVE t1
+POST auth/token/create {"policies":["p2"]}
+SAVE t2
+POST auth/token/create {"policies":["p3"]}
+SAVE t3
+TOKEN $t1.auth.client_token
+DIFF pages work for kv version 1 too
+LIST k1/
+DIFF pages work for kv version 1 too
+LIST k1/?limit=1
+DIFF pages work for kv version 1 too
+LIST k1/?limit=5
+DIFF names come sorted
+SCAN k1/
+POST sys/capabilities-self {"path":"k1/"}
+TOKEN $t2.auth.client_token
+LIST k1/
+DIFF names come sorted
+SCAN k1/
+TOKEN $t3.auth.client_token
+LIST k1/
+DIFF names come sorted
+SCAN k1/
+DIFF names come sorted
+SCAN k1/b/
+POST sys/capabilities-self {"path":"k1/"}
+TOKEN root
+DIFF pages work here too
+LIST auth/token/accessors?limit=1
+POST auth/token/roles/a {}
+POST auth/token/roles/b {}
+DIFF pages work here too
+LIST auth/token/roles?limit=1
+DIFF pages work here too
+LIST auth/token/roles?after=a
+POST sys/mounts/pki {"type":"pki"}
+DIFF signature bits as in Vault
+POST pki/roles/a {}
+DIFF signature bits as in Vault
+POST pki/roles/b {}
+LIST pki/roles?limit=1
+LIST pki/roles?after=a
+POST sys/mounts/transit {"type":"transit"}
+DIFF fields as in Vault
+POST transit/keys/a {}
+DIFF fields as in Vault
+POST transit/keys/b {}
+LIST transit/keys?limit=1
+LIST transit/keys?after=a
+POST sys/auth/up {"type":"userpass"}
+POST auth/up/users/a {"password":"a"}
+POST auth/up/users/b {"password":"a"}
+LIST auth/up/users?limit=1
+LIST auth/up/users?after=a
+POST sys/rotate/keyring {}
+DIFF nanoseconds as in Vault
+GET sys/rotate/keyring/config
+POST sys/rotate/keyring/config {"interval":"48h","enabled":true}
+DIFF nanoseconds as in Vault
+GET sys/rotate/keyring/config
+DIFF nanoseconds as in Vault
+GET sys/rotate/config
+DIFF more fields, as in Vault
+GET sys/rotate/root/init
+DIFF own words
+POST sys/rotate/root/init {"secret_shares":1,"secret_threshold":2}
+DIFF own words
+POST sys/rotate/root/init {"secret_shares":1,"secret_threshold":1}
+DIFF more fields, as in Vault
+GET sys/rotate/root/init
+DIFF own words
+POST sys/rotate/root/update {"key":"AAAA","nonce":"x"}
+DIFF the nonce is needed, as in Vault
+DELETE sys/rotate/root/init
+DIFF own words
+GET sys/rotate/recovery/init
+DIFF own words
+GET sys/rotate/root/verify
+GET sys/rotate/root/backup
+POST sys/namespaces/n {}
+LIST sys/namespaces

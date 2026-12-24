@@ -1,0 +1,37 @@
+POST sys/auth/up {"type":"userpass"}
+GET sys/auth
+SAVE au
+POST identity/entity-alias {"name":"n1","mount_accessor":"$au.data.up/.accessor","custom_metadata":{"k":"v"}}
+SAVE n1
+POST identity/entity-alias {"name":"n1","mount_accessor":"$au.data.up/.accessor"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":{"k":"v"}}
+POST identity/entity-alias/id/$n1.data.id {"name":"n2"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/entity-alias {"name":"n3","id":"$n1.data.id"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/entity-alias {"name":"n3","mount_accessor":"$au.data.up/.accessor","canonical_id":"$n1.data.canonical_id"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/entity {"name":"z"}
+SAVE z
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":{"k":"v"}}
+POST identity/entity-alias {"name":"n3","mount_accessor":"$au.data.up/.accessor","canonical_id":"$z.data.id"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/alias/id/$n1.data.id {"name":"n4"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":{"k":"v"}}
+POST identity/alias/id/$n1.data.id {"name":"n4"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/alias {"name":"n4","mount_accessor":"$au.data.up/.accessor"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/entity-alias {"name":"dup","canonical_id":"$z.data.id","mount_accessor":"$au.data.up/.accessor"}
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":{"k":"v"}}
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":{"k":"v"}}
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":{}}
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":{}}
+POST identity/entity-alias/id/$n1.data.id {"canonical_id":"$z.data.id"}
+POST identity/entity-alias/id/$n1.data.id {"name":"N4"}
+GET identity/entity-alias/id/$n1.data.id
+POST identity/entity-alias/id/$n1.data.id {"mount_accessor":"$au.data.up/.accessor"}
+POST identity/entity-alias/id/$n1.data.id {"custom_metadata":null}
+POST identity/entity-alias/id/$n1.data.id {"name":"n4","mount_accessor":"$au.data.up/.accessor","canonical_id":"$z.data.id"}

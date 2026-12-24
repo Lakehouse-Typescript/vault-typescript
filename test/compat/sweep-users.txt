@@ -1,0 +1,103 @@
+# Odd values for users, key-value data, database roles, limits and headers of the web interface.
+POST sys/mounts/database {"type":"database"}
+POST database/config/d {"plugin_name":"postgresql-database-plugin","verify_connection":false,"allowed_roles":"*","connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/roles/a {"db_name":"d","creation_statements":" a , b ","revocation_statements":[" a "," "],"rollback_statements":["",""],"renew_statements":["a",""]}
+GET database/roles/a
+POST database/roles/b {"db_name":"d","creation_statements":"a,b","revocation_statements":[null],"rollback_statements":[""],"renew_statements":" "}
+GET database/roles/b
+POST database/roles/c {"db_name":"d","creation_statements":["  ","\ta\n"]}
+GET database/roles/c
+POST database/roles/c {"db_name":"d","creation_statements":" "}
+GET database/roles/c
+POST database/roles/c {"db_name":"d","creation_statements":[]}
+GET database/roles/c
+POST database/roles/c {"db_name":"d","creation_statements":["ab; ' c "]}
+GET database/roles/c
+POST sys/config/ui/headers/a {"values":[" a ","b "]}
+GET sys/config/ui/headers/a
+POST sys/config/ui/headers/b {"values":" a , b "}
+GET sys/config/ui/headers/b
+POST sys/config/ui/headers/c {"values":[" "]}
+GET sys/config/ui/headers/c
+POST sys/config/ui/headers/c {"values":" "}
+GET sys/config/ui/headers/c
+POST sys/quotas/config {"rate_limit_exempt_paths":[" a ","b "]}
+GET sys/quotas/config
+POST sys/quotas/config {"rate_limit_exempt_paths":" a , b "}
+GET sys/quotas/config
+POST sys/quotas/config {"rate_limit_exempt_paths":"\ta\n"}
+GET sys/quotas/config
+POST sys/quotas/config {"rate_limit_exempt_paths":[""," "]}
+GET sys/quotas/config
+POST sys/config/cors {"enabled":true,"allowed_origins":" http://a , http://b "}
+GET sys/config/cors
+POST sys/config/cors {"enabled":true,"allowed_origins":[" http://a ","http://b "]}
+GET sys/config/cors
+POST auth/token/roles/r {"allowed_policies":" a , b ","allowed_entity_aliases":[" x "]}
+GET auth/token/roles/r
+POST auth/token/roles/r {"allowed_policies":[" a "," "],"allowed_entity_aliases":" x "}
+GET auth/token/roles/r
+POST sys/auth/u {"type":"userpass"}
+POST auth/u/users/a {"password":"p","alias_metadata":[null]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[null,"a=b"]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":["a=b",null]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[null,{"a":"b"}]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[{"a":"b"},"c=d"]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":["c=d",{"a":"b"}]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[[]]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[["a=b"]]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[[{"a":"b"}]]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[[null]]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[["x"]]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[[],"a=b"]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[[],[]]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[{"a":["b"]}]}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":{"a":{}}}
+POST auth/u/users/a {"password":"p","alias_metadata":{"a":[]}}
+POST auth/u/users/a {"password":"p","alias_metadata":{"a":[],"b":{}}}
+POST auth/u/users/a {"password":"p","alias_metadata":{"a":true,"b":5}}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":[5]}
+POST auth/u/users/a {"password":"p","alias_metadata":true}
+POST auth/u/users/a {"password":"p","alias_metadata":""}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":["a=b","a=c",""]}
+POST auth/u/users/a {"password":"p","alias_metadata":" a = b "}
+GET auth/u/users/a
+POST auth/u/users/a {"password":"p","alias_metadata":"a=b,c=d"}
+GET auth/u/users/a
+POST sys/mounts/kv2 {"type":"kv","options":{"version":"2"}}
+WAIT 1500
+POST kv2/data/a {"data":[null]}
+DIFF a list without content is an empty map
+GET kv2/data/a
+POST kv2/data/a {"data":[null,{"a":"b"}]}
+GET kv2/data/a
+POST kv2/data/a {"data":[{"a":"b"},null]}
+GET kv2/data/a
+POST kv2/data/a {"data":[[null]]}
+DIFF a list without content is an empty map
+GET kv2/data/a
+POST kv2/data/a {"data":[5]}
+POST kv2/data/a {"data":[true]}
+POST kv2/data/a {"data":true}
+POST kv2/data/a {"data":5}
+POST kv2/data/a {"data":"a\u0001\u007f\u00ad\u200b\ufeff\u2028é\u001bz"}
+POST sys/policies/acl/a {"policy":"path \"a\" { capabilities = [\"a\u0001\u007f\u00ad\u200b\ufeff\u2028é\u001b\"] }"}
+POST auth/u/users/a {"password":"p","token_type":"\u0001\u0007\u0008\u0009\u000b\u000c\r\n\u007f\u0080\u0085\u00a0\u00ad\u0300\u200b\u2028\ufeff\ue000\uffff\ufffdé😀\"\\'<>&"}
+POST auth/u/users/a {"password":"p","token_no_default_policy":"\u0001\u0007\u007f\u0080\u00a0\u00ad\u200bé😀\"\\'<"}
+POST auth/u/users/a {"password":"p","token_num_uses":"\u0001\u0007\u007f\u0080\u00a0\u00ad\u200bé😀\"\\'<"}

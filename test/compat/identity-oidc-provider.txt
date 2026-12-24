@@ -1,0 +1,108 @@
+POST identity/oidc/scope/s1 {}
+GET identity/oidc/scope/s1
+POST identity/oidc/scope/s1 {"description":"d","template":"{\"a\":1}"}
+GET identity/oidc/scope/s1
+POST identity/oidc/scope/s1 {"template":"eyJiIjp7e2lkZW50aXR5LmVudGl0eS5pZH19fQ=="}
+GET identity/oidc/scope/s1
+POST identity/oidc/scope/s1 {"template":"{\"sub\":1}"}
+POST identity/oidc/scope/s1 {"template":"{"}
+POST identity/oidc/scope/s1 {"template":""}
+POST identity/oidc/scope/s1 {"description":""}
+GET identity/oidc/scope/s1
+POST identity/oidc/scope/openid {"template":"{}"}
+DELETE identity/oidc/scope/openid
+POST identity/oidc/scope/s2 {"description":"two","template":"{\"b\":2,\"c\":3}"}
+LIST identity/oidc/scope
+POST identity/oidc/assignment/a1 {}
+GET identity/oidc/assignment/a1
+POST identity/entity {"name":"e1"}
+SAVE e1
+POST identity/group {"name":"g1"}
+SAVE g1
+POST identity/oidc/assignment/a1 {"entity_ids":["$e1.data.id","$e1.data.id"],"group_ids":"$g1.data.id"}
+GET identity/oidc/assignment/a1
+POST identity/oidc/assignment/a1 {"entity_ids":["nope"]}
+POST identity/oidc/assignment/a1 {"entity_ids":[""]}
+POST identity/oidc/assignment/a1 {"entity_ids":"*"}
+POST identity/oidc/assignment/a1 {"group_ids":["nope"]}
+POST identity/oidc/assignment/a1 {"group_ids":[]}
+GET identity/oidc/assignment/a1
+POST identity/oidc/assignment/allow_all {"group_ids":[]}
+DELETE identity/oidc/assignment/allow_all
+POST identity/oidc/client/c1 {}
+GET identity/oidc/client/c1
+SAVE c1
+POST identity/oidc/client/c1 {"key":"other"}
+POST identity/oidc/key/k {"algorithm":"ES256","verification_ttl":"1h"}
+POST identity/oidc/client/c1 {"key":"k"}
+POST identity/oidc/client/c1 {"key":"default"}
+POST identity/oidc/client/c1 {"client_type":"public"}
+POST identity/oidc/client/c1 {"client_type":"confidential","redirect_uris":["http://a","http://a","b"],"assignments":["a1","a1"],"id_token_ttl":"1h","access_token_ttl":"2h"}
+GET identity/oidc/client/c1
+POST identity/oidc/client/c2 {"client_type":"x"}
+POST identity/oidc/client/c2 {"client_type":"public","key":"nope"}
+POST identity/oidc/client/c2 {"client_type":"public","key":"k"}
+POST identity/oidc/client/c2 {"client_type":"public","key":"k","id_token_ttl":"1h","assignments":"nope"}
+POST identity/oidc/client/c2 {"client_type":"public","key":"k","id_token_ttl":"1h","assignments":"allow_all"}
+GET identity/oidc/client/c2
+SAVE c2
+POST identity/oidc/client/c2 {"id_token_ttl":0,"access_token_ttl":0}
+GET identity/oidc/client/c2
+POST identity/oidc/client/c2 {"id_token_ttl":-1}
+POST identity/oidc/client/c3 {"key":""}
+GET identity/oidc/client/c3
+LIST identity/oidc/client
+POST identity/oidc/key/k {"verification_ttl":"1m"}
+POST identity/oidc/client/c2 {"id_token_ttl":"1m"}
+POST identity/oidc/key/k {"verification_ttl":"59s"}
+POST identity/oidc/key/k {"verification_ttl":"1m"}
+DELETE identity/oidc/key/k
+DELETE identity/oidc/assignment/a1
+DELETE identity/oidc/assignment/nope
+POST identity/oidc/role/kr {"key":"k","ttl":"1m"}
+DELETE identity/oidc/key/k
+POST identity/oidc/provider/p1 {}
+GET identity/oidc/provider/p1
+POST identity/oidc/provider/p1 {"issuer":"https://x.example","allowed_client_ids":["$c1.data.client_id"],"scopes_supported":["s1","s2"]}
+GET identity/oidc/provider/p1
+GET identity/oidc/provider/p1/.well-known/openid-configuration
+ANYORDER
+GET identity/oidc/provider/p1/.well-known/keys
+POST identity/oidc/provider/p1 {"issuer":"https://x.example/a"}
+POST identity/oidc/provider/p1 {"issuer":"x"}
+POST identity/oidc/provider/p1 {"issuer":""}
+POST identity/oidc/provider/p1 {"allowed_client_ids":["nope"]}
+GET identity/oidc/provider/p1
+POST identity/oidc/provider/p1 {"allowed_client_ids":["*","$c2.data.client_id","$c2.data.client_id"]}
+GET identity/oidc/provider/p1
+ANYORDER
+GET identity/oidc/provider/p1/.well-known/keys
+POST identity/oidc/provider/p1 {"scopes_supported":["openid"]}
+POST identity/oidc/provider/p1 {"scopes_supported":["nope"]}
+POST identity/oidc/scope/s3 {"template":"{\"b\":9}"}
+POST identity/oidc/provider/p1 {"scopes_supported":["s1","s2","s3","s3"]}
+GET identity/oidc/provider/p1
+DELETE identity/oidc/scope/s3
+POST identity/oidc/scope/s2 {"template":"{\"x\":1}"}
+POST identity/oidc/scope/s1 {"template":"{\"x\":1}"}
+ANYORDER
+LIST identity/oidc/provider
+LIST identity/oidc/provider?allowed_client_id=$c1.data.client_id
+ANYORDER
+LIST identity/oidc/provider?allowed_client_id=nope
+DELETE identity/oidc/provider/default
+DELETE identity/oidc/provider/p1
+DELETE identity/oidc/provider/p1
+GET identity/oidc/provider/p1
+POST identity/oidc/provider/default {"issuer":"https://x.example","scopes_supported":["s1"]}
+GET identity/oidc/provider/default
+GET identity/oidc/provider/default/.well-known/openid-configuration
+DELETE identity/oidc/scope/s1
+DELETE identity/oidc/client/c1
+DELETE identity/oidc/client/c1
+GET identity/oidc/client/c1
+GET identity/oidc/scope
+GET identity/oidc/client
+GET identity/oidc/provider
+POST identity/oidc/client/c-x.y {}
+POST identity/oidc/client/a%20b {}

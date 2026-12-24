@@ -1,0 +1,79 @@
+POST auth/token/roles/r {"allowed_entity_aliases":"*"}
+POST sys/policy/all {"policy":"path \"*\" {capabilities=[\"read\",\"update\",\"list\"]}"}
+POST auth/token/create/r {"entity_alias":"x","policies":["all"]}
+SAVE x
+POST identity/entity/id/$x.auth.entity_id {"policies":["all"]}
+POST identity/oidc/key/k {"algorithm":"ES256"}
+POST identity/oidc/client/c1 {"redirect_uris":["http://127.0.0.1:1/cb","https://127.0.0.1:1/cb","http://localhost","http://LOCALHOST:1/a?b=c"],"assignments":"allow_all"}
+GET identity/oidc/client/c1
+SAVE c1
+POST identity/oidc/client/c2 {"redirect_uris":["http://127.0.0.1:1/cb"]}
+GET identity/oidc/client/c2
+SAVE c2
+POST identity/oidc/provider/p {"allowed_client_ids":["*"]}
+POST identity/oidc/provider/none {}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"state":"s"}
+POST identity/oidc/provider/p/authorize {"state":"s","request":"x"}
+POST identity/oidc/provider/p/authorize {"state":"s","request_uri":"x"}
+POST identity/oidc/provider/p/authorize {"state":"s","request":"y","request_uri":"x"}
+POST identity/oidc/provider/p/authorize {"state":"s","request":"x","client_id":"nope"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"nope"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id"}
+POST identity/oidc/provider/none/authorize {"state":"s","client_id":"$c1.data.client_id"}
+POST identity/oidc/provider/none/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"zz"}
+POST identity/oidc/provider/nope/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"zz"}
+POST identity/oidc/provider/none/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","max_age":-1}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","max_age":-1}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"id_token","max_age":-1}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"code","max_age":-1,"code_challenge":"x"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c2.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"code","max_age":-1,"code_challenge":"x"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c2.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"code","max_age":-1,"code_challenge_method":"zz","code_challenge":"x"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"https://127.0.0.1:2/cb","scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://localhost:5","scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://localhost:5/","scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://localhost:5/a?b=c","scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://LOCALHOST:5/a?b=c","scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://user@127.0.0.1:1/cb","scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1/cb","scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid\topenid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"code id_token"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"code"}
+SAVE a
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"$a.code"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"$a.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"code"}
+SAVE a
+TOKEN root
+POST identity/oidc/provider/q {"allowed_client_ids":["*"]}
+POST identity/oidc/provider/q/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"$a.code","redirect_uri":"http://127.0.0.1:1/cb"}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"state":"s","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","scope":"openid","response_type":"code"}
+SAVE a
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"$a.code","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE t
+POST auth/token/lookup {"token":"$t.access_token"}
+TOKEN -
+HDR Authorization Bearer $x.auth.client_token
+GET identity/oidc/provider/p/userinfo
+GET identity/oidc/provider/nope/userinfo
+HDR Authorization Bearer root
+GET identity/oidc/provider/p/userinfo
+HDR Authorization Bearer $t.access_token
+GET auth/token/lookup-self
+GET identity/oidc/provider/p/userinfo
+HDR X-Vault-Token $t.access_token
+GET identity/oidc/provider/p/userinfo
+HDR X-Vault-Token
+HDR Authorization
+TOKEN root
+DELETE identity/entity/id/$x.auth.entity_id
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN root
+POST auth/token/revoke {"token":"$t.access_token"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":""}
+POST identity/oidc/provider/p/token {"client_id":"","client_secret":"x"}

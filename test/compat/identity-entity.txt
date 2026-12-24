@@ -1,0 +1,107 @@
+ANYORDER
+LIST identity/entity/id
+GET identity/entity/id
+POST identity/entity {}
+SAVE a
+GET identity/entity/id/$a.data.id
+POST identity/entity {"name":"bob","metadata":{"a":"b","c":"d"},"policies":["P2","p1","p1","root"],"disabled":false}
+SAVE b
+GET identity/entity/name/bob
+GET identity/entity/name/BOB
+POST identity/entity {"name":"bob","metadata":{"x":"y"}}
+POST identity/entity {"name":"Bob","policies":"a,b"}
+GET identity/entity/id/$b.data.id
+POST identity/entity {"id":"$b.data.id","name":"robert"}
+POST identity/entity {"id":"nope","name":"robert"}
+POST identity/entity {"id":"$a.data.id","name":"robert"}
+POST identity/entity/id/$b.data.id {"disabled":true}
+POST identity/entity/id/nope {"disabled":true}
+GET identity/entity/id/nope
+DELETE identity/entity/id/nope
+GET identity/entity/name/nope
+DELETE identity/entity/name/nope
+POST identity/entity/name/carl {}
+POST identity/entity/name/carl {"policies":[]}
+POST identity/entity/name/carl {"name":"carla"}
+POST identity/entity/name/carl {"id":"$b.data.id"}
+ANYORDER
+LIST identity/entity/id
+ANYORDER
+LIST identity/entity/name
+ANYORDER
+GET identity/entity/id?list=true
+POST identity/entity/batch-delete {}
+POST identity/entity/batch-delete {"entity_ids":["nope"]}
+POST identity/entity/batch-delete {"entity_ids":["$b.data.id","nope"]}
+ANYORDER
+LIST identity/entity/name
+DELETE identity/entity/name/carl
+DELETE identity/entity/id/$a.data.id
+ANYORDER
+LIST identity/entity/name
+POST identity/entity {"name":"a1"}
+SAVE a1
+POST identity/entity {"name":"a2"}
+SAVE a2
+POST identity/entity {"id":"$a2.data.id","name":"a1"}
+POST identity/entity {"id":"$a2.data.id","name":"A2"}
+POST identity/entity/id/$a2.data.id {"name":"a1"}
+POST identity/entity/id/$a2.data.id {"name":""}
+GET identity/entity/id/$a2.data.id
+POST identity/entity/name/a1 {"id":"$a2.data.id"}
+POST identity/entity/name/a3 {"id":"$a2.data.id"}
+POST identity/entity/name/A1 {}
+GET identity/entity/name/a1
+POST identity/entity {"name":"a1","policies":["x"],"metadata":{"k":"v"}}
+POST identity/entity {"name":"a1","policies":[]}
+GET identity/entity/name/a1
+POST identity/entity {"name":"a1","metadata":{}}
+GET identity/entity/name/a1
+POST identity/entity {"name":"a1","metadata":"a=b"}
+POST identity/entity {"name":"a1","metadata":["a=b","c=d"]}
+GET identity/entity/name/a1
+POST identity/entity {"name":"a1","metadata":"nope"}
+POST identity/entity {"name":"a1","metadata":{"a":{"b":1}}}
+POST identity/entity {"name":"a1","metadata":{"a":1,"b":true,"c":null}}
+GET identity/entity/name/a1
+POST identity/entity {"name":"a1","metadata":5}
+POST identity/entity {"name":"a1","disabled":"maybe"}
+POST identity/entity {"name":"a1","disabled":"true"}
+GET identity/entity/name/a1
+POST identity/entity {"name":"with space / slash"}
+GET identity/entity/name/with%20space%20%2F%20slash
+POST identity/entity/name/with%20space {}
+GET identity/entity/name/with%20space
+POST identity/entity {"name":5}
+POST identity/entity {"name":["a"]}
+POST identity/entity {"name":"ext","external_id":"x1","scim_client_id":"zz"}
+GET identity/entity/name/ext
+POST identity/entity {"name":"ext2","external_id":"x1"}
+GET identity/entity/name/ext2
+GET identity/entity/name/ext
+POST identity/entity {"bogus":1}
+PATCH identity/entity/name/a1 {}
+PUT identity/entity/name/a1 {}
+GET identity/entity
+DELETE identity/entity
+ANYORDER
+LIST identity/entity
+GET identity/entity/merge
+GET identity/lookup/entity
+POST identity/lookup/entity {}
+POST identity/lookup/entity {"id":"nope"}
+POST identity/lookup/entity {"id":"$a1.data.id"}
+POST identity/lookup/entity {"name":"a1"}
+POST identity/lookup/entity {"name":"nope"}
+POST identity/lookup/entity {"name":"a1","id":"$a1.data.id"}
+POST identity/lookup/entity {"alias_id":"nope"}
+POST identity/lookup/entity {"alias_name":"nope"}
+POST identity/lookup/entity {"alias_mount_accessor":"nope"}
+POST identity/lookup/entity {"alias_name":"nope","alias_mount_accessor":"nope"}
+POST identity/lookup/entity {"alias_name":"nope","name":"a1"}
+POST identity/lookup/group {}
+POST identity/lookup/group {"id":"nope"}
+POST identity/lookup/group {"name":"nope"}
+POST identity/lookup/group {"alias_id":"nope"}
+POST identity/lookup/group {"alias_name":"nope"}
+POST identity/lookup/group {"alias_name":"nope","alias_mount_accessor":"nope"}

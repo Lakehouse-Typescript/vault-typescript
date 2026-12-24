@@ -1,0 +1,54 @@
+vault secrets enable -path=k1 -description=d -default-lease-ttl=1h -max-lease-ttl=2h -force-no-cache -options=a=b -version=2 -seal-wrap -local -audit-non-hmac-request-keys=a,b -audit-non-hmac-response-keys=c -listing-visibility=unauth -passthrough-request-headers=X-A -allowed-response-headers=X-B -allowed-managed-keys=m -delegated-auth-accessors=acc -identity-token-key=k -trim-request-trailing-slashes=true -plugin-version=v1 -override-pinned-version kv
+vault secrets enable -plugin-name=kv plugin
+vault secrets enable plugin
+vault secrets enable -version=2 KV
+vault secrets enable kv-v2
+vault secrets enable -trim-request-trailing-slashes -path=/k3/ kv
+vault secrets enable nope
+vault secrets enable a b
+vault secrets tune -description=d -default-lease-ttl=1h -max-lease-ttl=2h -options=a=b -version=2 -audit-non-hmac-request-keys=a,b -audit-non-hmac-response-keys=c -listing-visibility=hidden -passthrough-request-headers=X-A -allowed-response-headers=X-B -allowed-managed-keys=m -delegated-auth-accessors=acc -trim-request-trailing-slashes=false k3
+vault secrets tune -seal-wrap k3
+vault secrets tune k3
+vault secrets tune -audit-non-hmac-request-keys= -description= k3/
+vault secrets tune -identity-token-key=x k3
+vault secrets tune -plugin-version=v1 -override-pinned-version=false k3
+vault secrets tune
+vault secrets list
+vault secrets list -detailed
+vault secrets list -format=json | head -90
+vault secrets list -detailed -format=yaml | head -30
+NOREQ
+vault secrets move k3 k5 | grep -v Waiting
+vault secrets move k3
+vault secrets disable
+vault secrets disable k5
+vault auth enable -path=u1 -description=d -default-lease-ttl=1h -max-lease-ttl=2h -options=a=b -version=1 -seal-wrap -local -audit-non-hmac-request-keys=a,b -listing-visibility=unauth -passthrough-request-headers=X-A -allowed-response-headers=X-B -identity-token-key=k -trim-request-trailing-slashes=true -token-type=service userpass
+vault auth enable userpass
+vault auth enable -plugin-name=userpass -path=p1 plugin
+vault auth enable nope
+vault auth tune -description=d -default-lease-ttl=1h -max-lease-ttl=2h -options=a=b -version=1 -audit-non-hmac-request-keys=a,b -listing-visibility=unauth -token-type=batch -user-lockout-threshold=3 -user-lockout-duration=10m -user-lockout-counter-reset-duration=5m -user-lockout-disable userpass
+vault auth tune -user-lockout-disable=false userpass/
+vault auth list
+vault auth list -detailed
+DIFF shows the lockout settings too
+vault auth list -format=json | head -60
+vault auth move userpass up2
+NOREQ
+vault auth move auth/userpass auth/up2 | grep -v Waiting
+DIFF help in other words
+vault auth help userpass | head -5
+DIFF help in other words
+vault auth help up2 | head -5
+vault auth help nope
+DIFF help in other words
+vault auth help up2/
+vault auth disable up2
+vault audit enable -path=f1 -description=d -local file file_path=/dev/null log_raw=true
+vault audit enable file file_path=stdout
+vault audit enable file
+vault audit enable syslog a
+vault audit list
+vault audit list -detailed | grep -v log_raw
+vault audit list -format=json
+vault audit disable f1
+vault audit disable nope

@@ -1,0 +1,22 @@
+X509
+POST sys/mounts/q7x {"type":"pki"}
+POST q7x/root/generate/internal {"common_name":"R","ttl":"700h","key_type":"ec","issuer_name":"a"}
+POST q7x/roles/x {"key_type":"ec","allow_ip_sans":false}
+POST q7x/issue/x {"common_name":"a.b","alt_names":"c.d,m@x.y","ip_sans":"1.2.3.4","uri_sans":"http://a/","other_sans":"1.2.3;utf8:x","serial_number":"s","user_ids":"u"}
+POST q7x/issue/x {"alt_names":"c.d,m@x.y","ip_sans":"1.2.3.4","uri_sans":"http://a/","other_sans":"1.2.3;utf8:x","serial_number":"s","user_ids":"u"}
+POST q7x/roles/x {"key_type":"ec","allow_ip_sans":false,"require_cn":false}
+POST q7x/issue/x {"alt_names":"c.d,m@x.y","ip_sans":"1.2.3.4","uri_sans":"http://a/","other_sans":"1.2.3;utf8:x","serial_number":"s","user_ids":"u"}
+POST q7x/issue/x {"alt_names":"m@x.y","ip_sans":"1.2.3.4","uri_sans":"http://a/","other_sans":"1.2.3;utf8:x","serial_number":"s","user_ids":"u"}
+POST q7x/issue/x {"ip_sans":"1.2.3.4","uri_sans":"http://a/","other_sans":"1.2.3;utf8:x","serial_number":"s","user_ids":"u"}
+POST q7x/issue/x {"ip_sans":"1.2.3.4","uri_sans":"http://a/","serial_number":"s","user_ids":"u"}
+POST q7x/issue/x {"uri_sans":"http://a/","serial_number":"s","user_ids":"u"}
+POST q7x/issue/x {"uri_sans":"http://a/","user_ids":"u"}
+POST q7x/issue/x {"user_ids":"u","ttl":"99999h","not_after":"2030-01-01T00:00:00Z"}
+POST q7x/issue/x {"user_ids":"u"}
+POST q7x/issue/x {"ttl":"710h"}
+POST q7x/issue/x {"common_name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.b"}
+POST q7x/issue/x {"common_name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.b","exclude_cn_from_sans":true}
+POST q7x/issue/x {"alt_names":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.b"}
+POST q7x/issue/x {"alt_names":"a@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.b"}
+POST q7x/issue/x {"common_name":"a@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.b"}
+DELETE sys/mounts/q7x

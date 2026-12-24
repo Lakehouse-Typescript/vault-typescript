@@ -1,0 +1,33 @@
+# The bits a role shows depend on its issuer; an issuer in the body has no say
+POST sys/mounts/pki {"type":"pki"}
+POST pki/roles/r0 {"allow_any_name":true,"key_type":"any"}
+GET pki/roles/r0
+X509
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"rsa","key_bits":2048,"ttl":"100h","issuer_name":"rsa"}
+GET pki/roles/r0
+POST pki/roles/r1 {"allow_any_name":true,"key_type":"any"}
+GET pki/roles/r1
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","key_bits":384,"ttl":"100h","issuer_name":"ec"}
+POST pki/config/issuers {"default":"ec"}
+GET pki/roles/r0
+GET pki/roles/r1
+POST pki/roles/r2 {"allow_any_name":true,"key_type":"ec"}
+GET pki/roles/r2
+POST pki/roles/r3 {"allow_any_name":true,"key_type":"ec","issuer_ref":"nope"}
+GET pki/roles/r3
+PATCH pki/roles/r3 {"issuer_ref":"ec"}
+GET pki/roles/r3
+POST pki/issue/r2 {"common_name":"x"}
+POST pki/issue/r3 {"common_name":"x"}
+PATCH pki/roles/r2 {"issuer_ref":"rsa"}
+GET pki/roles/r2
+PATCH pki/roles/r2 {"issuer_ref":"ec"}
+GET pki/roles/r2
+POST pki/issue/r2 {"common_name":"x"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"{{cluster_path}}{{cluster_aia_path}}","ocsp_servers":""}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"{{cluster_aia_path}}{{cluster_path}}","ocsp_servers":""}
+POST pki/config/urls {"enable_templating":false,"issuing_certificates":"","crl_distribution_points":"","ocsp_servers":"","delta_crl_distribution_points":""}
+POST pki/issue/r2 {"issuer_ref":"rsa","common_name":"x.test"}
+POST pki/issue/r2 {"issuer_ref":"nope","common_name":"x.test"}
+POST pki/issuer/rsa/issue/r2 {"issuer_ref":"ec","common_name":"x.test"}
+POST pki/sign/r2 {"issuer_ref":"nope"}

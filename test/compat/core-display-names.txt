@@ -1,0 +1,33 @@
+POST auth/token/create {"display_name":"My Token - Name"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"--a__b  c..d//e-"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"é ü!!x"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"---"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"  "}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"a!-!b"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"a--b---c"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"a-"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"a--"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"-"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/create {"display_name":"😀x"}
+SAVE a
+POST auth/token/lookup {"token":"$a.auth.client_token"}

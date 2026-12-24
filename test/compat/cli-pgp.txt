@@ -1,0 +1,13 @@
+START inmem
+DIFF an armored key is sent as it is, the reference writes its packets anew
+vault operator init -key-shares=1 -key-threshold=1 -pgp-keys=k.asc,k.bin
+DIFF as above
+vault operator init -key-shares=3 -key-threshold=2 -pgp-keys=k.asc,k.bin,k.b64 -root-token-pgp-key=k.asc | sed -E 's/: w[A-Za-z0-9+/=]+/: ENC/'
+DIFF as above
+vault operator init -recovery-shares=1 -recovery-threshold=1 -recovery-pgp-keys=k.asc
+DIFF Consul is not supported
+vault operator init -consul-auto
+vault operator init -pgp-keys=f.txt
+DIFF keybase.io is not supported
+vault operator init -pgp-keys=keybase:
+vault operator init -stored-shares=1

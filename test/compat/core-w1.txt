@@ -1,0 +1,14 @@
+POST sys/mounts/zz/ {"type":"kv"}
+DELETE sys/mounts/zz/
+POST auth/token/roles/x/ {}
+DELETE auth/token/roles/x/
+GET sys/mounts/
+GET auth/token/roles/x/
+GET sys/policies/acl/default/
+GET sys/internal/ui/mounts/secret
+POST sys/mounts/none/tune {"options":{"version":"2"}}
+POST sys/mounts/none/tune {"max_lease_ttl":"5h"}
+POST sys/auth/none/tune {"max_lease_ttl":"5h"}
+GET sys/auth/none/tune
+GET sys/mounts/none/tune
+POST sys/leases/lookup/ {}

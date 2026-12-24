@@ -1,0 +1,920 @@
+# Settings and entries
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+GET auth/cert/config
+POST auth/cert/config {}
+GET auth/cert/config
+POST auth/cert/config {"disable_binding":true,"enable_identity_alias_metadata":true,"ocsp_cache_size":1,"role_cache_size":5,"enable_metadata_on_failures":true}
+GET auth/cert/config
+POST auth/cert/config {"ocsp_cache_size":0}
+POST auth/cert/config {"ocsp_cache_size":1000000000}
+POST auth/cert/config {"role_cache_size":-2}
+POST auth/cert/config {"role_cache_size":0}
+GET auth/cert/config
+DELETE auth/cert/config
+LIST auth/cert/certs
+GET auth/cert/certs/x
+DELETE auth/cert/certs/x
+POST auth/cert/certs/x {}
+POST auth/cert/certs/x {"certificate":""}
+POST auth/cert/certs/x {"certificate":"zz"}
+POST auth/cert/certs/x {"certificate":"-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"}
+POST auth/cert/certs/x {"certificate":"$pem.ca"}
+GET auth/cert/certs/x
+POST auth/cert/certs/x {"display_name":"Dis"}
+GET auth/cert/certs/x
+POST auth/cert/certs/Up.Per-x {"certificate":"$pem.web","policies":"B,a","ttl":60,"max_ttl":"2m","period":0,"lease":5,"allowed_names":"a,b","allowed_common_names":["c"],"allowed_dns_sans":"d","allowed_email_sans":"e","allowed_uri_sans":"f","allowed_organizational_units":"g","allowed_organizations":"o","required_extensions":"1.2.3:x,hex:1.2.4:0c","allowed_metadata_extensions":"1.2.3","bound_cidrs":"10.0.0.0/8","alias_metadata":{"k":"v"}}
+GET auth/cert/certs/up.per-x
+GET auth/cert/certs/Up.Per-x
+LIST auth/cert/certs
+POST auth/cert/certs/y {"certificate":"$pem.server"}
+POST auth/cert/certs/y {"certificate":"$pem.noeku"}
+POST auth/cert/certs/y {"certificate":"$pem.any"}
+POST auth/cert/certs/y {"certificate":"$pem.expired"}
+POST auth/cert/certs/y {"certificate":"$pem.ca.ca2"}
+GET auth/cert/certs/y
+POST auth/cert/certs/y {"certificate":"$pem.ca.server"}
+POST auth/cert/certs/y {"certificate":"$pem.ca\nzz"}
+POST auth/cert/certs/y {"certificate":"zz\n$pem.ca"}
+POST auth/cert/certs/y {"token_type":"batch","token_num_uses":3}
+POST auth/cert/certs/y {"token_type":"batch","token_period":3}
+POST auth/cert/certs/y {"token_ttl":30,"token_max_ttl":20}
+POST auth/cert/certs/y {"token_ttl":"900h"}
+POST auth/cert/certs/y {"ttl":"900h"}
+POST auth/cert/certs/y {"token_ttl":0,"token_max_ttl":"900h"}
+POST auth/cert/certs/y {"token_max_ttl":0,"token_period":"900h"}
+POST auth/cert/certs/y {"required_extensions":"zz"}
+POST auth/cert/certs/y {"required_extensions":"1.2:"}
+POST auth/cert/certs/y {"required_extensions":"hex:1.2"}
+POST auth/cert/certs/y {"allowed_metadata_extensions":"zz"}
+POST auth/cert/certs/y {"allowed_names":"[,*"}
+GET auth/cert/certs/y
+POST auth/cert/certs/y {"ocsp_enabled":true}
+POST auth/cert/certs/y {"ocsp_ca_certificates":"zz"}
+POST auth/cert/certs/y {"ocsp_ca_certificates":"$pem.ca2"}
+POST auth/cert/certs/y {"ocsp_servers_override":"zz,http://a"}
+POST auth/cert/certs/y {"ocsp_max_retries":-1}
+POST auth/cert/certs/y {"ocsp_max_retries":0,"ocsp_this_update_max_age":"1h","ocsp_fail_open":true,"ocsp_query_all_servers":true}
+POST auth/cert/certs/y {"ocsp_this_update_max_age":-1}
+GET auth/cert/certs/y
+DELETE auth/cert/certs/y
+GET auth/cert/certs/y
+POST auth/cert/certs/a/b {"certificate":"$pem.ca"}
+POST auth/cert/certs/a@b {"certificate":"$pem.ca"}
+GET auth/cert/certs/
+GET auth/cert/certs
+DELETE sys/auth/cert
+# Old names of the life of a token
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/certs/a {"certificate":"$pem.ca","lease":5}
+GET auth/cert/certs/a
+POST auth/cert/certs/a {"ttl":7}
+GET auth/cert/certs/a
+POST auth/cert/certs/a {"lease":9}
+GET auth/cert/certs/a
+POST auth/cert/certs/a {"token_ttl":11}
+GET auth/cert/certs/a
+POST auth/cert/certs/a {"token_ttl":11,"ttl":12,"lease":13}
+GET auth/cert/certs/a
+POST auth/cert/certs/a {"lease":0,"ttl":0}
+GET auth/cert/certs/a
+POST auth/cert/certs/b {"certificate":"$pem.ca","lease":"10m"}
+GET auth/cert/certs/b
+DELETE sys/auth/cert
+# Revocation lists, logins and renewals
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/certs/y {"certificate":"$pem.ca","ocsp_max_retries":0,"ocsp_servers_override":"zz","ocsp_this_update_max_age":"1h","ocsp_fail_open":true,"ocsp_query_all_servers":true,"ocsp_ca_certificates":"zz"}
+DELETE auth/cert/certs/y
+GET auth/cert/certs/y
+POST auth/cert/certs/a/b {"certificate":"$pem.ca"}
+POST auth/cert/certs/a@b {"certificate":"$pem.ca"}
+GET auth/cert/certs/
+GET auth/cert/certs
+DELETE auth/cert/certs/a@b
+LIST auth/cert/crls
+GET auth/cert/crls
+GET auth/cert/crls/x
+DELETE auth/cert/crls/x
+POST auth/cert/crls/x {}
+DIFF own words for a list that cannot be read or fetched
+POST auth/cert/crls/x {"crl":"zz"}
+DIFF own words for a list that cannot be read or fetched
+POST auth/cert/crls/x {"crl":"$pem.ca"}
+POST auth/cert/crls/Xy {"crl":"$crl.web"}
+GET auth/cert/crls/xY
+LIST auth/cert/crls
+DIFF own words for a list that cannot be read or fetched
+POST auth/cert/crls/u {"url":"zz"}
+POST auth/cert/crls/u {"url":"$ocsp/crl/missing"}
+DIFF own words for a list that cannot be read or fetched
+POST auth/cert/crls/u {"url":"http://127.0.0.1:1/x"}
+POST auth/cert/crls/u {"url":"$ocsp/crl/web"}
+GET auth/cert/crls/u
+POST auth/cert/crls/b {"url":"$ocsp/crl/web","crl":"$crl.web"}
+GET auth/cert/crls/b
+DELETE auth/cert/crls/u
+GET auth/cert/crls/u
+DELETE auth/cert/crls/xy
+DELETE auth/cert/crls/b
+LIST auth/cert/crls
+GET auth/cert/login
+TOKEN none
+POST auth/cert/login {}
+CERT web
+POST auth/cert/login {}
+POST auth/cert/login {"name":"nix"}
+TOKEN root
+POST auth/cert/certs/web {"certificate":"$pem.ca","allowed_names":"web.*","token_policies":"b,a"}
+TOKEN none
+POST auth/cert/login {}
+SAVE l
+POST auth/cert/login {"name":"WEB"}
+POST auth/cert/login {"name":"nix"}
+PUT auth/cert/login
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+CERT none
+POST auth/token/renew-self {}
+CERT webagain
+POST auth/token/renew-self {}
+CERT webnewkey
+POST auth/token/renew-self {}
+CERT plain
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/renew {"token":"$l.auth.client_token"}
+CERT web
+POST auth/token/renew {"token":"$l.auth.client_token"}
+CERT none
+POST auth/cert/config {"disable_binding":true}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+TOKEN $l.auth.client_token
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/cert/config {"disable_binding":false}
+POST auth/cert/certs/web {"token_policies":"c"}
+CERT web
+POST auth/token/renew {"token":"$l.auth.client_token"}
+DELETE auth/cert/certs/web
+POST auth/token/renew {"token":"$l.auth.client_token"}
+CERT plain
+POST auth/cert/certs/pl {"certificate":"$pem.ca","allowed_common_names":"pla*,zz","display_name":"Shown","allowed_metadata_extensions":"2.1.1.1"}
+TOKEN none
+POST auth/cert/login {}
+CERT nocn
+POST auth/cert/login {}
+CERT viaint
+POST auth/cert/login {}
+CERT expired
+POST auth/cert/login {}
+CERT future
+POST auth/cert/login {}
+CERT server
+POST auth/cert/login {}
+CERT other
+POST auth/cert/login {}
+CERT self
+POST auth/cert/login {}
+CERT ca
+POST auth/cert/login {}
+DELETE sys/auth/cert
+# Names and extensions
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+CERT web
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "web.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "WEB.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "a@example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "alt.*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "127.0.0.1"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "spiffe://example/x"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": ""}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "nix"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "nix,alt.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "web.example.com "}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": " web.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "Eng"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "Web*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_common_names": "web.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_common_names": "alt.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_common_names": "*.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_common_names": "w*m"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_common_names": "*b.ex*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_dns_sans": "web.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_dns_sans": "alt.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_dns_sans": "a@example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_dns_sans": "*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_dns_sans": "Alt.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_email_sans": "a@example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_email_sans": "*@example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_email_sans": "web.example.com"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_uri_sans": "spiffe://example/x"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_uri_sans": "spiffe://*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_uri_sans": "spiffe://example/*/x"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_uri_sans": "spiffe:*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizational_units": "Eng"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizational_units": "Ops"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizational_units": "Eng,Ops"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizational_units": "Nix"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizational_units": "E*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizational_units": "eng"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizations": "Acme"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizations": "A*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_organizations": "Nix"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.1:value one"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.1:value*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.1:nix"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.2:second,2.1.1.1:*one"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.9:*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.9:"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.1:"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "zz"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "hex:2.1.1.1:0c0976616c7565206f6e65"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "hex:2.1.1.1:0C0976616C7565206F6E65"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "hex:2.1.1.1:0c*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "hex:1.2.3.45:020107"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "1.2.3.45:7"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "1.2.3.45:*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "1.2.3.45:\u0007"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "hex:1.2.3.45"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.1.1.1"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "hex:2.5.29.17:*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "required_extensions": "2.5.29.17:*"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_metadata_extensions": "2.1.1.1,2.1.1.2"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_metadata_extensions": "1.2.3.45"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_metadata_extensions": "2.5.29.17"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_metadata_extensions": "9.9.9"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_metadata_extensions": "2.1.1.1,zz"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_metadata_extensions": "2.5.29.14"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_common_names": "web.example.com", "allowed_dns_sans": "nix"}
+POST auth/cert/login {"name":"r"}
+DELETE auth/cert/certs/r
+POST auth/cert/certs/r {"certificate": "$pem.ca", "allowed_names": "web.example.com", "allowed_common_names": "nix"}
+POST auth/cert/login {"name":"r"}
+DELETE sys/auth/cert
+# Trusted certificates, metadata, token settings, a proxy in front
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+CERT self
+POST auth/cert/certs/leaf {"certificate":"$pem.self"}
+POST auth/cert/login {}
+CERT self2
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.web"}
+CERT web
+POST auth/cert/login {}
+CERT webagain
+POST auth/cert/login {}
+CERT plain
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.selfexp"}
+CERT selfexp
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.expired"}
+CERT expired
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.web.plain"}
+CERT web
+POST auth/cert/login {}
+CERT plain
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.web","allowed_names":"nix"}
+CERT web
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.web.ca"}
+CERT plain
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.int"}
+CERT viaint
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.int.ca"}
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.ca"}
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.ca2.ca"}
+POST auth/cert/login {}
+CERT other
+POST auth/cert/login {}
+CERT ca
+POST auth/cert/login {}
+CERT ca2
+POST auth/cert/login {}
+CERT nocn
+POST auth/cert/login {}
+SAVE n
+GET identity/entity/id/$n.auth.entity_id
+CERT rsa
+POST auth/cert/login {}
+CERT noeku
+POST auth/cert/login {}
+CERT any
+POST auth/cert/login {}
+CERT server
+POST auth/cert/login {}
+CERT web
+POST auth/cert/certs/aaa {"certificate":"$pem.ca","token_policies":"one"}
+POST auth/cert/certs/zzz {"certificate":"$pem.ca","token_policies":"two"}
+POST auth/cert/certs/bbb {"certificate":"$pem.web","token_policies":"three"}
+POST auth/cert/login {}
+DELETE auth/cert/certs/bbb
+POST auth/cert/login {}
+DELETE auth/cert/certs/aaa
+POST auth/cert/login {}
+DELETE auth/cert/certs/leaf
+SAVE l
+POST auth/cert/config {"enable_identity_alias_metadata":true,"enable_metadata_on_failures":true}
+POST auth/cert/certs/zzz {"alias_metadata":{"k":"v","common_name":"own"},"allowed_metadata_extensions":"2.1.1.1"}
+POST auth/cert/login {}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/cert/certs/zzz {"allowed_names":"nix"}
+POST auth/cert/login {}
+SAVE f
+POST auth/cert/login {"name":"zzz"}
+POST auth/cert/login {"name":"nix"}
+POST auth/cert/certs/zzz {"allowed_names":"","token_bound_cidrs":"10.0.0.0/8"}
+POST auth/cert/login {}
+POST auth/cert/certs/zzz {"token_bound_cidrs":"","token_type":"batch"}
+POST auth/cert/login {}
+POST auth/cert/certs/zzz {"token_type":"service","token_num_uses":2,"token_ttl":60,"token_max_ttl":100,"token_no_default_policy":true}
+POST auth/cert/login {}
+POST auth/cert/certs/zzz {"token_num_uses":0,"token_period":50,"token_explicit_max_ttl":200}
+POST auth/cert/login {}
+SAVE l
+POST auth/cert/certs/zzz {"token_period":70}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+POST auth/cert/certs/zzz {"token_period":0,"token_explicit_max_ttl":0,"token_ttl":50}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+CERT none
+PROXY on
+DIFF own words for a header without a certificate
+POST auth/cert/login {}
+CERT plain
+HDR X-Client-Cert $der.plain
+POST auth/cert/login {}
+HDR X-Client-Cert $der.web
+POST auth/cert/login {}
+HDR X-Client-Cert zz
+DIFF own words for a header without a certificate
+POST auth/cert/login {}
+HDR X-Client-Cert $der.viaint
+POST auth/cert/login {}
+HDR X-Client-Cert
+DIFF own words for a header without a certificate
+POST auth/cert/login {}
+DELETE sys/auth/cert
+# Authorities and revocation
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/certs/leaf {"certificate":"$pem.web.ca"}
+CERT plain
+POST auth/cert/login {}
+CERT web
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.ca.web"}
+CERT plain
+POST auth/cert/login {}
+CERT web
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.int"}
+CERT viaint
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.int.ca"}
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.ca"}
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.ca2.ca"}
+POST auth/cert/login {}
+CERT other
+POST auth/cert/login {}
+CERT ca
+POST auth/cert/login {}
+CERT ca2
+POST auth/cert/login {}
+CERT nocn
+POST auth/cert/login {}
+SAVE n
+GET identity/entity/id/$n.auth.entity_id
+CERT rsa
+POST auth/cert/login {}
+CERT noeku
+POST auth/cert/login {}
+CERT any
+POST auth/cert/login {}
+CERT server
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.ca","alias_metadata":{"k":"v","common_name":"own"}}
+CERT plain
+POST auth/cert/login {}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+CERT web
+POST auth/cert/config {"enable_identity_alias_metadata":true}
+POST auth/cert/login {}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/cert/crls/one {"crl":"$crl.web"}
+POST auth/cert/login {}
+POST auth/cert/login {"name":"leaf"}
+POST auth/token/renew {"token":"$l.auth.client_token"}
+CERT plain
+POST auth/cert/login {}
+POST auth/cert/crls/one {"crl":"$crl.none"}
+CERT web
+POST auth/cert/login {}
+POST auth/cert/crls/one {"crl":"$crl.old"}
+GET auth/cert/crls/one
+CERT plain
+POST auth/cert/login {}
+POST auth/cert/crls/one {"crl":"$crl.foreign"}
+POST auth/cert/login {}
+POST auth/cert/crls/one {"crl":"$crl.int"}
+CERT viaint
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.int"}
+POST auth/cert/login {}
+DELETE auth/cert/crls/one
+POST auth/cert/crls/two {"url":"$ocsp/crl/web"}
+CERT web
+POST auth/cert/certs/leaf {"certificate":"$pem.web"}
+POST auth/cert/login {}
+DELETE auth/cert/crls/two
+POST auth/cert/login {}
+POST auth/cert/certs/leaf {"certificate":"$pem.web","policies":"old","ttl":7,"display_name":""}
+DIFF alias_metadata stays as it is when a write does not mention it
+GET auth/cert/certs/leaf
+POST auth/cert/login {}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+TOKEN root
+POST auth/cert/certs/leaf {"ttl":0,"display_name":"Dis play"}
+DIFF alias_metadata stays as it is when a write does not mention it
+GET auth/cert/certs/leaf
+POST auth/cert/login {}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+DELETE sys/auth/cert
+# OCSP
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+CERT web
+POST auth/cert/certs/r {"certificate":"$pem.ca","ocsp_enabled":true,"ocsp_max_retries":0}
+OCSP good
+POST auth/cert/login {}
+POST auth/cert/certs/r {"ocsp_servers_override":"$ocsp"}
+POST auth/cert/login {}
+OCSP revoked
+POST auth/cert/login {}
+CERT plain
+POST auth/cert/login {}
+CERT rsa
+OCSP unknown
+POST auth/cert/login {}
+CERT noeku
+OCSP down
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+OCSP error
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+OCSP trylater
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+OCSP forged
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+OCSP old
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+OCSP nonext
+POST auth/cert/login {}
+CERT any
+POST auth/cert/certs/r {"ocsp_fail_open":true}
+OCSP revoked
+POST auth/cert/login {}
+CERT nocn
+OCSP unknown
+POST auth/cert/login {}
+OCSP down
+POST auth/cert/login {}
+CERT aia
+OCSP good
+POST auth/cert/certs/r {"ocsp_fail_open":false,"ocsp_servers_override":""}
+POST auth/cert/login {}
+OCSP revoked
+POST auth/cert/login {}
+CERT aia2
+POST auth/cert/login {}
+CERT webagain
+POST auth/cert/certs/r {"ocsp_servers_override":"zz"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+POST auth/cert/certs/r {"ocsp_servers_override":"http://127.0.0.1:1,$ocsp"}
+OCSP good
+POST auth/cert/login {}
+CERT webnewkey
+POST auth/cert/certs/r {"ocsp_query_all_servers":true}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+POST auth/cert/certs/r {"ocsp_fail_open":true}
+POST auth/cert/login {}
+OCSP revoked
+CERT ca
+POST auth/cert/login {}
+CERT aia2
+POST auth/cert/certs/r {"certificate":"$pem.ca","ocsp_query_all_servers":false,"ocsp_fail_open":false,"ocsp_servers_override":"$ocsp"}
+OCSP good
+POST auth/cert/config {"ocsp_cache_size":10}
+POST auth/cert/login {}
+POST auth/cert/certs/r {"certificate":"$pem.aia2"}
+POST auth/cert/login {}
+OCSP forged
+POST auth/cert/config {"ocsp_cache_size":11}
+POST auth/cert/certs/r {"certificate":"$pem.ca","ocsp_ca_certificates":"$pem.ca2"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+OCSP good
+POST auth/cert/login {}
+CERT viaint
+POST auth/cert/certs/r {"certificate":"$pem.ca"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+DELETE sys/auth/cert
+# Limits of authorities, OCSP responders
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/certs/r {"certificate":"$pem.ca"}
+CERT ncgood
+POST auth/cert/login {}
+CERT ncother
+POST auth/cert/login {}
+CERT ncbad
+POST auth/cert/login {}
+CERT nccn
+POST auth/cert/login {}
+CERT ncmail
+POST auth/cert/login {}
+CERT ncmailok
+POST auth/cert/login {}
+CERT ncip
+POST auth/cert/login {}
+CERT ncipok
+POST auth/cert/login {}
+CERT ncuri
+POST auth/cert/login {}
+CERT ncuriok
+POST auth/cert/login {}
+CERT shallowok
+POST auth/cert/login {}
+CERT toodeep
+POST auth/cert/login {}
+CERT viaserver
+POST auth/cert/login {}
+CERT crit
+POST auth/cert/login {}
+CERT notca
+POST auth/cert/login {}
+CERT expint
+POST auth/cert/login {}
+POST auth/cert/config {"enable_metadata_on_failures":true}
+CERT expired
+POST auth/cert/login {}
+POST auth/cert/certs/r {"certificate":"$pem.ca2"}
+POST auth/cert/login {}
+CERT server
+POST auth/cert/login {}
+DELETE auth/cert/certs/r
+POST auth/cert/login {}
+CERT web
+POST auth/cert/certs/r {"certificate":"$pem.web","ocsp_enabled":true,"ocsp_max_retries":0,"ocsp_servers_override":"$ocsp"}
+OCSP revoked
+POST auth/cert/login {}
+CERT self
+OCSP good
+POST auth/cert/certs/r {"certificate":"$pem.self"}
+POST auth/cert/login {}
+CERT plain
+OCSP good
+POST auth/cert/certs/r {"certificate":"$pem.plain"}
+POST auth/cert/login {}
+CERT ca
+OCSP revoked
+POST auth/cert/certs/r {"certificate":"$pem.ca"}
+POST auth/cert/login {}
+CERT rsa
+OCSP responder
+POST auth/cert/login {}
+CERT noeku
+OCSP responder2
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+POST auth/cert/certs/r {"ocsp_ca_certificates":"$pem.ca2"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+CERT any
+POST auth/cert/certs/r {"ocsp_ca_certificates":"$pem64.ca2"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+CERT webagain
+POST auth/cert/certs/r {"ocsp_ca_certificates":"zz"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+OCSP good
+POST auth/cert/login {}
+CERT webnewkey
+POST auth/cert/certs/r {"ocsp_ca_certificates":""}
+OCSP responder3
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+CERT aia
+OCSP nonext
+POST auth/cert/login {}
+OCSP revoked
+POST auth/cert/login {}
+CERT shallowok
+OCSP good
+POST auth/cert/certs/r {"ocsp_this_update_max_age":"10s"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+CERT ncgood
+POST auth/cert/certs/r {"ocsp_this_update_max_age":"100s"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+POST auth/cert/certs/two {"certificate":"$pem.ca","allowed_names":"nix"}
+POST auth/cert/certs/r {"ocsp_enabled":false}
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {}
+POST auth/cert/certs/x {"certificate":"$pem.ca\n-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"}
+DELETE sys/auth/cert
+# Odd certificates
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+CERT expired
+POST auth/cert/login {}
+CERT badcrit
+POST auth/cert/login {}
+CERT viaserver
+POST auth/cert/certs/r {"certificate":"$pem.onlyserver"}
+POST auth/cert/login {}
+CERT badcrit
+POST auth/cert/login {}
+CERT ncother
+POST auth/cert/certs/r {"certificate":"$pem.named"}
+POST auth/cert/login {}
+CERT toodeep
+POST auth/cert/certs/r {"certificate":"$pem.shallow"}
+POST auth/cert/login {}
+CERT notca
+POST auth/cert/certs/r {"certificate":"$pem.ca"}
+POST auth/cert/login {}
+CERT twocn
+POST auth/cert/login {}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+CERT bare
+POST auth/cert/login {}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token"}
+CERT nocn
+POST auth/cert/certs/r {"certificate":"$pem.ca","allowed_common_names":"*"}
+POST auth/cert/login {}
+CERT bare
+POST auth/cert/config {"disable_binding":true}
+DELETE auth/cert/certs/r
+POST auth/token/renew {"token":"$l.auth.client_token"}
+CERT any
+POST auth/cert/certs/r {"certificate":"$pem.ca","ocsp_enabled":true,"ocsp_max_retries":0,"ocsp_servers_override":"$ocsp","ocsp_ca_certificates":"$pem.responder2"}
+OCSP responder2
+POST auth/cert/login {}
+CERT noeku
+POST auth/cert/certs/r {"ocsp_ca_certificates":"$pem.ca2.responder2"}
+POST auth/cert/login {}
+CERT rsa
+POST auth/cert/certs/r {"ocsp_ca_certificates":"$pem.ca.ca2"}
+DIFF own words for what is wrong with an OCSP answer
+POST auth/cert/login {}
+CERT plain
+POST auth/cert/certs/r {"ocsp_ca_certificates":"$pem.ca"}
+OCSP responder
+POST auth/cert/login {}
+CERT web
+OCSP good
+POST auth/cert/certs/r {"ocsp_ca_certificates":"$pem.ca2"}
+POST auth/cert/login {}
+DELETE sys/auth/cert
+# Quotas for roles
+PROXY off
+CERT none
+OCSP good
+TOKEN root
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/certs/r {"certificate":"$pem.ca"}
+POST auth/cert/certs/s {"certificate":"$pem.ca"}
+POST sys/quotas/rate-limit/q {"path":"auth/cert","role":"nix","rate":1}
+GET sys/quotas/rate-limit/q
+CERT plain
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {"name":"s"}
+GET auth/cert/certs/r
+GET auth/cert/certs/r
+DELETE sys/quotas/rate-limit/q
+POST sys/quotas/rate-limit/q {"path":"auth/cert","role":"r","rate":1}
+GET sys/quotas/rate-limit/q
+POST auth/cert/login {"name":"s"}
+POST auth/cert/login {"name":"s"}
+POST auth/cert/login {"name":"s"}
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {}
+POST auth/cert/login {}
+GET auth/cert/certs/r
+GET auth/cert/certs/r
+DELETE sys/quotas/rate-limit/q
+POST sys/quotas/rate-limit/q {"path":"auth/cert/login","role":"r","rate":1}
+POST auth/cert/login {"name":"s"}
+POST auth/cert/login {"name":"s"}
+POST auth/cert/login {"name":"r"}
+POST auth/cert/login {"name":"r"}
+DELETE sys/quotas/rate-limit/q
+POST auth/cert/certs/x {"certificate":"$pem.ca\n-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"}
+GET auth/cert/certs/x
+DELETE sys/auth/cert
+# Without a certificate
+CERT none
+POST auth/cert/login {}
+POST auth/cert/config {"enable_metadata_on_failures":true}
+POST auth/cert/login {}
+POST auth/cert/login {"name":"x"}
+PROXY on
+POST auth/cert/login {}
+POST auth/cert/login {"name":"x"}
+PROXY off
+POST auth/cert/config {"enable_metadata_on_failures":false}
+POST auth/cert/login {}

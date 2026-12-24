@@ -1,0 +1,31 @@
+X509
+POST sys/mounts/z1 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST z1/root/generate/internal {"common_name":"R1","ttl":"8000h","key_type":"ec","issuer_name":"r1"}
+POST z1/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST z1/issue/r {"common_name":"a.b"}
+SAVE a
+POST z1/issue/r {"common_name":"a.b"}
+SAVE b
+POST z1/issue/r {"common_name":"a.b"}
+SAVE c
+POST z1/revoke {"serial_number":"$a.data.serial_number"}
+POST z1/issuer/r1/revoke
+GET z1/issuer/r1/crl
+LIST z1/certs/revoked
+POST z1/issuers/generate/root/internal {"common_name":"R2","ttl":"8000h","key_type":"ec","issuer_name":"r2"}
+GET z1/issuer/r2/crl
+POST z1/config/issuers {"default":"r2"}
+GET z1/crl/rotate
+GET z1/issuer/r1/crl
+GET z1/issuer/r2/crl
+DELETE z1/issuer/r1
+GET z1/issuer/r2/crl
+GET z1/crl/rotate
+GET z1/issuer/r2/crl
+POST z1/revoke {"serial_number":"$b.data.serial_number"}
+POST z1/revoke {"certificate":"$c.data.certificate"}
+GET z1/cert/$b.data.serial_number
+GET z1/issuer/r2/crl
+LIST z1/certs/revoked
+GET z1/crl/rotate
+GET z1/issuer/r2/crl

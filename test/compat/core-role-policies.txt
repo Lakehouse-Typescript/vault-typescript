@@ -1,0 +1,611 @@
+# Which policies a role adds and refuses, and how "default" is treated, for the root token and for a token with few rights.
+POST sys/policies/acl/mk {"policy":"path \"auth/token/create/*\" { capabilities=[\"update\"] }"}
+POST sys/policies/acl/p {"policy":""}
+POST sys/policies/acl/q {"policy":""}
+POST auth/token/create {"policies":["mk","p"]}
+SAVE t
+POST auth/token/create {"policies":["mk","p"],"no_default_policy":true}
+SAVE u
+POST auth/token/roles/r1 {}
+POST auth/token/roles/r2 {"disallowed_policies": ["default"]}
+POST auth/token/roles/r3 {"disallowed_policies": ["p", "q"]}
+POST auth/token/roles/r4 {"token_no_default_policy": true}
+POST auth/token/roles/r5 {"token_no_default_policy": true, "disallowed_policies": ["default"]}
+POST auth/token/roles/r6 {"token_no_default_policy": true, "disallowed_policies": ["p", "q"]}
+POST auth/token/roles/r7 {"allowed_policies": ["p", "default"]}
+POST auth/token/roles/r8 {"allowed_policies": ["p", "default"], "disallowed_policies": ["default"]}
+POST auth/token/roles/r9 {"allowed_policies": ["p", "default"], "disallowed_policies": ["p", "q"]}
+POST auth/token/roles/r10 {"allowed_policies": ["p", "default"], "token_no_default_policy": true}
+POST auth/token/roles/r11 {"allowed_policies": ["p", "default"], "token_no_default_policy": true, "disallowed_policies": ["default"]}
+POST auth/token/roles/r12 {"allowed_policies": ["p", "default"], "token_no_default_policy": true, "disallowed_policies": ["p", "q"]}
+POST auth/token/roles/r13 {"allowed_policies": ["p"]}
+POST auth/token/roles/r14 {"allowed_policies": ["p"], "disallowed_policies": ["default"]}
+POST auth/token/roles/r15 {"allowed_policies": ["p"], "disallowed_policies": ["p", "q"]}
+POST auth/token/roles/r16 {"allowed_policies": ["p"], "token_no_default_policy": true}
+POST auth/token/roles/r17 {"allowed_policies": ["p"], "token_no_default_policy": true, "disallowed_policies": ["default"]}
+POST auth/token/roles/r18 {"allowed_policies": ["p"], "token_no_default_policy": true, "disallowed_policies": ["p", "q"]}
+POST auth/token/roles/r19 {"allowed_policies_glob": ["p*"]}
+POST auth/token/roles/r20 {"allowed_policies_glob": ["p*"], "disallowed_policies": ["default"]}
+POST auth/token/roles/r21 {"allowed_policies_glob": ["p*"], "disallowed_policies": ["p", "q"]}
+POST auth/token/roles/r22 {"allowed_policies_glob": ["p*"], "token_no_default_policy": true}
+POST auth/token/roles/r23 {"allowed_policies_glob": ["p*"], "token_no_default_policy": true, "disallowed_policies": ["default"]}
+POST auth/token/roles/r24 {"allowed_policies_glob": ["p*"], "token_no_default_policy": true, "disallowed_policies": ["p", "q"]}
+TOKEN root
+POST auth/token/create/r1 {}
+POST auth/token/create/r1 {"policies": ["p"]}
+POST auth/token/create/r1 {"policies": ["default"]}
+POST auth/token/create/r1 {"policies": ["q"]}
+POST auth/token/create/r1 {"policies": ["p", "q"]}
+POST auth/token/create/r1 {"policies": ["p", "default"]}
+POST auth/token/create/r1 {"no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r2 {}
+POST auth/token/create/r2 {"policies": ["p"]}
+POST auth/token/create/r2 {"policies": ["default"]}
+POST auth/token/create/r2 {"policies": ["q"]}
+POST auth/token/create/r2 {"policies": ["p", "q"]}
+POST auth/token/create/r2 {"policies": ["p", "default"]}
+POST auth/token/create/r2 {"no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r3 {}
+POST auth/token/create/r3 {"policies": ["p"]}
+POST auth/token/create/r3 {"policies": ["default"]}
+POST auth/token/create/r3 {"policies": ["q"]}
+POST auth/token/create/r3 {"policies": ["p", "q"]}
+POST auth/token/create/r3 {"policies": ["p", "default"]}
+POST auth/token/create/r3 {"no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r4 {}
+POST auth/token/create/r4 {"policies": ["p"]}
+POST auth/token/create/r4 {"policies": ["default"]}
+POST auth/token/create/r4 {"policies": ["q"]}
+POST auth/token/create/r4 {"policies": ["p", "q"]}
+POST auth/token/create/r4 {"policies": ["p", "default"]}
+POST auth/token/create/r4 {"no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r5 {}
+POST auth/token/create/r5 {"policies": ["p"]}
+POST auth/token/create/r5 {"policies": ["default"]}
+POST auth/token/create/r5 {"policies": ["q"]}
+POST auth/token/create/r5 {"policies": ["p", "q"]}
+POST auth/token/create/r5 {"policies": ["p", "default"]}
+POST auth/token/create/r5 {"no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r6 {}
+POST auth/token/create/r6 {"policies": ["p"]}
+POST auth/token/create/r6 {"policies": ["default"]}
+POST auth/token/create/r6 {"policies": ["q"]}
+POST auth/token/create/r6 {"policies": ["p", "q"]}
+POST auth/token/create/r6 {"policies": ["p", "default"]}
+POST auth/token/create/r6 {"no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r7 {}
+POST auth/token/create/r7 {"policies": ["p"]}
+POST auth/token/create/r7 {"policies": ["default"]}
+POST auth/token/create/r7 {"policies": ["q"]}
+POST auth/token/create/r7 {"policies": ["p", "q"]}
+POST auth/token/create/r7 {"policies": ["p", "default"]}
+POST auth/token/create/r7 {"no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r8 {}
+POST auth/token/create/r8 {"policies": ["p"]}
+POST auth/token/create/r8 {"policies": ["default"]}
+POST auth/token/create/r8 {"policies": ["q"]}
+POST auth/token/create/r8 {"policies": ["p", "q"]}
+POST auth/token/create/r8 {"policies": ["p", "default"]}
+POST auth/token/create/r8 {"no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r9 {}
+POST auth/token/create/r9 {"policies": ["p"]}
+POST auth/token/create/r9 {"policies": ["default"]}
+POST auth/token/create/r9 {"policies": ["q"]}
+POST auth/token/create/r9 {"policies": ["p", "q"]}
+POST auth/token/create/r9 {"policies": ["p", "default"]}
+POST auth/token/create/r9 {"no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r10 {}
+POST auth/token/create/r10 {"policies": ["p"]}
+POST auth/token/create/r10 {"policies": ["default"]}
+POST auth/token/create/r10 {"policies": ["q"]}
+POST auth/token/create/r10 {"policies": ["p", "q"]}
+POST auth/token/create/r10 {"policies": ["p", "default"]}
+POST auth/token/create/r10 {"no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r11 {}
+POST auth/token/create/r11 {"policies": ["p"]}
+POST auth/token/create/r11 {"policies": ["default"]}
+POST auth/token/create/r11 {"policies": ["q"]}
+POST auth/token/create/r11 {"policies": ["p", "q"]}
+POST auth/token/create/r11 {"policies": ["p", "default"]}
+POST auth/token/create/r11 {"no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r12 {}
+POST auth/token/create/r12 {"policies": ["p"]}
+POST auth/token/create/r12 {"policies": ["default"]}
+POST auth/token/create/r12 {"policies": ["q"]}
+POST auth/token/create/r12 {"policies": ["p", "q"]}
+POST auth/token/create/r12 {"policies": ["p", "default"]}
+POST auth/token/create/r12 {"no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r13 {}
+POST auth/token/create/r13 {"policies": ["p"]}
+POST auth/token/create/r13 {"policies": ["default"]}
+POST auth/token/create/r13 {"policies": ["q"]}
+POST auth/token/create/r13 {"policies": ["p", "q"]}
+POST auth/token/create/r13 {"policies": ["p", "default"]}
+POST auth/token/create/r13 {"no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r14 {}
+POST auth/token/create/r14 {"policies": ["p"]}
+POST auth/token/create/r14 {"policies": ["default"]}
+POST auth/token/create/r14 {"policies": ["q"]}
+POST auth/token/create/r14 {"policies": ["p", "q"]}
+POST auth/token/create/r14 {"policies": ["p", "default"]}
+POST auth/token/create/r14 {"no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r15 {}
+POST auth/token/create/r15 {"policies": ["p"]}
+POST auth/token/create/r15 {"policies": ["default"]}
+POST auth/token/create/r15 {"policies": ["q"]}
+POST auth/token/create/r15 {"policies": ["p", "q"]}
+POST auth/token/create/r15 {"policies": ["p", "default"]}
+POST auth/token/create/r15 {"no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r16 {}
+POST auth/token/create/r16 {"policies": ["p"]}
+POST auth/token/create/r16 {"policies": ["default"]}
+POST auth/token/create/r16 {"policies": ["q"]}
+POST auth/token/create/r16 {"policies": ["p", "q"]}
+POST auth/token/create/r16 {"policies": ["p", "default"]}
+POST auth/token/create/r16 {"no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r17 {}
+POST auth/token/create/r17 {"policies": ["p"]}
+POST auth/token/create/r17 {"policies": ["default"]}
+POST auth/token/create/r17 {"policies": ["q"]}
+POST auth/token/create/r17 {"policies": ["p", "q"]}
+POST auth/token/create/r17 {"policies": ["p", "default"]}
+POST auth/token/create/r17 {"no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r18 {}
+POST auth/token/create/r18 {"policies": ["p"]}
+POST auth/token/create/r18 {"policies": ["default"]}
+POST auth/token/create/r18 {"policies": ["q"]}
+POST auth/token/create/r18 {"policies": ["p", "q"]}
+POST auth/token/create/r18 {"policies": ["p", "default"]}
+POST auth/token/create/r18 {"no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r19 {}
+POST auth/token/create/r19 {"policies": ["p"]}
+POST auth/token/create/r19 {"policies": ["default"]}
+POST auth/token/create/r19 {"policies": ["q"]}
+POST auth/token/create/r19 {"policies": ["p", "q"]}
+POST auth/token/create/r19 {"policies": ["p", "default"]}
+POST auth/token/create/r19 {"no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r20 {}
+POST auth/token/create/r20 {"policies": ["p"]}
+POST auth/token/create/r20 {"policies": ["default"]}
+POST auth/token/create/r20 {"policies": ["q"]}
+POST auth/token/create/r20 {"policies": ["p", "q"]}
+POST auth/token/create/r20 {"policies": ["p", "default"]}
+POST auth/token/create/r20 {"no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r21 {}
+POST auth/token/create/r21 {"policies": ["p"]}
+POST auth/token/create/r21 {"policies": ["default"]}
+POST auth/token/create/r21 {"policies": ["q"]}
+POST auth/token/create/r21 {"policies": ["p", "q"]}
+POST auth/token/create/r21 {"policies": ["p", "default"]}
+POST auth/token/create/r21 {"no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r22 {}
+POST auth/token/create/r22 {"policies": ["p"]}
+POST auth/token/create/r22 {"policies": ["default"]}
+POST auth/token/create/r22 {"policies": ["q"]}
+POST auth/token/create/r22 {"policies": ["p", "q"]}
+POST auth/token/create/r22 {"policies": ["p", "default"]}
+POST auth/token/create/r22 {"no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r23 {}
+POST auth/token/create/r23 {"policies": ["p"]}
+POST auth/token/create/r23 {"policies": ["default"]}
+POST auth/token/create/r23 {"policies": ["q"]}
+POST auth/token/create/r23 {"policies": ["p", "q"]}
+POST auth/token/create/r23 {"policies": ["p", "default"]}
+POST auth/token/create/r23 {"no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r24 {}
+POST auth/token/create/r24 {"policies": ["p"]}
+POST auth/token/create/r24 {"policies": ["default"]}
+POST auth/token/create/r24 {"policies": ["q"]}
+POST auth/token/create/r24 {"policies": ["p", "q"]}
+POST auth/token/create/r24 {"policies": ["p", "default"]}
+POST auth/token/create/r24 {"no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["p", "default"], "no_default_policy": true}
+TOKEN $u.auth.client_token
+POST auth/token/create/r1 {}
+POST auth/token/create/r1 {"policies": ["p"]}
+POST auth/token/create/r1 {"policies": ["default"]}
+POST auth/token/create/r1 {"policies": ["q"]}
+POST auth/token/create/r1 {"policies": ["p", "q"]}
+POST auth/token/create/r1 {"policies": ["p", "default"]}
+POST auth/token/create/r1 {"no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r1 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r2 {}
+POST auth/token/create/r2 {"policies": ["p"]}
+POST auth/token/create/r2 {"policies": ["default"]}
+POST auth/token/create/r2 {"policies": ["q"]}
+POST auth/token/create/r2 {"policies": ["p", "q"]}
+POST auth/token/create/r2 {"policies": ["p", "default"]}
+POST auth/token/create/r2 {"no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r2 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r3 {}
+POST auth/token/create/r3 {"policies": ["p"]}
+POST auth/token/create/r3 {"policies": ["default"]}
+POST auth/token/create/r3 {"policies": ["q"]}
+POST auth/token/create/r3 {"policies": ["p", "q"]}
+POST auth/token/create/r3 {"policies": ["p", "default"]}
+POST auth/token/create/r3 {"no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r3 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r4 {}
+POST auth/token/create/r4 {"policies": ["p"]}
+POST auth/token/create/r4 {"policies": ["default"]}
+POST auth/token/create/r4 {"policies": ["q"]}
+POST auth/token/create/r4 {"policies": ["p", "q"]}
+POST auth/token/create/r4 {"policies": ["p", "default"]}
+POST auth/token/create/r4 {"no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r4 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r5 {}
+POST auth/token/create/r5 {"policies": ["p"]}
+POST auth/token/create/r5 {"policies": ["default"]}
+POST auth/token/create/r5 {"policies": ["q"]}
+POST auth/token/create/r5 {"policies": ["p", "q"]}
+POST auth/token/create/r5 {"policies": ["p", "default"]}
+POST auth/token/create/r5 {"no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r5 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r6 {}
+POST auth/token/create/r6 {"policies": ["p"]}
+POST auth/token/create/r6 {"policies": ["default"]}
+POST auth/token/create/r6 {"policies": ["q"]}
+POST auth/token/create/r6 {"policies": ["p", "q"]}
+POST auth/token/create/r6 {"policies": ["p", "default"]}
+POST auth/token/create/r6 {"no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r6 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r7 {}
+POST auth/token/create/r7 {"policies": ["p"]}
+POST auth/token/create/r7 {"policies": ["default"]}
+POST auth/token/create/r7 {"policies": ["q"]}
+POST auth/token/create/r7 {"policies": ["p", "q"]}
+POST auth/token/create/r7 {"policies": ["p", "default"]}
+POST auth/token/create/r7 {"no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r7 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r8 {}
+POST auth/token/create/r8 {"policies": ["p"]}
+POST auth/token/create/r8 {"policies": ["default"]}
+POST auth/token/create/r8 {"policies": ["q"]}
+POST auth/token/create/r8 {"policies": ["p", "q"]}
+POST auth/token/create/r8 {"policies": ["p", "default"]}
+POST auth/token/create/r8 {"no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r8 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r9 {}
+POST auth/token/create/r9 {"policies": ["p"]}
+POST auth/token/create/r9 {"policies": ["default"]}
+POST auth/token/create/r9 {"policies": ["q"]}
+POST auth/token/create/r9 {"policies": ["p", "q"]}
+POST auth/token/create/r9 {"policies": ["p", "default"]}
+POST auth/token/create/r9 {"no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r9 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r10 {}
+POST auth/token/create/r10 {"policies": ["p"]}
+POST auth/token/create/r10 {"policies": ["default"]}
+POST auth/token/create/r10 {"policies": ["q"]}
+POST auth/token/create/r10 {"policies": ["p", "q"]}
+POST auth/token/create/r10 {"policies": ["p", "default"]}
+POST auth/token/create/r10 {"no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r10 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r11 {}
+POST auth/token/create/r11 {"policies": ["p"]}
+POST auth/token/create/r11 {"policies": ["default"]}
+POST auth/token/create/r11 {"policies": ["q"]}
+POST auth/token/create/r11 {"policies": ["p", "q"]}
+POST auth/token/create/r11 {"policies": ["p", "default"]}
+POST auth/token/create/r11 {"no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r11 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r12 {}
+POST auth/token/create/r12 {"policies": ["p"]}
+POST auth/token/create/r12 {"policies": ["default"]}
+POST auth/token/create/r12 {"policies": ["q"]}
+POST auth/token/create/r12 {"policies": ["p", "q"]}
+POST auth/token/create/r12 {"policies": ["p", "default"]}
+POST auth/token/create/r12 {"no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r12 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r13 {}
+POST auth/token/create/r13 {"policies": ["p"]}
+POST auth/token/create/r13 {"policies": ["default"]}
+POST auth/token/create/r13 {"policies": ["q"]}
+POST auth/token/create/r13 {"policies": ["p", "q"]}
+POST auth/token/create/r13 {"policies": ["p", "default"]}
+POST auth/token/create/r13 {"no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r13 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r14 {}
+POST auth/token/create/r14 {"policies": ["p"]}
+POST auth/token/create/r14 {"policies": ["default"]}
+POST auth/token/create/r14 {"policies": ["q"]}
+POST auth/token/create/r14 {"policies": ["p", "q"]}
+POST auth/token/create/r14 {"policies": ["p", "default"]}
+POST auth/token/create/r14 {"no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r14 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r15 {}
+POST auth/token/create/r15 {"policies": ["p"]}
+POST auth/token/create/r15 {"policies": ["default"]}
+POST auth/token/create/r15 {"policies": ["q"]}
+POST auth/token/create/r15 {"policies": ["p", "q"]}
+POST auth/token/create/r15 {"policies": ["p", "default"]}
+POST auth/token/create/r15 {"no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r15 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r16 {}
+POST auth/token/create/r16 {"policies": ["p"]}
+POST auth/token/create/r16 {"policies": ["default"]}
+POST auth/token/create/r16 {"policies": ["q"]}
+POST auth/token/create/r16 {"policies": ["p", "q"]}
+POST auth/token/create/r16 {"policies": ["p", "default"]}
+POST auth/token/create/r16 {"no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r16 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r17 {}
+POST auth/token/create/r17 {"policies": ["p"]}
+POST auth/token/create/r17 {"policies": ["default"]}
+POST auth/token/create/r17 {"policies": ["q"]}
+POST auth/token/create/r17 {"policies": ["p", "q"]}
+POST auth/token/create/r17 {"policies": ["p", "default"]}
+POST auth/token/create/r17 {"no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r17 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r18 {}
+POST auth/token/create/r18 {"policies": ["p"]}
+POST auth/token/create/r18 {"policies": ["default"]}
+POST auth/token/create/r18 {"policies": ["q"]}
+POST auth/token/create/r18 {"policies": ["p", "q"]}
+POST auth/token/create/r18 {"policies": ["p", "default"]}
+POST auth/token/create/r18 {"no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r18 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r19 {}
+POST auth/token/create/r19 {"policies": ["p"]}
+POST auth/token/create/r19 {"policies": ["default"]}
+POST auth/token/create/r19 {"policies": ["q"]}
+POST auth/token/create/r19 {"policies": ["p", "q"]}
+POST auth/token/create/r19 {"policies": ["p", "default"]}
+POST auth/token/create/r19 {"no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r19 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r20 {}
+POST auth/token/create/r20 {"policies": ["p"]}
+POST auth/token/create/r20 {"policies": ["default"]}
+POST auth/token/create/r20 {"policies": ["q"]}
+POST auth/token/create/r20 {"policies": ["p", "q"]}
+POST auth/token/create/r20 {"policies": ["p", "default"]}
+POST auth/token/create/r20 {"no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r20 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r21 {}
+POST auth/token/create/r21 {"policies": ["p"]}
+POST auth/token/create/r21 {"policies": ["default"]}
+POST auth/token/create/r21 {"policies": ["q"]}
+POST auth/token/create/r21 {"policies": ["p", "q"]}
+POST auth/token/create/r21 {"policies": ["p", "default"]}
+POST auth/token/create/r21 {"no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r21 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r22 {}
+POST auth/token/create/r22 {"policies": ["p"]}
+POST auth/token/create/r22 {"policies": ["default"]}
+POST auth/token/create/r22 {"policies": ["q"]}
+POST auth/token/create/r22 {"policies": ["p", "q"]}
+POST auth/token/create/r22 {"policies": ["p", "default"]}
+POST auth/token/create/r22 {"no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r22 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r23 {}
+POST auth/token/create/r23 {"policies": ["p"]}
+POST auth/token/create/r23 {"policies": ["default"]}
+POST auth/token/create/r23 {"policies": ["q"]}
+POST auth/token/create/r23 {"policies": ["p", "q"]}
+POST auth/token/create/r23 {"policies": ["p", "default"]}
+POST auth/token/create/r23 {"no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r23 {"policies": ["p", "default"], "no_default_policy": true}
+POST auth/token/create/r24 {}
+POST auth/token/create/r24 {"policies": ["p"]}
+POST auth/token/create/r24 {"policies": ["default"]}
+POST auth/token/create/r24 {"policies": ["q"]}
+POST auth/token/create/r24 {"policies": ["p", "q"]}
+POST auth/token/create/r24 {"policies": ["p", "default"]}
+POST auth/token/create/r24 {"no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["p"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["default"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["q"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["p", "q"], "no_default_policy": true}
+POST auth/token/create/r24 {"policies": ["p", "default"], "no_default_policy": true}
+TOKEN root

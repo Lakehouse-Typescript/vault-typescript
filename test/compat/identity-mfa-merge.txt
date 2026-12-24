@@ -1,0 +1,29 @@
+POST identity/mfa/method/totp {"issuer":"v","method_name":"t1"}
+SAVE t
+POST identity/mfa/method/totp {"issuer":"v","method_name":"t2"}
+SAVE t2
+POST identity/entity {"name":"a"}
+SAVE a
+POST identity/entity {"name":"b"}
+SAVE b
+POST identity/entity {"name":"c"}
+SAVE c
+POST identity/entity {"name":"d"}
+SAVE d
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$a.data.id","method_id":"$t.data.method_id"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$b.data.id","method_id":"$t.data.method_id"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$c.data.id","method_id":"$t.data.method_id"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$d.data.id","method_id":"$t2.data.method_id"}
+GET identity/entity/id/$a.data.id
+# both have a secret of the same method
+POST identity/entity/merge {"to_entity_id":"$a.data.id","from_entity_ids":["$b.data.id"]}
+GET identity/entity/id/$a.data.id
+GET identity/entity/id/$b.data.id
+POST identity/entity/merge {"to_entity_id":"$a.data.id","from_entity_ids":["$d.data.id","$b.data.id"]}
+GET identity/entity/id/$a.data.id
+GET identity/entity/id/$d.data.id
+POST identity/entity/merge {"to_entity_id":"$a.data.id","from_entity_ids":["$d.data.id"]}
+GET identity/entity/id/$a.data.id
+POST identity/entity/merge {"to_entity_id":"$a.data.id","from_entity_ids":["$b.data.id"],"force":true}
+GET identity/entity/id/$a.data.id
+POST identity/entity/merge {"to_entity_id":"$a.data.id","from_entity_ids":["$c.data.id"],"force":false}

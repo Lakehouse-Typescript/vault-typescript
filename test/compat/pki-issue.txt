@@ -1,0 +1,48 @@
+X509
+POST sys/mounts/p3 {"type":"pki"}
+POST p3/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root"}
+POST p3/roles/r1
+GET p3/roles/r1
+POST p3/roles/r1 {"key_type":"ec","allowed_domains":"example.com,foo.org","allow_subdomains":true,"max_ttl":"72h","ttl":"1h"}
+GET p3/roles/r1
+LIST p3/roles
+POST p3/issue/r1 {"common_name":"a.example.com"}
+POST p3/issue/r1 {"common_name":"a.example.com","format":"der"}
+POST p3/issue/r1 {"common_name":"a.example.com","format":"pem_bundle","private_key_format":"pkcs8"}
+POST p3/issue/r1 {"common_name":"a.example.com","format":"pem_bundle","remove_roots_from_chain":true}
+POST p3/issue/r1 {"common_name":"a.example.com","alt_names":"b.example.com,*.example.com,x@foo.example.com","ip_sans":"1.2.3.4","ttl":"100h"}
+POST p3/issue/r1 {"common_name":"a.example.com","not_after":"2026-12-24T00:00:00Z"}
+POST p3/issue/r1 {"common_name":"a.example.com","not_after":"2028-12-24T00:00:00Z"}
+POST p3/issue/r1 {"common_name":"a.example.com","ttl":"1h","not_after":"2028-12-24T00:00:00Z"}
+POST p3/issue/r1 {"common_name":"example.com"}
+POST p3/issue/r1 {"common_name":"localhost"}
+POST p3/issue/r1 {"common_name":"localdomain"}
+POST p3/issue/r1 {"common_name":"localhost.localdomain"}
+POST p3/issue/r1 {"common_name":"bar.com"}
+POST p3/issue/r1 {"common_name":"a.example.com","alt_names":"bar.com"}
+POST p3/issue/r1 {"common_name":"a.example.com","alt_names":"x@bar.com"}
+POST p3/issue/r1 {"common_name":"a.example.com","uri_sans":"spiffe://x/y"}
+POST p3/issue/r1 {"common_name":"a.example.com","other_sans":"1.2.3;UTF8:x"}
+POST p3/issue/r1 {"common_name":"a.example.com","ip_sans":"foo"}
+POST p3/issue/r1 {"common_name":"a.example.com","user_ids":"foo"}
+POST p3/issue/r1 {"common_name":"a.example.com","serial_number":"foo"}
+POST p3/issue/r1 {"common_name":"a.example.com","format":"x"}
+POST p3/issue/r1 {"common_name":"a.example.com","cert_metadata":"eA=="}
+POST p3/issue/r1 {"common_name":""}
+POST p3/issue/r1 {}
+POST p3/issue/r1 {"common_name":"-a.example.com"}
+POST p3/issue/r1 {"common_name":"a_b.example.com"}
+POST p3/issue/r1 {"common_name":"a b.example.com"}
+POST p3/issue/r1 {"common_name":"a.example.com."}
+POST p3/issue/r1 {"common_name":"A.Example.COM"}
+POST p3/issue/r1 {"common_name":"ü.example.com"}
+POST p3/issue/r1 {"common_name":"a.example.com","alt_names":"ü.example.com"}
+POST p3/issue/r1 {"common_name":"u@a.example.com"}
+POST p3/issue/r1 {"common_name":"*.example.com"}
+POST p3/issue/r1 {"common_name":"a*b.example.com"}
+POST p3/issue/r1 {"common_name":"a.*.example.com"}
+POST p3/issue/r1 {"common_name":"a.example.com","exclude_cn_from_sans":true}
+POST p3/issue/r1 {"common_name":"a.example.com","ttl":"9000h"}
+POST p3/issuer/root/issue/r1 {"common_name":"a.example.com"}
+POST p3/issuer/nope/issue/r1 {"common_name":"a.example.com"}
+POST p3/issuer/root/issue/nope {"common_name":"a.example.com"}

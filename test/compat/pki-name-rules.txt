@@ -1,0 +1,972 @@
+# Names on this machine, wildcards, names with empty parts and email addresses with every kind of role.
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"root.test","key_type":"ec"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec"}
+SAVE csr
+POST pki/roles/r0 {"key_type": "any", "no_store": true, "use_csr_common_name": false, "use_csr_sans": false, "allow_localhost": true, "allow_subdomains": true, "allow_wildcard_certificates": true}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*x", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x*y", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*y", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "**", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "**", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x**", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x**", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*x*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "-*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "-*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*-", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*-", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*@localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*@localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "a..test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": ".a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "a..a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": ".", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "a.test..", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test..", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "a.test.", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test.", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@a..test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a..test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "x..é", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x..é", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "é..a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é..a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*..a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*..a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "a.test ", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test ", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r0 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/roles/r2 {"key_type": "any", "no_store": true, "use_csr_common_name": false, "use_csr_sans": false, "allow_localhost": true, "allow_subdomains": true, "allow_wildcard_certificates": false}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*x", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x*y", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*y", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "**", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "**", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x**", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x**", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*x*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "-*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "-*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*-", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*-", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*@localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*@localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "a..test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": ".a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "a..a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": ".", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "a.test..", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test..", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "a.test.", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test.", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@a..test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a..test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "x..é", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x..é", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "é..a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é..a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*..a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*..a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "a.test ", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test ", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r2 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/roles/r3 {"key_type": "any", "no_store": true, "use_csr_common_name": false, "use_csr_sans": false, "allow_localhost": true}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*x", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x*y", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*y", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "**", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "**", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x**", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x**", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*x*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "-*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "-*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*-", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*-", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*@localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*@localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "a..test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": ".a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "a..a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": ".", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "a.test..", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test..", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "a.test.", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test.", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@a..test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a..test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "x..é", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x..é", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "é..a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é..a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*..a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*..a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "a.test ", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test ", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r3 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/roles/r4 {"key_type": "any", "no_store": true, "use_csr_common_name": false, "use_csr_sans": false, "allow_localhost": true, "allow_bare_domains": true}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*x", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x*y", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*y", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "**", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "**", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x**", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x**", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*x*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "-*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "-*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*-", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*-", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*@localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*@localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "a..test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": ".a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "a..a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": ".", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "a.test..", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test..", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "a.test.", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test.", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@a..test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a..test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "x..é", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x..é", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "é..a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é..a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*..a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*..a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "a.test ", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test ", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r4 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/roles/r6 {"key_type": "any", "no_store": true, "use_csr_common_name": false, "use_csr_sans": false, "allow_any_name": true}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*x", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x*y", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*y", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "**", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "**", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x**", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x**", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*x*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "-*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "-*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*-", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*-", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*@localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*@localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "a..test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": ".a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "a..a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": ".", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "a.test..", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test..", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "a.test.", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test.", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@a..test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a..test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "x..é", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x..é", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "é..a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é..a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*..a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*..a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "a.test ", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test ", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r6 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/roles/r9 {"key_type": "any", "no_store": true, "use_csr_common_name": false, "use_csr_sans": false, "allowed_domains": "a.test", "allow_subdomains": true, "allow_bare_domains": true, "enforce_hostnames": false}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*x", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x*y", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*y", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "**", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "**", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x**", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x**", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*x*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "-*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "-*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*-", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*-", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x_y.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@-a.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test@b", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "_*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "mé@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@É.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*é.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*@localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*@localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test.", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "y.x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost.localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localhost6.localdomain6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.localdomain6", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.localhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@localdomain", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "LOCALHOST", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x.LOCALHOST", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "xlocalhost", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "a..test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": ".a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "a..a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": ".", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": ".", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "a.test..", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test..", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "a.test.", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test.", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "..", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "..", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@a..test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a..test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@*", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me*@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.*.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@x.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x_y.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "x..é", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "x..é", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "é..a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é..a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..a", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "é.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*..a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*..a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "*.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "a.test ", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "a.test ", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}
+POST pki/sign/r9 {"csr": "$csr.data.csr", "common_name": "localhost", "alt_names": "me@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.test", "ttl": "1h"}

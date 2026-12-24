@@ -1,0 +1,22 @@
+X509
+LET f_ec_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIICCTCCAa8CAQAwgYgxCzAJBgNVBAYTAkRFMRAwDgYDVQQIDAdCYXZhcmlhMQ0w\nCwYDVQQKDARBY21lMQ0wCwYDVQQLDARVbml0MRgwFgYDVQQDDA9jc3IuZXhhbXBs\nZS5jb20xDjAMBgNVBAUTBUNTUlNOMR8wHQYJKoZIhvcNAQkBFhBtYWlsQGV4YW1w\nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBFsTmm6MI2QOea/5Jabu\nhn+oZZI2nUWXignHYEDDrFd8aau4m+slFe1DHiJwu96255Rsm0bS+7ZYbh8bIa1h\nGKCBwzCBwAYJKoZIhvcNAQkOMYGyMIGvMFwGA1UdEQRVMFOCD2Nzci5leGFtcGxl\nLmNvbYIPYWx0LmV4YW1wbGUuY29tgQ14QGV4YW1wbGUuY29thwQKAQEBhgxzcGlm\nZmU6Ly94L3mgDAYDKgMEoAUMA2ZvbzAOBgNVHQ8BAf8EBAMCAoQwHQYDVR0lBBYw\nFAYIKwYBBQUHAwEGCCsGAQUFBwMDMA8GA1UdEwEB/wQFMAMBAf8wDwYEKgMEBQQH\nDAVoZWxsbzAKBggqhkjOPQQDAgNIADBFAiAC3bOdAmS2KFbWhI23PyXfMEav4yFp\nUQJdLQWNjox9wQIhAIGxgjNi8P1AbpgjiIDgvvvUcz9Px6p+wAEhYlpd5kDb\n-----END CERTIFICATE REQUEST-----\n"
+LET f_rsa_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIICYjCCAUoCAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Tnt9VWxTH81PV5l5+v5PvMAuw94\n9qaZOEeCLRldlPp54gr2XH5LsfvRVPCFteXwiPdGM7siZUa06FLPRT7nDFSDnota\nblnGr1Xn9hm77yht2kQ6uxmkcIobXn4GRGrGRGcY0KVyuy0BaKYfpUob1stbntIn\nFYfzaDce4za7KySW17L5X/JrLixS/GqZic8rj4zVfDpg3wOXafy2fApEmrRgjB61\noZKkV4fP0VmavfK1FcoCXqN+3p7y5m6eQ+RlPFMAFtDkFtvskGphbY+8Nwjnz4Pe\n0OdC8JhSjl4TabER+sOl0/VjNXscmozRRwO1/jKm0nDZ1RIUGDvYypGOFQIDAQAB\noAAwDQYJKoZIhvcNAQELBQADggEBAK7L6HL5o4TcQmCgDh9LcgYBfit3fp8S/tXr\nz7pTTvRHIgd5QsEgyBD5k9zMekB2efODoIBxqmgfn0MKFyWvfhnD51Bbz4ggmXLW\n/eoXoxK2Mfv+xvhN0w+BN8drkSgBOi4LXu6z87WL5Cs+TtDW25vqpnTM9UOuoeeR\nrzrfJtaa0GpABku73I8HqY80u8gntwA2IwJf+hxBDJ8QU9P/8JWm1vt5bIJQSQyN\nJQ/SZlOms3YiHDQo7ETovijatIsou0SUHq470moGpfMUXmjI42rN/BnhN8IMp42n\nR2YSop3sUfNcNSQOAeuzDP6G9pD+wrKTsHEHXaVo0kOwEcQ6lUY=\n-----END CERTIFICATE REQUEST-----\n"
+POST sys/mounts/r1x {"type":"pki"}
+POST r1x/root/generate/internal {"common_name":"R","ttl":"700h","key_type":"ec","issuer_name":"a"}
+POST r1x/roles/pss {"key_type":"ec","allow_any_name":true,"ttl":"1h","use_pss":true}
+POST r1x/roles/pss2 {"key_type":"rsa","allow_any_name":true,"ttl":"1h","use_pss":true}
+POST r1x/root/generate/internal {"common_name":"R","ttl":"700h","key_type":"rsa","issuer_name":"r"}
+POST r1x/roles/pss3 {"key_type":"ec","allow_any_name":true,"ttl":"1h","use_pss":true,"issuer_ref":"r"}
+POST r1x/roles/pss4 {"key_type":"rsa","allow_any_name":true,"ttl":"1h","use_pss":true,"issuer_ref":"r"}
+DIFF the other server ignores use_pss of the role with an RSA CA
+POST r1x/issuer/r/issue/pss {"common_name":"a.b"}
+DIFF the other server ignores use_pss of the role with an RSA CA
+POST r1x/issuer/r/issue/pss2 {"common_name":"a.b"}
+POST r1x/issuer/r/issue/pss3 {"common_name":"a.b"}
+POST r1x/issuer/r/issue/pss4 {"common_name":"a.b"}
+POST r1x/issuer/r/sign/pss {"csr":"${f_ec_csr}"}
+POST r1x/issuer/r/sign/pss2 {"csr":"${f_rsa_csr}"}
+POST r1x/issuer/r/sign/pss3 {"csr":"${f_ec_csr}"}
+POST r1x/issuer/r/sign-verbatim {"csr":"${f_rsa_csr}","use_pss":true,"ttl":"1h"}
+POST r1x/issuer/r/sign-verbatim {"csr":"${f_ec_csr}","use_pss":true,"ttl":"1h","signature_bits":384}
+DELETE sys/mounts/r1x

@@ -1,0 +1,45 @@
+# People and groups across namespaces
+OPENBAO
+POST sys/namespaces/a {}
+POST sys/namespaces/c {}
+POST sys/auth/up {"type":"userpass"}
+POST auth/up/users/u {"password":"p"}
+GET sys/auth
+SAVE auth
+POST identity/entity {"name":"u"}
+SAVE e
+POST identity/entity-alias {"name":"u","canonical_id":"$e.data.id","mount_accessor":"${auth.data.up/.accessor}"}
+NS a
+POST sys/mounts/kv {"type":"kv"}
+POST kv/x {"v":1}
+PUT sys/policy/r {"policy":"path \"kv/*\" { capabilities = [\"read\"] }"}
+POST identity/group {"name":"g","policies":["r"],"member_entity_ids":["$e.data.id"]}
+GET identity/group/name/g
+GET identity/entity/id/$e.data.id
+LIST identity/entity/id
+NS c
+POST identity/group {"name":"g","member_entity_ids":["nope"]}
+POST identity/entity {"name":"u"}
+SAVE ce
+NS a
+POST identity/group {"name":"g3","member_entity_ids":["$ce.data.id"]}
+NS 
+POST identity/group {"name":"g","member_entity_ids":["$ce.data.id"]}
+POST identity/entity-alias {"name":"w","canonical_id":"$ce.data.id","mount_accessor":"${auth.data.up/.accessor}"}
+POST identity/entity/merge {"from_entity_ids":["$ce.data.id"],"to_entity_id":"$e.data.id"}
+POST identity/lookup/entity {"id":"$ce.data.id"}
+POST identity/lookup/entity {"name":"u"}
+POST auth/up/login/u {"password":"p"}
+SAVE lu
+TOKEN $lu.auth.client_token
+GET a/kv/x
+GET auth/token/lookup-self
+POST sys/capabilities-self {"path":"a/kv/x"}
+NS a
+GET kv/x
+GET kv/y
+POST kv/x {"v":2}
+GET auth/token/lookup-self
+POST sys/capabilities-self {"path":"kv/x"}
+NS c
+GET kv/x

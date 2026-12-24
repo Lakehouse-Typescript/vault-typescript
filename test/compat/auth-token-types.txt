@@ -1,0 +1,1177 @@
+# Logins written twice, with every mix of the type, period and uses of their tokens.
+POST sys/auth/userpass {"type":"userpass"}
+POST sys/auth/approle {"type":"approle"}
+POST sys/auth/kubernetes {"type":"kubernetes"}
+POST auth/userpass/users/u1 {"password": "x"}
+POST auth/userpass/users/u1 {}
+GET auth/userpass/users/u1
+POST auth/approle/role/r1 {}
+POST auth/approle/role/r1 {}
+GET auth/approle/role/r1
+POST auth/kubernetes/role/k1 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b"}
+POST auth/kubernetes/role/k1 {}
+GET auth/kubernetes/role/k1
+POST auth/userpass/users/u6 {"password": "x"}
+POST auth/userpass/users/u6 {"token_type": ""}
+GET auth/userpass/users/u6
+POST auth/approle/role/r6 {}
+POST auth/approle/role/r6 {"token_type": ""}
+GET auth/approle/role/r6
+POST auth/kubernetes/role/k6 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b"}
+POST auth/kubernetes/role/k6 {"token_type": ""}
+GET auth/kubernetes/role/k6
+POST auth/userpass/users/u11 {"password": "x"}
+POST auth/userpass/users/u11 {"token_num_uses": 2}
+GET auth/userpass/users/u11
+POST auth/approle/role/r11 {}
+POST auth/approle/role/r11 {"token_num_uses": 2}
+GET auth/approle/role/r11
+POST auth/kubernetes/role/k11 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b"}
+POST auth/kubernetes/role/k11 {"token_num_uses": 2}
+GET auth/kubernetes/role/k11
+POST auth/userpass/users/u16 {"password": "x"}
+POST auth/userpass/users/u16 {"token_num_uses": -1}
+GET auth/userpass/users/u16
+POST auth/approle/role/r16 {}
+POST auth/approle/role/r16 {"token_num_uses": -1}
+GET auth/approle/role/r16
+POST auth/kubernetes/role/k16 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b"}
+POST auth/kubernetes/role/k16 {"token_num_uses": -1}
+GET auth/kubernetes/role/k16
+POST auth/userpass/users/u21 {"password": "x"}
+POST auth/userpass/users/u21 {"ttl": "3h"}
+GET auth/userpass/users/u21
+POST auth/approle/role/r21 {}
+POST auth/approle/role/r21 {"ttl": "3h"}
+GET auth/approle/role/r21
+POST auth/userpass/users/u26 {"password": "x", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u26 {"token_type": "default-batch"}
+GET auth/userpass/users/u26
+POST auth/approle/role/r26 {"token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r26 {"token_type": "default-batch"}
+GET auth/approle/role/r26
+POST auth/kubernetes/role/k26 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k26 {"token_type": "default-batch"}
+GET auth/kubernetes/role/k26
+POST auth/userpass/users/u31 {"password": "x", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u31 {"token_period": "5m"}
+GET auth/userpass/users/u31
+POST auth/approle/role/r31 {"token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r31 {"token_period": "5m"}
+GET auth/approle/role/r31
+POST auth/kubernetes/role/k31 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k31 {"token_period": "5m"}
+GET auth/kubernetes/role/k31
+POST auth/userpass/users/u36 {"password": "x", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u36 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/userpass/users/u36
+POST auth/approle/role/r36 {"token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r36 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/approle/role/r36
+POST auth/kubernetes/role/k36 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k36 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/kubernetes/role/k36
+POST auth/userpass/users/u41 {"password": "x", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u41 {"period": "6m"}
+GET auth/userpass/users/u41
+POST auth/approle/role/r41 {"token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r41 {"period": "6m"}
+GET auth/approle/role/r41
+POST auth/userpass/users/u46 {"password": "x", "token_num_uses": 3}
+POST auth/userpass/users/u46 {"token_type": "batch"}
+GET auth/userpass/users/u46
+POST auth/approle/role/r46 {"token_num_uses": 3}
+POST auth/approle/role/r46 {"token_type": "batch"}
+GET auth/approle/role/r46
+POST auth/kubernetes/role/k46 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3}
+POST auth/kubernetes/role/k46 {"token_type": "batch"}
+GET auth/kubernetes/role/k46
+POST auth/userpass/users/u51 {"password": "x", "token_num_uses": 3}
+POST auth/userpass/users/u51 {"token_num_uses": 0}
+GET auth/userpass/users/u51
+POST auth/approle/role/r51 {"token_num_uses": 3}
+POST auth/approle/role/r51 {"token_num_uses": 0}
+GET auth/approle/role/r51
+POST auth/kubernetes/role/k51 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3}
+POST auth/kubernetes/role/k51 {"token_num_uses": 0}
+GET auth/kubernetes/role/k51
+POST auth/userpass/users/u56 {"password": "x", "token_num_uses": 3}
+POST auth/userpass/users/u56 {"token_max_ttl": "5m"}
+GET auth/userpass/users/u56
+POST auth/approle/role/r56 {"token_num_uses": 3}
+POST auth/approle/role/r56 {"token_max_ttl": "5m"}
+GET auth/approle/role/r56
+POST auth/kubernetes/role/k56 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3}
+POST auth/kubernetes/role/k56 {"token_max_ttl": "5m"}
+GET auth/kubernetes/role/k56
+POST auth/userpass/users/u61 {"password": "x", "token_num_uses": 3}
+POST auth/userpass/users/u61 {"token_period": "-1h"}
+GET auth/userpass/users/u61
+POST auth/approle/role/r61 {"token_num_uses": 3}
+POST auth/approle/role/r61 {"token_period": "-1h"}
+GET auth/approle/role/r61
+POST auth/kubernetes/role/k61 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3}
+POST auth/kubernetes/role/k61 {"token_period": "-1h"}
+GET auth/kubernetes/role/k61
+POST auth/userpass/users/u66 {"password": "x", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u66 {"token_type": "service"}
+GET auth/userpass/users/u66
+POST auth/approle/role/r66 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r66 {"token_type": "service"}
+GET auth/approle/role/r66
+POST auth/kubernetes/role/k66 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k66 {"token_type": "service"}
+GET auth/kubernetes/role/k66
+POST auth/userpass/users/u71 {"password": "x", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u71 {"token_period": 0}
+GET auth/userpass/users/u71
+POST auth/approle/role/r71 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r71 {"token_period": 0}
+GET auth/approle/role/r71
+POST auth/kubernetes/role/k71 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k71 {"token_period": 0}
+GET auth/kubernetes/role/k71
+POST auth/userpass/users/u76 {"password": "x", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u76 {"token_ttl": "2h"}
+GET auth/userpass/users/u76
+POST auth/approle/role/r76 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r76 {"token_ttl": "2h"}
+GET auth/approle/role/r76
+POST auth/kubernetes/role/k76 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k76 {"token_ttl": "2h"}
+GET auth/kubernetes/role/k76
+POST auth/userpass/users/u81 {"password": "x", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u81 {"token_type": "service", "token_period": "1h"}
+GET auth/userpass/users/u81
+POST auth/approle/role/r81 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r81 {"token_type": "service", "token_period": "1h"}
+GET auth/approle/role/r81
+POST auth/kubernetes/role/k81 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k81 {"token_type": "service", "token_period": "1h"}
+GET auth/kubernetes/role/k81
+POST auth/userpass/users/u86 {"password": "x", "token_period": "30m"}
+POST auth/userpass/users/u86 {"token_no_default_policy": true}
+GET auth/userpass/users/u86
+POST auth/approle/role/r86 {"token_period": "30m"}
+POST auth/approle/role/r86 {"token_no_default_policy": true}
+GET auth/approle/role/r86
+POST auth/kubernetes/role/k86 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m"}
+POST auth/kubernetes/role/k86 {"token_no_default_policy": true}
+GET auth/kubernetes/role/k86
+POST auth/userpass/users/u91 {"password": "x", "token_period": "30m"}
+POST auth/userpass/users/u91 {"token_type": "default"}
+GET auth/userpass/users/u91
+POST auth/approle/role/r91 {"token_period": "30m"}
+POST auth/approle/role/r91 {"token_type": "default"}
+GET auth/approle/role/r91
+POST auth/kubernetes/role/k91 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m"}
+POST auth/kubernetes/role/k91 {"token_type": "default"}
+GET auth/kubernetes/role/k91
+POST auth/userpass/users/u96 {"password": "x", "token_period": "30m"}
+POST auth/userpass/users/u96 {"token_type": "x"}
+GET auth/userpass/users/u96
+POST auth/approle/role/r96 {"token_period": "30m"}
+POST auth/approle/role/r96 {"token_type": "x"}
+GET auth/approle/role/r96
+POST auth/kubernetes/role/k96 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m"}
+POST auth/kubernetes/role/k96 {"token_type": "x"}
+GET auth/kubernetes/role/k96
+POST auth/userpass/users/u101 {"password": "x", "token_period": "30m"}
+POST auth/userpass/users/u101 {"token_explicit_max_ttl": 0}
+GET auth/userpass/users/u101
+POST auth/approle/role/r101 {"token_period": "30m"}
+POST auth/approle/role/r101 {"token_explicit_max_ttl": 0}
+GET auth/approle/role/r101
+POST auth/kubernetes/role/k101 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m"}
+POST auth/kubernetes/role/k101 {"token_explicit_max_ttl": 0}
+GET auth/kubernetes/role/k101
+POST auth/userpass/users/u106 {"password": "x", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u106 {}
+GET auth/userpass/users/u106
+POST auth/approle/role/r106 {"token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r106 {}
+GET auth/approle/role/r106
+POST auth/kubernetes/role/k106 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k106 {}
+GET auth/kubernetes/role/k106
+POST auth/userpass/users/u111 {"password": "x", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u111 {"token_type": ""}
+GET auth/userpass/users/u111
+POST auth/approle/role/r111 {"token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r111 {"token_type": ""}
+GET auth/approle/role/r111
+POST auth/kubernetes/role/k111 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k111 {"token_type": ""}
+GET auth/kubernetes/role/k111
+POST auth/userpass/users/u116 {"password": "x", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u116 {"token_num_uses": 2}
+GET auth/userpass/users/u116
+POST auth/approle/role/r116 {"token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r116 {"token_num_uses": 2}
+GET auth/approle/role/r116
+POST auth/kubernetes/role/k116 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k116 {"token_num_uses": 2}
+GET auth/kubernetes/role/k116
+POST auth/userpass/users/u121 {"password": "x", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u121 {"token_num_uses": -1}
+GET auth/userpass/users/u121
+POST auth/approle/role/r121 {"token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r121 {"token_num_uses": -1}
+GET auth/approle/role/r121
+POST auth/kubernetes/role/k121 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k121 {"token_num_uses": -1}
+GET auth/kubernetes/role/k121
+POST auth/userpass/users/u126 {"password": "x", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u126 {"ttl": "3h"}
+GET auth/userpass/users/u126
+POST auth/approle/role/r126 {"token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r126 {"ttl": "3h"}
+GET auth/approle/role/r126
+POST auth/userpass/users/u131 {"password": "x", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u131 {"token_type": "default-batch"}
+GET auth/userpass/users/u131
+POST auth/approle/role/r131 {"token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r131 {"token_type": "default-batch"}
+GET auth/approle/role/r131
+POST auth/kubernetes/role/k131 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k131 {"token_type": "default-batch"}
+GET auth/kubernetes/role/k131
+POST auth/userpass/users/u136 {"password": "x", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u136 {"token_period": "5m"}
+GET auth/userpass/users/u136
+POST auth/approle/role/r136 {"token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r136 {"token_period": "5m"}
+GET auth/approle/role/r136
+POST auth/kubernetes/role/k136 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k136 {"token_period": "5m"}
+GET auth/kubernetes/role/k136
+POST auth/userpass/users/u141 {"password": "x", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u141 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/userpass/users/u141
+POST auth/approle/role/r141 {"token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r141 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/approle/role/r141
+POST auth/kubernetes/role/k141 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k141 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/kubernetes/role/k141
+POST auth/userpass/users/u146 {"password": "x", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u146 {"period": "6m"}
+GET auth/userpass/users/u146
+POST auth/approle/role/r146 {"token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r146 {"period": "6m"}
+GET auth/approle/role/r146
+POST auth/userpass/users/u151 {"password": "x", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u151 {"token_type": "batch"}
+GET auth/userpass/users/u151
+POST auth/approle/role/r151 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r151 {"token_type": "batch"}
+GET auth/approle/role/r151
+POST auth/kubernetes/role/k151 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k151 {"token_type": "batch"}
+GET auth/kubernetes/role/k151
+POST auth/userpass/users/u156 {"password": "x", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u156 {"token_num_uses": 0}
+GET auth/userpass/users/u156
+POST auth/approle/role/r156 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r156 {"token_num_uses": 0}
+GET auth/approle/role/r156
+POST auth/kubernetes/role/k156 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k156 {"token_num_uses": 0}
+GET auth/kubernetes/role/k156
+POST auth/userpass/users/u161 {"password": "x", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u161 {"token_max_ttl": "5m"}
+GET auth/userpass/users/u161
+POST auth/approle/role/r161 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r161 {"token_max_ttl": "5m"}
+GET auth/approle/role/r161
+POST auth/kubernetes/role/k161 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k161 {"token_max_ttl": "5m"}
+GET auth/kubernetes/role/k161
+POST auth/userpass/users/u166 {"password": "x", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u166 {"token_period": "-1h"}
+GET auth/userpass/users/u166
+POST auth/approle/role/r166 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r166 {"token_period": "-1h"}
+GET auth/approle/role/r166
+POST auth/kubernetes/role/k166 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k166 {"token_period": "-1h"}
+GET auth/kubernetes/role/k166
+POST auth/userpass/users/u171 {"password": "x", "token_type": "service"}
+POST auth/userpass/users/u171 {"token_type": "service"}
+GET auth/userpass/users/u171
+POST auth/approle/role/r171 {"token_type": "service"}
+POST auth/approle/role/r171 {"token_type": "service"}
+GET auth/approle/role/r171
+POST auth/kubernetes/role/k171 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service"}
+POST auth/kubernetes/role/k171 {"token_type": "service"}
+GET auth/kubernetes/role/k171
+POST auth/userpass/users/u176 {"password": "x", "token_type": "service"}
+POST auth/userpass/users/u176 {"token_period": 0}
+GET auth/userpass/users/u176
+POST auth/approle/role/r176 {"token_type": "service"}
+POST auth/approle/role/r176 {"token_period": 0}
+GET auth/approle/role/r176
+POST auth/kubernetes/role/k176 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service"}
+POST auth/kubernetes/role/k176 {"token_period": 0}
+GET auth/kubernetes/role/k176
+POST auth/userpass/users/u181 {"password": "x", "token_type": "service"}
+POST auth/userpass/users/u181 {"token_ttl": "2h"}
+GET auth/userpass/users/u181
+POST auth/approle/role/r181 {"token_type": "service"}
+POST auth/approle/role/r181 {"token_ttl": "2h"}
+GET auth/approle/role/r181
+POST auth/kubernetes/role/k181 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service"}
+POST auth/kubernetes/role/k181 {"token_ttl": "2h"}
+GET auth/kubernetes/role/k181
+POST auth/userpass/users/u186 {"password": "x", "token_type": "service"}
+POST auth/userpass/users/u186 {"token_type": "service", "token_period": "1h"}
+GET auth/userpass/users/u186
+POST auth/approle/role/r186 {"token_type": "service"}
+POST auth/approle/role/r186 {"token_type": "service", "token_period": "1h"}
+GET auth/approle/role/r186
+POST auth/kubernetes/role/k186 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service"}
+POST auth/kubernetes/role/k186 {"token_type": "service", "token_period": "1h"}
+GET auth/kubernetes/role/k186
+POST auth/userpass/users/u191 {"password": "x", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u191 {"token_no_default_policy": true}
+GET auth/userpass/users/u191
+POST auth/approle/role/r191 {"token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r191 {"token_no_default_policy": true}
+GET auth/approle/role/r191
+POST auth/kubernetes/role/k191 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k191 {"token_no_default_policy": true}
+GET auth/kubernetes/role/k191
+POST auth/userpass/users/u196 {"password": "x", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u196 {"token_type": "default"}
+GET auth/userpass/users/u196
+POST auth/approle/role/r196 {"token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r196 {"token_type": "default"}
+GET auth/approle/role/r196
+POST auth/kubernetes/role/k196 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k196 {"token_type": "default"}
+GET auth/kubernetes/role/k196
+POST auth/userpass/users/u201 {"password": "x", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u201 {"token_type": "x"}
+GET auth/userpass/users/u201
+POST auth/approle/role/r201 {"token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r201 {"token_type": "x"}
+GET auth/approle/role/r201
+POST auth/kubernetes/role/k201 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k201 {"token_type": "x"}
+GET auth/kubernetes/role/k201
+POST auth/userpass/users/u206 {"password": "x", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u206 {"token_explicit_max_ttl": 0}
+GET auth/userpass/users/u206
+POST auth/approle/role/r206 {"token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r206 {"token_explicit_max_ttl": 0}
+GET auth/approle/role/r206
+POST auth/kubernetes/role/k206 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k206 {"token_explicit_max_ttl": 0}
+GET auth/kubernetes/role/k206
+POST auth/userpass/users/u211 {"password": "x", "token_type": "service", "token_num_uses": 3}
+POST auth/userpass/users/u211 {}
+GET auth/userpass/users/u211
+POST auth/approle/role/r211 {"token_type": "service", "token_num_uses": 3}
+POST auth/approle/role/r211 {}
+GET auth/approle/role/r211
+POST auth/kubernetes/role/k211 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_num_uses": 3}
+POST auth/kubernetes/role/k211 {}
+GET auth/kubernetes/role/k211
+POST auth/userpass/users/u216 {"password": "x", "token_type": "service", "token_num_uses": 3}
+POST auth/userpass/users/u216 {"token_type": ""}
+GET auth/userpass/users/u216
+POST auth/approle/role/r216 {"token_type": "service", "token_num_uses": 3}
+POST auth/approle/role/r216 {"token_type": ""}
+GET auth/approle/role/r216
+POST auth/kubernetes/role/k216 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_num_uses": 3}
+POST auth/kubernetes/role/k216 {"token_type": ""}
+GET auth/kubernetes/role/k216
+POST auth/userpass/users/u221 {"password": "x", "token_type": "service", "token_num_uses": 3}
+POST auth/userpass/users/u221 {"token_num_uses": 2}
+GET auth/userpass/users/u221
+POST auth/approle/role/r221 {"token_type": "service", "token_num_uses": 3}
+POST auth/approle/role/r221 {"token_num_uses": 2}
+GET auth/approle/role/r221
+POST auth/kubernetes/role/k221 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_num_uses": 3}
+POST auth/kubernetes/role/k221 {"token_num_uses": 2}
+GET auth/kubernetes/role/k221
+POST auth/userpass/users/u226 {"password": "x", "token_type": "service", "token_num_uses": 3}
+POST auth/userpass/users/u226 {"token_num_uses": -1}
+GET auth/userpass/users/u226
+POST auth/approle/role/r226 {"token_type": "service", "token_num_uses": 3}
+POST auth/approle/role/r226 {"token_num_uses": -1}
+GET auth/approle/role/r226
+POST auth/kubernetes/role/k226 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_num_uses": 3}
+POST auth/kubernetes/role/k226 {"token_num_uses": -1}
+GET auth/kubernetes/role/k226
+POST auth/userpass/users/u231 {"password": "x", "token_type": "service", "token_num_uses": 3}
+POST auth/userpass/users/u231 {"ttl": "3h"}
+GET auth/userpass/users/u231
+POST auth/approle/role/r231 {"token_type": "service", "token_num_uses": 3}
+POST auth/approle/role/r231 {"ttl": "3h"}
+GET auth/approle/role/r231
+POST auth/userpass/users/u236 {"password": "x", "token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u236 {"token_type": "default-batch"}
+GET auth/userpass/users/u236
+POST auth/approle/role/r236 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r236 {"token_type": "default-batch"}
+GET auth/approle/role/r236
+POST auth/kubernetes/role/k236 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k236 {"token_type": "default-batch"}
+GET auth/kubernetes/role/k236
+POST auth/userpass/users/u241 {"password": "x", "token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u241 {"token_period": "5m"}
+GET auth/userpass/users/u241
+POST auth/approle/role/r241 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r241 {"token_period": "5m"}
+GET auth/approle/role/r241
+POST auth/kubernetes/role/k241 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k241 {"token_period": "5m"}
+GET auth/kubernetes/role/k241
+POST auth/userpass/users/u246 {"password": "x", "token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u246 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/userpass/users/u246
+POST auth/approle/role/r246 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r246 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/approle/role/r246
+POST auth/kubernetes/role/k246 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k246 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/kubernetes/role/k246
+POST auth/userpass/users/u251 {"password": "x", "token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u251 {"period": "6m"}
+GET auth/userpass/users/u251
+POST auth/approle/role/r251 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r251 {"period": "6m"}
+GET auth/approle/role/r251
+POST auth/userpass/users/u256 {"password": "x", "token_type": "service", "token_period": "30m"}
+POST auth/userpass/users/u256 {"token_type": "batch"}
+GET auth/userpass/users/u256
+POST auth/approle/role/r256 {"token_type": "service", "token_period": "30m"}
+POST auth/approle/role/r256 {"token_type": "batch"}
+GET auth/approle/role/r256
+POST auth/kubernetes/role/k256 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m"}
+POST auth/kubernetes/role/k256 {"token_type": "batch"}
+GET auth/kubernetes/role/k256
+POST auth/userpass/users/u261 {"password": "x", "token_type": "service", "token_period": "30m"}
+POST auth/userpass/users/u261 {"token_num_uses": 0}
+GET auth/userpass/users/u261
+POST auth/approle/role/r261 {"token_type": "service", "token_period": "30m"}
+POST auth/approle/role/r261 {"token_num_uses": 0}
+GET auth/approle/role/r261
+POST auth/kubernetes/role/k261 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m"}
+POST auth/kubernetes/role/k261 {"token_num_uses": 0}
+GET auth/kubernetes/role/k261
+POST auth/userpass/users/u266 {"password": "x", "token_type": "service", "token_period": "30m"}
+POST auth/userpass/users/u266 {"token_max_ttl": "5m"}
+GET auth/userpass/users/u266
+POST auth/approle/role/r266 {"token_type": "service", "token_period": "30m"}
+POST auth/approle/role/r266 {"token_max_ttl": "5m"}
+GET auth/approle/role/r266
+POST auth/kubernetes/role/k266 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m"}
+POST auth/kubernetes/role/k266 {"token_max_ttl": "5m"}
+GET auth/kubernetes/role/k266
+POST auth/userpass/users/u271 {"password": "x", "token_type": "service", "token_period": "30m"}
+POST auth/userpass/users/u271 {"token_period": "-1h"}
+GET auth/userpass/users/u271
+POST auth/approle/role/r271 {"token_type": "service", "token_period": "30m"}
+POST auth/approle/role/r271 {"token_period": "-1h"}
+GET auth/approle/role/r271
+POST auth/kubernetes/role/k271 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m"}
+POST auth/kubernetes/role/k271 {"token_period": "-1h"}
+GET auth/kubernetes/role/k271
+POST auth/userpass/users/u276 {"password": "x", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u276 {"token_type": "service"}
+GET auth/userpass/users/u276
+POST auth/approle/role/r276 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r276 {"token_type": "service"}
+GET auth/approle/role/r276
+POST auth/kubernetes/role/k276 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k276 {"token_type": "service"}
+GET auth/kubernetes/role/k276
+POST auth/userpass/users/u281 {"password": "x", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u281 {"token_period": 0}
+GET auth/userpass/users/u281
+POST auth/approle/role/r281 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r281 {"token_period": 0}
+GET auth/approle/role/r281
+POST auth/kubernetes/role/k281 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k281 {"token_period": 0}
+GET auth/kubernetes/role/k281
+POST auth/userpass/users/u286 {"password": "x", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u286 {"token_ttl": "2h"}
+GET auth/userpass/users/u286
+POST auth/approle/role/r286 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r286 {"token_ttl": "2h"}
+GET auth/approle/role/r286
+POST auth/kubernetes/role/k286 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k286 {"token_ttl": "2h"}
+GET auth/kubernetes/role/k286
+POST auth/userpass/users/u291 {"password": "x", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u291 {"token_type": "service", "token_period": "1h"}
+GET auth/userpass/users/u291
+POST auth/approle/role/r291 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r291 {"token_type": "service", "token_period": "1h"}
+GET auth/approle/role/r291
+POST auth/kubernetes/role/k291 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k291 {"token_type": "service", "token_period": "1h"}
+GET auth/kubernetes/role/k291
+POST auth/userpass/users/u296 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u296 {"token_no_default_policy": true}
+GET auth/userpass/users/u296
+POST auth/approle/role/r296 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r296 {"token_no_default_policy": true}
+GET auth/approle/role/r296
+POST auth/kubernetes/role/k296 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k296 {"token_no_default_policy": true}
+GET auth/kubernetes/role/k296
+POST auth/userpass/users/u301 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u301 {"token_type": "default"}
+GET auth/userpass/users/u301
+POST auth/approle/role/r301 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r301 {"token_type": "default"}
+GET auth/approle/role/r301
+POST auth/kubernetes/role/k301 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k301 {"token_type": "default"}
+GET auth/kubernetes/role/k301
+POST auth/userpass/users/u306 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u306 {"token_type": "x"}
+GET auth/userpass/users/u306
+POST auth/approle/role/r306 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r306 {"token_type": "x"}
+GET auth/approle/role/r306
+POST auth/kubernetes/role/k306 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k306 {"token_type": "x"}
+GET auth/kubernetes/role/k306
+POST auth/userpass/users/u311 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u311 {"token_explicit_max_ttl": 0}
+GET auth/userpass/users/u311
+POST auth/approle/role/r311 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r311 {"token_explicit_max_ttl": 0}
+GET auth/approle/role/r311
+POST auth/kubernetes/role/k311 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k311 {"token_explicit_max_ttl": 0}
+GET auth/kubernetes/role/k311
+POST auth/userpass/users/u316 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u316 {}
+GET auth/userpass/users/u316
+POST auth/approle/role/r316 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r316 {}
+GET auth/approle/role/r316
+POST auth/kubernetes/role/k316 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k316 {}
+GET auth/kubernetes/role/k316
+POST auth/userpass/users/u321 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u321 {"token_type": ""}
+GET auth/userpass/users/u321
+POST auth/approle/role/r321 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r321 {"token_type": ""}
+GET auth/approle/role/r321
+POST auth/kubernetes/role/k321 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k321 {"token_type": ""}
+GET auth/kubernetes/role/k321
+POST auth/userpass/users/u326 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u326 {"token_num_uses": 2}
+GET auth/userpass/users/u326
+POST auth/approle/role/r326 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r326 {"token_num_uses": 2}
+GET auth/approle/role/r326
+POST auth/kubernetes/role/k326 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k326 {"token_num_uses": 2}
+GET auth/kubernetes/role/k326
+POST auth/userpass/users/u331 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u331 {"token_num_uses": -1}
+GET auth/userpass/users/u331
+POST auth/approle/role/r331 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r331 {"token_num_uses": -1}
+GET auth/approle/role/r331
+POST auth/kubernetes/role/k331 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k331 {"token_num_uses": -1}
+GET auth/kubernetes/role/k331
+POST auth/userpass/users/u336 {"password": "x", "token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u336 {"ttl": "3h"}
+GET auth/userpass/users/u336
+POST auth/approle/role/r336 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r336 {"ttl": "3h"}
+GET auth/approle/role/r336
+POST auth/userpass/users/u341 {"password": "x", "token_type": "batch"}
+POST auth/userpass/users/u341 {"token_type": "default-batch"}
+GET auth/userpass/users/u341
+POST auth/approle/role/r341 {"token_type": "batch"}
+POST auth/approle/role/r341 {"token_type": "default-batch"}
+GET auth/approle/role/r341
+POST auth/kubernetes/role/k341 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch"}
+POST auth/kubernetes/role/k341 {"token_type": "default-batch"}
+GET auth/kubernetes/role/k341
+POST auth/userpass/users/u346 {"password": "x", "token_type": "batch"}
+POST auth/userpass/users/u346 {"token_period": "5m"}
+GET auth/userpass/users/u346
+POST auth/approle/role/r346 {"token_type": "batch"}
+POST auth/approle/role/r346 {"token_period": "5m"}
+GET auth/approle/role/r346
+POST auth/kubernetes/role/k346 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch"}
+POST auth/kubernetes/role/k346 {"token_period": "5m"}
+GET auth/kubernetes/role/k346
+POST auth/userpass/users/u351 {"password": "x", "token_type": "batch"}
+POST auth/userpass/users/u351 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/userpass/users/u351
+POST auth/approle/role/r351 {"token_type": "batch"}
+POST auth/approle/role/r351 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/approle/role/r351
+POST auth/kubernetes/role/k351 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch"}
+POST auth/kubernetes/role/k351 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/kubernetes/role/k351
+POST auth/userpass/users/u356 {"password": "x", "token_type": "batch"}
+POST auth/userpass/users/u356 {"period": "6m"}
+GET auth/userpass/users/u356
+POST auth/approle/role/r356 {"token_type": "batch"}
+POST auth/approle/role/r356 {"period": "6m"}
+GET auth/approle/role/r356
+POST auth/userpass/users/u361 {"password": "x", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u361 {"token_type": "batch"}
+GET auth/userpass/users/u361
+POST auth/approle/role/r361 {"token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r361 {"token_type": "batch"}
+GET auth/approle/role/r361
+POST auth/kubernetes/role/k361 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k361 {"token_type": "batch"}
+GET auth/kubernetes/role/k361
+POST auth/userpass/users/u366 {"password": "x", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u366 {"token_num_uses": 0}
+GET auth/userpass/users/u366
+POST auth/approle/role/r366 {"token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r366 {"token_num_uses": 0}
+GET auth/approle/role/r366
+POST auth/kubernetes/role/k366 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k366 {"token_num_uses": 0}
+GET auth/kubernetes/role/k366
+POST auth/userpass/users/u371 {"password": "x", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u371 {"token_max_ttl": "5m"}
+GET auth/userpass/users/u371
+POST auth/approle/role/r371 {"token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r371 {"token_max_ttl": "5m"}
+GET auth/approle/role/r371
+POST auth/kubernetes/role/k371 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k371 {"token_max_ttl": "5m"}
+GET auth/kubernetes/role/k371
+POST auth/userpass/users/u376 {"password": "x", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u376 {"token_period": "-1h"}
+GET auth/userpass/users/u376
+POST auth/approle/role/r376 {"token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r376 {"token_period": "-1h"}
+GET auth/approle/role/r376
+POST auth/kubernetes/role/k376 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k376 {"token_period": "-1h"}
+GET auth/kubernetes/role/k376
+POST auth/userpass/users/u381 {"password": "x", "token_type": "batch", "token_num_uses": 3}
+POST auth/userpass/users/u381 {"token_type": "service"}
+GET auth/userpass/users/u381
+POST auth/approle/role/r381 {"token_type": "batch", "token_num_uses": 3}
+POST auth/approle/role/r381 {"token_type": "service"}
+GET auth/approle/role/r381
+POST auth/kubernetes/role/k381 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3}
+POST auth/kubernetes/role/k381 {"token_type": "service"}
+GET auth/kubernetes/role/k381
+POST auth/userpass/users/u386 {"password": "x", "token_type": "batch", "token_num_uses": 3}
+POST auth/userpass/users/u386 {"token_period": 0}
+GET auth/userpass/users/u386
+POST auth/approle/role/r386 {"token_type": "batch", "token_num_uses": 3}
+POST auth/approle/role/r386 {"token_period": 0}
+GET auth/approle/role/r386
+POST auth/kubernetes/role/k386 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3}
+POST auth/kubernetes/role/k386 {"token_period": 0}
+GET auth/kubernetes/role/k386
+POST auth/userpass/users/u391 {"password": "x", "token_type": "batch", "token_num_uses": 3}
+POST auth/userpass/users/u391 {"token_ttl": "2h"}
+GET auth/userpass/users/u391
+POST auth/approle/role/r391 {"token_type": "batch", "token_num_uses": 3}
+POST auth/approle/role/r391 {"token_ttl": "2h"}
+GET auth/approle/role/r391
+POST auth/kubernetes/role/k391 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3}
+POST auth/kubernetes/role/k391 {"token_ttl": "2h"}
+GET auth/kubernetes/role/k391
+POST auth/userpass/users/u396 {"password": "x", "token_type": "batch", "token_num_uses": 3}
+POST auth/userpass/users/u396 {"token_type": "service", "token_period": "1h"}
+GET auth/userpass/users/u396
+POST auth/approle/role/r396 {"token_type": "batch", "token_num_uses": 3}
+POST auth/approle/role/r396 {"token_type": "service", "token_period": "1h"}
+GET auth/approle/role/r396
+POST auth/kubernetes/role/k396 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3}
+POST auth/kubernetes/role/k396 {"token_type": "service", "token_period": "1h"}
+GET auth/kubernetes/role/k396
+POST auth/userpass/users/u401 {"password": "x", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u401 {"token_no_default_policy": true}
+GET auth/userpass/users/u401
+POST auth/approle/role/r401 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r401 {"token_no_default_policy": true}
+GET auth/approle/role/r401
+POST auth/kubernetes/role/k401 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k401 {"token_no_default_policy": true}
+GET auth/kubernetes/role/k401
+POST auth/userpass/users/u406 {"password": "x", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u406 {"token_type": "default"}
+GET auth/userpass/users/u406
+POST auth/approle/role/r406 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r406 {"token_type": "default"}
+GET auth/approle/role/r406
+POST auth/kubernetes/role/k406 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k406 {"token_type": "default"}
+GET auth/kubernetes/role/k406
+POST auth/userpass/users/u411 {"password": "x", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u411 {"token_type": "x"}
+GET auth/userpass/users/u411
+POST auth/approle/role/r411 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r411 {"token_type": "x"}
+GET auth/approle/role/r411
+POST auth/kubernetes/role/k411 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k411 {"token_type": "x"}
+GET auth/kubernetes/role/k411
+POST auth/userpass/users/u416 {"password": "x", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u416 {"token_explicit_max_ttl": 0}
+GET auth/userpass/users/u416
+POST auth/approle/role/r416 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r416 {"token_explicit_max_ttl": 0}
+GET auth/approle/role/r416
+POST auth/kubernetes/role/k416 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k416 {"token_explicit_max_ttl": 0}
+GET auth/kubernetes/role/k416
+POST auth/userpass/users/u421 {"password": "x", "token_type": "batch", "token_period": "30m"}
+POST auth/userpass/users/u421 {}
+GET auth/userpass/users/u421
+POST auth/approle/role/r421 {"token_type": "batch", "token_period": "30m"}
+POST auth/approle/role/r421 {}
+GET auth/approle/role/r421
+POST auth/kubernetes/role/k421 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m"}
+POST auth/kubernetes/role/k421 {}
+GET auth/kubernetes/role/k421
+POST auth/userpass/users/u426 {"password": "x", "token_type": "batch", "token_period": "30m"}
+POST auth/userpass/users/u426 {"token_type": ""}
+GET auth/userpass/users/u426
+POST auth/approle/role/r426 {"token_type": "batch", "token_period": "30m"}
+POST auth/approle/role/r426 {"token_type": ""}
+GET auth/approle/role/r426
+POST auth/kubernetes/role/k426 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m"}
+POST auth/kubernetes/role/k426 {"token_type": ""}
+GET auth/kubernetes/role/k426
+POST auth/userpass/users/u431 {"password": "x", "token_type": "batch", "token_period": "30m"}
+POST auth/userpass/users/u431 {"token_num_uses": 2}
+GET auth/userpass/users/u431
+POST auth/approle/role/r431 {"token_type": "batch", "token_period": "30m"}
+POST auth/approle/role/r431 {"token_num_uses": 2}
+GET auth/approle/role/r431
+POST auth/kubernetes/role/k431 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m"}
+POST auth/kubernetes/role/k431 {"token_num_uses": 2}
+GET auth/kubernetes/role/k431
+POST auth/userpass/users/u436 {"password": "x", "token_type": "batch", "token_period": "30m"}
+POST auth/userpass/users/u436 {"token_num_uses": -1}
+GET auth/userpass/users/u436
+POST auth/approle/role/r436 {"token_type": "batch", "token_period": "30m"}
+POST auth/approle/role/r436 {"token_num_uses": -1}
+GET auth/approle/role/r436
+POST auth/kubernetes/role/k436 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m"}
+POST auth/kubernetes/role/k436 {"token_num_uses": -1}
+GET auth/kubernetes/role/k436
+POST auth/userpass/users/u441 {"password": "x", "token_type": "batch", "token_period": "30m"}
+POST auth/userpass/users/u441 {"ttl": "3h"}
+GET auth/userpass/users/u441
+POST auth/approle/role/r441 {"token_type": "batch", "token_period": "30m"}
+POST auth/approle/role/r441 {"ttl": "3h"}
+GET auth/approle/role/r441
+POST auth/userpass/users/u446 {"password": "x", "token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u446 {"token_type": "default-batch"}
+GET auth/userpass/users/u446
+POST auth/approle/role/r446 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r446 {"token_type": "default-batch"}
+GET auth/approle/role/r446
+POST auth/kubernetes/role/k446 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k446 {"token_type": "default-batch"}
+GET auth/kubernetes/role/k446
+POST auth/userpass/users/u451 {"password": "x", "token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u451 {"token_period": "5m"}
+GET auth/userpass/users/u451
+POST auth/approle/role/r451 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r451 {"token_period": "5m"}
+GET auth/approle/role/r451
+POST auth/kubernetes/role/k451 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k451 {"token_period": "5m"}
+GET auth/kubernetes/role/k451
+POST auth/userpass/users/u456 {"password": "x", "token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u456 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/userpass/users/u456
+POST auth/approle/role/r456 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r456 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/approle/role/r456
+POST auth/kubernetes/role/k456 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k456 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/kubernetes/role/k456
+POST auth/userpass/users/u461 {"password": "x", "token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u461 {"period": "6m"}
+GET auth/userpass/users/u461
+POST auth/approle/role/r461 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r461 {"period": "6m"}
+GET auth/approle/role/r461
+POST auth/userpass/users/u466 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u466 {"token_type": "batch"}
+GET auth/userpass/users/u466
+POST auth/approle/role/r466 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r466 {"token_type": "batch"}
+GET auth/approle/role/r466
+POST auth/kubernetes/role/k466 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k466 {"token_type": "batch"}
+GET auth/kubernetes/role/k466
+POST auth/userpass/users/u471 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u471 {"token_num_uses": 0}
+GET auth/userpass/users/u471
+POST auth/approle/role/r471 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r471 {"token_num_uses": 0}
+GET auth/approle/role/r471
+POST auth/kubernetes/role/k471 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k471 {"token_num_uses": 0}
+GET auth/kubernetes/role/k471
+POST auth/userpass/users/u476 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u476 {"token_max_ttl": "5m"}
+GET auth/userpass/users/u476
+POST auth/approle/role/r476 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r476 {"token_max_ttl": "5m"}
+GET auth/approle/role/r476
+POST auth/kubernetes/role/k476 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k476 {"token_max_ttl": "5m"}
+GET auth/kubernetes/role/k476
+POST auth/userpass/users/u481 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u481 {"token_period": "-1h"}
+GET auth/userpass/users/u481
+POST auth/approle/role/r481 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r481 {"token_period": "-1h"}
+GET auth/approle/role/r481
+POST auth/kubernetes/role/k481 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k481 {"token_period": "-1h"}
+GET auth/kubernetes/role/k481
+POST auth/userpass/users/u486 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u486 {"token_type": "service"}
+GET auth/userpass/users/u486
+POST auth/approle/role/r486 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r486 {"token_type": "service"}
+GET auth/approle/role/r486
+POST auth/kubernetes/role/k486 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k486 {"token_type": "service"}
+GET auth/kubernetes/role/k486
+POST auth/userpass/users/u491 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u491 {"token_period": 0}
+GET auth/userpass/users/u491
+POST auth/approle/role/r491 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r491 {"token_period": 0}
+GET auth/approle/role/r491
+POST auth/kubernetes/role/k491 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k491 {"token_period": 0}
+GET auth/kubernetes/role/k491
+POST auth/userpass/users/u496 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u496 {"token_ttl": "2h"}
+GET auth/userpass/users/u496
+POST auth/approle/role/r496 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r496 {"token_ttl": "2h"}
+GET auth/approle/role/r496
+POST auth/kubernetes/role/k496 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k496 {"token_ttl": "2h"}
+GET auth/kubernetes/role/k496
+POST auth/userpass/users/u501 {"password": "x", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u501 {"token_type": "service", "token_period": "1h"}
+GET auth/userpass/users/u501
+POST auth/approle/role/r501 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r501 {"token_type": "service", "token_period": "1h"}
+GET auth/approle/role/r501
+POST auth/kubernetes/role/k501 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k501 {"token_type": "service", "token_period": "1h"}
+GET auth/kubernetes/role/k501
+POST auth/userpass/users/u506 {"password": "x", "token_type": "default-batch"}
+POST auth/userpass/users/u506 {"token_no_default_policy": true}
+GET auth/userpass/users/u506
+POST auth/approle/role/r506 {"token_type": "default-batch"}
+POST auth/approle/role/r506 {"token_no_default_policy": true}
+GET auth/approle/role/r506
+POST auth/kubernetes/role/k506 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch"}
+POST auth/kubernetes/role/k506 {"token_no_default_policy": true}
+GET auth/kubernetes/role/k506
+POST auth/userpass/users/u511 {"password": "x", "token_type": "default-batch"}
+POST auth/userpass/users/u511 {"token_type": "default"}
+GET auth/userpass/users/u511
+POST auth/approle/role/r511 {"token_type": "default-batch"}
+POST auth/approle/role/r511 {"token_type": "default"}
+GET auth/approle/role/r511
+POST auth/kubernetes/role/k511 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch"}
+POST auth/kubernetes/role/k511 {"token_type": "default"}
+GET auth/kubernetes/role/k511
+POST auth/userpass/users/u516 {"password": "x", "token_type": "default-batch"}
+POST auth/userpass/users/u516 {"token_type": "x"}
+GET auth/userpass/users/u516
+POST auth/approle/role/r516 {"token_type": "default-batch"}
+POST auth/approle/role/r516 {"token_type": "x"}
+GET auth/approle/role/r516
+POST auth/kubernetes/role/k516 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch"}
+POST auth/kubernetes/role/k516 {"token_type": "x"}
+GET auth/kubernetes/role/k516
+POST auth/userpass/users/u521 {"password": "x", "token_type": "default-batch"}
+POST auth/userpass/users/u521 {"token_explicit_max_ttl": 0}
+GET auth/userpass/users/u521
+POST auth/approle/role/r521 {"token_type": "default-batch"}
+POST auth/approle/role/r521 {"token_explicit_max_ttl": 0}
+GET auth/approle/role/r521
+POST auth/kubernetes/role/k521 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch"}
+POST auth/kubernetes/role/k521 {"token_explicit_max_ttl": 0}
+GET auth/kubernetes/role/k521
+POST auth/userpass/users/u526 {"password": "x", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u526 {}
+GET auth/userpass/users/u526
+POST auth/approle/role/r526 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r526 {}
+GET auth/approle/role/r526
+POST auth/kubernetes/role/k526 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k526 {}
+GET auth/kubernetes/role/k526
+POST auth/userpass/users/u531 {"password": "x", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u531 {"token_type": ""}
+GET auth/userpass/users/u531
+POST auth/approle/role/r531 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r531 {"token_type": ""}
+GET auth/approle/role/r531
+POST auth/kubernetes/role/k531 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k531 {"token_type": ""}
+GET auth/kubernetes/role/k531
+POST auth/userpass/users/u536 {"password": "x", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u536 {"token_num_uses": 2}
+GET auth/userpass/users/u536
+POST auth/approle/role/r536 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r536 {"token_num_uses": 2}
+GET auth/approle/role/r536
+POST auth/kubernetes/role/k536 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k536 {"token_num_uses": 2}
+GET auth/kubernetes/role/k536
+POST auth/userpass/users/u541 {"password": "x", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u541 {"token_num_uses": -1}
+GET auth/userpass/users/u541
+POST auth/approle/role/r541 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r541 {"token_num_uses": -1}
+GET auth/approle/role/r541
+POST auth/kubernetes/role/k541 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k541 {"token_num_uses": -1}
+GET auth/kubernetes/role/k541
+POST auth/userpass/users/u546 {"password": "x", "token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u546 {"ttl": "3h"}
+GET auth/userpass/users/u546
+POST auth/approle/role/r546 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r546 {"ttl": "3h"}
+GET auth/approle/role/r546
+POST auth/userpass/users/u551 {"password": "x", "token_type": "default-batch", "token_num_uses": 3}
+POST auth/userpass/users/u551 {"token_type": "default-batch"}
+GET auth/userpass/users/u551
+POST auth/approle/role/r551 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/approle/role/r551 {"token_type": "default-batch"}
+GET auth/approle/role/r551
+POST auth/kubernetes/role/k551 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_num_uses": 3}
+POST auth/kubernetes/role/k551 {"token_type": "default-batch"}
+GET auth/kubernetes/role/k551
+POST auth/userpass/users/u556 {"password": "x", "token_type": "default-batch", "token_num_uses": 3}
+POST auth/userpass/users/u556 {"token_period": "5m"}
+GET auth/userpass/users/u556
+POST auth/approle/role/r556 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/approle/role/r556 {"token_period": "5m"}
+GET auth/approle/role/r556
+POST auth/kubernetes/role/k556 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_num_uses": 3}
+POST auth/kubernetes/role/k556 {"token_period": "5m"}
+GET auth/kubernetes/role/k556
+POST auth/userpass/users/u561 {"password": "x", "token_type": "default-batch", "token_num_uses": 3}
+POST auth/userpass/users/u561 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/userpass/users/u561
+POST auth/approle/role/r561 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/approle/role/r561 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/approle/role/r561
+POST auth/kubernetes/role/k561 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_num_uses": 3}
+POST auth/kubernetes/role/k561 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/kubernetes/role/k561
+POST auth/userpass/users/u566 {"password": "x", "token_type": "default-batch", "token_num_uses": 3}
+POST auth/userpass/users/u566 {"period": "6m"}
+GET auth/userpass/users/u566
+POST auth/approle/role/r566 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/approle/role/r566 {"period": "6m"}
+GET auth/approle/role/r566
+POST auth/userpass/users/u571 {"password": "x", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u571 {"token_type": "batch"}
+GET auth/userpass/users/u571
+POST auth/approle/role/r571 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r571 {"token_type": "batch"}
+GET auth/approle/role/r571
+POST auth/kubernetes/role/k571 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k571 {"token_type": "batch"}
+GET auth/kubernetes/role/k571
+POST auth/userpass/users/u576 {"password": "x", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u576 {"token_num_uses": 0}
+GET auth/userpass/users/u576
+POST auth/approle/role/r576 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r576 {"token_num_uses": 0}
+GET auth/approle/role/r576
+POST auth/kubernetes/role/k576 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k576 {"token_num_uses": 0}
+GET auth/kubernetes/role/k576
+POST auth/userpass/users/u581 {"password": "x", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u581 {"token_max_ttl": "5m"}
+GET auth/userpass/users/u581
+POST auth/approle/role/r581 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r581 {"token_max_ttl": "5m"}
+GET auth/approle/role/r581
+POST auth/kubernetes/role/k581 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k581 {"token_max_ttl": "5m"}
+GET auth/kubernetes/role/k581
+POST auth/userpass/users/u586 {"password": "x", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u586 {"token_period": "-1h"}
+GET auth/userpass/users/u586
+POST auth/approle/role/r586 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r586 {"token_period": "-1h"}
+GET auth/approle/role/r586
+POST auth/kubernetes/role/k586 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k586 {"token_period": "-1h"}
+GET auth/kubernetes/role/k586
+POST auth/userpass/users/u591 {"password": "x", "token_type": "default-batch", "token_period": "30m"}
+POST auth/userpass/users/u591 {"token_type": "service"}
+GET auth/userpass/users/u591
+POST auth/approle/role/r591 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/approle/role/r591 {"token_type": "service"}
+GET auth/approle/role/r591
+POST auth/kubernetes/role/k591 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m"}
+POST auth/kubernetes/role/k591 {"token_type": "service"}
+GET auth/kubernetes/role/k591
+POST auth/userpass/users/u596 {"password": "x", "token_type": "default-batch", "token_period": "30m"}
+POST auth/userpass/users/u596 {"token_period": 0}
+GET auth/userpass/users/u596
+POST auth/approle/role/r596 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/approle/role/r596 {"token_period": 0}
+GET auth/approle/role/r596
+POST auth/kubernetes/role/k596 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m"}
+POST auth/kubernetes/role/k596 {"token_period": 0}
+GET auth/kubernetes/role/k596
+POST auth/userpass/users/u601 {"password": "x", "token_type": "default-batch", "token_period": "30m"}
+POST auth/userpass/users/u601 {"token_ttl": "2h"}
+GET auth/userpass/users/u601
+POST auth/approle/role/r601 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/approle/role/r601 {"token_ttl": "2h"}
+GET auth/approle/role/r601
+POST auth/kubernetes/role/k601 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m"}
+POST auth/kubernetes/role/k601 {"token_ttl": "2h"}
+GET auth/kubernetes/role/k601
+POST auth/userpass/users/u606 {"password": "x", "token_type": "default-batch", "token_period": "30m"}
+POST auth/userpass/users/u606 {"token_type": "service", "token_period": "1h"}
+GET auth/userpass/users/u606
+POST auth/approle/role/r606 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/approle/role/r606 {"token_type": "service", "token_period": "1h"}
+GET auth/approle/role/r606
+POST auth/kubernetes/role/k606 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m"}
+POST auth/kubernetes/role/k606 {"token_type": "service", "token_period": "1h"}
+GET auth/kubernetes/role/k606
+POST auth/userpass/users/u611 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u611 {"token_no_default_policy": true}
+GET auth/userpass/users/u611
+POST auth/approle/role/r611 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r611 {"token_no_default_policy": true}
+GET auth/approle/role/r611
+POST auth/kubernetes/role/k611 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k611 {"token_no_default_policy": true}
+GET auth/kubernetes/role/k611
+POST auth/userpass/users/u616 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u616 {"token_type": "default"}
+GET auth/userpass/users/u616
+POST auth/approle/role/r616 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r616 {"token_type": "default"}
+GET auth/approle/role/r616
+POST auth/kubernetes/role/k616 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k616 {"token_type": "default"}
+GET auth/kubernetes/role/k616
+POST auth/userpass/users/u621 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u621 {"token_type": "x"}
+GET auth/userpass/users/u621
+POST auth/approle/role/r621 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r621 {"token_type": "x"}
+GET auth/approle/role/r621
+POST auth/kubernetes/role/k621 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k621 {"token_type": "x"}
+GET auth/kubernetes/role/k621
+POST auth/userpass/users/u626 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u626 {"token_explicit_max_ttl": 0}
+GET auth/userpass/users/u626
+POST auth/approle/role/r626 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r626 {"token_explicit_max_ttl": 0}
+GET auth/approle/role/r626
+POST auth/kubernetes/role/k626 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k626 {"token_explicit_max_ttl": 0}
+GET auth/kubernetes/role/k626
+POST auth/userpass/users/u631 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u631 {}
+GET auth/userpass/users/u631
+POST auth/approle/role/r631 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r631 {}
+GET auth/approle/role/r631
+POST auth/kubernetes/role/k631 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k631 {}
+GET auth/kubernetes/role/k631
+POST auth/userpass/users/u636 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u636 {"token_type": ""}
+GET auth/userpass/users/u636
+POST auth/approle/role/r636 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r636 {"token_type": ""}
+GET auth/approle/role/r636
+POST auth/kubernetes/role/k636 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k636 {"token_type": ""}
+GET auth/kubernetes/role/k636
+POST auth/userpass/users/u641 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u641 {"token_num_uses": 2}
+GET auth/userpass/users/u641
+POST auth/approle/role/r641 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r641 {"token_num_uses": 2}
+GET auth/approle/role/r641
+POST auth/kubernetes/role/k641 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k641 {"token_num_uses": 2}
+GET auth/kubernetes/role/k641
+POST auth/userpass/users/u646 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u646 {"token_num_uses": -1}
+GET auth/userpass/users/u646
+POST auth/approle/role/r646 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r646 {"token_num_uses": -1}
+GET auth/approle/role/r646
+POST auth/kubernetes/role/k646 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/kubernetes/role/k646 {"token_num_uses": -1}
+GET auth/kubernetes/role/k646
+POST auth/userpass/users/u651 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/userpass/users/u651 {"ttl": "3h"}
+GET auth/userpass/users/u651
+POST auth/approle/role/r651 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/approle/role/r651 {"ttl": "3h"}
+GET auth/approle/role/r651
+POST auth/userpass/users/u656 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u656 {"token_type": "default-batch"}
+GET auth/userpass/users/u656
+POST auth/approle/role/r656 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r656 {"token_type": "default-batch"}
+GET auth/approle/role/r656
+POST auth/kubernetes/role/k656 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k656 {"token_type": "default-batch"}
+GET auth/kubernetes/role/k656
+POST auth/userpass/users/u661 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u661 {"token_period": "5m"}
+GET auth/userpass/users/u661
+POST auth/approle/role/r661 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r661 {"token_period": "5m"}
+GET auth/approle/role/r661
+POST auth/kubernetes/role/k661 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k661 {"token_period": "5m"}
+GET auth/kubernetes/role/k661
+POST auth/userpass/users/u666 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u666 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/userpass/users/u666
+POST auth/approle/role/r666 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r666 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/approle/role/r666
+POST auth/kubernetes/role/k666 {"bound_service_account_names": "a", "bound_service_account_namespaces": "b", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/kubernetes/role/k666 {"token_ttl": "2h", "token_max_ttl": "1h"}
+GET auth/kubernetes/role/k666
+POST auth/userpass/users/u671 {"password": "x", "token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/userpass/users/u671 {"period": "6m"}
+GET auth/userpass/users/u671
+POST auth/approle/role/r671 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "token_max_ttl": "90m"}
+POST auth/approle/role/r671 {"period": "6m"}
+GET auth/approle/role/r671

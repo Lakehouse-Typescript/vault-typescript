@@ -1,0 +1,74 @@
+START file
+vault status
+vault status -format=json
+vault operator init -status
+vault operator init -status -format=json
+vault operator unseal abc
+vault operator seal
+vault operator key-status
+vault operator init -key-shares=3 -key-threshold=5
+vault operator init -key-shares=3 -key-threshold=2 -format=json > init.json; echo $?
+cat init.json | wc -l
+grep -oE '"[A-Za-z0-9+/]{44}"' init.json | tr -d '"' > keys; wc -l < keys; grep -o 'hvs[^"]*' init.json > ~/.vault-token
+sed -E 's/"[A-Za-z0-9+/]{44}"/"<k>"/' init.json
+ENV VAULT_TOKEN=
+vault operator init
+vault operator init -status
+vault operator unseal bad
+vault operator unseal $(sed -n 1p keys)
+vault operator unseal -format=json $(sed -n 1p keys)
+vault status
+vault status -format=yaml
+ENV VAULT_TOKEN=
+vault operator unseal -reset
+vault operator unseal $(sed -n 3p keys)
+sed -n 2p keys | vault operator unseal -
+vault operator unseal $(sed -n 2p keys)
+vault status | head -20
+vault operator unseal $(sed -n 1p keys)
+vault operator unseal -migrate $(sed -n 1p keys)
+vault operator unseal a b
+vault operator key-status
+vault operator rekey -init -key-shares=2 -key-threshold=2
+vault operator rekey -status
+vault operator rekey -status -format=json
+vault operator rekey -nonce=$(vault operator rekey -status -format=json | sed -n 's/.*"nonce": "\(.*\)",/\1/p') $(sed -n 1p keys)
+vault operator rekey -nonce=bad $(sed -n 2p keys)
+vault operator rekey $(sed -n 2p keys)
+sed -n 2p keys | vault operator rekey -nonce=$(vault operator rekey -status -format=json | sed -n 's/.*"nonce": "\(.*\)",/\1/p') - > new; echo $?
+sed -E 's/Key ([0-9]): .*/Key \1: K/' new
+grep -oE '^Key [0-9]: .*' new | cut -c8- > keys; wc -l < keys
+vault operator rekey -init -verify -key-shares=1 -key-threshold=1 -format=json
+vault operator rekey -verify -status
+vault operator rekey -nonce=$(vault operator rekey -status -format=json | sed -n 's/.*"nonce": "\(.*\)",/\1/p') $(sed -n 1p keys)
+vault operator rekey -nonce=$(vault operator rekey -status -format=json | sed -n 's/.*"nonce": "\(.*\)",/\1/p') -format=json $(sed -n 2p keys) > new.json; sed -E 's/"[A-Za-z0-9+/]{43}[A-Za-z0-9=]"/"<k>"/' new.json
+vault operator rekey -verify -status
+vault operator rekey -verify -status -format=json
+vault operator rekey -verify -nonce=$(vault operator rekey -verify -status -format=json | sed -n 's/.*"nonce": "\(.*\)",/\1/p') $(sed -n 1p keys)
+vault operator rekey -verify -nonce=$(vault operator rekey -verify -status -format=json | sed -n 's/.*"nonce": "\(.*\)",/\1/p') $(grep -oE '"[A-Za-z0-9+/]{43}[A-Za-z0-9=]"' new.json | tr -d '"' | head -1)
+vault operator rekey -verify -cancel
+vault operator rekey -cancel
+vault operator rekey -init -key-shares=1 -key-threshold=1 -pgp-keys=nofile
+vault operator generate-root -init
+vault operator generate-root -status
+vault operator generate-root -init
+vault operator generate-root -cancel
+vault operator generate-root -init -format=json > gr.json; sed -E 's/"otp": ".*"/"otp": "O"/' gr.json
+K=$(grep -oE '"[A-Za-z0-9+/]{43}[A-Za-z0-9=]"' new.json | tr -d '"' | head -1); vault operator generate-root -nonce=$(sed -n 's/.*"nonce": "\(.*\)",/\1/p' gr.json) $K > g; sed -E 's/(Encoded Token +).*/\1T/' g
+vault operator generate-root -decode=$(sed -n 's/Encoded Token *//p' g) -otp=$(sed -n 's/.*"otp": "\(.*\)",/\1/p' gr.json)
+vault operator generate-root -decode=$(sed -n 's/Encoded Token *//p' g) -otp=$(sed -n 's/.*"otp": "\(.*\)",/\1/p' gr.json) -format=json
+vault operator generate-root -decode=$(sed -n 's/Encoded Token *//p' g)
+vault operator generate-root -dr-token -init
+vault operator generate-root -recovery-token -status
+vault operator generate-root -init -otp=abc
+vault operator generate-root -init -otp=abcdefghijklmnopqrstuvwxyz12
+vault operator generate-root -init -pgp-key=nofile
+vault operator generate-root abc
+vault operator generate-root -nonce=x abc
+vault operator generate-root -cancel
+vault operator step-down
+vault operator seal
+vault operator seal
+vault status
+vault operator seal x
+vault read secret/x

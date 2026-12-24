@@ -1,0 +1,63 @@
+POST auth/token/roles/r {"allowed_policies":"a,b","orphan":true,"token_period":"1h","renewable":false,"path_suffix":"sfx","token_num_uses":5,"allowed_entity_aliases":"x*"}
+GET auth/token/roles/r
+LIST auth/token/roles
+GET auth/token/roles/none
+POST auth/token/create/r {"policies":["c"]}
+POST auth/token/create/r {}
+SAVE t
+POST auth/token/lookup {"token":"$t.auth.client_token"}
+POST auth/token/create/none {}
+POST auth/token/create-orphan {"ttl":"1m","policies":"default"}
+SAVE o
+POST auth/token/renew {"token":"$t.auth.client_token"}
+POST auth/token/renew-accessor {"accessor":"$o.auth.accessor","increment":"10m"}
+POST auth/token/create {"renewable":false,"ttl":"1m","policies":"default"}
+SAVE n
+POST auth/token/renew {"token":"$n.auth.client_token"}
+POST auth/token/renew {"token":"bad"}
+DIFF tokens with a chosen name are kept as strongly as others
+POST auth/token/create {"id":"myid","policies":"default"}
+DIFF tokens with a chosen name are kept as strongly as others
+POST auth/token/create {"id":"myid","policies":"default"}
+POST auth/token/create {"id":"s.x","policies":"default"}
+POST auth/token/create {"id":"a.x","policies":"default"}
+LIST auth/token/accessors
+POST auth/token/tidy
+TOKEN $o.auth.client_token
+POST auth/token/renew-self {"increment":"30s"}
+POST auth/token/revoke-self
+TOKEN root
+LIST sys/leases/lookup/
+LIST sys/leases/lookup/auth/
+LIST sys/leases/lookup/auth/token/create/
+POST sys/leases/lookup {"lease_id":"nope"}
+POST sys/leases/lookup {}
+POST sys/leases/revoke {"lease_id":"nope"}
+POST sys/leases/revoke {}
+POST sys/leases/renew {"lease_id":"nope"}
+POST sys/leases/revoke-prefix/auth/token/create
+POST sys/leases/revoke-force/zz
+GET sys/leases
+GET sys/leases/count?type=irrevocable
+POST sys/leases/tidy
+POST sys/tools/random/4 {"format":"hex"}
+POST sys/tools/random {"bytes":0}
+POST sys/tools/random {"bytes":4,"format":"x"}
+POST sys/tools/hash {"input":"aGk=","algorithm":"sha2-512"}
+POST sys/tools/hash/sha3-256 {"input":"aGk=","format":"base64"}
+POST sys/tools/hash/zz {"input":"aGk="}
+POST sys/tools/hash {"input":"%%"}
+POST sys/wrapping/wrap {"a":1}
+POST sys/policies/password/pp {"policy":"length=20\nrule \"charset\" { charset=\"abc\" min-chars=2 }"}
+GET sys/policies/password/pp
+GET sys/policies/password/pp/generate
+LIST sys/policies/password
+POST sys/policies/password/pp {"policy":"length=2\nrule \"charset\" { charset=\"abc\" min-chars=5 }"}
+POST sys/policies/password/pp {"policy":"length=20"}
+POST sys/quotas/rate-limit/g {"rate":1000}
+GET sys/quotas/rate-limit/g
+LIST sys/quotas/rate-limit
+POST sys/quotas/rate-limit/h {"rate":1000}
+POST sys/quotas/rate-limit/h {"rate":-1,"path":"kv1"}
+POST sys/quotas/rate-limit/h {"rate":5,"path":"nomount/"}
+DELETE sys/quotas/rate-limit/g

@@ -1,0 +1,4 @@
+LIST k2/metadata/?exclude_deleted=true
+LIST k2/metadata/
+DELETE k2/data/new
+LIST k2/metadata/?exclude_deleted=true

@@ -1,0 +1,21 @@
+ANYORDER
+vault secrets enable -path=root pki
+vault secrets enable -path=int pki
+vault secrets enable -path=int2 pki
+vault secrets enable -path=other pki
+vault write -field=issuer_name root/root/generate/internal common_name=Root ttl=700h issuer_name=rootx
+vault write -field=issuer_name other/root/generate/internal common_name=Root ttl=700h issuer_name=othx
+vault pki issue -issuer_name=mid root/issuer/rootx int/ common_name=Mid ttl=600h > /dev/null
+vault pki issue -issuer_name=low int/issuer/mid int2/ common_name=Low ttl=500h > /dev/null
+DIFF a chain with a step between counts as trust
+vault pki verify-sign root/issuer/rootx int2/issuer/low | sort
+vault pki verify-sign root/issuer/rootx other/issuer/othx | sort
+vault pki list-intermediates root/issuer/rootx int2/issuer/low | sort
+vault pki list-intermediates -direct_sign=false root/issuer/rootx int2/issuer/low | sort
+vault pki list-intermediates -direct_sign=false -subject_match=false root/issuer/rootx int2/issuer/low | sort
+DIFF a chain with a step between counts as trust
+vault pki list-intermediates -direct_sign=false -subject_match=false -key_id_match=false root/issuer/rootx int2/issuer/low | sort
+vault pki list-intermediates -direct_sign=true -subject_match=false -key_id_match=false root/issuer/rootx int2/issuer/low | sort
+vault pki list-intermediates -direct_sign=false -subject_match=false -key_id_match=false -indirect_sign=false root/issuer/rootx int2/issuer/low | sort
+vault pki list-intermediates -direct_sign=false -subject_match=true -key_id_match=false -indirect_sign=false root/issuer/rootx other/issuer/othx | sort
+vault pki list-intermediates -path_match -direct_sign=false -subject_match=true -key_id_match=false -indirect_sign=false root/issuer/rootx other/issuer/othx | sort

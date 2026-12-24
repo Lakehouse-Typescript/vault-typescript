@@ -1,0 +1,101 @@
+POST sys/auth/up {"type":"userpass"}
+POST sys/auth/ar {"type":"approle"}
+POST auth/up/users/joe {"password":"pw"}
+POST auth/up/users/jim {"password":"pw"}
+GET sys/auth
+SAVE m
+POST identity/entity {"name":"joe"}
+SAVE joe
+POST identity/entity-alias {"name":"joe","canonical_id":"$joe.data.id","mount_accessor":"${m.up/.accessor}"}
+POST identity/group {"name":"g","member_entity_ids":["$joe.data.id"]}
+SAVE g
+POST identity/mfa/method/totp {"issuer":"v","method_name":"t1"}
+SAVE t
+POST identity/mfa/method/totp {"issuer":"v2","period":"10s"}
+SAVE t2
+POST identity/mfa/method/duo {"secret_key":"s","integration_key":"i","api_hostname":"127.0.0.1:1","method_name":"dd"}
+SAVE d
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":[],"auth_method_types":["userpass"]}
+GET identity/mfa/login-enforcement/e
+DELETE identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"auth_method_types":["userpass","userpass"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"auth_method_accessors":["${m.up/.accessor}"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"identity_group_ids":["$g.data.id"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"identity_entity_ids":["$joe.data.id"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"]}
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"identity_entity_ids":[]}
+POST identity/mfa/login-enforcement/e {"auth_method_types":["approle"]}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id","$t.data.method_id","$d.data.method_id"],"auth_method_types":["userpass"],"foo":1}
+GET identity/mfa/login-enforcement/e
+POST identity/mfa/login-enforcement/a-b.c {"mfa_method_ids":["$t.data.method_id"],"auth_method_types":["userpass","approle"]}
+ANYORDER
+LIST identity/mfa/login-enforcement
+DELETE identity/mfa/method/totp/$t.data.method_id
+DELETE identity/mfa/method/duo/$t.data.method_id
+DELETE identity/mfa/login-enforcement/a-b.c
+POST identity/mfa/login-enforcement/e {"mfa_method_ids":["$t.data.method_id"],"auth_method_types":["userpass"]}
+DELETE identity/entity/id/$joe.data.id
+DELETE identity/group/id/$g.data.id
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST auth/up/login/joe {"password":"bad"}
+POST sys/mfa/validate {}
+POST sys/mfa/validate {"mfa_request_id":"nope"}
+POST sys/mfa/validate {"mfa_request_id":"nope","mfa_payload":{}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id"}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"nope":["1"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":[]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["123456"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":"123456"}}
+LIST identity/entity/id
+GET identity/entity/name/joe
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+LIST identity/entity/id
+POST identity/lookup/entity {"alias_name":"joe","alias_mount_accessor":"${m.up/.accessor}"}
+SAVE j
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$j.data.id","method_id":"$t.data.method_id"}
+SAVE k
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$j.data.id","method_id":"$t.data.method_id"}
+GET identity/entity/id/$j.data.id
+POST identity/mfa/method/totp/admin-generate {"entity_id":"$j.data.id","method_id":"$t2.data.method_id"}
+SAVE k2
+GET identity/entity/id/$j.data.id
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["000000"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["abc"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["passcode=000000"]}}
+CODE c $k.data.url
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c","$c"]}}
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}
+SAVE ok
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"$t.data.method_id":["$c"]}}
+POST auth/up/login/joe {"password":"pw"}
+SAVE l
+POST sys/mfa/validate {"mfa_request_id":"$l.auth.mfa_requirement.mfa_request_id","mfa_payload":{"t1":["$c"]}}
+HDR X-Vault-MFA $t.data.method_id:$c
+POST auth/up/login/joe {"password":"pw"}
+HDR X-Vault-MFA t1:$c
+POST auth/up/login/joe {"password":"pw"}
+HDR X-Vault-MFA t1
+POST auth/up/login/joe {"password":"pw"}
+HDR X-Vault-MFA t1:
+POST auth/up/login/joe {"password":"pw"}
+HDR X-Vault-MFA t1:nope
+POST auth/up/login/joe {"password":"pw"}
+HDR X-Vault-MFA nope:1
+POST auth/up/login/joe {"password":"pw"}
+HDR X-Vault-MFA :
+POST auth/up/login/joe {"password":"pw"}
+NEXTCODE c2 $k.data.url
+HDR X-Vault-MFA t1:$c2
+POST auth/up/login/joe {"password":"pw"}
+HDR X-Vault-MFA
+TOKEN $ok.auth.client_token
+POST identity/mfa/method/totp/generate {"method_id":"$t2.data.method_id"}
+GET auth/token/lookup-self

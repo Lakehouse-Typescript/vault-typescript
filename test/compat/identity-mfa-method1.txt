@@ -1,0 +1,118 @@
+ANYORDER
+LIST identity/mfa/method
+ANYORDER
+LIST identity/mfa/method/totp
+ANYORDER
+LIST identity/mfa/method/nope
+ANYORDER
+LIST identity/mfa/login-enforcement
+GET identity/mfa/method
+GET identity/mfa/method/totp
+GET identity/mfa/method/nope
+POST identity/mfa/method {}
+POST identity/mfa/method/nope {}
+POST identity/mfa/method/totp {}
+POST identity/mfa/method/totp {"issuer":"v"}
+SAVE a
+GET identity/mfa/method/totp/$a.data.method_id
+GET identity/mfa/method/$a.data.method_id
+GET identity/mfa/method/duo/$a.data.method_id
+GET identity/mfa/method/totp/nope
+GET identity/mfa/method/nope/nope
+ANYORDER
+LIST identity/mfa/method
+ANYORDER
+LIST identity/mfa/method/totp
+ANYORDER
+LIST identity/mfa/method/duo
+POST identity/mfa/method/totp {"issuer":"v"}
+POST identity/mfa/method/totp {"issuer":"v","method_name":"n1"}
+SAVE b
+POST identity/mfa/method/totp {"issuer":"v","method_name":"n1"}
+POST identity/mfa/method/totp {"issuer":"v","method_name":""}
+GET identity/mfa/method/totp/$b.data.method_id
+POST identity/mfa/method/totp/$b.data.method_id {}
+GET identity/mfa/method/totp/$b.data.method_id
+POST identity/mfa/method/totp/$b.data.method_id {"issuer":"w","digits":8,"period":"1m","skew":0,"algorithm":"SHA512","key_size":32,"qr_size":100,"max_validation_attempts":3,"enable_self_enrollment":true}
+GET identity/mfa/method/totp/$b.data.method_id
+POST identity/mfa/method/totp/$b.data.method_id {"issuer":"w2"}
+GET identity/mfa/method/totp/$b.data.method_id
+POST identity/mfa/method/totp/$b.data.method_id {"method_name":"n2"}
+GET identity/mfa/method/totp/$b.data.method_id
+POST identity/mfa/method/totp/$b.data.method_id {"issuer":""}
+POST identity/mfa/method/totp/$b.data.method_id {"digits":7}
+POST identity/mfa/method/totp/$b.data.method_id {"digits":0}
+POST identity/mfa/method/totp/$b.data.method_id {"digits":"x"}
+POST identity/mfa/method/totp/$b.data.method_id {"period":0}
+POST identity/mfa/method/totp/$b.data.method_id {"period":-5}
+POST identity/mfa/method/totp/$b.data.method_id {"period":"x"}
+POST identity/mfa/method/totp/$b.data.method_id {"skew":2}
+POST identity/mfa/method/totp/$b.data.method_id {"skew":-1}
+POST identity/mfa/method/totp/$b.data.method_id {"algorithm":"MD5"}
+POST identity/mfa/method/totp/$b.data.method_id {"algorithm":""}
+POST identity/mfa/method/totp/$b.data.method_id {"algorithm":"sha256"}
+POST identity/mfa/method/totp/$b.data.method_id {"key_size":0}
+POST identity/mfa/method/totp/$b.data.method_id {"key_size":-1}
+POST identity/mfa/method/totp/$b.data.method_id {"key_size":1}
+POST identity/mfa/method/totp/$b.data.method_id {"qr_size":0}
+POST identity/mfa/method/totp/$b.data.method_id {"qr_size":-1}
+POST identity/mfa/method/totp/$b.data.method_id {"qr_size":1}
+POST identity/mfa/method/totp/$b.data.method_id {"max_validation_attempts":0}
+POST identity/mfa/method/totp/$b.data.method_id {"max_validation_attempts":-1}
+GET identity/mfa/method/totp/$b.data.method_id
+POST identity/mfa/method/totp {"issuer":"v","period":0}
+POST identity/mfa/method/totp {"issuer":"v","digits":0}
+POST identity/mfa/method/totp {"issuer":"v","key_size":0}
+POST identity/mfa/method/totp {"issuer":"v","max_validation_attempts":-1}
+POST identity/mfa/method/totp {"issuer":"v","method_name":"a b/ü"}
+SAVE x
+GET identity/mfa/method/totp/$x.data.method_id
+POST identity/mfa/method/totp {"issuer":"v","method_id":"6b5e5b6a-0e5e-4a53-8c0b-3d5e0a1b2c3d"}
+POST identity/mfa/method/totp/6b5e5b6a-0e5e-4a53-8c0b-3d5e0a1b2c3d {"issuer":"v"}
+POST identity/mfa/method/totp/nope {"issuer":"v"}
+POST identity/mfa/method/duo/$b.data.method_id {"api_hostname":"h"}
+DELETE identity/mfa/method/duo/$b.data.method_id
+DELETE identity/mfa/method/totp/nope
+DELETE identity/mfa/method/$b.data.method_id
+POST identity/mfa/method/$b.data.method_id {}
+DELETE identity/mfa/method/totp/$b.data.method_id
+DELETE identity/mfa/method/totp/$b.data.method_id
+GET identity/mfa/method/totp/$b.data.method_id
+POST identity/mfa/method/duo {}
+POST identity/mfa/method/duo {"secret_key":"s"}
+POST identity/mfa/method/duo {"secret_key":"s","integration_key":"i"}
+POST identity/mfa/method/duo {"secret_key":"s","integration_key":"i","api_hostname":"h.example"}
+SAVE d
+GET identity/mfa/method/duo/$d.data.method_id
+POST identity/mfa/method/duo/$d.data.method_id {"push_info":"from=x","use_passcode":true,"username_format":"{{identity.entity.name}}@x","method_name":"dd"}
+GET identity/mfa/method/duo/$d.data.method_id
+POST identity/mfa/method/duo/$d.data.method_id {"push_info":"%%","username_format":"{{foo}}"}
+POST identity/mfa/method/duo/$d.data.method_id {"username_format":"{{identity.entity.name"}
+GET identity/mfa/method/duo/$d.data.method_id
+GET identity/mfa/method/$d.data.method_id
+POST identity/mfa/method/okta {}
+POST identity/mfa/method/okta {"org_name":"o"}
+POST identity/mfa/method/okta {"org_name":"o","api_token":"t"}
+SAVE o
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"production":true,"primary_email":true}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"production":false}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"base_url":"okta.example"}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/okta/$o.data.method_id {"base_url":"http://okta.example/x"}
+POST identity/mfa/method/okta/$o.data.method_id {"base_url":"a b"}
+GET identity/mfa/method/okta/$o.data.method_id
+POST identity/mfa/method/pingid {}
+POST identity/mfa/method/pingid {"settings_file_base64":"!!"}
+POST identity/mfa/method/pingid {"settings_file_base64":"aGVsbG8="}
+SAVE pe
+BASE64 sf use_base64_key=YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY= use_signature=true token=tok idp_url=https://idp.example/pingid org_alias=org admin_url=https://admin.example/pingid authenticator_url=https://authenticator.example/pingid/ppm
+POST identity/mfa/method/pingid {"settings_file_base64":"$sf"}
+SAVE p
+GET identity/mfa/method/pingid/$p.data.method_id
+ANYORDER
+LIST identity/mfa/method
+ANYORDER
+LIST identity/mfa/method/pingid

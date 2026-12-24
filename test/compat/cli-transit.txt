@@ -1,0 +1,52 @@
+vault secrets enable transit
+DIFF help in own words
+vault transit
+vault transit import
+vault transit import transit/keys/a
+vault transit import transit/keys/a @rsa.b64
+vault transit import transit/keys/a @rsa.b64 type=rsa-2048
+vault transit import transit/keys/a @rsa.b64 type=rsa-2048
+vault transit import -format=json transit/keys/a2 @rsa.b64 type=rsa-2048 exportable=true
+vault transit import -field=x transit/keys/a3 @rsa.b64 type=rsa-2048
+vault transit import transit/keys/b @aes.b64 allow_rotation=true
+vault transit import transit/keys/b2 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= type=aes256-gcm96
+vault transit import-version transit/keys/b @aes.b64
+vault transit import-version transit/keys/a @rsa.b64
+vault transit import-version transit/keys/nope @rsa.b64
+vault transit import-version transit/keys/a
+vault transit import transit/keys/c @bad.b64
+vault transit import transit/keys/c @none.b64
+vault transit import transit/keys/c - < aes.b64
+vault transit import transit/c @aes.b64
+vault transit import transit/keys/c/d @aes.b64
+vault transit import /transit/keys/c4/ @aes.b64
+vault transit import nope/keys/c @aes.b64
+vault transit import transit/keys/c5 @aes.b64 nopair
+DIFF the hash is used for the import too
+vault transit import transit/keys/c9 @aes.b64 hash_function=SHA1
+vault transit import transit/keys/c6 @aes.b64 hash_function=nope
+vault transit import transit/keys/c7 @aes.b64 type=nope
+DIFF the reference crashes
+vault transit import transit/keys/c8 "" type=aes256-gcm96
+vault read transit/keys/c5
+vault transit import -address=http://127.0.0.1:1 transit/keys/c5 @aes.b64
+vault transit import transit/keys/c5 @aes.b64 ciphertext=x
+DIFF help in own words
+vault transit envelope
+vault transit envelope encrypt
+vault transit envelope encrypt transit/keys/b aes.b64
+vault transit envelope decrypt
+vault transit envelope decrypt aes.b64
+DIFF no such files can be read
+vault transit envelope decrypt transit/keys/b aes.b64
+vault transit envelope header
+vault transit envelope header aes.b64
+vault transform import
+vault transform import a b
+vault transform import transform/transformations/fpe/x @aes.b64
+vault transform import transform/transformations/tokenization/x @aes.b64
+vault transform import transform/transformations/masking/x @aes.b64
+vault transform import-version transform/transformations/fpe/x @aes.b64
+vault transform import-version transform/transformations/fpe/x
+DIFF help in own words
+vault transform nope

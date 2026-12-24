@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import { describe, it, mock } from "node:test";
+import { kvBackend } from "../src/builtin/logical/kv.ts";
+import { EngineKit } from "./engine-kit.ts";
+
+const HOUR = 3_600_000;
+/** Clocks of the server never go back, so every test has a day of its own. */
+let day = Date.parse("2026-01-01T00:00:00Z");
+
+/** A versioned store and a clock that only the test moves. */
+async function versioned(run: (kit: EngineKit, end: (path: string, version: number) => Promise<string>, pass: (hours: number) => void) => Promise<void>): Promise<void> {
+  const start = (day += 24 * HOUR);
+  mock.timers.enable({ apis: ["Date"], now: start });
+  try {
+    const kit = await EngineKit.start((config) => kvBackend({ ...config, options: { version: "2" } }));
+    await run(kit, async (path, version) => {
+      const { versions } = (await kit.read(`metadata/${path}`)).data as { versions: Record<string, { deletion_time: string }> };
+      return versions[version]!.deletion_time.slice(11, 19);
+    }, (hours) => mock.timers.setTime(start + hours * HOUR + 1000));
+  } finally {
+    mock.timers.reset();
+  }
+}
+
+describe("versions with an end of life", () => {
+  it("go away by themselves", () => versioned(async (kit, end, pass) => {
+    await kit.write("metadata/a", { delete_version_after: "2h" });
+    await kit.write("data/a", { data: { x: 1 } });
+    assert.equal(await end("a", 1), "02:00:00");
+    pass(2);
+    assert.equal((await kit.read("data/a") as { status?: number }).status, 404);
+  }));
+
+  it("get a full life again when they are brought back", () => versioned(async (kit, end, pass) => {
+    await kit.write("metadata/a", { delete_version_after: "2h" });
+    await kit.write("data/a", { data: { x: 1 } });
+    pass(5);
+    await kit.write("undelete/a", { versions: [1] });
+    assert.equal(await end("a", 1), "07:00:01");
+    assert.deepEqual(((await kit.read("data/a")).data as { data: unknown }).data, { x: 1 });
+    pass(7.001);
+    assert.equal((await kit.read("data/a") as { status?: number }).status, 404);
+  }));
+
+  it("take the shorter time of key and mount, and zero leaves it to the mount", () => versioned(async (kit, end) => {
+    await kit.write("config", { delete_version_after: "3h" });
+    await kit.write("metadata/a", { delete_version_after: "0s" });
+    await kit.write("data/a", { data: {} });
+    assert.equal(await end("a", 1), "03:00:00");
+    await kit.write("metadata/a", { delete_version_after: "1h" });
+    await kit.write("data/a", { data: {} });
+    assert.equal(await end("a", 2), "01:00:00");
+    await kit.write("config", { delete_version_after: "-1s" });
+    await kit.write("data/a", { data: {} });
+    assert.equal(await end("a", 3), "");
+  }));
+});

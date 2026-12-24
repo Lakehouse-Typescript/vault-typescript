@@ -1,0 +1,25 @@
+# Ending leases by folder: a folder name has to be whole, and the other tokens stay
+POST auth/token/roles/r {}
+POST auth/token/roles/ro {}
+POST auth/token/create {"policies":["default"]}
+SAVE one
+POST auth/token/create/r {"policies":["default"]}
+SAVE two
+POST auth/token/create/ro {"policies":["default"]}
+SAVE three
+POST sys/leases/revoke-prefix/a {}
+POST sys/leases/revoke-force/a {}
+POST sys/leases/revoke-prefix/auth/token/cre {}
+POST sys/leases/revoke-force/auth/token/create/r/x {}
+WAIT 300
+POST auth/token/lookup {"token":"$one.auth.client_token"}
+POST auth/token/lookup {"token":"$two.auth.client_token"}
+POST sys/leases/revoke-prefix/auth/token/create/r {}
+WAIT 300
+POST auth/token/lookup {"token":"$one.auth.client_token"}
+POST auth/token/lookup {"token":"$two.auth.client_token"}
+POST auth/token/lookup {"token":"$three.auth.client_token"}
+POST sys/leases/revoke-force/auth/token/create/ {}
+WAIT 300
+POST auth/token/lookup {"token":"$one.auth.client_token"}
+POST auth/token/lookup {"token":"$three.auth.client_token"}

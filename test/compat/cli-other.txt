@@ -1,0 +1,48 @@
+DIFF errors of the server go to standard error
+vault server
+DIFF texts of the server itself
+vault server -config=none.hcl
+DIFF texts of the server itself
+vault server -config=none.hcl -config=other.hcl
+DIFF errors of the server go to standard error
+vault server extra
+DIFF errors of the server go to standard error
+vault server -nope
+DIFF texts of the server itself
+vault server -dev -log-level=nope -dev-listen-address=127.0.0.1:28298 2>&1 | head -3
+DIFF texts of the server itself
+vault server -config=hc.json
+DIFF texts of the server itself
+vault server -config=. 
+DIFF errors of the server go to standard error
+vault server -dev-root-token-id=x
+DIFF texts of the server itself
+vault server -recovery
+DIFF texts of the server itself
+vault server -dev -config=none.hcl
+DIFF not part of this program
+vault agent
+DIFF not part of this program
+vault agent -config=none.hcl
+DIFF not part of this program
+vault proxy
+DIFF not part of this program
+vault proxy -config=none
+DIFF not part of this program
+vault agent generate-config
+DIFF help in own words
+vault events
+vault events subscribe
+vault events subscribe 'kv*'
+vault events subscribe a b
+DIFF help in own words
+vault hcp
+vault hcp disconnect
+DIFF not part of this program
+vault hcp connect -h | head -3
+DIFF not part of this program
+vault tpm
+vault monitor nope
+vault monitor -log-level=nope
+vault monitor -log-format=nope
+VAULT_TOKEN=bad vault monitor

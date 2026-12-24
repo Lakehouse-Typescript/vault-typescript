@@ -1,0 +1,82 @@
+X509
+POST sys/mounts/p9 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST p9/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root"}
+SAVE root
+POST p9/issuer/root {"issuer_name":"root2"}
+POST p9/issuer/root2 {}
+POST p9/issuer/default {"issuer_name":"root","usage":"read-only,crl-signing","leaf_not_after_behavior":"truncate","manual_chain":"root","issuing_certificates":"http://a.b/c","crl_distribution_points":"http://a.b/crl","ocsp_servers":"http://a.b/ocsp","enable_aia_url_templating":true,"revocation_signature_algorithm":"ECDSAWithSHA384"}
+POST p9/issuer/default {"issuer_name":"root","manual_chain":"root,nope"}
+POST p9/issuer/default {"issuer_name":"root","manual_chain":["root"]}
+POST p9/issuer/default {"issuer_name":"root","usage":"foo"}
+POST p9/issuer/default {"issuer_name":"root","usage":""}
+POST p9/issuer/default {"issuer_name":"root","usage":"issuing-certificates"}
+POST p9/issuer/default {"issuer_name":"default"}
+POST p9/issuer/default {"issuer_name":"a b"}
+POST p9/issuer/default {"issuer_name":"root","leaf_not_after_behavior":"foo"}
+DIFF the other server lists the names in random order
+POST p9/issuer/default {"issuer_name":"root","revocation_signature_algorithm":"foo"}
+POST p9/issuer/default {"issuer_name":"root","revocation_signature_algorithm":"SHA256WithRSA"}
+POST p9/issuer/default {"issuer_name":"root","issuing_certificates":"foo"}
+POST p9/issuer/default {"issuer_name":"root","crl_distribution_points":"foo"}
+POST p9/issuer/default {"issuer_name":"root","delta_crl_distribution_points":"foo"}
+POST p9/issuer/default {"issuer_name":"root","ocsp_servers":"foo"}
+POST p9/issuer/default {"issuer_name":"root","issuing_certificates":"{{cluster_path}}/x","enable_aia_url_templating":true}
+POST p9/issuer/default {"issuer_name":"root","issuing_certificates":"{{foo}}/x","enable_aia_url_templating":true}
+POST p9/issuer/default {"issuer_name":"root","issuing_certificates":"https://{{issuer_id}}/x"}
+POST p9/issuer/default {"issuer_name":"root"}
+PATCH p9/issuer/default {"issuer_name":"root3"}
+PATCH p9/issuer/default {"leaf_not_after_behavior":"permit"}
+PATCH p9/issuer/default {"usage":"read-only"}
+PATCH p9/issuer/default {}
+PATCH p9/issuer/default {"usage":"read-only,issuing-certificates,crl-signing,ocsp-signing","issuer_name":"root"}
+PATCH p9/issuer/nope {}
+POST p9/issuer/nope {}
+POST p9/config/issuers {"default":"root"}
+POST p9/config/issuers {"default":"nope"}
+POST p9/config/issuers {"default":""}
+POST p9/config/issuers {"default":"default"}
+POST p9/config/issuers {"default_follows_latest_issuer":true}
+POST p9/config/issuers {"default":"root","default_follows_latest_issuer":true}
+POST p9/root/generate/internal {"common_name":"Root B","ttl":"8000h","key_type":"ec","issuer_name":"b"}
+GET p9/config/issuers
+GET p9/config/keys
+POST p9/config/urls {"issuing_certificates":"foo"}
+POST p9/config/urls {"crl_distribution_points":"foo"}
+POST p9/config/urls {"delta_crl_distribution_points":"foo"}
+POST p9/config/urls {"ocsp_servers":"foo"}
+POST p9/config/urls {"issuing_certificates":"{{cluster_path}}/issuer/{{issuer_id}}/der","enable_templating":true}
+POST p9/config/urls {"issuing_certificates":"{{cluster_path}}/issuer/{{issuer_id}}/der"}
+POST p9/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST p9/issue/r {"common_name":"a.b"}
+POST p9/config/cluster {"path":"foo"}
+POST p9/config/cluster {"aia_path":"foo"}
+POST p9/config/cluster {"path":"https://pr1.example.com/v1/pki"}
+POST p9/config/cluster {"aia_path":"http://pr1.example.com/v1/pki"}
+GET p9/config/cluster
+POST p9/config/urls {"issuing_certificates":"{{cluster_path}}/issuer/{{issuer_id}}/der","crl_distribution_points":"{{cluster_aia_path}}/issuer/{{issuer_id}}/crl/der","ocsp_servers":"{{cluster_path}}/ocsp","enable_templating":true}
+POST p9/issue/r {"common_name":"a.b"}
+POST p9/config/urls {"issuing_certificates":"{{cluster_path}}/issuer/{{bla}}/der"}
+POST p9/config/urls {"issuing_certificates":""}
+POST p9/config/urls {}
+POST p9/config/urls {"enable_templating":false}
+POST p9/config/crl {}
+POST p9/config/crl {"expiry":"foo"}
+POST p9/config/crl {"expiry":"1h"}
+POST p9/config/crl {"expiry":"24h","ocsp_expiry":"foo"}
+POST p9/config/crl {"ocsp_expiry":"-5h"}
+POST p9/config/crl {"auto_rebuild":true,"auto_rebuild_grace_period":"foo"}
+POST p9/config/crl {"auto_rebuild":true,"auto_rebuild_grace_period":"100h"}
+POST p9/config/crl {"enable_delta":true}
+POST p9/config/crl {"auto_rebuild":true,"enable_delta":true,"delta_rebuild_interval":"foo"}
+POST p9/config/crl {"auto_rebuild":true,"enable_delta":true,"delta_rebuild_interval":"100h"}
+POST p9/config/crl {"unified_crl":true}
+POST p9/config/crl {"cross_cluster_revocation":true}
+POST p9/config/crl {"unified_crl_on_existing_paths":true}
+POST p9/config/crl {"max_crl_entries":-5}
+POST p9/config/crl {"max_crl_entries":5}
+POST p9/config/crl {"expiry":"0"}
+POST p9/config/crl {"expiry":"-1h"}
+POST p9/config/crl {"expiry":3600}
+POST p9/config/crl {"disable":true}
+GET p9/config/crl
+GET p9/cert/crl

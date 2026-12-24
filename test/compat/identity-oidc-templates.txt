@@ -1,0 +1,44 @@
+POST identity/oidc/scope/s {"template": "{\"a\":{\"b\":{\"c\":1}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{\"b\":{\"c\":{{time.now}}, \"d\":{\"e\":1}}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{\"b\":{\"c\":{{time.now}} }}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{\"b\":{\"c\":1}}, \"x\":{{time.now}} }"}
+POST identity/oidc/scope/s {"template": "{\"a\":\"{{\"}"}
+POST identity/oidc/scope/s {"template": "{\"a\":\"}}\"}"}
+POST identity/oidc/scope/s {"template": "{{time.now}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now}}{{time.now}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{ time.now }}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now.plus}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now.plus.}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now.plus.-1h}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now.plus.5}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now.minus.1h30m}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now.minus.1d}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.now.x.1d}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{time.nowx}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.aliases.x}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.aliases.x.nope}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.aliases.x.metadata.a.b}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.metadata.a.b}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.groups}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.groups.x}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.aliases.x.custom_metadata.}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":{{identity.entity.metadata.}}}"}
+POST identity/oidc/scope/s {"template": "{\"a\":1}x"}
+POST identity/oidc/scope/s {"template": "{\"a\":1,}"}
+POST identity/oidc/scope/s {"template": "{\"a\" 1}"}
+POST identity/oidc/scope/s {"template": "{\"a\":tru}"}
+POST identity/oidc/scope/s {"template": "{\"a\":1"}
+POST identity/oidc/scope/s {"template": "\"x\""}
+POST identity/oidc/scope/s {"template": "null"}
+POST identity/oidc/scope/s {"template": "true"}
+POST identity/oidc/scope/s {"template": "  {\"a\":1}  "}
+POST identity/oidc/scope/s {"template": "{\"a\":1,\"a\":2}"}
+POST identity/oidc/scope/s {"template": "{\"a\":\u0001}"}
+POST identity/oidc/scope/s {"template": "{\"a\":\"\\x\"}"}
+POST identity/oidc/scope/s {"template": "{a:1}"}
+POST identity/oidc/scope/s {"template": "{\"a\":01}"}
+POST identity/oidc/scope/s {"template": "{\"a\":[1,]}"}
+POST identity/oidc/scope/s {"template": "{\"a\":\""}
+POST identity/oidc/scope/s {"template": "{\"a\":-}"}
+POST identity/oidc/scope/s {"template": "nul"}
+GET identity/oidc/scope/s

@@ -1,0 +1,91 @@
+LET f_ecs_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIHWMH8CAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAECcnbQtYpk+OQQHMkbz/H5crsxseXcr/bUX21AA81\n93+eGTOt4GK7n5K2M2nGgifzhaJs91YnKj03yG1QLpBZfaAAMAoGCCqGSM49BAMC\nA0cAMEQCIE7uaQcf+dUpxtLIfePHlP0Xqace1Acm2+6Mz5t9jTF2AiAE+802Dvov\n6SLGrliPau6CZvJXROn+q1Az2314bPtAMA==\n-----END CERTIFICATE REQUEST-----\n"
+X509
+POST sys/mounts/c1 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST c1/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root","key_name":"rk"}
+SAVE root
+POST c1/root/generate/internal {"common_name":"Root X","ttl":"8000h","key_type":"ec","issuer_name":"rootx"}
+SAVE rootx
+POST c1/intermediate/generate/internal {"common_name":"Int A","key_type":"ec","key_name":"ka"}
+SAVE csr
+POST c1/issuer/root/sign-intermediate {"csr":"$csr.data.csr","common_name":"Int A","ttl":"4000h","format":"pem_bundle"}
+SAVE s1
+POST c1/issuer/rootx/sign-intermediate {"csr":"$csr.data.csr","common_name":"Int A","ttl":"4000h"}
+SAVE s2
+POST c1/intermediate/set-signed {"certificate":"$s1.data.certificate"}
+SAVE i1
+POST c1/intermediate/set-signed {"certificate":"$s2.data.certificate"}
+SAVE i2
+POST c1/issuer/$i1.data.imported_issuers.0 {"issuer_name":"inta"}
+POST c1/issuer/$i2.data.imported_issuers.0 {"issuer_name":"intx"}
+GET c1/issuer/root
+GET c1/issuer/rootx
+LIST c1/issuers
+POST c1/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h","issuer_ref":"inta"}
+POST c1/issue/r {"common_name":"a.b","format":"pem_bundle"}
+POST c1/issue/r {"common_name":"a.b","remove_roots_from_chain":true}
+POST c1/issue/r {"common_name":"a.b","remove_roots_from_chain":true,"format":"pem_bundle"}
+POST c1/issue/r {"common_name":"a.b","format":"der"}
+POST c1/sign/r {"csr":"${f_ecs_csr}","format":"pem_bundle"}
+POST c1/issuer/inta {"issuer_name":"inta","manual_chain":"inta"}
+POST c1/issuer/inta {"issuer_name":"inta","manual_chain":"root"}
+POST c1/issuer/inta {"issuer_name":"inta","manual_chain":"inta,root,rootx"}
+POST c1/issuer/inta {"issuer_name":"inta","manual_chain":"inta,inta"}
+POST c1/issuer/inta {"issuer_name":"inta","manual_chain":"inta,nope"}
+POST c1/issue/r {"common_name":"a.b"}
+PATCH c1/issuer/inta {"manual_chain":""}
+PATCH c1/issuer/inta {"manual_chain":"inta"}
+PATCH c1/issuer/inta {"manual_chain":[]}
+POST c1/config/urls {"issuing_certificates":"http://g/ca","crl_distribution_points":"http://g/crl","ocsp_servers":"http://g/ocsp"}
+PATCH c1/issuer/inta {"issuing_certificates":"http://i/ca"}
+POST c1/issue/r {"common_name":"a.b"}
+PATCH c1/issuer/inta {"issuing_certificates":""}
+POST c1/issue/r {"common_name":"a.b"}
+PATCH c1/issuer/inta {"crl_distribution_points":"http://i/crl","enable_aia_url_templating":true}
+GET c1/issuer/inta
+POST c1/config/urls {"delta_crl_distribution_points":"http://g/delta"}
+PATCH c1/issuer/intx {"delta_crl_distribution_points":"http://g/delta1,http://g/delta2"}
+POST c1/issuer/intx/issue/r {"common_name":"a.b"}
+POST c1/issuer/rootx/issue/r {"common_name":"a.b"}
+PATCH c1/issuer/inta {"leaf_not_after_behavior":"truncate"}
+POST c1/roles/l {"key_type":"ec","allow_any_name":true,"ttl":"10000h","max_ttl":"20000h","issuer_ref":"inta"}
+POST c1/issue/l {"common_name":"a.b"}
+PATCH c1/issuer/inta {"leaf_not_after_behavior":"permit"}
+POST c1/issue/l {"common_name":"a.b"}
+PATCH c1/issuer/inta {"leaf_not_after_behavior":"always_enforce_err"}
+PATCH c1/issuer/inta {"usage":"read-only,crl-signing"}
+POST c1/issue/r {"common_name":"a.b"}
+POST c1/issuer/inta/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"x"}
+GET c1/issuer/inta/json
+PATCH c1/issuer/inta {"usage":"crl-signing"}
+GET c1/issuer/inta/json
+GET c1/key/rk
+DELETE c1/key/rk
+DELETE c1/issuer/root
+DELETE c1/key/rk
+GET c1/keys/rk/export
+POST c1/keys/rk/export {}
+POST c1/keys/ka/export {"public_key":"x"}
+GET c1/config/est
+GET c1/config/cmp
+GET c1/config/scep
+GET c1/cert-metadata/aa
+LIST c1/cert-metadata
+GET c1/config/external-policy
+GET c1/roles/r/est/cacerts
+GET c1/foo
+GET c1/certs/foo
+LIST c1/certs/unified-revoked
+LIST c1/certs/revocation-queue
+GET c1/config/foo
+POST c1/roles/r/foo {}
+GET c1/cert/ca/raw
+GET c1/cert/ca/raw/pem
+GET c1/cert/crl/raw
+GET c1/cert/crl/raw/pem
+GET c1/cert/ca_chain/raw
+GET c1/crl/foo
+LIST c1/issuer/inta
+LIST c1/roles/r
+GET c1/issuers
+GET c1/roles
+GET c1/certs

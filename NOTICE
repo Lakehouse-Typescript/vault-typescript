@@ -1,0 +1,9 @@
+vault-typescript
+Copyright 2026 the vault-typescript authors
+
+Licensed under the Apache License, Version 2.0.
+
+This project is independent. It was written from public documentation, published standards and the
+observable behaviour of Vault and OpenBao. It contains no source code of either project.
+Vault and HashiCorp are trademarks of HashiCorp, Inc. OpenBao is a project of the Linux Foundation.
+Both names are used here only to say what this software works with.

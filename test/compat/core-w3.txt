@@ -1,0 +1,8 @@
+POST sys/policies/acl/a {"policy":"path \"secret/*\" { capabilities=[\"create\",\"update\",\"read\"] }"}
+POST auth/token/create {"policies":["a","b"]}
+SAVE t
+TOKEN $t.auth.client_token
+POST secret/data/x {"data":{"a":1}}
+TOKEN root
+DIFF the id of a client is a hash of its own kind
+GET secret/metadata/x

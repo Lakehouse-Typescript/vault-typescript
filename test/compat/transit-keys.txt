@@ -1,0 +1,61 @@
+POST sys/mounts/transit {"type":"transit"}
+LIST transit/keys
+GET transit/keys
+GET transit/keys/a
+POST transit/keys/a
+GET transit/keys/a
+POST transit/keys/a {}
+POST transit/keys/a {"type":"rsa-2048"}
+POST transit/keys/b {"type":"nope"}
+POST transit/keys/b {"type":""}
+POST transit/keys/b {"type":"xchacha20-poly1305"}
+POST transit/keys/b {"type":"aes128-cbc"}
+POST transit/keys/b {"type":"aes256-cbc"}
+POST transit/keys/b {"type":"aes128-cmac"}
+POST transit/keys/b {"type":"aes192-cmac"}
+POST transit/keys/b {"type":"aes256-cmac"}
+POST transit/keys/b {"type":"ml-dsa","parameter_set":"44"}
+POST transit/keys/b {"type":"ml-dsa"}
+POST transit/keys/b {"type":"slh-dsa","parameter_set":"slh-dsa-sha2-128s"}
+POST transit/keys/b {"type":"hybrid","parameter_set":"44","hybrid_key_type_pqc":"ml-dsa","hybrid_key_type_ec":"ed25519"}
+POST transit/keys/b {"type":"managed_key"}
+POST transit/keys/b {"type":"managed_key","managed_key_name":"x"}
+POST transit/keys/k128 {"type":"aes128-gcm96","exportable":true}
+POST transit/keys/cc {"type":"chacha20-poly1305","allow_plaintext_backup":true}
+POST transit/keys/ed {"type":"ed25519"}
+GET transit/keys/ed
+POST transit/keys/edd {"type":"ed25519","derived":true}
+GET transit/keys/edd
+GET transit/keys/edd?context=YWJj
+GET transit/keys/edd?context=!!
+POST transit/keys/p256 {"type":"ecdsa-p256"}
+POST transit/keys/p384 {"type":"ecdsa-p384"}
+POST transit/keys/p521 {"type":"ecdsa-p521"}
+POST transit/keys/r2 {"type":"rsa-2048"}
+GET transit/keys/p256
+GET transit/keys/p521
+GET transit/keys/r2
+POST transit/keys/h {"type":"hmac"}
+GET transit/keys/h
+POST transit/keys/h2 {"type":"hmac","key_size":16}
+POST transit/keys/h2 {"type":"hmac","key_size":513}
+POST transit/keys/h2 {"type":"hmac","key_size":512}
+POST transit/keys/h3 {"type":"aes256-gcm96","key_size":32}
+GET transit/keys/h2
+POST transit/keys/d {"derived":true}
+GET transit/keys/d
+POST transit/keys/conv {"derived":true,"convergent_encryption":true}
+GET transit/keys/conv
+POST transit/keys/x {"convergent_encryption":true}
+POST transit/keys/x {"derived":true,"type":"ecdsa-p256"}
+POST transit/keys/x {"derived":true,"type":"rsa-2048"}
+POST transit/keys/x {"derived":true,"type":"hmac"}
+POST transit/keys/x {"derived":true,"convergent_encryption":true,"type":"ed25519"}
+POST transit/keys/x {"auto_rotate_period":"5m"}
+POST transit/keys/x {"auto_rotate_period":"-5m"}
+POST transit/keys/x {"auto_rotate_period":"2h"}
+GET transit/keys/x
+POST transit/keys/y {"foo":"bar","managed_key_name":"b"}
+LIST transit/keys
+DELETE transit/keys/x
+DELETE transit/keys/none

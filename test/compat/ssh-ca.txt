@@ -1,0 +1,134 @@
+POST sys/mounts/ssh {"type":"ssh"}
+GET ssh/config/ca
+GET ssh/public_key
+DELETE ssh/config/ca
+POST ssh/config/ca {"generate_signing_key":false}
+POST ssh/config/ca {"private_key":"x"}
+POST ssh/config/ca {"private_key":"x","public_key":"y"}
+POST ssh/config/ca {"private_key":"x","public_key":"y","generate_signing_key":false}
+POST ssh/config/ca {"key_type":"foo"}
+POST ssh/config/ca {"key_type":"rsa","key_bits":1024}
+POST ssh/config/ca {"key_type":"rsa","key_bits":2047}
+POST ssh/config/ca {"key_type":"ec","key_bits":255}
+POST ssh/config/ca {"key_type":"dsa","key_bits":255}
+POST ssh/config/ca {"key_type":"ed25519","key_bits":255}
+POST ssh/config/ca {"key_type":"ed25519"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ecdsa-sha2-nistp256","key_bits":384}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ec","key_bits":521}
+POST ssh/config/ca {"key_type":"ec","key_bits":521}
+POST ssh/config/ca {}
+DELETE ssh/config/ca
+POST ssh/config/ca {}
+GET ssh/public_key
+PUT ssh/config/ca {"managed_key_name":"x"}
+DELETE ssh/config/ca
+POST ssh/config/ca {"managed_key_name":"x"}
+LIST ssh/roles
+GET ssh/roles/none
+DELETE ssh/roles/none
+POST ssh/roles/r1 {}
+POST ssh/roles/r1 {"key_type":"foo"}
+POST ssh/roles/r1 {"key_type":"dynamic"}
+POST ssh/roles/r1 {"key_type":"ca"}
+POST ssh/roles/r1 {"key_type":"ca","allow_user_certificates":true}
+GET ssh/roles/r1
+LIST ssh/roles
+POST ssh/roles/o1 {"key_type":"otp"}
+POST ssh/roles/o1 {"key_type":"otp","default_user":"u"}
+POST ssh/roles/o1 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0"}
+POST ssh/roles/o1 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8,zz"}
+POST ssh/roles/o1 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8"}
+GET ssh/roles/o1
+POST ssh/roles/o1 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8","exclude_cidr_list":"x"}
+POST ssh/roles/o1 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8","exclude_cidr_list":"10.1.0.0/16","port":-1}
+GET ssh/roles/o1
+POST ssh/roles/o1 {"key_type":"otp","default_user":"u","cidr_list":"10.0.0.0/8","exclude_cidr_list":"10.1.0.0/16","port":2222,"allowed_users":"a,b"}
+GET ssh/roles/o1
+LIST ssh/roles
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\nNhAAAAAwEAAQAAAQEAlh84Cvocxgi/6OPgg/f4e6TfI3GJxVISY+x/+IvDah5BjckIwEjt\nXh5UBdDamzuyzFeAM4wCzmiq3zm5p+KCxNxjwAz32bNn3+b1w7DmOdJpgL6waxcc8Ps1yY\nr9ah849tZAxGsScHYzyGRudmRwut3OYr5B9+pdUl60xDhI0v8nI49+IMyqgEGx2GOwOFNY\nDW9pZBOBUpdDR7oPmkyxf+qWvGRPQlOmm/B6ZiJyshCATcUxLtPcobjbwxqHXNleiwGimx\nNBBcL9CMmpPJJjfPtaV4oZxzFcLycosK+cCR2vJQRAK9H7Rc44MPNEpIihXTow1ANXXVsB\nJY2wW+66YQAAA8CIluNuiJbjbgAAAAdzc2gtcnNhAAABAQCWHzgK+hzGCL/o4+CD9/h7pN\n8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZ\ns2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXr\nTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKy\nEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBE\nAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rphAAAAAwEAAQAAAQA+qDoSbtD6oOVElXP8\ncM+f/7D4kKdxma8+UJQbD26ZCJbQ0GMcKnQUL/Fe2gyb9P9MBYtnOF1lfE8xS10fYs20z8\n28d00tapGE5NeX/WoiIR3S1AQ7NlLoi9knzSC3Hd//Om6e7JeuI8+6KJzoQkTA4doF4aYU\nDRg1TH0DVwCiO6QSImhxKWuDdSPzRE8XNGD5JTageL2g9DxdwcZgZLzPoRYUSDX8Jkma0F\np17sVRh+Edsz/ww9HNEuUCkZU+32V7v/ZJqWoecfJdE+Ug4XLEH44AmhIrfRg0yEB6R/So\nmjjtYX2zV3qOgGFU0wKLkZ1KFliIrJLw1AgDnYDxTuSHAAAAgQCZLn6a39l/E1EgcQA9Ne\nygV4F+U3Uo49oUpIPqSSazHNG2xj9AkHtpBIUn12lOFCT2RqU+KBz59PhVoiLa7oDYabiI\nH3WM3ADNV20p1oY0d2GJ+XoChRIccu1iGJU6S+WSluRLnQVJOKP4snjj+f+lQHRA3LWri2\nr5WXZ/d0FBiQAAAIEAyDoHKQVnIDi8X0UrCWx1B0W3swb4Xc6785ucFAElO4hyd0pbMx5J\nog0TsIBN7bO+v4db6C9UWAj/IaYsEiYiaxnIqLZNOvTBJGlGLDucoFG6fdarh3mGhfmYGT\n8OSRusk+zP4NhzhGDfHrJ2higAsYYPdRolbMhNfSbQlEm91n8AAACBAL/wRWyzRTB2cyX5\n02Ez/d9MSQ8YGo2ICplXY6UXiBlyAvcvOovLWedF4IjLVAAEx6RDI6TWVvcLIdNn6hzEdG\nCeIvyodmsk9u0TrKpt9B+JU5ZhSEOlQosiBIpwWT8eZkvk/E6L7/89hFuPye22AesF/3Jw\ny718r+F8I5u6l78fAAAAB21lQGhvc3QBAgM=\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\nNhAAAAAwEAAQAAAQEAlh84Cvocxgi/6OPgg/f4e6TfI3GJxVISY+x/+IvDah5BjckIwEjt\nXh5UBdDamzuyzFeAM4wCzmiq3zm5p+KCxNxjwAz32bNn3+b1w7DmOdJpgL6waxcc8Ps1yY\nr9ah849tZAxGsScHYzyGRudmRwut3OYr5B9+pdUl60xDhI0v8nI49+IMyqgEGx2GOwOFNY\nDW9pZBOBUpdDR7oPmkyxf+qWvGRPQlOmm/B6ZiJyshCATcUxLtPcobjbwxqHXNleiwGimx\nNBBcL9CMmpPJJjfPtaV4oZxzFcLycosK+cCR2vJQRAK9H7Rc44MPNEpIihXTow1ANXXVsB\nJY2wW+66YQAAA8CIluNuiJbjbgAAAAdzc2gtcnNhAAABAQCWHzgK+hzGCL/o4+CD9/h7pN\n8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZ\ns2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXr\nTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKy\nEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBE\nAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rphAAAAAwEAAQAAAQA+qDoSbtD6oOVElXP8\ncM+f/7D4kKdxma8+UJQbD26ZCJbQ0GMcKnQUL/Fe2gyb9P9MBYtnOF1lfE8xS10fYs20z8\n28d00tapGE5NeX/WoiIR3S1AQ7NlLoi9knzSC3Hd//Om6e7JeuI8+6KJzoQkTA4doF4aYU\nDRg1TH0DVwCiO6QSImhxKWuDdSPzRE8XNGD5JTageL2g9DxdwcZgZLzPoRYUSDX8Jkma0F\np17sVRh+Edsz/ww9HNEuUCkZU+32V7v/ZJqWoecfJdE+Ug4XLEH44AmhIrfRg0yEB6R/So\nmjjtYX2zV3qOgGFU0wKLkZ1KFliIrJLw1AgDnYDxTuSHAAAAgQCZLn6a39l/E1EgcQA9Ne\nygV4F+U3Uo49oUpIPqSSazHNG2xj9AkHtpBIUn12lOFCT2RqU+KBz59PhVoiLa7oDYabiI\nH3WM3ADNV20p1oY0d2GJ+XoChRIccu1iGJU6S+WSluRLnQVJOKP4snjj+f+lQHRA3LWri2\nr5WXZ/d0FBiQAAAIEAyDoHKQVnIDi8X0UrCWx1B0W3swb4Xc6785ucFAElO4hyd0pbMx5J\nog0TsIBN7bO+v4db6C9UWAj/IaYsEiYiaxnIqLZNOvTBJGlGLDucoFG6fdarh3mGhfmYGT\n8OSRusk+zP4NhzhGDfHrJ2higAsYYPdRolbMhNfSbQlEm91n8AAACBAL/wRWyzRTB2cyX5\n02Ez/d9MSQ8YGo2ICplXY6UXiBlyAvcvOovLWedF4IjLVAAEx6RDI6TWVvcLIdNn6hzEdG\nCeIvyodmsk9u0TrKpt9B+JU5ZhSEOlQosiBIpwWT8eZkvk/E6L7/89hFuPye22AesF/3Jw\ny718r+F8I5u6l78fAAAAB21lQGhvc3QBAgM=\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host\n","generate_signing_key":false}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNgAAAIjOr7f9zq+3\n/QAAAAtzc2gtZWQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNg\nAAAECimqI+tJoMpmXFIqyHtQQrtMfKgv4JgolJhENfMl4f9I6WO4jN3ToMuiTDInFGZjHz\nZ569jakXUgaI8nsUgWg2AAAAAXgBAgME\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAaAAAABNlY2RzYS\n1zaGEyLW5pc3RwMjU2AAAACG5pc3RwMjU2AAAAQQRQaQiquIJuC2bP/QobHkvrO1vFIh3Z\n3lmqRWDIMG+v7j2Q173/R3RHXmIHLqoTIkDTAjr7nO/F8T8NJ6/+ro0WAAAAoOk4hfTpOI\nX0AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9\nChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujR\nYAAAAgIv9wNjcFveVuxz3kgUstBm9mNGnF/dEa15lsgWgqqFMAAAABeAECAwQFBgc=\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNgAAAIjOr7f9zq+3\n/QAAAAtzc2gtZWQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNg\nAAAECimqI+tJoMpmXFIqyHtQQrtMfKgv4JgolJhENfMl4f9I6WO4jN3ToMuiTDInFGZjHz\nZ569jakXUgaI8nsUgWg2AAAAAXgBAgME\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABCtTL76Z9\n6TCf38dEyQxeOVAAAAGAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAIKT7DQqC1TZ02bLF\nEBAuEWtzVrUMGq2Km0+TXBg31rM0AAAAkHSaOki5xEfDSmZcdIdMuybyz89ZianB+P6Tbo\nba4/RVebcXBPQzsmsqfqbhebZasgeJaynu5Wi3NzcHwB/HHe63bpJG+Dqcou51QbXISeiK\nMom4LJDdXuR8zY11di60HrVp6KnpXOureEyR+wYfNRUUtm4NSiCI4aLmcn8T5uL0gdkosQ\n2qHpaSb/lpqnS6JQ==\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKT7DQqC1TZ02bLFEBAuEWtzVrUMGq2Km0+TXBg31rM0 x\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAxwjLcs8PkruR33L4h68xd9+r3zliQ+dnWWD0k1+AkYxlhJ7W\nCr3ZeQvB7qgGnDxj3ysUb1PjZfuitTdgZMx9PA1q/VaK09GLRWzlFeK1otLtyABc\np/z2ZDcBIhhrVn2Ih0Bn3U+o/B+GzucayyUx6CBQg8ZpYwxYALE3sQ6DdA7C31Go\nucmNNIX+Mx5gk6GdOn88x4WoT7KCcnyofk8ht2dWT9rRVQs40Vhfj37XStIOXm8G\n2oVNHJ2DFKU9bNRKFXs9jj0HtMtLUoW5Tw4OUuJzuoYpVxgfP5JcNaVOYJaIlBs4\ndTnlMVsORNp2eBGRgRbX2gRhc4Y8vxvNPkj2QQIDAQABAoIBAFYzNWW+TrjWeplj\nYkbldc+8c+QEJs5Q6J45kwNGr9iZjRgQcJQLYCYAFRhG9kHxF7H+JuYGV2yCPJgu\naRWOyMha6VTaB9swHBjPzjGZ09+2aZweqAJrWMzTU67QE6DMUnZ9St57Ey1KfCic\nx6pmrAQkBqrjoh3vKSf3mK6aogz/WeRYWKY/A/s2pIWz9Q0UTGhTpYNQTvfTjc5M\nPOcG399mI8VMtkLXNjbozpAxsBzW5gCVqwx81Q6av9/DP8BQ/FK0+ZO2m+LRYVMa\nihwEJg9Y6vsC3XFqfpuJluo3c2aEW7j6Vawby+P5naCcJRb9TY74f4Qi3jkqiyXN\nYc3bjVcCgYEA7GIGz/izboK9xhfOTtlxxlU01ont23syAl++1nE8WuDNF5i2kwbT\nW50yBwhHmsunuY+2u/ghQkuLW/7Lg8S1/tMRyYkgfizYjIfVjD8QyEZ/gUNrh5j6\nz6su4iN3FeJ8THWOo9KCxl/KWOvryACv98kBcQMhHbGnYQZO1IMOJXMCgYEA141L\nhfAe5e3lELrOYfHgx9mtgVJMZolEXgR/5Fuf6Xl7ffftc0/HX+Nb5x6DPnCuIvir\n92Zqr0DJN9WJfmK4tUQtUZ0yundPRxr/WtEmPkPGPg+1OAwRr0rcfCt1WuNYuRsp\ncFekq96P4v8lo5MEdkQimgOLIQz2iSNIVRwRKHsCgYEAxjYklDts6hvDWdoYatG2\nr6I/Hi6mPsZ81rTGZzaob2PVVhX98idlD4suqertcAWZbOXvSor0CI0kHE35BVLr\ncPQ4FBBiKKseIii8jk9LmURUImYQQrGqjnxyYblvX/B8XfitVP1uHz2vhQS+vwSk\niVgJV2RSXn3bZmZNr7D9KbUCgYA6Soig+PWyImpu4sXLMPkjspc8QMBOflKRxk+7\ntpeBMQwXXcPGCk4VfUuuLc86RIijBnKi3fx91lxUEBg1qIbg5kYHKya7zGYRCZkC\nu0rHTda/k8njFUh3ChykK7B52r90l4bWTa1HmVF6BpvsJ2bugLCGy+yFDJdjMLpv\n4b42HwKBgAxKKegVweJSBPms3NPY3M3F3wT948nTYxRQgy/teKQwMlZGR4lDte5L\ndfcqt5ThPccYAqc11nBa0xhx04zwxlsEZm/D1K7JIF+grS0GHGZDjw2g8rnKD80b\nNjxJaVcBRUx4mAhWi83Hs+FQAZpXlVqs4pnc+dqb7pesDGiXvPuU\n-----END RSA PRIVATE KEY-----\n","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDHCMtyzw+Su5Hf\ncviHrzF336vfOWJD52dZYPSTX4CRjGWEntYKvdl5C8HuqAacPGPfKxRvU+Nl+6K1\nN2BkzH08DWr9VorT0YtFbOUV4rWi0u3IAFyn/PZkNwEiGGtWfYiHQGfdT6j8H4bO\n5xrLJTHoIFCDxmljDFgAsTexDoN0DsLfUai5yY00hf4zHmCToZ06fzzHhahPsoJy\nfKh+TyG3Z1ZP2tFVCzjRWF+PftdK0g5ebwbahU0cnYMUpT1s1EoVez2OPQe0y0tS\nhblPDg5S4nO6hilXGB8/klw1pU5gloiUGzh1OeUxWw5E2nZ4EZGBFtfaBGFzhjy/\nG80+SPZBAgMBAAECggEAVjM1Zb5OuNZ6mWNiRuV1z7xz5AQmzlDonjmTA0av2JmN\nGBBwlAtgJgAVGEb2QfEXsf4m5gZXbII8mC5pFY7IyFrpVNoH2zAcGM/OMZnT37Zp\nnB6oAmtYzNNTrtAToMxSdn1K3nsTLUp8KJzHqmasBCQGquOiHe8pJ/eYrpqiDP9Z\n5FhYpj8D+zakhbP1DRRMaFOlg1BO99ONzkw85wbf32YjxUy2Qtc2NujOkDGwHNbm\nAJWrDHzVDpq/38M/wFD8UrT5k7ab4tFhUxqKHAQmD1jq+wLdcWp+m4mW6jdzZoRb\nuPpVrBvL4/mdoJwlFv1Njvh/hCLeOSqLJc1hzduNVwKBgQDsYgbP+LNugr3GF85O\n2XHGVTTWie3bezICX77WcTxa4M0XmLaTBtNbnTIHCEeay6e5j7a7+CFCS4tb/suD\nxLX+0xHJiSB+LNiMh9WMPxDIRn+BQ2uHmPrPqy7iI3cV4nxMdY6j0oLGX8pY6+vI\nAK/3yQFxAyEdsadhBk7Ugw4lcwKBgQDXjUuF8B7l7eUQus5h8eDH2a2BUkxmiURe\nBH/kW5/peXt99+1zT8df41vnHoM+cK4i+Kv3ZmqvQMk31Yl+Yri1RC1RnTK6d09H\nGv9a0SY+Q8Y+D7U4DBGvStx8K3Va41i5GylwV6Sr3o/i/yWjkwR2RCKaA4shDPaJ\nI0hVHBEoewKBgQDGNiSUO2zqG8NZ2hhq0bavoj8eLqY+xnzWtMZnNqhvY9VWFf3y\nJ2UPiy6p6u1wBZls5e9KivQIjSQcTfkFUutw9DgUEGIoqx4iKLyOT0uZRFQiZhBC\nsaqOfHJhuW9f8Hxd+K1U/W4fPa+FBL6/BKSJWAlXZFJefdtmZk2vsP0ptQKBgDpK\niKD49bIiam7ixcsw+SOylzxAwE5+UpHGT7u2l4ExDBddw8YKThV9S64tzzpEiKMG\ncqLd/H3WXFQQGDWohuDmRgcrJrvMZhEJmQK7SsdN1r+TyeMVSHcKHKQrsHnav3SX\nhtZNrUeZUXoGm+wnZu6AsIbL7IUMl2Mwum/hvjYfAoGADEop6BXB4lIE+azc09jc\nzcXfBP3jydNjFFCDL+14pDAyVkZHiUO17kt19yq3lOE9xxgCpzXWcFrTGHHTjPDG\nWwRmb8PUrskgX6CtLQYcZkOPDaDyucoPzRs2PElpVwFFTHiYCFaLzcez4VABmleV\nWqzimdz52pvul6wMaJe8+5Q=\n-----END PRIVATE KEY-----\n","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEILNbW2Ewcc0allFQ0NfyDwaykitX9rLMybLdKUjlh0oYoAoGCCqGSM49\nAwEHoUQDQgAExDS+LevEMe/uvhHlWaVGbqqts6IduzlhkYYHzvHo5gepzQNzzgxG\n0EKF6feVhWGh/CrhNhwFrgPhm3aHpGbV9g==\n-----END EC PRIVATE KEY-----\n","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEINsb6I2vilsCoIlwQ46yNIT0bSZJhIsDvcT/SzIP/bAh\n-----END PRIVATE KEY-----\n","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN DSA PARAMETERS-----\nMIIBJgKBgQDMWly2sUJWwpI+mdERZ+PyWb7nxN40VeVmAkVH/9jAXEOakFwmqaBx\nwDFztpksMJTSCvDomMQEAvlQ1zOFFfcHe2Wk0CtY0o1mEKck8hCCEhQr65k0yD/V\n29KUzEwQ2UX6mJuhoXEPl6GBMgz446UARgxvUdZYeoMDJDgAwwnRPwIdAITm8E3O\nsMxnzky4IAnp0m4L4fPdYCD9e5O2ruUCgYAoZ6jDfRxpnoa+I4CuA4bYxLxnbDrN\nG9Akn7A6zxCkMQdhqU82s53pn7a9yEEUFHhZcBdq5sZRFNzxy5E/O6+Q9Bn1wNAb\nwRXSJyW1yyOHSE+SY7EGrTFJ195pYu6b5RJk50PtvndVbHugDSw7BrbFC/JINvnd\n2MVzGhuwsVtEKw==\n-----END DSA PARAMETERS-----\n-----BEGIN PRIVATE KEY-----\nMIIBWgIBADCCATMGByqGSM44BAEwggEmAoGBAMxaXLaxQlbCkj6Z0RFn4/JZvufE\n3jRV5WYCRUf/2MBcQ5qQXCapoHHAMXO2mSwwlNIK8OiYxAQC+VDXM4UV9wd7ZaTQ\nK1jSjWYQpyTyEIISFCvrmTTIP9Xb0pTMTBDZRfqYm6GhcQ+XoYEyDPjjpQBGDG9R\n1lh6gwMkOADDCdE/Ah0AhObwTc6wzGfOTLggCenSbgvh891gIP17k7au5QKBgChn\nqMN9HGmehr4jgK4DhtjEvGdsOs0b0CSfsDrPEKQxB2GpTzaznemftr3IQRQUeFlw\nF2rmxlEU3PHLkT87r5D0GfXA0BvBFdInJbXLI4dIT5JjsQatMUnX3mli7pvlEmTn\nQ+2+d1Vse6ANLDsGtsUL8kg2+d3YxXMaG7CxW0QrBB4CHBFsDIJE2MfJa7EJIc7U\ncQBE5sHTokzlg+6M8Nc=\n-----END PRIVATE KEY-----\n","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAlwAAAAdzc2gtcn\nNhAAAAAwEAAQAAAIEAso/N5uJo0SI45UeDPD4Bvb/Wv/DPUe/Yp7NXK4HfXVVpR/UvfIu7\nE5xo0sy/0P7FZPBBpMFtPGPBbAC8yu60wXdUOCsua8RR8LGFw0HcoErtgbN3Z1UEB/LUrX\n4GadKbJitEtK3xsuq+eYIcm+Got+zAzJO7FqrWUabEjrULfEEAAAH4zor/3s6K/94AAAAH\nc3NoLXJzYQAAAIEAso/N5uJo0SI45UeDPD4Bvb/Wv/DPUe/Yp7NXK4HfXVVpR/UvfIu7E5\nxo0sy/0P7FZPBBpMFtPGPBbAC8yu60wXdUOCsua8RR8LGFw0HcoErtgbN3Z1UEB/LUrX4G\nadKbJitEtK3xsuq+eYIcm+Got+zAzJO7FqrWUabEjrULfEEAAAADAQABAAAAgE7duSGrCo\nSkSuDpzwsCkB5Q5vbr04XrG5QmX+/1csR0fwWrQ4gM51noEVxZ1rbmcCT/AN9WF3s+zCV5\nxekTuX2kt+/OqcehwPKWVFKBNlYRmOl051FfWtiljFHGO+ZeKQvrBAkQicQ9ymI8Av4DMc\nRggvVS59MV73I9G0+obgdJAAAAQClZLYXXnh9tTSPEhZ+L+ytBFbIRV6TJ99cykIRqTSOH\nbD+QvJgISH8h95PelF7BgPw00fAeLk6DthtZ5MPhWq4AAABBAN/kN+wJNswmKm3A6p397K\nJa1xKjkyuE3YuWdLl0qoUcVYO5Mbd+aOngsCLPPv9QNLqHI+9fKl29RgBR3x5otk8AAABB\nAMwrYlbwguzPYu9IUIjDqbxtkLL39o88n3o2vuRShk+kDD7C0lL8uAJ4bvuHyVQL/10/o4\ngHvtPAsR4YJsFokG8AAAAAAQID\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ== \n"}
+GET ssh/config/ca
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNgAAAIjOr7f9zq+3\n/QAAAAtzc2gtZWQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNg\nAAAECimqI+tJoMpmXFIqyHtQQrtMfKgv4JgolJhENfMl4f9I6WO4jN3ToMuiTDInFGZjHz\nZ569jakXUgaI8nsUgWg2AAAAAXgBAgME\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"junk"}
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNgAAAIjOr7f9zq+3\n/QAAAAtzc2gtZWQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNg\nAAAECimqI+tJoMpmXFIqyHtQQrtMfKgv4JgolJhENfMl4f9I6WO4jN3ToMuiTDInFGZjHz\nZ569jakXUgaI8nsUgWg2AAAAAXgBAgME\n-----END OPENSSH PRIVATE KEY-----\n"}
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNgAAAIjOr7f9zq+3\n/QAAAAtzc2gtZWQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNg\nAAAECimqI+tJoMpmXFIqyHtQQrtMfKgv4JgolJhENfMl4f9I6WO4jN3ToMuiTDInFGZjHz\nZ569jakXUgaI8nsUgWg2AAAAAXgBAgME\n-----END OPENSSH PRIVATE KEY-----\n","generate_signing_key":false}
+POST ssh/config/ca {"public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n","generate_signing_key":false}
+POST ssh/config/ca {"public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n"}
+DELETE ssh/config/ca
+POST ssh/config/ca {"private_key":"junk","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n"}
+POST ssh/config/ca {"private_key":"junk","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n","generate_signing_key":true}
+POST ssh/config/ca {"private_key":"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNgAAAIjOr7f9zq+3\n/QAAAAtzc2gtZWQyNTUxOQAAACCOljuIzd06DLokwyJxRmYx82eevY2pF1IGiPJ7FIFoNg\nAAAECimqI+tJoMpmXFIqyHtQQrtMfKgv4JgolJhENfMl4f9I6WO4jN3ToMuiTDInFGZjHz\nZ569jakXUgaI8nsUgWg2AAAAAXgBAgME\n-----END OPENSSH PRIVATE KEY-----\n","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x\n","generate_signing_key":true}
+POST ssh/config/ca {"key_type":"foo","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"rsa","key_bits":1024}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"rsa","key_bits":2047}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ssh-rsa","key_bits":2048}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ec","key_bits":255}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ec","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ec","key_bits":256}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"dsa","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ed25519","key_bits":1}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ed25519","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ssh-ed25519","key_bits":256}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ecdsa-sha2-nistp384","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ecdsa-sha2-nistp521","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"ecdsa","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"","key_bits":0}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"RSA","key_bits":2048}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"rsa","key_bits":3072}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"rsa","key_bits":-1}
+DELETE ssh/config/ca
+POST ssh/config/ca {"key_type":"rsa","key_bits":8192}
+DELETE ssh/config/ca

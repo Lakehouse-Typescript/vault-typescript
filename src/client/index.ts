@@ -1,0 +1,34 @@
+export { VaultClient } from "./client.ts";
+export { VaultConnection, type ClientHooks, type ClientOptions, type ScopeOptions, type TokenSource } from "./connection.ts";
+export { VaultError, isVaultError, type VaultErrorCode, type VaultErrorDetails } from "./errors.ts";
+export { fetchTransport, type FetchTransportOptions, type Transport, type TransportAnswer, type TransportCall } from "./transport.ts";
+export type { TransportFactory } from "./endpoints.ts";
+export type { Environment } from "./env.ts";
+export type { InferOutput, StandardIssue, StandardResult, StandardSchema } from "./schema.ts";
+export type {
+  AuthInfo, CallOptions, Duration, Lease, MfaMethodInfo, MfaRequirement, QueryValues, RawAnswer, RequestMethod, RequestOptions, VaultResponse, WithRaw, WrappedToken,
+} from "./types.ts";
+export { Collection, DetailedCollection, RemovableSetting, Setting, type PageOptions } from "./area.ts";
+export { Login, type Fresh } from "./login.ts";
+export { TokenSession, type LoginOptions, type SessionEvents } from "./session.ts";
+export { LeaseHandle, SecretWatcher, type KeepOptions, type LeaseEvents, type SecretEvents, type WatchOptions } from "./lease.ts";
+export type { Bytes } from "./bytes.ts";
+export * from "./kv.ts";
+export * from "./transit.ts";
+export * from "./pki.ts";
+export type * from "./pki-types.ts";
+export * from "./ssh.ts";
+export * from "./totp.ts";
+export * from "./database.ts";
+export * from "./identity.ts";
+export * from "./cubbyhole.ts";
+export { Auth } from "./auth/index.ts";
+export type { TokenFields, TokenSettings } from "./auth/shared.ts";
+export * from "./auth/token.ts";
+export * from "./auth/approle.ts";
+export * from "./auth/methods.ts";
+export { Sys, SysConfig } from "./sys/index.ts";
+export type * from "./sys/info.ts";
+export * from "./sys/mounts.ts";
+export * from "./sys/access.ts";
+export * from "./sys/operator.ts";

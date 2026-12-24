@@ -1,0 +1,52 @@
+# Redis.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+POST database/config/rd {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23220,"username":"default","password":"wrong"}
+POST database/config/rd {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":1,"username":"default","password":"rootpw"}
+POST database/config/rd {"plugin_name":"redis-database-plugin"}
+POST database/config/rd {"plugin_name":"redis-database-plugin","host":"127.0.0.1"}
+POST database/config/rd {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23220}
+POST database/config/rd {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23220,"username":"default"}
+POST database/config/rd {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":"23220","username":"default","password":"rootpw","allowed_roles":"*"}
+GET database/config/rd
+POST database/roles/rr {"db_name":"rd"}
+GET database/creds/rr
+SAVE l
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/rr {"creation_statements":"[\"+@admin\",\"~a*\"]"}
+GET database/creds/rr
+POST database/roles/rr {"creation_statements":"[\"nonsense\"]"}
+GET database/creds/rr
+POST database/roles/rr {"creation_statements":"nonsense x"}
+DIFF the JSON error has other words
+GET database/creds/rr
+POST database/roles/rr {"creation_statements":["[\"+get\"]","[\"+set\"]"]}
+GET database/creds/rr
+POST database/roles/rr {"creation_statements":["+get","~*"]}
+GET database/creds/rr
+POST database/roles/a_very_long_role_name_which_is_long {"db_name":"rd"}
+GET database/creds/a_very_long_role_name_which_is_long
+DIFF real Vault reports a protocol problem when the user is missing
+POST database/static-roles/rs {"db_name":"rd","username":"nouser","rotation_period":"1h"}
+GET database/static-creds/rs
+DELETE database/static-roles/rs
+POST database/roles/own {"db_name":"rd","creation_statements":"[\"+get\"]"}
+GET database/creds/own
+SAVE a
+POST database/roles/rp {"db_name":"rd"}
+GET database/creds/rp
+SAVE l
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/static-roles/rps {"db_name":"rd","username":"$a.data.username","rotation_period":"1h"}
+GET database/static-creds/rps
+POST database/rotate-role/rps
+POST database/config/rq {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23220,"username":"default","password":"rootpw","allowed_roles":"*","tls":"x"}
+POST database/config/rq {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23221,"username":"default","password":"rootpw","allowed_roles":"*","tls":true}
+POST database/config/rq {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23221,"username":"default","password":"rootpw","allowed_roles":"*","tls":true,"ca_cert":"zz"}
+POST database/config/rq {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":"x","username":"default","password":"rootpw"}
+POST database/config/rq {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":0,"username":"default","password":"rootpw"}
+POST database/config/rq {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":70000,"username":"default","password":"rootpw"}
+POST database/config/rq {"plugin_name":"redis-database-plugin","host":"redis://127.0.0.1","port":23220,"username":"default","password":"rootpw"}
+GET database/config/rq

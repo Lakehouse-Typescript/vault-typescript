@@ -1,0 +1,35 @@
+POST sys/policies/acl/q {"policy":"path \"secret/data/EXAMPLE\" { capabilities=[\"read\"] }\npath \"secret/data/example\" { capabilities=[\"deny\"] }\npath \"secret/data/ab*\" { capabilities=[\"deny\"] }\npath \"secret/data/AB*\" { capabilities=[\"read\"] }\npath \"secret/data/Abc\" { capabilities=[\"read\"] }\npath \"secret/data/q/*\" { capabilities=[\"deny\"] }\npath \"secret/data/Q/z*\" { capabilities=[\"read\"] }\npath \"secret/+/w\" { capabilities=[\"deny\"] }"}
+POST auth/token/create {"policies":["q"]}
+SAVE t
+POST sys/capabilities {"token":"$t.auth.client_token","paths":["secret/data/EXAMPLE","secret/data/example","secret/data/Example","secret/data/abx","secret/data/ABx","secret/data/ABX","secret/data/Abc","secret/data/Q/zz","secret/data/Q/a","secret/Data/W","secret/none"]}
+POST sys/capabilities {"token":"$t.auth.client_token","path":["secret/data/EXAMPLE"]}
+POST sys/capabilities {"token":"root","path":"x"}
+POST sys/capabilities {"token":"$t.auth.client_token"}
+POST sys/capabilities {"path":"x"}
+POST sys/capabilities-accessor {"accessor":"$t.auth.accessor","path":"secret/data/Abc"}
+POST sys/capabilities-accessor {"accessor":"zz","path":"secret/data/Abc"}
+POST sys/capabilities {"token":"zz","path":"secret/data/Abc"}
+POST sys/mounts/kv1 {"type":"kv"}
+POST sys/policies/acl/q {"policy":"path \"kv1/a\" { capabilities=[\"create\",\"update\"] allowed_parameters={\"x\"=[\"1\",\"foo*\",\"\"] \"y\"=[] } denied_parameters={\"z\"=[\"q\"]} }\npath \"kv1/b\" { capabilities=[\"create\",\"update\"] denied_parameters={\"z\"=[\"q\",3]} }\npath \"kv1/c\" { capabilities=[\"create\",\"update\"] required_parameters=[\"r\"] allowed_parameters={\"*\"=[] \"x\"=[true]} }"}
+TOKEN $t.auth.client_token
+POST kv1/a {"x":"1"}
+POST kv1/a {"x":1}
+POST kv1/a {"x":"foobar","y":[1,2]}
+POST kv1/a {"X":"foobar"}
+POST kv1/a {"x":"no"}
+POST kv1/a {"w":"no"}
+POST kv1/a {"x":["1","foo2"]}
+POST kv1/a {"x":["1","bad"]}
+POST kv1/a {"x":""}
+POST kv1/a {"z":"a"}
+POST kv1/b {"z":"a"}
+POST kv1/b {"z":"q"}
+DIFF a denied value is also denied as a number
+POST kv1/b {"z":3}
+POST kv1/b {"z":["q","r"]}
+POST kv1/b {"o":3}
+POST kv1/c {"o":3}
+POST kv1/c {"o":3,"r":1}
+POST kv1/c {"o":3,"r":1,"x":true}
+POST kv1/c {"o":3,"r":1,"x":"true"}
+POST kv1/c {"R":1}

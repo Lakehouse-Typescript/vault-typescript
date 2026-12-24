@@ -1,0 +1,52 @@
+# Which mistake in the names of a certificate is reported first, and names from the caller next to those in a request
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec"}
+POST pki/intermediate/generate/internal {"common_name":"x.ok.test","key_type":"ec"}
+SAVE c
+POST pki/roles/b {"allowed_domains":"ok.test","allow_subdomains":true,"key_type":"any","ttl":"1h"}
+POST pki/roles/n {"allowed_domains":"ok.test","allow_subdomains":true,"key_type":"any","ttl":"1h","allow_ip_sans":false}
+POST pki/roles/s {"allowed_domains":"ok.test","allow_subdomains":true,"key_type":"any","ttl":"1h","use_csr_sans":false,"use_csr_common_name":false,"allow_ip_sans":false}
+POST pki/roles/t {"allowed_domains":"ok.test","allow_subdomains":true,"key_type":"any","ttl":"1h","use_csr_sans":false,"use_csr_common_name":false}
+POST pki/sign/b {"csr":"$c.data.csr","ip_sans":"a"}
+POST pki/sign/n {"csr":"$c.data.csr","ip_sans":"a"}
+POST pki/sign/n {"csr":"$c.data.csr","ip_sans":"1.2.3.4"}
+POST pki/sign/b {"csr":"$c.data.csr","uri_sans":":x"}
+POST pki/sign/b {"csr":"$c.data.csr","uri_sans":"http://x"}
+POST pki/sign/b {"csr":"$c.data.csr","other_sans":"b"}
+POST pki/sign/b {"csr":"$c.data.csr","other_sans":"1.2.3;UTF8:a"}
+POST pki/sign/b {"csr":"$c.data.csr","alt_names":"not valid"}
+POST pki/sign/b {"csr":"$c.data.csr","alt_names":"bad"}
+POST pki/sign/s {"csr":"$c.data.csr"}
+POST pki/sign/s {"csr":"$c.data.csr","common_name":"bad","ip_sans":"a"}
+POST pki/sign/s {"csr":"$c.data.csr","common_name":"y.ok.test","ip_sans":"a"}
+POST pki/sign/t {"csr":"$c.data.csr","common_name":"y.ok.test","ip_sans":"a"}
+POST pki/sign/t {"csr":"$c.data.csr","common_name":"y.ok.test","uri_sans":":x"}
+POST pki/sign/t {"csr":"$c.data.csr","common_name":"y.ok.test","uri_sans":""}
+POST pki/sign/t {"csr":"$c.data.csr","common_name":"y.ok.test","uri_sans":[""]}
+POST pki/sign/t {"csr":"$c.data.csr","common_name":"y.ok.test","ip_sans":[""]}
+POST pki/sign/s {"csr":"$c.data.csr","common_name":"y.ok.test","ip_sans":[""]}
+POST pki/sign/t {"csr":"$c.data.csr","common_name":"y.ok.test","other_sans":[""]}
+POST pki/sign/t {"csr":"$c.data.csr","common_name":"y.ok.test","other_sans":"b","uri_sans":":x","alt_names":"bad"}
+POST pki/root/sign-intermediate {"csr":"$c.data.csr","common_name":"y","ip_sans":"a","uri_sans":":x","other_sans":"b"}
+POST pki/root/sign-intermediate {"csr":"$c.data.csr","common_name":"y","ip_sans":"a","other_sans":"b"}
+POST pki/root/sign-intermediate {"csr":"$c.data.csr","common_name":"y","uri_sans":":x","other_sans":"b"}
+POST pki/intermediate/generate/internal {"common_name":"y","ip_sans":"a","uri_sans":":x","other_sans":"b"}
+POST pki/intermediate/generate/internal {"common_name":"y","uri_sans":":x","other_sans":"b"}
+POST pki/root/generate/internal {"common_name":"y","ip_sans":"a","uri_sans":":x","other_sans":"b"}
+POST pki/root/generate/internal {"common_name":"y","uri_sans":":x","other_sans":"b"}
+POST pki/intermediate/generate/internal {"common_name":"y","ip_sans":"a","uri_sans":":x"}
+POST pki/intermediate/generate/internal {"common_name":"y","ip_sans":[""]}
+POST pki/intermediate/generate/internal {"common_name":"y","other_sans":[""]}
+POST pki/root/generate/internal {"common_name":"y","ip_sans":[""],"other_sans":[""]}
+POST pki/root/sign-intermediate {"csr":"$c.data.csr","common_name":"y","ip_sans":[""]}
+POST pki/roles/o {"allow_any_name":true,"key_type":"ec","allowed_other_sans":[""]}
+GET pki/roles/o
+POST pki/issue/o {"common_name":"y","other_sans":"1.2.3;UTF8:a","ttl":"1h"}
+POST pki/issue/o {"common_name":"y","other_sans":"","ip_sans":"","uri_sans":[""],"ttl":"70h"}
+POST pki/issue/o {"common_name":"y","other_sans":[""],"ip_sans":[""],"ttl":"1h"}
+POST pki/roles/o {"allow_any_name":true,"key_type":"ec","allowed_other_sans":["","1.2.3;UTF8:*"]}
+POST pki/roles/o {"allow_any_name":true,"key_type":"ec","allowed_other_sans":"1.2.3;UTF8:*,"}
+GET pki/roles/o
+POST pki/roles/o {"allow_any_name":true,"key_type":"ec","allowed_other_sans":""}
+GET pki/roles/o

@@ -1,0 +1,38 @@
+GET sys/audit
+POST sys/audit/f {"type":"file","options":{"file_path":"/tmp/vault-compat-audit.log"},"description":"d"}
+POST sys/audit/raw {"type":"file","options":{"file_path":"/tmp/vault-compat-audit-raw.log","log_raw":"true"}}
+GET sys/audit
+POST sys/audit/f {"type":"file","options":{"file_path":"/tmp/vault-compat-audit.log"}}
+POST sys/audit/g {"type":"file","options":{"file_path":"/nonexist/dir/x.log"}}
+POST sys/audit/g {"type":"nope"}
+POST sys/audit/g {"type":"socket","options":{}}
+DIFF each server has its own salt
+POST sys/audit-hash/f {"input":"hello"}
+DIFF each server has its own salt
+POST sys/audit-hash/zz {"input":"hello"}
+POST sys/auth/userpass {"type":"userpass"}
+POST auth/userpass/users/bob {"password":"hunter22","token_policies":"p1"}
+TOKEN
+POST auth/userpass/login/bob {"password":"hunter22"}
+SAVE l
+POST auth/userpass/login/bob {"password":"bad"}
+POST auth/userpass/login/none {"password":"bad"}
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+GET sys/mounts
+TOKEN root
+GET secret/data/pp
+GET secret/data/none
+POST kv1/zz {"a":1,"b":{"c":"d","e":[1,"x"]}}
+GET kv1/zz
+HDR X-Vault-Wrap-TTL 5m
+GET kv1/zz
+HDR X-Vault-Wrap-TTL
+DELETE sys/audit/f
+DELETE sys/audit/raw
+DELETE sys/audit/nope
+LIST sys/config/auditing/request-headers
+GET sys/config/auditing/request-headers
+PUT sys/config/auditing/request-headers/X-Foo {"hmac":true}
+GET sys/config/auditing/request-headers/X-Foo
+GET sys/config/auditing/request-headers/X-Bar

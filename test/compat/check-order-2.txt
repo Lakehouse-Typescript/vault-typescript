@@ -1,0 +1,104 @@
+# More of the same, for PKI, OIDC clients, MFA, identity and CORS
+POST sys/mounts/pki {"type":"pki"}
+DIFF own keys
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h"}
+POST pki/roles/r {"allow_any_name":true,"key_type":"ec"}
+POST pki/issue/r {"cert_metadata":""}
+POST pki/issue/r {"cert_metadata":"","format":"x"}
+POST pki/issue/r {"cert_metadata":"","ttl":"x"}
+POST pki/issue/nope {"cert_metadata":""}
+POST pki/issue/r {"cert_metadata":null,"common_name":"a.test","format":"x"}
+POST pki/issue/r {"cert_metadata":"!","common_name":"a.test"}
+POST pki/sign/r {"cert_metadata":""}
+POST pki/sign-verbatim/r {"cert_metadata":""}
+POST pki/sign-verbatim {"cert_metadata":""}
+POST pki/issuer/nope/issue/r {"cert_metadata":""}
+POST pki/issuer/default/issue/r {"cert_metadata":""}
+POST pki/issuer/default/sign/r {"cert_metadata":""}
+POST pki/root/sign-intermediate {"cert_metadata":""}
+DIFF own keys
+POST pki/root/generate/internal {"cert_metadata":""}
+POST pki/config/crl {}
+POST pki/config/crl {"expiry":""}
+POST pki/config/crl {"expiry":"","disable":true}
+POST pki/config/crl {"expiry":"x","disable":true}
+POST pki/config/crl {"expiry":"0"}
+POST pki/config/crl {"ocsp_expiry":""}
+POST pki/config/crl {"ocsp_expiry":"x","disable":true}
+POST pki/config/crl {"ocsp_expiry":"x","ocsp_disable":true}
+POST pki/config/crl {"ocsp_expiry":"x","ocsp_disable":true,"disable":true}
+POST pki/config/crl {"auto_rebuild_grace_period":""}
+POST pki/config/crl {"auto_rebuild_grace_period":"x"}
+POST pki/config/crl {"auto_rebuild_grace_period":"","auto_rebuild":true}
+POST pki/config/crl {"delta_rebuild_interval":""}
+POST pki/config/crl {"delta_rebuild_interval":"x"}
+POST pki/config/crl {"delta_rebuild_interval":"x","enable_delta":true}
+POST pki/config/crl {"delta_rebuild_interval":"","enable_delta":true,"auto_rebuild":true}
+GET pki/config/crl
+POST identity/oidc/client/p {"client_type":"public"}
+POST identity/oidc/client/p {"assignments":"x","client_type":"confidential"}
+POST identity/oidc/client/p {"key":"x","client_type":"confidential"}
+POST identity/oidc/client/p {"key":"x","assignments":"x"}
+POST identity/oidc/client/q {"key":"x","assignments":"x"}
+POST identity/oidc/client/q {"client_type":"x","assignments":"x"}
+POST identity/oidc/client/q {"client_type":"x","key":"x"}
+POST identity/oidc/client/q {"client_type":"x","key":"default","id_token_ttl":"100h"}
+POST identity/oidc/client/q {"key":"default","id_token_ttl":"100h"}
+POST identity/oidc/client/p {"key":"default","id_token_ttl":"100h"}
+POST identity/oidc/client/p {"key":"default","id_token_ttl":"100h","client_type":"x"}
+POST identity/oidc/client/p {"redirect_uris":"","id_token_ttl":"100h","client_type":"x"}
+POST identity/mfa/login-enforcement/A {"mfa_method_ids":[""]}
+POST identity/mfa/login-enforcement/A {"mfa_method_ids":["x",""]}
+POST identity/mfa/login-enforcement/A {"mfa_method_ids":["","x"]}
+POST identity/mfa/login-enforcement/A {"mfa_method_ids":""}
+POST identity/mfa/login-enforcement/A {"mfa_method_ids":[""],"auth_method_accessors":["a"]}
+POST identity/mfa/login-enforcement/A {}
+POST identity/group {"name":""}
+POST identity/group {"name":"","type":"x"}
+POST identity/group {"name":"","type":"external"}
+POST identity/group {"name":"","member_group_ids":"x"}
+POST identity/group {"name":"","metadata":{"":"a"}}
+POST identity/group {"name":"","policies":"root"}
+POST identity/group/name/g {"type":"internal"}
+POST identity/group {"name":" "}
+POST identity/entity {"name":""}
+POST identity/entity {"name":" "}
+POST identity/entity {"name":"","scim_client_id":"x"}
+POST identity/entity {"scim_client_id":"x"}
+POST identity/entity {"scim_client_id":"x","policies":"root"}
+POST identity/entity {"scim_client_id":"x","metadata":{"":"a"}}
+POST identity/entity {"external_id":"x"}
+POST identity/entity {"external_id":"x","scim_client_id":""}
+POST identity/entity {"scim_client_id":"x","id":"nope"}
+POST identity/entity/name/zz {"scim_client_id":"x"}
+POST identity/entity/batch-delete {"entity_ids":[""]}
+POST identity/entity/batch-delete {"entity_ids":["x",""]}
+POST identity/entity/batch-delete {"entity_ids":""}
+POST identity/entity/batch-delete {}
+DELETE sys/config/cors
+POST sys/config/cors {"enabled":"x"}
+POST sys/config/cors {"enabled":"x","allowed_origins":"*"}
+GET sys/config/cors
+POST sys/config/cors {"enable":false,"allowed_origins":"a"}
+GET sys/config/cors
+POST sys/config/cors {"enable":true}
+GET sys/config/cors
+POST sys/config/cors {"enable":false}
+GET sys/config/cors
+POST sys/config/cors {"allowed_origins":"*,a"}
+POST sys/config/cors {"allowed_origins":["*","a"]}
+POST sys/config/cors {"allowed_origins":"a","allowed_headers":"X-A,x-a,x-vault-token"}
+GET sys/config/cors
+POST sys/config/cors {"allowed_origins":"a","allowed_headers":""}
+GET sys/config/cors
+POST sys/auth/approle {"type":"approle"}
+POST sys/auth/kubernetes {"type":"kubernetes"}
+POST sys/auth/cert {"type":"cert"}
+POST auth/approle/role/a {"alias_metadata":{"a":"b"}}
+POST auth/approle/role/a {"token_ttl":5}
+GET auth/approle/role/a
+POST auth/approle/role/a {"alias_metadata":null}
+GET auth/approle/role/a
+POST auth/kubernetes/role/a {"bound_service_account_names":"a","bound_service_account_namespaces":"a","alias_metadata":{"a":"b"}}
+POST auth/kubernetes/role/a {"token_ttl":5}
+GET auth/kubernetes/role/a

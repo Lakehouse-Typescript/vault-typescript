@@ -1,0 +1,37 @@
+# A write to a quota replaces the whole rule
+POST sys/quotas/rate-limit/a {"group_by":"0"}
+POST sys/quotas/rate-limit/a {"group_by":"0","rate":0}
+POST sys/quotas/rate-limit/a {"group_by":"0","rate":-1}
+POST sys/quotas/rate-limit/a {"group_by":"0","rate":5,"interval":"-1s"}
+POST sys/quotas/rate-limit/a {"group_by":"0","type":"nope"}
+POST sys/quotas/rate-limit/a {"rate":0,"type":"nope"}
+POST sys/quotas/rate-limit/a {"rate":0,"path":"nope"}
+POST sys/quotas/rate-limit/a {"rate":0,"role":"nope"}
+POST sys/quotas/rate-limit/a {"rate":0,"secondary_rate":5}
+POST sys/quotas/rate-limit/a {"rate":0,"block_interval":"-1"}
+POST sys/quotas/rate-limit/a {"rate":5,"group_by":"0","path":"nope"}
+POST sys/quotas/rate-limit/a {"rate":5,"group_by":"0","secondary_rate":5}
+POST sys/quotas/rate-limit/a {"rate":5,"group_by":"ip","secondary_rate":5}
+GET sys/quotas/config
+POST sys/quotas/config {}
+GET sys/quotas/config
+POST sys/mounts/k2 {"type":"kv"}
+POST sys/quotas/rate-limit/z {"rate":5000}
+GET sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":5000,"path":"k2"}
+GET sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":5000,"path":"k2","inheritable":false}
+GET sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":5000,"path":""}
+GET sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"path":"","inheritable":true}
+GET sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/q {"rate":6000,"path":"k2","inheritable":false}
+GET sys/quotas/rate-limit/q
+POST sys/quotas/rate-limit/q {"rate":6000,"path":""}
+POST sys/quotas/rate-limit/q {"rate":6000,"interval":5,"block_interval":7}
+GET sys/quotas/rate-limit/q
+POST sys/quotas/rate-limit/q {"rate":6000}
+GET sys/quotas/rate-limit/q
+POST sys/quotas/rate-limit/q {"interval":6}
+GET sys/quotas/rate-limit/q

@@ -1,0 +1,80 @@
+LET f_ecs_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIHWMH8CAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAECcnbQtYpk+OQQHMkbz/H5crsxseXcr/bUX21AA81\n93+eGTOt4GK7n5K2M2nGgifzhaJs91YnKj03yG1QLpBZfaAAMAoGCCqGSM49BAMC\nA0cAMEQCIE7uaQcf+dUpxtLIfePHlP0Xqace1Acm2+6Mz5t9jTF2AiAE+802Dvov\n6SLGrliPau6CZvJXROn+q1Az2314bPtAMA==\n-----END CERTIFICATE REQUEST-----\n"
+LET f_ec_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIICCTCCAa8CAQAwgYgxCzAJBgNVBAYTAkRFMRAwDgYDVQQIDAdCYXZhcmlhMQ0w\nCwYDVQQKDARBY21lMQ0wCwYDVQQLDARVbml0MRgwFgYDVQQDDA9jc3IuZXhhbXBs\nZS5jb20xDjAMBgNVBAUTBUNTUlNOMR8wHQYJKoZIhvcNAQkBFhBtYWlsQGV4YW1w\nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBFsTmm6MI2QOea/5Jabu\nhn+oZZI2nUWXignHYEDDrFd8aau4m+slFe1DHiJwu96255Rsm0bS+7ZYbh8bIa1h\nGKCBwzCBwAYJKoZIhvcNAQkOMYGyMIGvMFwGA1UdEQRVMFOCD2Nzci5leGFtcGxl\nLmNvbYIPYWx0LmV4YW1wbGUuY29tgQ14QGV4YW1wbGUuY29thwQKAQEBhgxzcGlm\nZmU6Ly94L3mgDAYDKgMEoAUMA2ZvbzAOBgNVHQ8BAf8EBAMCAoQwHQYDVR0lBBYw\nFAYIKwYBBQUHAwEGCCsGAQUFBwMDMA8GA1UdEwEB/wQFMAMBAf8wDwYEKgMEBQQH\nDAVoZWxsbzAKBggqhkjOPQQDAgNIADBFAiAC3bOdAmS2KFbWhI23PyXfMEav4yFp\nUQJdLQWNjox9wQIhAIGxgjNi8P1AbpgjiIDgvvvUcz9Px6p+wAEhYlpd5kDb\n-----END CERTIFICATE REQUEST-----\n"
+LET f_rsa_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIICYjCCAUoCAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Tnt9VWxTH81PV5l5+v5PvMAuw94\n9qaZOEeCLRldlPp54gr2XH5LsfvRVPCFteXwiPdGM7siZUa06FLPRT7nDFSDnota\nblnGr1Xn9hm77yht2kQ6uxmkcIobXn4GRGrGRGcY0KVyuy0BaKYfpUob1stbntIn\nFYfzaDce4za7KySW17L5X/JrLixS/GqZic8rj4zVfDpg3wOXafy2fApEmrRgjB61\noZKkV4fP0VmavfK1FcoCXqN+3p7y5m6eQ+RlPFMAFtDkFtvskGphbY+8Nwjnz4Pe\n0OdC8JhSjl4TabER+sOl0/VjNXscmozRRwO1/jKm0nDZ1RIUGDvYypGOFQIDAQAB\noAAwDQYJKoZIhvcNAQELBQADggEBAK7L6HL5o4TcQmCgDh9LcgYBfit3fp8S/tXr\nz7pTTvRHIgd5QsEgyBD5k9zMekB2efODoIBxqmgfn0MKFyWvfhnD51Bbz4ggmXLW\n/eoXoxK2Mfv+xvhN0w+BN8drkSgBOi4LXu6z87WL5Cs+TtDW25vqpnTM9UOuoeeR\nrzrfJtaa0GpABku73I8HqY80u8gntwA2IwJf+hxBDJ8QU9P/8JWm1vt5bIJQSQyN\nJQ/SZlOms3YiHDQo7ETovijatIsou0SUHq470moGpfMUXmjI42rN/BnhN8IMp42n\nR2YSop3sUfNcNSQOAeuzDP6G9pD+wrKTsHEHXaVo0kOwEcQ6lUY=\n-----END CERTIFICATE REQUEST-----\n"
+LET f_rsa1_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIBXDCBxgIBADAdMRswGQYDVQQDDBJzaW1wbGUuZXhhbXBsZS5jb20wgZ8wDQYJ\nKoZIhvcNAQEBBQADgY0AMIGJAoGBANC3m6nlGio14mFj1H5N0Y840B6aSjb91hs3\nwr6db8+buIMjsMfbUXcjx0oer3gnZFuNJkFYe2LWgglYYsEtWUNHub4H222h7Yd0\nuSCvjCfZQCyGGp0uzPK/uLHctqJx2uYORu8XjQM+SKVZGaov5hEtoRtB2kQM9rxd\nKpqnuOsnAgMBAAGgADANBgkqhkiG9w0BAQsFAAOBgQDCcavv9JHmM1N6VgMp8vhD\neejhQG3Mk+Q6Zb8rpsxsXUIBiG8OoorNpUBsNtSgVEqbzJAmXU5tzKiu2HBoHSES\njULI37xYuqZrNkhgf/aAPwHL5wVG4J+bAT7ufNv5IJHhWzE5aQ7Vj0saslJaXOag\nMoh7ofRaSWxIlz3v7tPW2A==\n-----END CERTIFICATE REQUEST-----\n"
+LET f_ed_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIGcMFACAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMCowBQYDK2Vw\nAyEA6i9VfIbsVOcvpz/MUs001Hl/jyKriO2p66K1f5SmK6ugADAFBgMrZXADQQAW\nsZhyNGdaNfr7mkI60gUiBdN0tkPdvLIDy4BTZM/mc4LaVxJsrfKSwaTdTIOhqW1j\nrWUyIe2s+0Sd7bUX1U0K\n-----END CERTIFICATE REQUEST-----\n"
+LET f_ss_crt "-----BEGIN CERTIFICATE-----\nMIIBmDCCAT2gAwIBAgIULyHN2XsgSgNYImj5GpOE/LP1h94wCgYIKoZIzj0EAwIw\nITEfMB0GA1UEAwwWc2VsZnNpZ25lZC5leGFtcGxlLmNvbTAeFw0yNjEyMjMyMDA1\nNTlaFw0yNzAxMjIyMDA1NTlaMCExHzAdBgNVBAMMFnNlbGZzaWduZWQuZXhhbXBs\nZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQNrdeRAUa7f5nCgVlfPbX5\n8fjJBZDTn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\no1MwUTAdBgNVHQ4EFgQUZT8u+sJiLSXuWwucoJIjMDWQApowHwYDVR0jBBgwFoAU\nZT8u+sJiLSXuWwucoJIjMDWQApowDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQD\nAgNJADBGAiEAuNZMfomopJHziFeOsE2GLEhJxtALdUMC//7B9Hn0MT4CIQCaS5A5\nAXbSXoXm3SQUEFbv+k6ngiF9tyIJSlpl4nTxew==\n-----END CERTIFICATE-----\n"
+LET f_ec384_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIBFTCBnAIBADAdMRswGQYDVQQDDBJzaW1wbGUuZXhhbXBsZS5jb20wdjAQBgcq\nhkjOPQIBBgUrgQQAIgNiAASeOGtA2T2kfLkFqKt+JwlEI0c2u8Fr9/17NTftCahW\n8v7Aczu9OFrhUpjGHrY5FqJg3xmFPQ/yaaS9RW+oOIHowfoilYJwYrwriCoxrRQD\nf7m+eA20c/BJqU4VkKroqsygADAKBggqhkjOPQQDAgNoADBlAjBktcsZHFwCeQEt\nFCoOSW7Sra6x53z9jH2ZxGgzJT0WzkUaL6PgU3pEODlBUiAFIHcCMQCqz2E5bYdH\n9MT/9OvUzWPzbnuEAokBvg7odMSSYzJqw+UFtF48otlA8ahIrWNA3+w=\n-----END CERTIFICATE REQUEST-----\n"
+X509
+POST sys/mounts/p5 {"type":"pki"}
+POST p5/root/generate/internal {"common_name":"Root","ttl":"700h","key_type":"ec","issuer_name":"root"}
+SAVE root
+POST p5/roles/any {"key_type":"any","allow_any_name":true,"ttl":"1h"}
+POST p5/issue/any {"common_name":"a.b"}
+POST p5/sign/any {"csr":"${f_ecs_csr}"}
+POST p5/sign/any {"csr":"${f_ec_csr}"}
+POST p5/roles/anys {"key_type":"any","allow_any_name":true,"ttl":"1h","allowed_serial_numbers":"*","allowed_uri_sans":"*","allowed_other_sans":"*"}
+POST p5/sign/anys {"csr":"${f_ec_csr}"}
+POST p5/sign/anys {"csr":"${f_ec_csr}","common_name":"foo.bar","alt_names":"x.y","ip_sans":"1.1.1.1","serial_number":"JSN"}
+POST p5/roles/anyn {"key_type":"any","allow_any_name":true,"ttl":"1h","allowed_serial_numbers":"*","allowed_uri_sans":"*","allowed_other_sans":"*","use_csr_common_name":false,"use_csr_sans":false,"serial_number_source":"json"}
+POST p5/sign/anyn {"csr":"${f_ec_csr}"}
+POST p5/sign/anyn {"csr":"${f_ec_csr}","common_name":"foo.bar"}
+POST p5/sign/anyn {"csr":"${f_ec_csr}","common_name":"foo.bar","alt_names":"x.y","ip_sans":"1.1.1.1","serial_number":"JSN","uri_sans":"spiffe://q/r"}
+POST p5/sign/any {"csr":"${f_rsa_csr}","format":"pem_bundle"}
+POST p5/sign/any {"csr":"${f_rsa1_csr}"}
+POST p5/sign/any {"csr":"${f_ed_csr}","format":"der"}
+POST p5/sign/any {"csr":"foo"}
+POST p5/sign/any {"csr":""}
+POST p5/sign/any {}
+DIFF the other server quotes its parser
+POST p5/sign/any {"csr":"${f_ss_crt}"}
+POST p5/roles/ec {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST p5/sign/ec {"csr":"${f_rsa_csr}"}
+POST p5/sign/ec {"csr":"${f_ec384_csr}"}
+POST p5/sign/ec {"csr":"${f_ed_csr}"}
+POST p5/roles/rsa {"key_type":"rsa","allow_any_name":true,"ttl":"1h","key_bits":4096}
+POST p5/sign/rsa {"csr":"${f_rsa_csr}"}
+POST p5/roles/rsa {"key_type":"rsa","allow_any_name":true,"ttl":"1h"}
+POST p5/sign/rsa {"csr":"${f_rsa_csr}"}
+POST p5/sign/rsa {"csr":"${f_ecs_csr}"}
+POST p5/roles/ec3 {"key_type":"ec","allow_any_name":true,"ttl":"1h","key_bits":384}
+POST p5/sign/ec3 {"csr":"${f_ecs_csr}"}
+POST p5/roles/ed {"key_type":"ed25519","allow_any_name":true,"ttl":"1h"}
+POST p5/sign/ed {"csr":"${f_ecs_csr}"}
+POST p5/sign/ed {"csr":"${f_ed_csr}"}
+POST p5/roles/x {"key_type":"foo"}
+POST p5/roles/x {"key_type":"ec","key_bits":100}
+POST p5/roles/x {"key_type":"rsa","key_bits":1024}
+POST p5/roles/x {"key_type":"rsa","key_bits":2049}
+POST p5/roles/x {"key_type":"any","key_bits":2049}
+POST p5/roles/x {"signature_bits":100}
+POST p5/roles/x {"ttl":"10h","max_ttl":"1h"}
+POST p5/roles/x {"issuer_ref":"nope"}
+POST p5/roles/x {"issuer_ref":""}
+POST p5/roles/x {"key_usage":"foo"}
+POST p5/roles/x {"ext_key_usage":"foo"}
+POST p5/roles/x {"ext_key_usage_oids":"foo"}
+POST p5/roles/x {"policy_identifiers":"foo"}
+POST p5/roles/x {"cn_validations":"foo"}
+POST p5/roles/x {"cn_validations":"disabled,email"}
+POST p5/roles/x {"serial_number_source":"x"}
+POST p5/roles/x {"not_after":"foo"}
+POST p5/roles/x {"allowed_uri_sans":"://"}
+POST p5/roles/x {"csr_extra_names_oids":"foo"}
+POST p5/roles/x {"parameter_set":"foo"}
+POST p5/roles/x {"key_type":"ml-dsa","parameter_set":"foo"}
+POST p5/roles/x {"generate_lease":true,"no_store":true}
+POST p5/roles/x {"not_before_duration":"-5s"}
+POST p5/roles/x {"no_store_metadata":true}
+PATCH p5/roles/ec {"ttl":"2h"}
+GET p5/roles/ec
+PATCH p5/roles/nope {"ttl":"2h"}
+POST p5/sign-verbatim {"csr":"${f_ec_csr}"}
+POST p5/sign-verbatim {"csr":"${f_ec_csr}","key_usage":"","ext_key_usage":"ClientAuth","ext_key_usage_oids":"1.2.3.4","ttl":"2h","common_name":"zz.y"}
+POST p5/sign-verbatim {"csr":"${f_rsa1_csr}"}
+POST p5/sign-verbatim/ec {"csr":"${f_rsa_csr}"}
+POST p5/sign-verbatim/nope {"csr":"${f_rsa_csr}"}
+POST p5/issuer/root/sign-verbatim {"csr":"${f_rsa_csr}"}
+POST p5/issuer/root/sign-verbatim/ec {"csr":"${f_rsa_csr}"}
+POST p5/sign-verbatim {"csr":"${f_rsa_csr}","ttl":"800h"}
+POST p5/sign-verbatim {}

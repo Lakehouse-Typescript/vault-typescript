@@ -1,0 +1,36 @@
+# Odd values for the roles of jwt, kubernetes and cert, and for entities.
+POST sys/auth/jwt {"type":"jwt"}
+POST auth/jwt/role/a {"role_type":"jwt","user_claim":"sub","bound_audiences":"x","claim_mappings":[]}
+GET auth/jwt/role/a
+DELETE auth/jwt/role/a
+POST auth/jwt/role/a {"role_type":"jwt","user_claim":"sub","bound_audiences":"x","claim_mappings":{}}
+GET auth/jwt/role/a
+DELETE auth/jwt/role/a
+POST auth/jwt/role/a {"role_type":"jwt","user_claim":"sub","bound_audiences":"x","claim_mappings":""}
+GET auth/jwt/role/a
+DELETE auth/jwt/role/a
+POST auth/jwt/role/a {"role_type":"jwt","user_claim":"sub","bound_audiences":"x","claim_mappings":[null]}
+DIFF a list without content is an empty map
+GET auth/jwt/role/a
+POST identity/group {"name":"i","type":"external"}
+POST identity/group {"name":"i","type":"external","member_entity_ids":null}
+POST identity/group {"name":"i","type":"external","member_group_ids":null}
+POST identity/group {"name":"i","type":"external","member_group_ids":""}
+POST identity/group {"name":"i","type":"external","member_entity_ids":""}
+POST identity/group {"name":"i","type":"external","member_entity_ids":[""]}
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/crls/a {"url":"a\nb"}
+POST auth/cert/crls/a {"url":"http://a\u007fb"}
+POST auth/cert/crls/a {"url":"http://127.0.0.1:1/a\tb"}
+POST auth/cert/crls/a {"url":"http://127.0.0.1:1/a b"}
+POST auth/cert/crls/a {"url":"http://a b/"}
+POST auth/cert/crls/a {"url":"\n"}
+POST auth/cert/crls/a {"url":":"}
+POST sys/auth/kubernetes {"type":"kubernetes"}
+POST auth/kubernetes/role/a {"bound_service_account_names":"a","bound_service_account_namespaces":"b","alias_name_source":""}
+GET auth/kubernetes/role/a
+POST auth/kubernetes/role/a {"alias_name_source":"serviceaccount_name"}
+POST auth/kubernetes/role/a {"alias_name_source":""}
+GET auth/kubernetes/role/a
+POST auth/kubernetes/role/a {"alias_name_source":null}
+GET auth/kubernetes/role/a

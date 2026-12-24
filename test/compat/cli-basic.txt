@@ -1,0 +1,265 @@
+# Reading, writing, listing, deleting
+DIFF help in other words
+vault
+DIFF help in other words
+vault nope | wc -l
+vault read
+vault read a b
+vault read secret/foo
+vault read secret/data/foo
+vault read -format=raw secret/data/foo
+vault list secret/metadata
+vault list -format=json secret/metadata
+vault list
+vault delete
+vault write secret/data/foo data='{"a":1}'
+vault write secret/data/foo data=@nofile
+vault write secret/foo a=b
+echo '{"data":{"a":1,"b":"two","c":[1,2,"x"],"d":{"e":true},"f":null,"g":1.50,"h":12345678901234567890,"i":"line1\nline2"}}' | vault write secret/data/foo -
+vault read secret/data/foo
+vault read -format=json secret/data/foo
+vault read -format=yaml secret/data/foo
+vault read -format=yml secret/data/foo
+vault read -format=pretty secret/data/foo
+vault read -format=raw secret/data/foo
+vault read -format=bogus secret/data/foo
+vault read -format=table secret/data/foo
+vault read -field=data secret/data/foo
+vault read -field=data -format=json secret/data/foo
+vault read -field=data -format=yaml secret/data/foo
+vault read -field=data -format=raw secret/data/foo
+DIFF the reference prints nothing and reports success
+vault read -field=data -format=pretty secret/data/foo
+vault read -field=nope secret/data/foo
+vault read -field=nope -format=json secret/data/foo
+vault read -field=lease_id secret/data/foo
+vault read -field=lease_duration secret/data/foo
+vault read -field=lease_renewable secret/data/foo
+vault read -field=refresh_interval secret/data/foo
+vault read -field=request_id secret/data/foo
+vault read -field=warnings secret/data/foo
+vault read -field=mount_type secret/data/foo
+vault read -field=renewable secret/data/foo
+vault read secret/data/foo -field=data
+vault read secret/data/foo -address=http://127.0.0.1:1
+vault read secret/data/foo -foo -bar=baz
+vault read secret/data/foo -- -foo=x
+vault read secret/data/foo -format=json
+vault read secret/data/foo --format=yaml
+vault read secret/data/foo -format json
+vault read -- secret/data/foo
+vault read -- -h
+vault read --field=data secret/data/foo
+vault read -field data secret/data/foo
+vault read -field
+vault read -field= secret/data/foo
+vault read ---field=x secret/data/foo
+vault read -=x secret/data/foo
+vault read - secret/data/foo
+vault read secret/data/foo version=1
+vault read secret/data/foo version=5
+vault read secret/data/foo -version=1
+vault read -tls-skip-verify=maybe secret/data/foo
+vault read -tls-skip-verify=1 -field=data secret/data/foo
+vault read -tls-skip-verify=T -field=data secret/data/foo
+vault read -unknown=1 secret/data/foo
+vault read -wrap-ttl=60 secret/data/foo
+vault read -wrap-ttl=60 -format=json secret/data/foo
+vault read -wrap-ttl=60 -format=yaml secret/data/foo
+vault read -wrap-ttl=60 -field=wrapping_token secret/data/foo
+vault read -wrap-ttl=60 -field=wrapping_accessor secret/data/foo
+vault read -wrap-ttl=60 -field=wrapping_token_ttl secret/data/foo
+vault read -wrap-ttl=60 -field=wrapping_token_creation_time secret/data/foo
+vault read -wrap-ttl=60 -field=wrapping_token_creation_path secret/data/foo
+vault read -wrap-ttl=60 -field=wrapped_accessor secret/data/foo
+vault read -wrap-ttl=60 -field=wrapping_nope secret/data/foo
+vault read -wrap-ttl=abc secret/data/foo
+vault read -wrap-ttl=0 -field=data secret/data/foo
+vault read -wrap-ttl=1h30m -field=wrapping_token_ttl secret/data/foo
+VAULT_WRAP_TTL=60 vault read -field=wrapping_token_ttl secret/data/foo
+VAULT_WRAP_TTL=5m vault read -field=wrapping_token_ttl secret/data/foo
+VAULT_WRAP_TTL=xx vault read secret/data/foo
+VAULT_FORMAT=json vault read secret/data/foo -format=yaml
+VAULT_FORMAT=bad vault read secret/data/foo
+VAULT_FORMAT=JSON vault read -field=data secret/data/foo
+VAULT_FORMAT=raw vault read secret/data/foo
+VAULT_FORMAT=raw vault status
+VAULT_FORMAT=raw vault list secret/metadata
+VAULT_FORMAT=raw vault delete cubbyhole/x
+VAULT_FORMAT=raw vault secrets enable
+VAULT_TOKEN= vault read secret/data/foo
+VAULT_TOKEN=bad vault read secret/data/foo
+VAULT_TOKEN='bad x' vault read secret/data/foo
+VAULT_TOKEN=$'bad\nx' vault read secret/data/foo
+VAULT_ADDR= vault read secret/data/foo
+VAULT_ADDR=127.0.0.1:28000 vault read secret/data/foo
+VAULT_ADDR=foo://127.0.0.1:28000 vault read secret/data/foo
+VAULT_ADDR=http://127.0.0.1:1 vault read secret/data/foo
+VAULT_ADDR=${VAULT_ADDR/http:/https:} vault read secret/data/foo
+VAULT_ADDR='http://a b:1' vault read a
+VAULT_ADDR='http://' vault read a
+VAULT_ADDR='localhost' vault read a
+VAULT_ADDR='http://127.0.0.1' vault read a
+VAULT_ADDR=unix:///nosock vault read a
+VAULT_ADDR=$VAULT_ADDR/ vault read cubbyhole/none
+VAULT_ADDR=$VAULT_ADDR/?x=1 vault read cubbyhole/none
+VAULT_AGENT_ADDR=$VAULT_ADDR VAULT_ADDR=http://127.0.0.1:1 vault read cubbyhole/none
+VAULT_AGENT_ADDR=$VAULT_ADDR vault read -address=http://127.0.0.1:1 cubbyhole/none
+vault read -agent-address=http://127.0.0.1:1 cubbyhole/none
+VAULT_SKIP_VERIFY=maybe vault read cubbyhole/none
+VAULT_CLIENT_TIMEOUT=x vault read a
+VAULT_MAX_RETRIES=x vault read a
+VAULT_RATE_LIMIT=x vault read a
+VAULT_DISABLE_REDIRECTS=x vault read a
+vault read -namespace=/ns1/ns2/ cubbyhole/none
+vault read -ns=ns3 cubbyhole/none
+VAULT_NAMESPACE=root vault read cubbyhole/none
+VAULT_NAMESPACE=a/b vault read cubbyhole/none
+vault read -mfa=a:b -mfa=c -policy-override -unlock-key=q cubbyhole/none
+VAULT_MFA=a:b vault read cubbyhole/none
+vault read -header=X-Vault-Foo=1 cubbyhole/none
+vault read -header=foo=1 cubbyhole/none
+vault read -header=foo cubbyhole/none
+vault read 'cubbyhole/a?b'
+vault write 'cubbyhole/a?b c%20d' 'k y=v&w'
+vault read 'cubbyhole/a?b c%20d'
+vault read 'cubbyhole/a?b c%20d//e(!*)['
+vault read ' /cubbyhole/./x '
+vault read cubbyhole//x/../y/
+vault read ''
+vault read '/'
+vault read cubbyhole/none x=1 y='b c' x=2 z='&'
+vault write
+vault write a
+vault write a b
+vault write a =b
+vault write cubbyhole/x @j.json
+vault write cubbyhole/x @f.txt
+vault write cubbyhole/x @arr.json
+vault write cubbyhole/x @none
+vault write cubbyhole/x -
+echo k=v | vault write cubbyhole/x -
+echo 'nul' | vault write cubbyhole/x -
+echo 'null' | vault write cubbyhole/x -
+echo '"a"' | vault write cubbyhole/x -
+echo '{"a":' | vault write cubbyhole/x -
+echo '{"a":1}{"b":2}' | vault write cubbyhole/x -
+echo '{"q":1}' | vault write cubbyhole/x a=b - c=d
+vault read -format=json cubbyhole/x
+echo val | vault write cubbyhole/x a=- b=@f.txt 'c=\@lit' d='\-' e= f==g h=a=b
+vault read -format=json cubbyhole/x
+vault read -field=a cubbyhole/x
+vault read -field=b cubbyhole/x
+vault read cubbyhole/x
+echo val | vault write cubbyhole/x a=- b=-
+vault read -format=json cubbyhole/x
+vault write cubbyhole/x a=1 a=2 b=true c=null d='[1,2]'
+vault read -format=json cubbyhole/x
+echo '{"a":[1,2],"b":{"c":1}}' | vault write cubbyhole/x a=1 b=2 - a=x a=@none
+echo '{"a":[1,2],"b":{"c":1}}' | vault write cubbyhole/x a=1 b=2 - a=x
+vault read -format=json cubbyhole/x
+vault write cubbyhole/x a=1 -b=2
+vault write -format=json cubbyhole/x a=1
+vault write -field=a cubbyhole/x a=1
+vault write -force cubbyhole/x
+vault write -f cubbyhole/x a=1
+vault read cubbyhole/none
+vault list cubbyhole
+vault list cubbyhole/
+vault list -format=yaml cubbyhole
+vault list -format=json cubbyhole
+vault list -format=pretty cubbyhole
+vault list -format=raw cubbyhole
+vault list -detailed cubbyhole
+vault list cubbyhole a
+vault list -wrap-ttl=60 cubbyhole
+vault list -snapshot-id=x cubbyhole
+vault read -snapshot-id=x cubbyhole/x
+vault list sys/mounts
+vault list cubbyhole/x
+vault delete cubbyhole/x a=b
+vault delete cubbyhole/x b
+vault delete -format=json cubbyhole/x
+vault delete -field=x cubbyhole/x
+vault delete nope/x
+vault delete /cubbyhole/x/
+vault patch cubbyhole/x a=1
+vault patch
+vault patch secret/data/foo
+vault patch -force secret/data/foo
+vault patch secret/data/foo data=1
+echo '{"data":{"a":5}}' | vault patch secret/data/foo -
+echo '{"data":{"a":5}}' | vault patch -format=json secret/data/nofoo -
+vault write cubbyhole/v @values.json
+vault read cubbyhole/v
+vault read -format=json cubbyhole/v
+vault read -format=yaml cubbyhole/v
+vault read -format=yaml -field=nested cubbyhole/v
+vault read -format=json -field=nested cubbyhole/v
+vault read -format=yaml -field=trail cubbyhole/v
+vault read -format=yaml -field=nl2 cubbyhole/v
+vault read -format=yaml -field=emptylist cubbyhole/v
+vault read -format=yaml -field=emptymap cubbyhole/v
+vault read -format=yaml -field=html cubbyhole/v
+vault read -format=json -field=html cubbyhole/v
+vault read -format=json -field=empty cubbyhole/v
+vault read -field=empty cubbyhole/v
+vault read -field=f cubbyhole/v
+vault read -field=c_ttl cubbyhole/v
+vault read -format=json -field=ls cubbyhole/v
+vault read -field=ttl cubbyhole/v
+vault read -field=f1 cubbyhole/v
+vault read -format=yaml -field=f1 cubbyhole/v
+vault read -field=big cubbyhole/v
+vault read -format=yaml -field=big cubbyhole/v
+vault read -field=trail cubbyhole/v
+echo '{"token":"a","policies":["b"],"lease_id":"c","wrapping_token":"d","request_id":"e","auth":"f"}' | vault write cubbyhole/s -
+vault read cubbyhole/s
+vault read -field=token cubbyhole/s
+vault read -field=policies cubbyhole/s
+vault read -field=lease_id cubbyhole/s
+vault read -field=wrapping_token cubbyhole/s
+vault read -field=request_id cubbyhole/s
+echo '{"ctl":"\u0001","del":"\u007f"}' | vault write cubbyhole/c -
+vault read cubbyhole/c
+vault read -format=json cubbyhole/c
+vault read -format=yaml cubbyhole/c
+DIFF help in other words
+vault -address=x read foo | wc -l
+vault read -output-curl-string cubbyhole/none
+vault read cubbyhole/none -output-curl-string
+vault read cubbyhole/none -output-policy
+vault read -output-policy cubbyhole/none
+vault read -output-policy sys/seal
+vault read -output-policy auth/token/accessors/
+vault list -output-policy auth/token/accessors/
+vault read -output-policy sys/leases/lookup/a/b/c
+vault write -output-policy -f sys/rotate
+vault delete -output-policy sys/audit/file
+vault delete -output-policy sys/auth/a
+vault delete -output-policy sys/mounts/a
+vault write -output-curl-string cubbyhole/x a=1 b="it's" c='"$x`'
+vault write -output-policy cubbyhole/x a=1
+vault list -output-curl-string cubbyhole
+vault list -output-policy cubbyhole
+vault delete -output-policy secret/data/a
+vault delete -output-curl-string secret/data/a
+vault read -output-curl-string -wrap-ttl=5m -namespace=ns -tls-skip-verify -header=a=b cubbyhole/x
+vault write -output-curl-string -f cubbyhole/x
+vault patch -output-curl-string cubbyhole/x a=b
+vault read -output-curl-string cubbyhole/x a=b c=d
+vault read -output-curl-string=false cubbyhole/none
+vault read -ca-cert=none a
+vault read -ca-path=none a
+vault read -ca-cert=f.txt a
+vault read -client-cert=f.txt a
+vault unwrap $(vault read -wrap-ttl=60 -field=wrapping_token secret/data/foo)
+vault unwrap -format=json $(vault read -wrap-ttl=60 -field=wrapping_token secret/data/foo)
+vault unwrap -field=data $(vault read -wrap-ttl=60 -field=wrapping_token secret/data/foo)
+vault unwrap $(vault token create -wrap-ttl=60 -field=wrapping_token -ttl=1h)
+VAULT_TOKEN=$(vault token create -wrap-ttl=60 -field=wrapping_token) vault unwrap -format=json
+VAULT_TOKEN= vault unwrap $(vault read -wrap-ttl=60 -field=wrapping_token secret/data/foo)
+vault unwrap nope
+vault unwrap
+vault unwrap a b
+vault write -wrap-ttl=60 sys/wrapping/wrap a=b

@@ -1,0 +1,36 @@
+# Renewals of plain tokens and the path forms that do not exist.
+POST auth/token/create {"policies":["default"],"ttl":"1h"}
+SAVE a
+POST auth/token/renew {"token":"$a.auth.client_token"}
+POST auth/token/renew {"token":"$a.auth.client_token","increment":"30m"}
+POST auth/token/renew {"token":"$a.auth.client_token"}
+POST auth/token/renew {"token":"$a.auth.client_token","increment":"3h"}
+POST auth/token/renew {"token":"$a.auth.client_token"}
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/roles/r {"allowed_policies":"default"}
+POST auth/token/create/r {"ttl":"1h"}
+SAVE b
+POST auth/token/renew {"token":"$b.auth.client_token"}
+POST auth/token/lookup {"token":"$b.auth.client_token"}
+POST auth/token/create {"policies":["default"]}
+SAVE c
+POST auth/token/renew {"token":"$c.auth.client_token"}
+POST auth/token/create {"policies":["default"],"ttl":"2h","explicit_max_ttl":"90m"}
+SAVE d
+POST auth/token/renew {"token":"$d.auth.client_token"}
+POST auth/token/create {"policies":["default"],"ttl":"1h"}
+SAVE a
+POST auth/token/create {"policies":["default"],"ttl":"1h"}
+SAVE b
+POST auth/token/renew {"token":"$a.auth.client_token"}
+POST auth/token/renew/$a.auth.client_token {}
+POST auth/token/renew/$a.auth.client_token {"token":"$b.auth.client_token"}
+POST auth/token/renew {}
+POST auth/token/revoke {}
+POST auth/token/revoke/$a.auth.client_token {}
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+POST auth/token/revoke {"token":"$a.auth.client_token"}
+POST auth/token/lookup {"token":"$a.auth.client_token"}
+PUT auth/token/revoke-orphan {"token":"$b.auth.client_token"}
+POST auth/token/revoke-orphan/$b.auth.client_token {}
+POST auth/token/lookup/$b.auth.client_token {}

@@ -1,0 +1,107 @@
+POST sys/auth/up {"type":"userpass"}
+GET sys/auth
+SAVE au
+POST identity/entity {"name":"m","metadata":{"a.b":"c"}}
+POST identity/entity {"name":"m","metadata":{"a/b":"c"}}
+POST identity/entity {"name":"m","metadata":{"é":"c"}}
+POST identity/entity {"name":"m","metadata":{"a-b_C9":"é"}}
+POST identity/entity {"name":"m2","metadata":{"a:b":"c"}}
+POST identity/entity {"name":"m2","metadata":{"a@b":"c"}}
+POST identity/entity {"name":"m2","metadata":{"":"d"}}
+POST identity/entity {"name":"m2","metadata":{"a":""}}
+POST identity/entity {"name":"m2","metadata":{"a":"x\ny"}}
+POST identity/entity {"name":"p1","policies":["a/b","c d","é","x*","../y"]}
+GET identity/entity/name/p1
+POST identity/entity {"name":"p1","policies":null}
+GET identity/entity/name/p1
+POST identity/entity {"name":"p1","policies":["q"],"metadata":{"a":"b"}}
+POST identity/entity {"name":"p1","metadata":null}
+GET identity/entity/name/p1
+POST identity/entity {"name":"p1","metadata":""}
+GET identity/entity/name/p1
+POST identity/entity {"name":"p1","disabled":true}
+POST identity/entity {"name":"p1","disabled":null}
+GET identity/entity/name/p1
+POST identity/entity {"name":null}
+POST identity/group {"name":"g","policies":["q"],"metadata":{"a":"b"}}
+POST identity/group {"name":"g","policies":null,"metadata":null}
+GET identity/group/name/g
+POST identity/group {"name":"g","metadata":{"b":"c"}}
+GET identity/group/name/g
+POST identity/entity {"name":"p1","policies":[" "]}
+POST identity/entity-alias {"name":"a","mount_accessor":"$au.data.up/.accessor","issuer":"i","external_id":"e"}
+SAVE a
+POST identity/entity-alias {"name":"b","mount_accessor":"$au.data.up/.accessor","issuer":"i","external_id":"e"}
+POST identity/entity-alias {"name":"a","mount_accessor":"$au.data.up/.accessor","issuer":"i2","external_id":"e2"}
+POST identity/entity-alias/id/$a.data.id {"issuer":"i"}
+POST identity/entity-alias/id/$a.data.id {"issuer":"i","external_id":"e"}
+POST identity/entity-alias/id/$a.data.id {"issuer":""}
+POST identity/entity-alias {"name":"c","mount_accessor":"$au.data.up/.accessor","issuer":"i"}
+SAVE c
+GET identity/entity-alias/id/$c.data.id
+GET identity/entity/id/$c.data.canonical_id
+POST identity/entity-alias {"name":"d","mount_accessor":"$au.data.up/.accessor","external_id":"i"}
+POST identity/entity-alias {"name":"d","config_id":"x","mount_accessor":"$au.data.up/.accessor"}
+POST identity/entity-alias {"name":"d","config_id":"x"}
+POST identity/entity-alias {"config_id":"x"}
+POST identity/entity-alias {"name":"d","config_id":"x","issuer":"i"}
+POST identity/entity-alias {"name":"d","profile_name":"x","issuer":"i","external_id":"i"}
+POST identity/entity-alias {"name":"d","profile_name":"x","config_id":"x","mount_accessor":"y"}
+POST identity/entity-alias {"name":"d","mount_accessor":"$au.data.up/.accessor","custom_metadata":{"a":""}}
+POST identity/entity-alias {"name":"d","mount_accessor":"$au.data.up/.accessor","custom_metadata":null}
+POST identity/entity-alias {"name":"d","mount_accessor":"$au.data.up/.accessor","custom_metadata":"zz"}
+GET identity/entity/id/$a.data.canonical_id
+POST identity/entity {"name": "k97.b", "metadata": {"a.b": "c"}}
+POST identity/entity {"name": "k97=b", "metadata": {"a=b": "c"}}
+POST identity/entity {"name": "k97+b", "metadata": {"a+b": "c"}}
+POST identity/entity {"name": "k97,b", "metadata": {"a,b": "c"}}
+POST identity/entity {"name": "k97\\b", "metadata": {"a\\b": "c"}}
+POST identity/entity {"name": "k65", "metadata": {"A": "c"}}
+POST identity/entity {"name": "k97s", "metadata": {"a/": "c"}}
+POST identity/entity {"name": "k47", "metadata": {"/": "c"}}
+POST identity/entity {"name": "k45", "metadata": {"-": "c"}}
+POST identity/entity {"name": "k95", "metadata": {"_": "c"}}
+POST identity/entity {"name": "k97~b", "metadata": {"a~b": "c"}}
+POST identity/entity {"name": "k49", "metadata": {"1": "c"}}
+POST identity/entity {"name": "p", "policies": ["a/b"]}
+POST identity/entity {"name": "p", "policies": ["c d"]}
+POST identity/entity {"name": "p", "policies": ["x*"]}
+POST identity/entity {"name": "p", "policies": ["*"]}
+POST identity/entity {"name": "p", "policies": ["a\nb"]}
+POST identity/entity {"name": "p", "policies": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+POST identity/entity {"name": "p", "policies": ["a/"]}
+POST identity/entity {"name": "p", "policies": ["/a"]}
+POST identity/entity {"name": "p", "policies": ["."]}
+POST identity/entity {"name": "p", "policies": [".."]}
+POST identity/entity {"name": "p", "policies": ["a/../b"]}
+POST identity/entity {"name": "p", "policies": ["a..b"]}
+POST identity/entity {"name": "p", "policies": ["%2e%2e/x"]}
+POST identity/entity {"name": "p", "policies": ["sudo"]}
+POST identity/entity {"name": "p", "policies": ["default"]}
+POST identity/entity {"name": "p", "policies": ["response-wrapping"]}
+POST identity/entity {"name": "p", "policies": ["control-group"]}
+POST identity/entity {"name": "p", "policies": ["a,b"]}
+POST identity/entity {"name": "p", "policies": ["a\u0001"]}
+POST identity/entity {"name": "p", "policies": ["+"]}
+POST identity/entity {"name": "p", "policies": ["a:b"]}
+POST identity/entity {"name":"p","policies":["q"]}
+POST identity/entity {"name":"p","policies":null}
+GET identity/entity/name/p
+POST identity/entity {"name":"m","metadata":"a=b,"}
+POST identity/entity {"name":"m","metadata":"a=b,,c=d"}
+POST identity/entity {"name":"m","metadata":[""]}
+POST identity/entity {"name":"m","metadata":[]}
+POST identity/entity {"name":"m","metadata":" a = b , c=d"}
+GET identity/entity/name/m
+POST identity/entity {"name":"m","metadata":["a=b=c","d"]}
+POST identity/entity {"name":"m","metadata":true}
+POST identity/entity {"name":"m","metadata":"=x"}
+POST identity/entity {"name":"m","metadata":"x"}
+POST identity/entity {"name":"m","metadata":"a=b,,c=d"}
+GET identity/entity/name/m
+POST identity/entity {"name":"m","metadata":["a=b,x=y","d=e=f"]}
+GET identity/entity/name/m
+POST identity/entity {"name":"m","metadata":[["a=b"]]}
+POST identity/entity {"name":"m","metadata":[5]}
+POST identity/entity {"name":"m","metadata":{"a":true,"b":1.5,"c":null}}
+GET identity/entity/name/m

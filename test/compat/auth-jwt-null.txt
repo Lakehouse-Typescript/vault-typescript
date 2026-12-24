@@ -1,0 +1,109 @@
+# Fields sent as null: the real server takes back what was set before.
+POST sys/auth/kubernetes {"type":"kubernetes"}
+POST sys/auth/jwt {"type":"jwt"}
+POST auth/kubernetes/role/token_policies {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_policies {"token_policies":null}
+GET auth/kubernetes/role/token_policies
+POST auth/kubernetes/role/token_bound_cidrs {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_bound_cidrs {"token_bound_cidrs":null}
+GET auth/kubernetes/role/token_bound_cidrs
+POST auth/kubernetes/role/token_explicit_max_ttl {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_explicit_max_ttl {"token_explicit_max_ttl":null}
+GET auth/kubernetes/role/token_explicit_max_ttl
+POST auth/kubernetes/role/token_max_ttl {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_max_ttl {"token_max_ttl":null}
+GET auth/kubernetes/role/token_max_ttl
+POST auth/kubernetes/role/token_ttl {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_ttl {"token_ttl":null}
+GET auth/kubernetes/role/token_ttl
+POST auth/kubernetes/role/token_period {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_period {"token_period":null}
+GET auth/kubernetes/role/token_period
+POST auth/kubernetes/role/token_num_uses {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_num_uses {"token_num_uses":null}
+GET auth/kubernetes/role/token_num_uses
+POST auth/kubernetes/role/token_no_default_policy {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_no_default_policy {"token_no_default_policy":null}
+GET auth/kubernetes/role/token_no_default_policy
+POST auth/kubernetes/role/token_type {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/token_type {"token_type":null}
+GET auth/kubernetes/role/token_type
+POST auth/kubernetes/role/policies {"bound_service_account_names":"a","bound_service_account_namespaces":"b","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/kubernetes/role/policies {"policies":null}
+GET auth/kubernetes/role/policies
+POST auth/kubernetes/role/bound_cidrs {"bound_service_account_names":"a","bound_service_account_namespaces":"b","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/kubernetes/role/bound_cidrs {"bound_cidrs":null}
+GET auth/kubernetes/role/bound_cidrs
+POST auth/kubernetes/role/max_ttl {"bound_service_account_names":"a","bound_service_account_namespaces":"b","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/kubernetes/role/max_ttl {"max_ttl":null}
+GET auth/kubernetes/role/max_ttl
+POST auth/kubernetes/role/ttl {"bound_service_account_names":"a","bound_service_account_namespaces":"b","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/kubernetes/role/ttl {"ttl":null}
+GET auth/kubernetes/role/ttl
+POST auth/kubernetes/role/period {"bound_service_account_names":"a","bound_service_account_namespaces":"b","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/kubernetes/role/period {"period":null}
+GET auth/kubernetes/role/period
+POST auth/kubernetes/role/num_uses {"bound_service_account_names":"a","bound_service_account_namespaces":"b","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/kubernetes/role/num_uses {"num_uses":null}
+GET auth/kubernetes/role/num_uses
+POST auth/kubernetes/role/all {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/all {"token_policies":null,"token_bound_cidrs":null,"token_explicit_max_ttl":null,"token_max_ttl":null,"token_ttl":null,"token_period":null,"token_num_uses":null,"token_no_default_policy":null,"token_type":null}
+GET auth/kubernetes/role/all
+POST auth/kubernetes/role/both {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/kubernetes/role/both {"token_policies":null,"policies":["x"]}
+GET auth/kubernetes/role/both
+POST auth/kubernetes/role/new {"bound_service_account_names":"a","bound_service_account_namespaces":"b","token_policies":null,"token_bound_cidrs":null,"token_explicit_max_ttl":null,"token_max_ttl":null,"token_ttl":null,"token_period":null,"token_num_uses":null,"token_no_default_policy":null,"token_type":null}
+GET auth/kubernetes/role/new
+POST auth/jwt/role/token_policies {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_policies {"role_type":"jwt","token_policies":null}
+GET auth/jwt/role/token_policies
+POST auth/jwt/role/token_bound_cidrs {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_bound_cidrs {"role_type":"jwt","token_bound_cidrs":null}
+GET auth/jwt/role/token_bound_cidrs
+POST auth/jwt/role/token_explicit_max_ttl {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_explicit_max_ttl {"role_type":"jwt","token_explicit_max_ttl":null}
+GET auth/jwt/role/token_explicit_max_ttl
+POST auth/jwt/role/token_max_ttl {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_max_ttl {"role_type":"jwt","token_max_ttl":null}
+GET auth/jwt/role/token_max_ttl
+POST auth/jwt/role/token_ttl {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_ttl {"role_type":"jwt","token_ttl":null}
+GET auth/jwt/role/token_ttl
+POST auth/jwt/role/token_period {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_period {"role_type":"jwt","token_period":null}
+GET auth/jwt/role/token_period
+POST auth/jwt/role/token_num_uses {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_num_uses {"role_type":"jwt","token_num_uses":null}
+GET auth/jwt/role/token_num_uses
+POST auth/jwt/role/token_no_default_policy {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_no_default_policy {"role_type":"jwt","token_no_default_policy":null}
+GET auth/jwt/role/token_no_default_policy
+POST auth/jwt/role/token_type {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/token_type {"role_type":"jwt","token_type":null}
+GET auth/jwt/role/token_type
+POST auth/jwt/role/policies {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/jwt/role/policies {"role_type":"jwt","policies":null}
+GET auth/jwt/role/policies
+POST auth/jwt/role/bound_cidrs {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/jwt/role/bound_cidrs {"role_type":"jwt","bound_cidrs":null}
+GET auth/jwt/role/bound_cidrs
+POST auth/jwt/role/max_ttl {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/jwt/role/max_ttl {"role_type":"jwt","max_ttl":null}
+GET auth/jwt/role/max_ttl
+POST auth/jwt/role/ttl {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/jwt/role/ttl {"role_type":"jwt","ttl":null}
+GET auth/jwt/role/ttl
+POST auth/jwt/role/period {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/jwt/role/period {"role_type":"jwt","period":null}
+GET auth/jwt/role/period
+POST auth/jwt/role/num_uses {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","policies":["o"],"bound_cidrs":"10.0.0.0/8","max_ttl":400,"ttl":300,"period":200,"num_uses":3}
+POST auth/jwt/role/num_uses {"role_type":"jwt","num_uses":null}
+GET auth/jwt/role/num_uses
+POST auth/jwt/role/all {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/all {"role_type":"jwt","token_policies":null,"token_bound_cidrs":null,"token_explicit_max_ttl":null,"token_max_ttl":null,"token_ttl":null,"token_period":null,"token_num_uses":null,"token_no_default_policy":null,"token_type":null}
+GET auth/jwt/role/all
+POST auth/jwt/role/both {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":["p"],"token_bound_cidrs":"10.0.0.0/8","token_explicit_max_ttl":500,"token_max_ttl":400,"token_ttl":300,"token_period":200,"token_num_uses":3,"token_no_default_policy":true,"token_type":"service"}
+POST auth/jwt/role/both {"role_type":"jwt","token_policies":null,"policies":["x"]}
+GET auth/jwt/role/both
+POST auth/jwt/role/new {"role_type":"jwt","user_claim":"sub","bound_audiences":"a","token_policies":null,"token_bound_cidrs":null,"token_explicit_max_ttl":null,"token_max_ttl":null,"token_ttl":null,"token_period":null,"token_num_uses":null,"token_no_default_policy":null,"token_type":null}
+GET auth/jwt/role/new

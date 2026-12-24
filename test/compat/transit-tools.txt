@@ -1,0 +1,19 @@
+POST sys/tools/hash {"input":"!","algorithm":"nope","format":"zz"}
+POST sys/tools/hash {"input":""}
+POST sys/tools/hash {"input":"aGk"}
+POST sys/tools/hash {"input":"aGk=","algorithm":"nope","format":"zz"}
+POST sys/tools/hash {}
+POST sys/tools/random {"bytes":10485761}
+POST sys/tools/random {"bytes":131073}
+POST sys/tools/random {"drbg":"nope"}
+POST sys/tools/random {"format":"zz","bytes":0}
+POST sys/tools/random {"format":"zz","drbg":"nope"}
+POST sys/tools/random {"source":"nope"}
+POST sys/tools/random {"source":"seal"}
+POST sys/tools/random/4x
+POST sys/tools/random/all/24
+POST sys/tools/random/nope
+POST sys/tools/random/platform
+POST sys/tools/random/seal {"source":"all"}
+POST sys/tools/random/seal {"source":"seal"}
+POST sys/tools/random/seal/24

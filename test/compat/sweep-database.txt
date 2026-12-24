@@ -1,0 +1,98 @@
+# Odd values for database settings and roles, and for the rotation of the storage key.
+POST sys/mounts/database {"type":"database"}
+POST database/config/d {"plugin_name":"postgresql-database-plugin","verify_connection":false,"allowed_roles":"*","connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/roles/a {"db_name":"d","creation_statements":["a",""],"revocation_statements":["a",""],"rollback_statements":["a",""],"renew_statements":["a",""]}
+GET database/roles/a
+DELETE database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":["","a"],"revocation_statements":["","a"],"rollback_statements":["","a"],"renew_statements":["","a"]}
+GET database/roles/a
+DELETE database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":["a","","b"],"revocation_statements":["a","","b"],"rollback_statements":["a","","b"],"renew_statements":["a","","b"]}
+GET database/roles/a
+DELETE database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":[""],"revocation_statements":[""],"rollback_statements":[""],"renew_statements":[""]}
+GET database/roles/a
+DELETE database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":[" "],"revocation_statements":[" "],"rollback_statements":[" "],"renew_statements":[" "]}
+GET database/roles/a
+DELETE database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":" ","revocation_statements":" ","rollback_statements":" ","renew_statements":" "}
+GET database/roles/a
+DELETE database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":["",""],"revocation_statements":["",""],"rollback_statements":["",""],"renew_statements":["",""]}
+GET database/roles/a
+DELETE database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":[null],"revocation_statements":[null],"rollback_statements":[null],"renew_statements":[null]}
+GET database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":["x"],"revocation_statements":[],"rollback_statements":[],"renew_statements":[]}
+GET database/roles/a
+POST database/roles/a {"db_name":"d","creation_statements":"x","credential_config":[[]]}
+POST database/roles/a {"db_name":"d","creation_statements":"x","credential_config":[["a=b"]]}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","plugin_version":"1","verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","plugin_version":"x","verify_connection":false}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","plugin_version":"x","rotation_schedule":"x","verify_connection":false}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_schedule":"x","verify_connection":false}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_policy":"x","verify_connection":false}
+POST database/config/e {"plugin_name":"nope","rotation_policy":"x","verify_connection":false}
+POST database/config/e {"plugin_name":"nope","plugin_version":"x","verify_connection":false}
+POST database/config/e {"plugin_name":"","plugin_version":"x","rotation_policy":"x"}
+POST database/config/e {"plugin_name":"nope","rotation_period":5,"rotation_schedule":"x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_policy":"x","rotation_schedule":"x","disable_automated_rotation":true,"verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_policy":"x","disable_automated_rotation":true,"verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+GET database/config/e
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_policy":"","rotation_schedule":"0 0 * * *","disable_automated_rotation":true,"verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+GET database/config/e
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_period":"1h","rotation_window":"1h","verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_schedule":"99 0 * * *","verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_schedule":"a b c d e","verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_schedule":"0 0 * * *","rotation_window":5,"verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_schedule":"@daily","verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST database/config/e {"plugin_name":"postgresql-database-plugin","rotation_policy":"x","rotation_period":"1h","verify_connection":false,"connection_url":"postgresql://u:p@127.0.0.1:1/x"}
+POST sys/auth/ldap {"type":"ldap"}
+POST auth/ldap/config {"url":"ldap://127.0.0.1:1","rotation_schedule":"99 0 * * *"}
+POST auth/ldap/config {"url":"ldap://127.0.0.1:1","rotation_schedule":"@daily"}
+POST auth/ldap/config {"url":"ldap://127.0.0.1:1","rotation_schedule":"0 0 * * *","rotation_window":5}
+POST auth/ldap/config {"url":"ldap://127.0.0.1:1","rotation_schedule":"0 0 * * *","rotation_policy":"x"}
+GET sys/rotate/config
+POST sys/rotate/config {}
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":false}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"interval":"48h"}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":null}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"max_operations":null}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"max_operations":0}
+POST sys/rotate/config {"max_operations":""}
+POST sys/rotate/config {"max_operations":"5000000"}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"interval":""}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"interval":null}
+POST sys/rotate/config {"interval":true}
+POST sys/rotate/config {"interval":-5}
+POST sys/rotate/config {"interval":"1x"}
+POST sys/decode-token {"encoded_token":"YWJj","otp":"abc"}
+POST sys/decode-token {"encoded_token":"YWJjZA","otp":"abcd"}
+POST sys/decode-token {"encoded_token":"YWJjZA==","otp":"abcd"}
+POST sys/decode-token {"encoded_token":"YWJj\n","otp":"abc"}
+POST sys/decode-token {"encoded_token":"YW\nJj","otp":"abc"}
+POST sys/decode-token {"encoded_token":"YWJjZ","otp":"abcd"}
+POST sys/decode-token {"encoded_token":"YWJjZB","otp":"abcd"}
+POST sys/decode-token {"encoded_token":"-_-_","otp":"abc"}
+POST sys/decode-token {"encoded_token":"","otp":"abc"}
+POST sys/decode-token {"encoded_token":"YWJj","otp":"é"}
+POST sys/decode-token {"encoded_token":"YWJj","otp":""}
+POST sys/decode-token {}
+POST sys/decode-token {"encoded_token":"\n","otp":"a"}

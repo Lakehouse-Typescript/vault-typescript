@@ -1,0 +1,157 @@
+# Rate limits: which settings are accepted
+POST sys/mounts/k2 {"type":"kv"}
+POST sys/auth/ar {"type":"approle"}
+POST sys/quotas/rate-limit/z {"rate":3000000000,"role":"b"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"role":"b","path":"k2"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"role":"b","path":"auth/ar"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"role":"b","path":"auth/nope"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"nope"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"nope","role":"b"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"role":"b","path":"auth/token"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":0}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":-1}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":""}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":null}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":"x"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":[1]}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":"3e9"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"interval":"0"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"interval":"-1s"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"interval":"90m"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"block_interval":"-1s"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"block_interval":"5m"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"group_by":"ip"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"group_by":"ip","secondary_rate":5000000000}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"group_by":""}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"group_by":null}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":0,"group_by":"x"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":-1,"path":"nope"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":-1,"interval":"-1s"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"name":"zz"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"type":"x"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"inheritable":true,"path":"k2"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"inheritable":true,"path":"k2","role":"a"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"inheritable":false}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"inheritable":true}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"inheritable":null}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"k2/a/b"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"k2/a/*"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"k2/a/b","inheritable":true}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"/k2/"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"sys/x"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"auth/ar/login"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"auth/ar/login","role":"x"}
+GET sys/quotas/rate-limit/z
+DELETE sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/z {"rate":3000000000,"path":"k2","interval":"5m","block_interval":"7m"}
+POST sys/quotas/rate-limit/z {"rate":4000000000}
+GET sys/quotas/rate-limit/z
+POST sys/quotas/rate-limit/y {"rate":3000000000}
+POST sys/quotas/rate-limit/x {"rate":3000000000}
+POST sys/quotas/rate-limit/w {"rate":3000000000,"path":"k2"}
+POST sys/quotas/rate-limit/v {"rate":3000000000,"path":"k2"}
+ANYORDER
+LIST sys/quotas/rate-limit
+GET sys/quotas/lease-count
+GET sys/quotas/lease-count/
+LIST sys/quotas/lease-count
+GET sys/quotas/lease-count/a
+POST sys/quotas/lease-count/a {}
+DELETE sys/quotas/lease-count/a
+PATCH sys/quotas/lease-count/a {}
+GET sys/quotas/lease-count/%C3%A9
+GET sys/quotas/lease-count/a/b
+GET sys/quotas/lease-count/a%20b
+GET sys/quotas/rate-limit/a%20b
+GET sys/quotas/rate-limit/a.b
+GET sys/quotas/rate-limit/a/b
+GET sys/quotas/config
+POST sys/quotas/config {"enable_rate_limit_audit_logging":true}
+GET sys/quotas/config
+POST sys/quotas/config {"rate_limit_exempt_paths":["a"]}
+GET sys/quotas/config
+POST sys/quotas/config {"absolute_rate_limit_exempt_paths":"x"}
+GET sys/quotas/config
+POST sys/quotas/config {"absolute_rate_limit_exempt_paths":null,"rate_limit_exempt_paths":null}
+GET sys/quotas/config
+POST sys/quotas/config {}
+GET sys/quotas/config
+DELETE sys/quotas/config

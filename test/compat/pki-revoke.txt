@@ -1,0 +1,94 @@
+LET f_ss_crt "-----BEGIN CERTIFICATE-----\nMIIBmDCCAT2gAwIBAgIULyHN2XsgSgNYImj5GpOE/LP1h94wCgYIKoZIzj0EAwIw\nITEfMB0GA1UEAwwWc2VsZnNpZ25lZC5leGFtcGxlLmNvbTAeFw0yNjEyMjMyMDA1\nNTlaFw0yNzAxMjIyMDA1NTlaMCExHzAdBgNVBAMMFnNlbGZzaWduZWQuZXhhbXBs\nZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQNrdeRAUa7f5nCgVlfPbX5\n8fjJBZDTn0UU2+J1RgMbaP01dPBCnfETmBaCjv3iqZAzOKT+1fxg3czYYYGdkIbO\no1MwUTAdBgNVHQ4EFgQUZT8u+sJiLSXuWwucoJIjMDWQApowHwYDVR0jBBgwFoAU\nZT8u+sJiLSXuWwucoJIjMDWQApowDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQD\nAgNJADBGAiEAuNZMfomopJHziFeOsE2GLEhJxtALdUMC//7B9Hn0MT4CIQCaS5A5\nAXbSXoXm3SQUEFbv+k6ngiF9tyIJSlpl4nTxew==\n-----END CERTIFICATE-----\n"
+LET f_ecs_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIHWMH8CAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAECcnbQtYpk+OQQHMkbz/H5crsxseXcr/bUX21AA81\n93+eGTOt4GK7n5K2M2nGgifzhaJs91YnKj03yG1QLpBZfaAAMAoGCCqGSM49BAMC\nA0cAMEQCIE7uaQcf+dUpxtLIfePHlP0Xqace1Acm2+6Mz5t9jTF2AiAE+802Dvov\n6SLGrliPau6CZvJXROn+q1Az2314bPtAMA==\n-----END CERTIFICATE REQUEST-----\n"
+X509
+POST sys/mounts/q1 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST q1/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root"}
+SAVE root
+POST q1/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST q1/roles/ns {"key_type":"ec","allow_any_name":true,"ttl":"1h","no_store":true}
+POST q1/roles/le {"key_type":"ec","allow_any_name":true,"ttl":"1h","generate_lease":true}
+POST q1/issue/r {"common_name":"a1.b"}
+SAVE c1
+POST q1/issue/ns {"common_name":"a2.b"}
+SAVE c2
+POST q1/issue/le {"common_name":"a3.b"}
+SAVE c3
+PUT sys/leases/lookup {"lease_id":"$c3.lease_id"}
+PUT sys/leases/renew {"lease_id":"$c3.lease_id"}
+POST q1/revoke {"serial_number":"$c1.data.serial_number"}
+POST q1/revoke {"serial_number":"$c1.data.serial_number"}
+GET q1/cert/$c1.data.serial_number
+GET q1/cert/$c1.data.serial_number/raw
+GET q1/cert/$c1.data.serial_number/raw/pem
+GET q1/cert/crl
+POST q1/revoke {"serial_number":"$c2.data.serial_number"}
+POST q1/revoke {"certificate":"$c2.data.certificate","revocation_reason":1}
+POST q1/revoke {"certificate":"$c2.data.certificate"}
+POST q1/revoke {"certificate":"$c2.data.certificate","serial_number":"aa"}
+GET q1/cert/$c2.data.serial_number
+GET q1/cert/crl
+PUT sys/leases/revoke {"lease_id":"$c3.lease_id"}
+GET q1/cert/$c3.data.serial_number
+GET q1/cert/crl
+LIST q1/certs/revoked
+LIST q1/certs/
+POST q1/revoke {"serial_number":"aa:bb"}
+POST q1/revoke {"serial_number":"zz"}
+POST q1/revoke {"certificate":"foo"}
+POST q1/revoke {"certificate":"${f_ss_crt}"}
+POST q1/issue/r {"common_name":"a4.b"}
+SAVE c4
+POST q1/revoke {"serial_number":"$c4.data.serial_number","revocation_reason":7}
+POST q1/revoke {"serial_number":"$c4.data.serial_number","revocation_reason":11}
+POST q1/revoke {"serial_number":"$c4.data.serial_number","revocation_reason":-1}
+POST q1/revoke {"serial_number":"$c4.data.serial_number","revocation_reason":6}
+POST q1/revoke {"serial_number":"$c4.data.serial_number","revocation_reason":8}
+GET q1/cert/$c4.data.serial_number
+POST q1/revoke-with-key {"serial_number":"$c1.data.serial_number"}
+POST q1/issue/r {"common_name":"a5.b"}
+SAVE c5
+POST q1/revoke-with-key {"serial_number":"$c5.data.serial_number","private_key":"$c1.data.private_key"}
+POST q1/revoke-with-key {"serial_number":"$c5.data.serial_number","private_key":"foo"}
+POST q1/revoke-with-key {"serial_number":"$c5.data.serial_number","private_key":"$c5.data.private_key","revocation_reason":4}
+POST q1/revoke-with-key {"serial_number":"aa:bb","private_key":"$c5.data.private_key"}
+POST q1/revoke {"serial_number":"$root.data.serial_number"}
+POST q1/issue/r {"common_name":"a6.b","ttl":"1s"}
+SAVE c6
+WAIT 1500
+POST q1/revoke {"serial_number":"$c6.data.serial_number"}
+POST q1/config/crl {"max_crl_entries":2}
+GET q1/crl/rotate
+GET q1/cert/crl
+POST q1/issue/r {"common_name":"a7.b"}
+SAVE c7
+POST q1/revoke {"serial_number":"$c7.data.serial_number"}
+POST q1/config/crl {"max_crl_entries":-1}
+GET q1/crl/rotate
+GET q1/cert/crl
+POST q1/config/crl {"auto_rebuild":true,"enable_delta":true}
+POST q1/issue/r {"common_name":"a8.b"}
+SAVE c8
+POST q1/revoke {"serial_number":"$c8.data.serial_number"}
+GET q1/cert/crl
+GET q1/crl/rotate-delta
+GET q1/cert/delta-crl
+GET q1/crl/rotate
+GET q1/cert/crl
+GET q1/cert/delta-crl
+POST q1/issuer/root/revoke
+POST q1/issuer/root/revoke
+GET q1/issuer/root
+GET q1/cert/crl
+GET q1/cert/$root.data.serial_number
+LIST q1/issuers
+POST q1/issuer/nope/revoke
+POST q1/root/generate/internal {"common_name":"Root 2","ttl":"8000h","key_type":"ec","issuer_name":"root2"}
+POST q1/issuer/root2/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"I1","ttl":"100h"}
+SAVE i1
+POST q1/issuers/import/cert {"pem_bundle":"$i1.data.certificate"}
+SAVE im
+POST q1/issuer/$im.data.imported_issuers.0 {"issuer_name":"int1"}
+POST q1/issuer/int1/revoke
+GET q1/issuer/root2/crl
+GET q1/issuer/int1/crl
+POST q1/issuer/int1/issue/r {"common_name":"a9.b"}

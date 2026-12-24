@@ -1,0 +1,1027 @@
+# Token roles written twice, with every mix of type, period and uses.
+POST auth/token/roles/r1 {}
+POST auth/token/roles/r1 {}
+GET auth/token/roles/r1
+POST auth/token/roles/r4 {}
+POST auth/token/roles/r4 {"token_type": "batch"}
+GET auth/token/roles/r4
+POST auth/token/roles/r7 {}
+POST auth/token/roles/r7 {"token_num_uses": 0}
+GET auth/token/roles/r7
+POST auth/token/roles/r10 {}
+POST auth/token/roles/r10 {"period": "6m"}
+GET auth/token/roles/r10
+POST auth/token/roles/r13 {}
+POST auth/token/roles/r13 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r13
+POST auth/token/roles/r16 {}
+POST auth/token/roles/r16 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r16
+POST auth/token/roles/r19 {"orphan": true, "renewable": false}
+POST auth/token/roles/r19 {"token_type": "service"}
+GET auth/token/roles/r19
+POST auth/token/roles/r22 {"orphan": true, "renewable": false}
+POST auth/token/roles/r22 {"token_period": 0}
+GET auth/token/roles/r22
+POST auth/token/roles/r25 {"orphan": true, "renewable": false}
+POST auth/token/roles/r25 {"token_num_uses": 2}
+GET auth/token/roles/r25
+POST auth/token/roles/r28 {"orphan": true, "renewable": false}
+POST auth/token/roles/r28 {"token_type": "x"}
+GET auth/token/roles/r28
+POST auth/token/roles/r31 {"orphan": true, "renewable": false}
+POST auth/token/roles/r31 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r31
+POST auth/token/roles/r34 {"token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r34 {"token_no_default_policy": true}
+GET auth/token/roles/r34
+POST auth/token/roles/r37 {"token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r37 {"token_type": "default-batch"}
+GET auth/token/roles/r37
+POST auth/token/roles/r40 {"token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r40 {"token_period": "5m"}
+GET auth/token/roles/r40
+POST auth/token/roles/r43 {"token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r43 {"bound_cidrs": "x"}
+GET auth/token/roles/r43
+POST auth/token/roles/r46 {"token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r46 {"token_num_uses": -1}
+GET auth/token/roles/r46
+POST auth/token/roles/r49 {"token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r49 {}
+GET auth/token/roles/r49
+POST auth/token/roles/r52 {"token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r52 {"token_type": "batch"}
+GET auth/token/roles/r52
+POST auth/token/roles/r55 {"token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r55 {"token_num_uses": 0}
+GET auth/token/roles/r55
+POST auth/token/roles/r58 {"token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r58 {"period": "6m"}
+GET auth/token/roles/r58
+POST auth/token/roles/r61 {"token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r61 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r61
+POST auth/token/roles/r64 {"token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r64 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r64
+POST auth/token/roles/r67 {"token_num_uses": 3}
+POST auth/token/roles/r67 {"token_type": "service"}
+GET auth/token/roles/r67
+POST auth/token/roles/r70 {"token_num_uses": 3}
+POST auth/token/roles/r70 {"token_period": 0}
+GET auth/token/roles/r70
+POST auth/token/roles/r73 {"token_num_uses": 3}
+POST auth/token/roles/r73 {"token_num_uses": 2}
+GET auth/token/roles/r73
+POST auth/token/roles/r76 {"token_num_uses": 3}
+POST auth/token/roles/r76 {"token_type": "x"}
+GET auth/token/roles/r76
+POST auth/token/roles/r79 {"token_num_uses": 3}
+POST auth/token/roles/r79 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r79
+POST auth/token/roles/r82 {"token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r82 {"token_no_default_policy": true}
+GET auth/token/roles/r82
+POST auth/token/roles/r85 {"token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r85 {"token_type": "default-batch"}
+GET auth/token/roles/r85
+POST auth/token/roles/r88 {"token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r88 {"token_period": "5m"}
+GET auth/token/roles/r88
+POST auth/token/roles/r91 {"token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r91 {"bound_cidrs": "x"}
+GET auth/token/roles/r91
+POST auth/token/roles/r94 {"token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r94 {"token_num_uses": -1}
+GET auth/token/roles/r94
+POST auth/token/roles/r97 {"token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r97 {}
+GET auth/token/roles/r97
+POST auth/token/roles/r100 {"token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r100 {"token_type": "batch"}
+GET auth/token/roles/r100
+POST auth/token/roles/r103 {"token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r103 {"token_num_uses": 0}
+GET auth/token/roles/r103
+POST auth/token/roles/r106 {"token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r106 {"period": "6m"}
+GET auth/token/roles/r106
+POST auth/token/roles/r109 {"token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r109 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r109
+POST auth/token/roles/r112 {"token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r112 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r112
+POST auth/token/roles/r115 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r115 {"token_type": "service"}
+GET auth/token/roles/r115
+POST auth/token/roles/r118 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r118 {"token_period": 0}
+GET auth/token/roles/r118
+POST auth/token/roles/r121 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r121 {"token_num_uses": 2}
+GET auth/token/roles/r121
+POST auth/token/roles/r124 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r124 {"token_type": "x"}
+GET auth/token/roles/r124
+POST auth/token/roles/r127 {"token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r127 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r127
+POST auth/token/roles/r130 {"token_period": "30m"}
+POST auth/token/roles/r130 {"token_no_default_policy": true}
+GET auth/token/roles/r130
+POST auth/token/roles/r133 {"token_period": "30m"}
+POST auth/token/roles/r133 {"token_type": "default-batch"}
+GET auth/token/roles/r133
+POST auth/token/roles/r136 {"token_period": "30m"}
+POST auth/token/roles/r136 {"token_period": "5m"}
+GET auth/token/roles/r136
+POST auth/token/roles/r139 {"token_period": "30m"}
+POST auth/token/roles/r139 {"bound_cidrs": "x"}
+GET auth/token/roles/r139
+POST auth/token/roles/r142 {"token_period": "30m"}
+POST auth/token/roles/r142 {"token_num_uses": -1}
+GET auth/token/roles/r142
+POST auth/token/roles/r145 {"token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r145 {}
+GET auth/token/roles/r145
+POST auth/token/roles/r148 {"token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r148 {"token_type": "batch"}
+GET auth/token/roles/r148
+POST auth/token/roles/r151 {"token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r151 {"token_num_uses": 0}
+GET auth/token/roles/r151
+POST auth/token/roles/r154 {"token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r154 {"period": "6m"}
+GET auth/token/roles/r154
+POST auth/token/roles/r157 {"token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r157 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r157
+POST auth/token/roles/r160 {"token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r160 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r160
+POST auth/token/roles/r163 {"token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r163 {"token_type": "service"}
+GET auth/token/roles/r163
+POST auth/token/roles/r166 {"token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r166 {"token_period": 0}
+GET auth/token/roles/r166
+POST auth/token/roles/r169 {"token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r169 {"token_num_uses": 2}
+GET auth/token/roles/r169
+POST auth/token/roles/r172 {"token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r172 {"token_type": "x"}
+GET auth/token/roles/r172
+POST auth/token/roles/r175 {"token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r175 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r175
+POST auth/token/roles/r178 {"token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r178 {"token_no_default_policy": true}
+GET auth/token/roles/r178
+POST auth/token/roles/r181 {"token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r181 {"token_type": "default-batch"}
+GET auth/token/roles/r181
+POST auth/token/roles/r184 {"token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r184 {"token_period": "5m"}
+GET auth/token/roles/r184
+POST auth/token/roles/r187 {"token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r187 {"bound_cidrs": "x"}
+GET auth/token/roles/r187
+POST auth/token/roles/r190 {"token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r190 {"token_num_uses": -1}
+GET auth/token/roles/r190
+POST auth/token/roles/r193 {"token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r193 {}
+GET auth/token/roles/r193
+POST auth/token/roles/r196 {"token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r196 {"token_type": "batch"}
+GET auth/token/roles/r196
+POST auth/token/roles/r199 {"token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r199 {"token_num_uses": 0}
+GET auth/token/roles/r199
+POST auth/token/roles/r202 {"token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r202 {"period": "6m"}
+GET auth/token/roles/r202
+POST auth/token/roles/r205 {"token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r205 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r205
+POST auth/token/roles/r208 {"token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r208 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r208
+POST auth/token/roles/r211 {"token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r211 {"token_type": "service"}
+GET auth/token/roles/r211
+POST auth/token/roles/r214 {"token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r214 {"token_period": 0}
+GET auth/token/roles/r214
+POST auth/token/roles/r217 {"token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r217 {"token_num_uses": 2}
+GET auth/token/roles/r217
+POST auth/token/roles/r220 {"token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r220 {"token_type": "x"}
+GET auth/token/roles/r220
+POST auth/token/roles/r223 {"token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r223 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r223
+POST auth/token/roles/r226 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r226 {"token_no_default_policy": true}
+GET auth/token/roles/r226
+POST auth/token/roles/r229 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r229 {"token_type": "default-batch"}
+GET auth/token/roles/r229
+POST auth/token/roles/r232 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r232 {"token_period": "5m"}
+GET auth/token/roles/r232
+POST auth/token/roles/r235 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r235 {"bound_cidrs": "x"}
+GET auth/token/roles/r235
+POST auth/token/roles/r238 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r238 {"token_num_uses": -1}
+GET auth/token/roles/r238
+POST auth/token/roles/r241 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r241 {}
+GET auth/token/roles/r241
+POST auth/token/roles/r244 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r244 {"token_type": "batch"}
+GET auth/token/roles/r244
+POST auth/token/roles/r247 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r247 {"token_num_uses": 0}
+GET auth/token/roles/r247
+POST auth/token/roles/r250 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r250 {"period": "6m"}
+GET auth/token/roles/r250
+POST auth/token/roles/r253 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r253 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r253
+POST auth/token/roles/r256 {"token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r256 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r256
+POST auth/token/roles/r259 {"token_type": "service"}
+POST auth/token/roles/r259 {"token_type": "service"}
+GET auth/token/roles/r259
+POST auth/token/roles/r262 {"token_type": "service"}
+POST auth/token/roles/r262 {"token_period": 0}
+GET auth/token/roles/r262
+POST auth/token/roles/r265 {"token_type": "service"}
+POST auth/token/roles/r265 {"token_num_uses": 2}
+GET auth/token/roles/r265
+POST auth/token/roles/r268 {"token_type": "service"}
+POST auth/token/roles/r268 {"token_type": "x"}
+GET auth/token/roles/r268
+POST auth/token/roles/r271 {"token_type": "service"}
+POST auth/token/roles/r271 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r271
+POST auth/token/roles/r274 {"token_type": "service", "orphan": true, "renewable": false}
+POST auth/token/roles/r274 {"token_no_default_policy": true}
+GET auth/token/roles/r274
+POST auth/token/roles/r277 {"token_type": "service", "orphan": true, "renewable": false}
+POST auth/token/roles/r277 {"token_type": "default-batch"}
+GET auth/token/roles/r277
+POST auth/token/roles/r280 {"token_type": "service", "orphan": true, "renewable": false}
+POST auth/token/roles/r280 {"token_period": "5m"}
+GET auth/token/roles/r280
+POST auth/token/roles/r283 {"token_type": "service", "orphan": true, "renewable": false}
+POST auth/token/roles/r283 {"bound_cidrs": "x"}
+GET auth/token/roles/r283
+POST auth/token/roles/r286 {"token_type": "service", "orphan": true, "renewable": false}
+POST auth/token/roles/r286 {"token_num_uses": -1}
+GET auth/token/roles/r286
+POST auth/token/roles/r289 {"token_type": "service", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r289 {}
+GET auth/token/roles/r289
+POST auth/token/roles/r292 {"token_type": "service", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r292 {"token_type": "batch"}
+GET auth/token/roles/r292
+POST auth/token/roles/r295 {"token_type": "service", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r295 {"token_num_uses": 0}
+GET auth/token/roles/r295
+POST auth/token/roles/r298 {"token_type": "service", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r298 {"period": "6m"}
+GET auth/token/roles/r298
+POST auth/token/roles/r301 {"token_type": "service", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r301 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r301
+POST auth/token/roles/r304 {"token_type": "service", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r304 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r304
+POST auth/token/roles/r307 {"token_type": "service", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r307 {"token_type": "service"}
+GET auth/token/roles/r307
+POST auth/token/roles/r310 {"token_type": "service", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r310 {"token_period": 0}
+GET auth/token/roles/r310
+POST auth/token/roles/r313 {"token_type": "service", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r313 {"token_num_uses": 2}
+GET auth/token/roles/r313
+POST auth/token/roles/r316 {"token_type": "service", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r316 {"token_type": "x"}
+GET auth/token/roles/r316
+POST auth/token/roles/r319 {"token_type": "service", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r319 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r319
+POST auth/token/roles/r322 {"token_type": "service", "token_num_uses": 3}
+POST auth/token/roles/r322 {"token_no_default_policy": true}
+GET auth/token/roles/r322
+POST auth/token/roles/r325 {"token_type": "service", "token_num_uses": 3}
+POST auth/token/roles/r325 {"token_type": "default-batch"}
+GET auth/token/roles/r325
+POST auth/token/roles/r328 {"token_type": "service", "token_num_uses": 3}
+POST auth/token/roles/r328 {"token_period": "5m"}
+GET auth/token/roles/r328
+POST auth/token/roles/r331 {"token_type": "service", "token_num_uses": 3}
+POST auth/token/roles/r331 {"bound_cidrs": "x"}
+GET auth/token/roles/r331
+POST auth/token/roles/r334 {"token_type": "service", "token_num_uses": 3}
+POST auth/token/roles/r334 {"token_num_uses": -1}
+GET auth/token/roles/r334
+POST auth/token/roles/r337 {"token_type": "service", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r337 {}
+GET auth/token/roles/r337
+POST auth/token/roles/r340 {"token_type": "service", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r340 {"token_type": "batch"}
+GET auth/token/roles/r340
+POST auth/token/roles/r343 {"token_type": "service", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r343 {"token_num_uses": 0}
+GET auth/token/roles/r343
+POST auth/token/roles/r346 {"token_type": "service", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r346 {"period": "6m"}
+GET auth/token/roles/r346
+POST auth/token/roles/r349 {"token_type": "service", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r349 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r349
+POST auth/token/roles/r352 {"token_type": "service", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r352 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r352
+POST auth/token/roles/r355 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r355 {"token_type": "service"}
+GET auth/token/roles/r355
+POST auth/token/roles/r358 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r358 {"token_period": 0}
+GET auth/token/roles/r358
+POST auth/token/roles/r361 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r361 {"token_num_uses": 2}
+GET auth/token/roles/r361
+POST auth/token/roles/r364 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r364 {"token_type": "x"}
+GET auth/token/roles/r364
+POST auth/token/roles/r367 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r367 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r367
+POST auth/token/roles/r370 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r370 {"token_no_default_policy": true}
+GET auth/token/roles/r370
+POST auth/token/roles/r373 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r373 {"token_type": "default-batch"}
+GET auth/token/roles/r373
+POST auth/token/roles/r376 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r376 {"token_period": "5m"}
+GET auth/token/roles/r376
+POST auth/token/roles/r379 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r379 {"bound_cidrs": "x"}
+GET auth/token/roles/r379
+POST auth/token/roles/r382 {"token_type": "service", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r382 {"token_num_uses": -1}
+GET auth/token/roles/r382
+POST auth/token/roles/r385 {"token_type": "service", "token_period": "30m"}
+POST auth/token/roles/r385 {}
+GET auth/token/roles/r385
+POST auth/token/roles/r388 {"token_type": "service", "token_period": "30m"}
+POST auth/token/roles/r388 {"token_type": "batch"}
+GET auth/token/roles/r388
+POST auth/token/roles/r391 {"token_type": "service", "token_period": "30m"}
+POST auth/token/roles/r391 {"token_num_uses": 0}
+GET auth/token/roles/r391
+POST auth/token/roles/r394 {"token_type": "service", "token_period": "30m"}
+POST auth/token/roles/r394 {"period": "6m"}
+GET auth/token/roles/r394
+POST auth/token/roles/r397 {"token_type": "service", "token_period": "30m"}
+POST auth/token/roles/r397 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r397
+POST auth/token/roles/r400 {"token_type": "service", "token_period": "30m"}
+POST auth/token/roles/r400 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r400
+POST auth/token/roles/r403 {"token_type": "service", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r403 {"token_type": "service"}
+GET auth/token/roles/r403
+POST auth/token/roles/r406 {"token_type": "service", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r406 {"token_period": 0}
+GET auth/token/roles/r406
+POST auth/token/roles/r409 {"token_type": "service", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r409 {"token_num_uses": 2}
+GET auth/token/roles/r409
+POST auth/token/roles/r412 {"token_type": "service", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r412 {"token_type": "x"}
+GET auth/token/roles/r412
+POST auth/token/roles/r415 {"token_type": "service", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r415 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r415
+POST auth/token/roles/r418 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r418 {"token_no_default_policy": true}
+GET auth/token/roles/r418
+POST auth/token/roles/r421 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r421 {"token_type": "default-batch"}
+GET auth/token/roles/r421
+POST auth/token/roles/r424 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r424 {"token_period": "5m"}
+GET auth/token/roles/r424
+POST auth/token/roles/r427 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r427 {"bound_cidrs": "x"}
+GET auth/token/roles/r427
+POST auth/token/roles/r430 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r430 {"token_num_uses": -1}
+GET auth/token/roles/r430
+POST auth/token/roles/r433 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r433 {}
+GET auth/token/roles/r433
+POST auth/token/roles/r436 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r436 {"token_type": "batch"}
+GET auth/token/roles/r436
+POST auth/token/roles/r439 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r439 {"token_num_uses": 0}
+GET auth/token/roles/r439
+POST auth/token/roles/r442 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r442 {"period": "6m"}
+GET auth/token/roles/r442
+POST auth/token/roles/r445 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r445 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r445
+POST auth/token/roles/r448 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r448 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r448
+POST auth/token/roles/r451 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r451 {"token_type": "service"}
+GET auth/token/roles/r451
+POST auth/token/roles/r454 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r454 {"token_period": 0}
+GET auth/token/roles/r454
+POST auth/token/roles/r457 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r457 {"token_num_uses": 2}
+GET auth/token/roles/r457
+POST auth/token/roles/r460 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r460 {"token_type": "x"}
+GET auth/token/roles/r460
+POST auth/token/roles/r463 {"token_type": "service", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r463 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r463
+POST auth/token/roles/r466 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r466 {"token_no_default_policy": true}
+GET auth/token/roles/r466
+POST auth/token/roles/r469 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r469 {"token_type": "default-batch"}
+GET auth/token/roles/r469
+POST auth/token/roles/r472 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r472 {"token_period": "5m"}
+GET auth/token/roles/r472
+POST auth/token/roles/r475 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r475 {"bound_cidrs": "x"}
+GET auth/token/roles/r475
+POST auth/token/roles/r478 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r478 {"token_num_uses": -1}
+GET auth/token/roles/r478
+POST auth/token/roles/r481 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r481 {}
+GET auth/token/roles/r481
+POST auth/token/roles/r484 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r484 {"token_type": "batch"}
+GET auth/token/roles/r484
+POST auth/token/roles/r487 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r487 {"token_num_uses": 0}
+GET auth/token/roles/r487
+POST auth/token/roles/r490 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r490 {"period": "6m"}
+GET auth/token/roles/r490
+POST auth/token/roles/r493 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r493 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r493
+POST auth/token/roles/r496 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r496 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r496
+POST auth/token/roles/r499 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r499 {"token_type": "service"}
+GET auth/token/roles/r499
+POST auth/token/roles/r502 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r502 {"token_period": 0}
+GET auth/token/roles/r502
+POST auth/token/roles/r505 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r505 {"token_num_uses": 2}
+GET auth/token/roles/r505
+POST auth/token/roles/r508 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r508 {"token_type": "x"}
+GET auth/token/roles/r508
+POST auth/token/roles/r511 {"token_type": "service", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r511 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r511
+POST auth/token/roles/r514 {"token_type": "batch"}
+POST auth/token/roles/r514 {"token_no_default_policy": true}
+GET auth/token/roles/r514
+POST auth/token/roles/r517 {"token_type": "batch"}
+POST auth/token/roles/r517 {"token_type": "default-batch"}
+GET auth/token/roles/r517
+POST auth/token/roles/r520 {"token_type": "batch"}
+POST auth/token/roles/r520 {"token_period": "5m"}
+GET auth/token/roles/r520
+POST auth/token/roles/r523 {"token_type": "batch"}
+POST auth/token/roles/r523 {"bound_cidrs": "x"}
+GET auth/token/roles/r523
+POST auth/token/roles/r526 {"token_type": "batch"}
+POST auth/token/roles/r526 {"token_num_uses": -1}
+GET auth/token/roles/r526
+POST auth/token/roles/r529 {"token_type": "batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r529 {}
+GET auth/token/roles/r529
+POST auth/token/roles/r532 {"token_type": "batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r532 {"token_type": "batch"}
+GET auth/token/roles/r532
+POST auth/token/roles/r535 {"token_type": "batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r535 {"token_num_uses": 0}
+GET auth/token/roles/r535
+POST auth/token/roles/r538 {"token_type": "batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r538 {"period": "6m"}
+GET auth/token/roles/r538
+POST auth/token/roles/r541 {"token_type": "batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r541 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r541
+POST auth/token/roles/r544 {"token_type": "batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r544 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r544
+POST auth/token/roles/r547 {"token_type": "batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r547 {"token_type": "service"}
+GET auth/token/roles/r547
+POST auth/token/roles/r550 {"token_type": "batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r550 {"token_period": 0}
+GET auth/token/roles/r550
+POST auth/token/roles/r553 {"token_type": "batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r553 {"token_num_uses": 2}
+GET auth/token/roles/r553
+POST auth/token/roles/r556 {"token_type": "batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r556 {"token_type": "x"}
+GET auth/token/roles/r556
+POST auth/token/roles/r559 {"token_type": "batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r559 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r559
+POST auth/token/roles/r562 {"token_type": "batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r562 {"token_no_default_policy": true}
+GET auth/token/roles/r562
+POST auth/token/roles/r565 {"token_type": "batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r565 {"token_type": "default-batch"}
+GET auth/token/roles/r565
+POST auth/token/roles/r568 {"token_type": "batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r568 {"token_period": "5m"}
+GET auth/token/roles/r568
+POST auth/token/roles/r571 {"token_type": "batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r571 {"bound_cidrs": "x"}
+GET auth/token/roles/r571
+POST auth/token/roles/r574 {"token_type": "batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r574 {"token_num_uses": -1}
+GET auth/token/roles/r574
+POST auth/token/roles/r577 {"token_type": "batch", "token_num_uses": 3}
+POST auth/token/roles/r577 {}
+GET auth/token/roles/r577
+POST auth/token/roles/r580 {"token_type": "batch", "token_num_uses": 3}
+POST auth/token/roles/r580 {"token_type": "batch"}
+GET auth/token/roles/r580
+POST auth/token/roles/r583 {"token_type": "batch", "token_num_uses": 3}
+POST auth/token/roles/r583 {"token_num_uses": 0}
+GET auth/token/roles/r583
+POST auth/token/roles/r586 {"token_type": "batch", "token_num_uses": 3}
+POST auth/token/roles/r586 {"period": "6m"}
+GET auth/token/roles/r586
+POST auth/token/roles/r589 {"token_type": "batch", "token_num_uses": 3}
+POST auth/token/roles/r589 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r589
+POST auth/token/roles/r592 {"token_type": "batch", "token_num_uses": 3}
+POST auth/token/roles/r592 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r592
+POST auth/token/roles/r595 {"token_type": "batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r595 {"token_type": "service"}
+GET auth/token/roles/r595
+POST auth/token/roles/r598 {"token_type": "batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r598 {"token_period": 0}
+GET auth/token/roles/r598
+POST auth/token/roles/r601 {"token_type": "batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r601 {"token_num_uses": 2}
+GET auth/token/roles/r601
+POST auth/token/roles/r604 {"token_type": "batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r604 {"token_type": "x"}
+GET auth/token/roles/r604
+POST auth/token/roles/r607 {"token_type": "batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r607 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r607
+POST auth/token/roles/r610 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r610 {"token_no_default_policy": true}
+GET auth/token/roles/r610
+POST auth/token/roles/r613 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r613 {"token_type": "default-batch"}
+GET auth/token/roles/r613
+POST auth/token/roles/r616 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r616 {"token_period": "5m"}
+GET auth/token/roles/r616
+POST auth/token/roles/r619 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r619 {"bound_cidrs": "x"}
+GET auth/token/roles/r619
+POST auth/token/roles/r622 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r622 {"token_num_uses": -1}
+GET auth/token/roles/r622
+POST auth/token/roles/r625 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r625 {}
+GET auth/token/roles/r625
+POST auth/token/roles/r628 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r628 {"token_type": "batch"}
+GET auth/token/roles/r628
+POST auth/token/roles/r631 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r631 {"token_num_uses": 0}
+GET auth/token/roles/r631
+POST auth/token/roles/r634 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r634 {"period": "6m"}
+GET auth/token/roles/r634
+POST auth/token/roles/r637 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r637 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r637
+POST auth/token/roles/r640 {"token_type": "batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r640 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r640
+POST auth/token/roles/r643 {"token_type": "batch", "token_period": "30m"}
+POST auth/token/roles/r643 {"token_type": "service"}
+GET auth/token/roles/r643
+POST auth/token/roles/r646 {"token_type": "batch", "token_period": "30m"}
+POST auth/token/roles/r646 {"token_period": 0}
+GET auth/token/roles/r646
+POST auth/token/roles/r649 {"token_type": "batch", "token_period": "30m"}
+POST auth/token/roles/r649 {"token_num_uses": 2}
+GET auth/token/roles/r649
+POST auth/token/roles/r652 {"token_type": "batch", "token_period": "30m"}
+POST auth/token/roles/r652 {"token_type": "x"}
+GET auth/token/roles/r652
+POST auth/token/roles/r655 {"token_type": "batch", "token_period": "30m"}
+POST auth/token/roles/r655 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r655
+POST auth/token/roles/r658 {"token_type": "batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r658 {"token_no_default_policy": true}
+GET auth/token/roles/r658
+POST auth/token/roles/r661 {"token_type": "batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r661 {"token_type": "default-batch"}
+GET auth/token/roles/r661
+POST auth/token/roles/r664 {"token_type": "batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r664 {"token_period": "5m"}
+GET auth/token/roles/r664
+POST auth/token/roles/r667 {"token_type": "batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r667 {"bound_cidrs": "x"}
+GET auth/token/roles/r667
+POST auth/token/roles/r670 {"token_type": "batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r670 {"token_num_uses": -1}
+GET auth/token/roles/r670
+POST auth/token/roles/r673 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r673 {}
+GET auth/token/roles/r673
+POST auth/token/roles/r676 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r676 {"token_type": "batch"}
+GET auth/token/roles/r676
+POST auth/token/roles/r679 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r679 {"token_num_uses": 0}
+GET auth/token/roles/r679
+POST auth/token/roles/r682 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r682 {"period": "6m"}
+GET auth/token/roles/r682
+POST auth/token/roles/r685 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r685 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r685
+POST auth/token/roles/r688 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r688 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r688
+POST auth/token/roles/r691 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r691 {"token_type": "service"}
+GET auth/token/roles/r691
+POST auth/token/roles/r694 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r694 {"token_period": 0}
+GET auth/token/roles/r694
+POST auth/token/roles/r697 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r697 {"token_num_uses": 2}
+GET auth/token/roles/r697
+POST auth/token/roles/r700 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r700 {"token_type": "x"}
+GET auth/token/roles/r700
+POST auth/token/roles/r703 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r703 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r703
+POST auth/token/roles/r706 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r706 {"token_no_default_policy": true}
+GET auth/token/roles/r706
+POST auth/token/roles/r709 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r709 {"token_type": "default-batch"}
+GET auth/token/roles/r709
+POST auth/token/roles/r712 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r712 {"token_period": "5m"}
+GET auth/token/roles/r712
+POST auth/token/roles/r715 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r715 {"bound_cidrs": "x"}
+GET auth/token/roles/r715
+POST auth/token/roles/r718 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r718 {"token_num_uses": -1}
+GET auth/token/roles/r718
+POST auth/token/roles/r721 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r721 {}
+GET auth/token/roles/r721
+POST auth/token/roles/r724 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r724 {"token_type": "batch"}
+GET auth/token/roles/r724
+POST auth/token/roles/r727 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r727 {"token_num_uses": 0}
+GET auth/token/roles/r727
+POST auth/token/roles/r730 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r730 {"period": "6m"}
+GET auth/token/roles/r730
+POST auth/token/roles/r733 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r733 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r733
+POST auth/token/roles/r736 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r736 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r736
+POST auth/token/roles/r739 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r739 {"token_type": "service"}
+GET auth/token/roles/r739
+POST auth/token/roles/r742 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r742 {"token_period": 0}
+GET auth/token/roles/r742
+POST auth/token/roles/r745 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r745 {"token_num_uses": 2}
+GET auth/token/roles/r745
+POST auth/token/roles/r748 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r748 {"token_type": "x"}
+GET auth/token/roles/r748
+POST auth/token/roles/r751 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r751 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r751
+POST auth/token/roles/r754 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r754 {"token_no_default_policy": true}
+GET auth/token/roles/r754
+POST auth/token/roles/r757 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r757 {"token_type": "default-batch"}
+GET auth/token/roles/r757
+POST auth/token/roles/r760 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r760 {"token_period": "5m"}
+GET auth/token/roles/r760
+POST auth/token/roles/r763 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r763 {"bound_cidrs": "x"}
+GET auth/token/roles/r763
+POST auth/token/roles/r766 {"token_type": "batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r766 {"token_num_uses": -1}
+GET auth/token/roles/r766
+POST auth/token/roles/r769 {"token_type": "default-batch"}
+POST auth/token/roles/r769 {}
+GET auth/token/roles/r769
+POST auth/token/roles/r772 {"token_type": "default-batch"}
+POST auth/token/roles/r772 {"token_type": "batch"}
+GET auth/token/roles/r772
+POST auth/token/roles/r775 {"token_type": "default-batch"}
+POST auth/token/roles/r775 {"token_num_uses": 0}
+GET auth/token/roles/r775
+POST auth/token/roles/r778 {"token_type": "default-batch"}
+POST auth/token/roles/r778 {"period": "6m"}
+GET auth/token/roles/r778
+POST auth/token/roles/r781 {"token_type": "default-batch"}
+POST auth/token/roles/r781 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r781
+POST auth/token/roles/r784 {"token_type": "default-batch"}
+POST auth/token/roles/r784 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r784
+POST auth/token/roles/r787 {"token_type": "default-batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r787 {"token_type": "service"}
+GET auth/token/roles/r787
+POST auth/token/roles/r790 {"token_type": "default-batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r790 {"token_period": 0}
+GET auth/token/roles/r790
+POST auth/token/roles/r793 {"token_type": "default-batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r793 {"token_num_uses": 2}
+GET auth/token/roles/r793
+POST auth/token/roles/r796 {"token_type": "default-batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r796 {"token_type": "x"}
+GET auth/token/roles/r796
+POST auth/token/roles/r799 {"token_type": "default-batch", "orphan": true, "renewable": false}
+POST auth/token/roles/r799 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r799
+POST auth/token/roles/r802 {"token_type": "default-batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r802 {"token_no_default_policy": true}
+GET auth/token/roles/r802
+POST auth/token/roles/r805 {"token_type": "default-batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r805 {"token_type": "default-batch"}
+GET auth/token/roles/r805
+POST auth/token/roles/r808 {"token_type": "default-batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r808 {"token_period": "5m"}
+GET auth/token/roles/r808
+POST auth/token/roles/r811 {"token_type": "default-batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r811 {"bound_cidrs": "x"}
+GET auth/token/roles/r811
+POST auth/token/roles/r814 {"token_type": "default-batch", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r814 {"token_num_uses": -1}
+GET auth/token/roles/r814
+POST auth/token/roles/r817 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r817 {}
+GET auth/token/roles/r817
+POST auth/token/roles/r820 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r820 {"token_type": "batch"}
+GET auth/token/roles/r820
+POST auth/token/roles/r823 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r823 {"token_num_uses": 0}
+GET auth/token/roles/r823
+POST auth/token/roles/r826 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r826 {"period": "6m"}
+GET auth/token/roles/r826
+POST auth/token/roles/r829 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r829 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r829
+POST auth/token/roles/r832 {"token_type": "default-batch", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r832 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r832
+POST auth/token/roles/r835 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/token/roles/r835 {"token_type": "service"}
+GET auth/token/roles/r835
+POST auth/token/roles/r838 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/token/roles/r838 {"token_period": 0}
+GET auth/token/roles/r838
+POST auth/token/roles/r841 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/token/roles/r841 {"token_num_uses": 2}
+GET auth/token/roles/r841
+POST auth/token/roles/r844 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/token/roles/r844 {"token_type": "x"}
+GET auth/token/roles/r844
+POST auth/token/roles/r847 {"token_type": "default-batch", "token_num_uses": 3}
+POST auth/token/roles/r847 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r847
+POST auth/token/roles/r850 {"token_type": "default-batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r850 {"token_no_default_policy": true}
+GET auth/token/roles/r850
+POST auth/token/roles/r853 {"token_type": "default-batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r853 {"token_type": "default-batch"}
+GET auth/token/roles/r853
+POST auth/token/roles/r856 {"token_type": "default-batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r856 {"token_period": "5m"}
+GET auth/token/roles/r856
+POST auth/token/roles/r859 {"token_type": "default-batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r859 {"bound_cidrs": "x"}
+GET auth/token/roles/r859
+POST auth/token/roles/r862 {"token_type": "default-batch", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r862 {"token_num_uses": -1}
+GET auth/token/roles/r862
+POST auth/token/roles/r865 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r865 {}
+GET auth/token/roles/r865
+POST auth/token/roles/r868 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r868 {"token_type": "batch"}
+GET auth/token/roles/r868
+POST auth/token/roles/r871 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r871 {"token_num_uses": 0}
+GET auth/token/roles/r871
+POST auth/token/roles/r874 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r874 {"period": "6m"}
+GET auth/token/roles/r874
+POST auth/token/roles/r877 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r877 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r877
+POST auth/token/roles/r880 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r880 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r880
+POST auth/token/roles/r883 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r883 {"token_type": "service"}
+GET auth/token/roles/r883
+POST auth/token/roles/r886 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r886 {"token_period": 0}
+GET auth/token/roles/r886
+POST auth/token/roles/r889 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r889 {"token_num_uses": 2}
+GET auth/token/roles/r889
+POST auth/token/roles/r892 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r892 {"token_type": "x"}
+GET auth/token/roles/r892
+POST auth/token/roles/r895 {"token_type": "default-batch", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r895 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r895
+POST auth/token/roles/r898 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/token/roles/r898 {"token_no_default_policy": true}
+GET auth/token/roles/r898
+POST auth/token/roles/r901 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/token/roles/r901 {"token_type": "default-batch"}
+GET auth/token/roles/r901
+POST auth/token/roles/r904 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/token/roles/r904 {"token_period": "5m"}
+GET auth/token/roles/r904
+POST auth/token/roles/r907 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/token/roles/r907 {"bound_cidrs": "x"}
+GET auth/token/roles/r907
+POST auth/token/roles/r910 {"token_type": "default-batch", "token_period": "30m"}
+POST auth/token/roles/r910 {"token_num_uses": -1}
+GET auth/token/roles/r910
+POST auth/token/roles/r913 {"token_type": "default-batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r913 {}
+GET auth/token/roles/r913
+POST auth/token/roles/r916 {"token_type": "default-batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r916 {"token_type": "batch"}
+GET auth/token/roles/r916
+POST auth/token/roles/r919 {"token_type": "default-batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r919 {"token_num_uses": 0}
+GET auth/token/roles/r919
+POST auth/token/roles/r922 {"token_type": "default-batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r922 {"period": "6m"}
+GET auth/token/roles/r922
+POST auth/token/roles/r925 {"token_type": "default-batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r925 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r925
+POST auth/token/roles/r928 {"token_type": "default-batch", "token_period": "30m", "orphan": true, "renewable": false}
+POST auth/token/roles/r928 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r928
+POST auth/token/roles/r931 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r931 {"token_type": "service"}
+GET auth/token/roles/r931
+POST auth/token/roles/r934 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r934 {"token_period": 0}
+GET auth/token/roles/r934
+POST auth/token/roles/r937 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r937 {"token_num_uses": 2}
+GET auth/token/roles/r937
+POST auth/token/roles/r940 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r940 {"token_type": "x"}
+GET auth/token/roles/r940
+POST auth/token/roles/r943 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r943 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r943
+POST auth/token/roles/r946 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r946 {"token_no_default_policy": true}
+GET auth/token/roles/r946
+POST auth/token/roles/r949 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r949 {"token_type": "default-batch"}
+GET auth/token/roles/r949
+POST auth/token/roles/r952 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r952 {"token_period": "5m"}
+GET auth/token/roles/r952
+POST auth/token/roles/r955 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r955 {"bound_cidrs": "x"}
+GET auth/token/roles/r955
+POST auth/token/roles/r958 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r958 {"token_num_uses": -1}
+GET auth/token/roles/r958
+POST auth/token/roles/r961 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r961 {}
+GET auth/token/roles/r961
+POST auth/token/roles/r964 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r964 {"token_type": "batch"}
+GET auth/token/roles/r964
+POST auth/token/roles/r967 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r967 {"token_num_uses": 0}
+GET auth/token/roles/r967
+POST auth/token/roles/r970 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r970 {"period": "6m"}
+GET auth/token/roles/r970
+POST auth/token/roles/r973 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r973 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r973
+POST auth/token/roles/r976 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3}
+POST auth/token/roles/r976 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r976
+POST auth/token/roles/r979 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r979 {"token_type": "service"}
+GET auth/token/roles/r979
+POST auth/token/roles/r982 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r982 {"token_period": 0}
+GET auth/token/roles/r982
+POST auth/token/roles/r985 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r985 {"token_num_uses": 2}
+GET auth/token/roles/r985
+POST auth/token/roles/r988 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r988 {"token_type": "x"}
+GET auth/token/roles/r988
+POST auth/token/roles/r991 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "orphan": true, "renewable": false}
+POST auth/token/roles/r991 {"token_explicit_max_ttl": 0, "renewable": false}
+GET auth/token/roles/r991
+POST auth/token/roles/r994 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r994 {"token_no_default_policy": true}
+GET auth/token/roles/r994
+POST auth/token/roles/r997 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r997 {"token_type": "default-batch"}
+GET auth/token/roles/r997
+POST auth/token/roles/r1000 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r1000 {"token_period": "5m"}
+GET auth/token/roles/r1000
+POST auth/token/roles/r1003 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r1003 {"bound_cidrs": "x"}
+GET auth/token/roles/r1003
+POST auth/token/roles/r1006 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h"}
+POST auth/token/roles/r1006 {"token_num_uses": -1}
+GET auth/token/roles/r1006
+POST auth/token/roles/r1009 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r1009 {}
+GET auth/token/roles/r1009
+POST auth/token/roles/r1012 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r1012 {"token_type": "batch"}
+GET auth/token/roles/r1012
+POST auth/token/roles/r1015 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r1015 {"token_num_uses": 0}
+GET auth/token/roles/r1015
+POST auth/token/roles/r1018 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r1018 {"period": "6m"}
+GET auth/token/roles/r1018
+POST auth/token/roles/r1021 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r1021 {"token_period": 0, "token_num_uses": 0, "token_type": "batch", "orphan": true, "renewable": false, "token_explicit_max_ttl": 0}
+GET auth/token/roles/r1021
+POST auth/token/roles/r1024 {"token_type": "default-batch", "token_period": "30m", "token_num_uses": 3, "token_explicit_max_ttl": "1h", "orphan": true, "renewable": false}
+POST auth/token/roles/r1024 {"token_type": "service", "token_period": "1h"}
+GET auth/token/roles/r1024

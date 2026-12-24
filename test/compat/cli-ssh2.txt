@@ -1,0 +1,43 @@
+vault secrets enable ssh
+vault write ssh/roles/otp key_type=otp default_user=user allowed_users='*' cidr_list=127.0.0.0/8 port=2200
+vault write -f ssh/config/ca > /dev/null
+vault write ssh/roles/ca key_type=ca allow_user_certificates=true allowed_users='*' default_user=ubuntu allowed_extensions='*'
+vault ssh -ssh-executable=./fakessh user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -ssh-executable=./fakessh user@127.0.0.1 2>/dev/null
+PATH=$PWD/path:$PATH vault ssh -mode=otp -role=otp user@127.0.0.1
+PATH=$PWD/path:$PATH vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 ls
+FAKE_EXIT=5 PATH=$PWD/path:$PATH vault ssh -mode=otp -role=otp user@127.0.0.1 -p 2 ls
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -valid-principals=a,b -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -host-key-mount-point=ssh -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -host-key-mount-point=ssh -host-key-hostnames=a.com,b.com -private-key-path=id -public-key-path=id.pub user@127.0.0.1
+mkdir -p ~/.ssh; printf 'Host alias\n  HostName 127.0.0.1\n  User bob\n  Port 2222\n' > ~/.ssh/config; chmod 600 ~/.ssh/config; cp id ~/.ssh/id_rsa; cp id.pub ~/.ssh/id_rsa.pub
+DIFF the name server is not part of the message
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh alias
+DIFF the name server is not part of the message
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh carl@alias
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh user@127.0.0.1
+DIFF the name server is not part of the message
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh alias
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh -private-key-path='~/.ssh/id_rsa' -public-key-path='~/.ssh/id_rsa.pub' user@127.0.0.1
+DIFF the name server is not part of the message
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@a@127.0.0.1
+DIFF the name server is not part of the message
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1:22
+DIFF ssh:// is no part of the user name
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh ssh://user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@::1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 -l bob 2>/dev/null
+DIFF -p2222 counts as a port as well
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 -p2222
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh -- -p 22 user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh -- -v user@127.0.0.1 2>/dev/null
+vault ssh -mode=otp -role=otp -ssh-executable=./fakessh user@127.0.0.1 echo -p 2>/dev/null
+vault ssh -mode=ca -role=ca -ssh-executable=./fakessh user@127.0.0.1 -i other
+vault write ssh/roles/both key_type=otp default_user=user cidr_list=10.0.0.0/8
+vault ssh -mode=otp -ssh-executable=./fakessh user@10.1.1.1 2>/dev/null
+vault ssh -mode=otp -ssh-executable=./fakessh user@11.1.1.1 2>/dev/null
+DIFF the mode dynamic is gone
+vault ssh -no-exec -mode=dynamic -role=otp user@127.0.0.1
+DIFF the mode dynamic is gone
+vault ssh -mode=dynamic -role=otp -ssh-executable=./fakessh user@127.0.0.1

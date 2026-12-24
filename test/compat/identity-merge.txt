@@ -1,0 +1,57 @@
+POST sys/auth/up {"type":"userpass"}
+POST sys/auth/up2 {"type":"userpass"}
+GET sys/auth
+SAVE au
+POST auth/up/users/joe {"password":"pw","policies":"default"}
+POST auth/up/users/jim {"password":"pw","policies":"default"}
+POST auth/up2/users/jim {"password":"pw","policies":"default"}
+POST auth/up/login/joe {"password":"pw"}
+SAVE joe
+POST auth/up/login/jim {"password":"pw"}
+SAVE jim
+POST auth/up2/login/jim {"password":"pw"}
+SAVE jim2
+POST identity/group {"name":"gjoe","policies":["gp"],"member_entity_ids":["$joe.auth.entity_id"]}
+POST identity/group {"name":"gjim","policies":["gj"],"member_entity_ids":["$jim2.auth.entity_id","$jim.auth.entity_id"],"metadata":{"a":"1"}}
+SAVE gjim
+POST identity/entity/id/$joe.auth.entity_id {"policies":["pj"],"metadata":{"a":"1","b":"2"}}
+POST identity/entity/id/$jim2.auth.entity_id {"policies":["p2"],"metadata":{"a":"9","c":"2"}}
+POST identity/entity/merge {}
+POST identity/entity/merge {"to_entity_id":"$joe.auth.entity_id"}
+POST identity/entity/merge {"to_entity_id":"nope","from_entity_ids":["$jim2.auth.entity_id"]}
+POST identity/entity/merge {"to_entity_id":"$joe.auth.entity_id","from_entity_ids":["nope"]}
+POST identity/entity/merge {"to_entity_id":"$joe.auth.entity_id","from_entity_ids":["$joe.auth.entity_id"]}
+POST identity/entity/merge {"to_entity_id":"$joe.auth.entity_id","from_entity_ids":["$jim2.auth.entity_id"]}
+GET identity/entity/id/$joe.auth.entity_id
+GET identity/entity/id/$jim2.auth.entity_id
+DIFF the reference saves the group twice per merge, so its modify_index is higher and a member can be listed twice
+GET identity/group/name/gjim
+TOKEN $jim2.auth.client_token
+GET auth/token/lookup-self
+TOKEN root
+POST identity/entity/merge {"to_entity_id":"$joe.auth.entity_id","from_entity_ids":["$jim.auth.entity_id"]}
+GET identity/entity/id/$jim.auth.entity_id
+SAVE jime
+POST identity/entity/merge {"to_entity_id":"$joe.auth.entity_id","from_entity_ids":["$jim.auth.entity_id"],"conflicting_alias_ids_to_keep":["nope"]}
+POST identity/entity/merge {"to_entity_id":"$joe.auth.entity_id","from_entity_ids":["$jim.auth.entity_id"],"conflicting_alias_ids_to_keep":["$jime.data.aliases.0.id"]}
+GET identity/entity/id/$joe.auth.entity_id
+DIFF the reference saves the group twice per merge, so its modify_index is higher and a member can be listed twice
+GET identity/group/name/gjim
+ANYORDER
+LIST identity/entity-alias/id
+POST auth/up/login/joe {"password":"pw"}
+POST auth/up/login/jim {"password":"pw"}
+POST auth/up2/login/jim {"password":"pw"}
+TOKEN $jim2.auth.client_token
+GET auth/token/lookup-self
+TOKEN root
+POST identity/entity/id/$joe.auth.entity_id {"disabled":true}
+POST auth/up/login/jim {"password":"pw"}
+TOKEN $jim2.auth.client_token
+GET auth/token/lookup-self
+TOKEN root
+DELETE identity/entity/id/$joe.auth.entity_id
+TOKEN $jim2.auth.client_token
+GET auth/token/lookup-self
+TOKEN root
+GET identity/entity/id/$joe.auth.entity_id

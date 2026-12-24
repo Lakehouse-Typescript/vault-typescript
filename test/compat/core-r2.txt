@@ -1,0 +1,22 @@
+POST auth/token/roles/r2 {"allowed_policies":["a","b"],"period":"20m","explicit_max_ttl":"5h","orphan":true}
+POST auth/token/roles/r3 {"allowed_policies":["a","b"],"token_period":"20m","token_explicit_max_ttl":"5h"}
+POST auth/token/roles/r4 {"allowed_policies":["a","b"],"token_explicit_max_ttl":"5h"}
+POST auth/token/roles/r5 {"allowed_policies":["a","b"],"token_period":"20m"}
+POST auth/token/create/r2 {"policies":["a"]}
+SAVE c
+POST auth/token/lookup {"token":"$c.auth.client_token"}
+POST auth/token/create/r3 {"policies":["a"]}
+SAVE c
+POST auth/token/lookup {"token":"$c.auth.client_token"}
+POST auth/token/create/r4 {"policies":["a"]}
+SAVE c
+POST auth/token/lookup {"token":"$c.auth.client_token"}
+POST auth/token/create/r4 {"policies":["a"],"explicit_max_ttl":"2h"}
+SAVE c
+POST auth/token/lookup {"token":"$c.auth.client_token"}
+POST auth/token/create/r4 {"policies":["a"],"explicit_max_ttl":"12h"}
+SAVE c
+POST auth/token/lookup {"token":"$c.auth.client_token"}
+POST auth/token/create/r5 {"policies":["a"]}
+SAVE c
+POST auth/token/lookup {"token":"$c.auth.client_token"}

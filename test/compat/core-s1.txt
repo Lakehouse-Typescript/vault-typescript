@@ -1,0 +1,100 @@
+GET sys/activation-flags
+GET sys/config/group-policy-application
+GET sys/config/cors
+POST sys/config/cors {"allowed_origins":"http://a.com","allowed_headers":["X-A"]}
+GET sys/config/cors
+POST sys/config/cors {"allowed_origins":"a","enabled":true}
+POST sys/config/cors {}
+DELETE sys/config/cors
+GET sys/config/ui/headers
+LIST sys/config/ui/headers
+POST sys/config/ui/headers/X-Abc {"values":["a"]}
+GET sys/config/ui/headers/X-Abc
+LIST sys/config/ui/headers
+DELETE sys/config/ui/headers/X-Abc
+GET sys/config/ui/headers/X-Abc
+POST sys/config/reload/tls
+POST sys/config/reload/zz
+DIFF other addresses and the endpoints of the dev mode
+GET sys/config/state/sanitized
+POST sys/decode-token {"encoded_token":"AAAA","otp":"zz"}
+POST sys/decode-token {}
+DIFF no experiments here
+GET sys/experiments
+GET sys/ha-status
+DIFF shorter
+GET sys/host-info
+DIFF the port of the client
+GET sys/in-flight-req
+GET sys/internal/counters/activity
+GET sys/internal/counters/activity/monthly
+GET sys/internal/counters/config
+POST sys/internal/counters/config {"enabled":"enable"}
+POST sys/internal/counters/config {"enabled":"x"}
+GET sys/internal/counters/entities
+GET sys/internal/counters/requests
+GET sys/internal/counters/tokens
+GET sys/internal/ui/feature-flags
+GET sys/internal/ui/namespaces
+GET sys/internal/ui/authenticated-messages
+GET sys/internal/ui/unauthenticated-messages
+GET sys/internal/ui/settings
+DIFF the agent registry
+GET sys/internal/inspect/router/root
+DIFF counts
+GET sys/key-status
+GET sys/leader
+GET sys/license/status
+GET sys/locked-users
+POST sys/locked-users/zz/unlock/yy
+DIFF own names of the loggers
+GET sys/loggers
+DIFF own names of the loggers
+GET sys/loggers/core
+POST sys/loggers {"level":"debug"}
+POST sys/loggers {"level":"zz"}
+POST sys/loggers/zz {"level":"debug"}
+DELETE sys/loggers
+GET sys/managed-keys/pkcs11?list=true
+GET sys/mfa/method
+DIFF needs the internet
+GET sys/release-info
+DIFF needs the internet
+GET sys/vault-versions
+GET sys/version-history
+LIST sys/version-history
+GET sys/well-known
+LIST sys/well-known
+GET sys/replication/status
+GET sys/replication/dr/status
+GET sys/rotate/config
+POST sys/rotate/config {"max_operations":1}
+POST sys/rotate/config {"interval":"25h","enabled":true}
+POST sys/rotate
+GET sys/seal-backend-status
+DIFF another program
+GET sys/pprof/cmdline
+GET sys/quotas/config
+POST sys/quotas/config {"enable_rate_limit_response_headers":true}
+GET sys/namespaces
+DIFF from OpenBao
+LIST sys/namespaces
+DIFF paid edition
+GET sys/reporting/scan
+GET sys/billing/config
+GET sys/plugins/pins
+GET sys/plugins/runtimes/catalog
+LIST sys/plugins/runtimes/catalog
+GET sys/raw/x
+GET sys/storage/raft/configuration
+GET sys/generate-root
+DIFF paid edition
+GET sys/control-group/request
+POST sys/seal/x
+GET sys/unknown
+GET sys/
+GET sys
+DIFF the redirect has a text
+LIST sys
+DIFF switched on in dev mode
+GET sys/raw

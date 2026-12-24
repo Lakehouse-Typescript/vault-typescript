@@ -1,0 +1,128 @@
+# Small print: what zero, null, capitals and empty lists do to a setting
+POST sys/auth/cert {"type":"cert"}
+POST auth/cert/login {}
+POST auth/cert/config {}
+POST auth/cert/login {}
+POST auth/cert/config {"enable_metadata_on_failures":true}
+POST auth/cert/login {}
+POST auth/cert/login {"name":"x"}
+POST auth/cert/config {"enable_metadata_on_failures":false}
+POST auth/cert/login {}
+POST sys/mounts/pki {"type":"pki"}
+POST pki/config/crl {"max_crl_entries":5}
+POST pki/config/crl {"max_crl_entries":0}
+POST pki/config/crl {"max_crl_entries":-1}
+POST pki/config/crl {"max_crl_entries":0}
+POST pki/config/crl {"max_crl_entries":-7}
+POST pki/config/crl {"max_crl_entries":null}
+POST pki/config/crl {"max_crl_entries":7}
+POST pki/config/crl {"max_crl_entries":-7}
+POST pki/config/crl {}
+DIFF random
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec"}
+DIFF random
+POST pki/key/default {}
+DIFF random
+POST pki/key/default {"key_name":"a"}
+DIFF random
+POST pki/key/default {"key_name":"a"}
+DIFF random
+POST pki/key/default {}
+DIFF random
+POST pki/key/default {}
+DIFF random
+POST pki/key/default {"key_name":""}
+POST auth/token/roles/r {"orphan":false}
+POST auth/token/create/r {"no_parent":true}
+POST auth/token/create/r {"no_parent":false}
+POST auth/token/roles/q {"orphan":true}
+POST auth/token/create/q {"no_parent":false}
+POST auth/token/create-orphan {"no_parent":false}
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/a {}
+GET auth/approle/role/a
+DIFF an empty list reads as null
+GET auth/approle/role/a/token-bound-cidrs
+GET auth/approle/role/a/secret-id-bound-cidrs
+POST auth/approle/role/a {"token_bound_cidrs":[]}
+GET auth/approle/role/a
+DIFF an empty list reads as null
+GET auth/approle/role/a/token-bound-cidrs
+POST auth/approle/role/a {"token_bound_cidrs":"1.2.3.4"}
+DIFF an empty list reads as null
+GET auth/approle/role/a/token-bound-cidrs
+DELETE auth/approle/role/a/token-bound-cidrs
+DIFF an empty list reads as null
+GET auth/approle/role/a/token-bound-cidrs
+POST auth/approle/role/a/token-bound-cidrs {"token_bound_cidrs":[]}
+DIFF an empty list reads as null
+GET auth/approle/role/a/token-bound-cidrs
+POST auth/approle/role/a/token-bound-cidrs {}
+DIFF an empty list reads as null
+GET auth/approle/role/a/token-bound-cidrs
+POST auth/approle/role/a/secret-id-bound-cidrs {"secret_id_bound_cidrs":[]}
+GET auth/approle/role/a/secret-id-bound-cidrs
+GET auth/approle/role/a
+POST identity/oidc/provider/default/authorize {"client_id":"0","request_uri":["a"]}
+POST identity/oidc/provider/default/authorize {"client_id":"0","request":["a"]}
+POST identity/oidc/provider/default/authorize {"client_id":"0","request_uri":"a"}
+POST identity/oidc/provider/default/authorize {"client_id":"0","nope":["a"]}
+POST identity/oidc/provider/default/authorize {"client_id":"0","request":"a","request_uri":"a"}
+POST identity/oidc/provider/default/authorize {"client_id":"0","max_age":["a"]}
+POST identity/oidc/provider/default/authorize {"client_id":"0","nonce":["a"]}
+POST identity/oidc/role/x {"template":"a","key":"1"}
+POST identity/oidc/role/x {"template":"a"}
+POST identity/oidc/role/x {"template":"a","key":"default","ttl":"9000h"}
+POST identity/oidc/role/x {"key":"nope","ttl":"9000h"}
+POST identity/entity {"name":"e"}
+POST identity/entity {"name":"e","scim_client_id":"x"}
+POST identity/entity {"name":"f","scim_client_id":"x"}
+POST identity/entity/name/e {"scim_client_id":"x"}
+POST identity/entity/name/f {"scim_client_id":"x"}
+POST identity/entity/id/zz {"scim_client_id":"x"}
+POST identity/entity {"scim_client_id":"x"}
+POST identity/entity {"id":"","scim_client_id":"x"}
+POST identity/entity {"id":"","name":"h"}
+POST identity/entity {"id":"","name":""}
+POST identity/entity {"id":null,"name":"i"}
+POST identity/group {"id":"","name":"h"}
+POST identity/group {"id":"","name":"h","scim_client_id":"x"}
+POST identity/group {"id":"","name":""}
+POST identity/group {"id":null,"name":"i"}
+POST identity/group {"id":""}
+POST identity/group {"name":"g1"}
+POST identity/group/name/G1 {"metadata":{"a":"b"}}
+GET identity/group/name/g1
+POST identity/group {"name":"G1"}
+GET identity/group/name/g1
+POST identity/group/name/g1 {"member_group_ids":[""]}
+POST identity/group/name/g1 {"member_group_ids":["","x"]}
+POST identity/group/name/g1 {"member_group_ids":[""],"id":"0"}
+POST identity/group/name/g2 {"member_group_ids":[""],"id":"0"}
+POST identity/group/name/g3 {"member_group_ids":[""]}
+POST identity/group {"name":"g4","member_group_ids":[""]}
+GET identity/group/name/g3
+POST identity/group/name/g1 {"member_entity_ids":[""]}
+POST identity/group/name/g1 {"member_entity_ids":["",""]}
+POST identity/entity/name/E {"metadata":{"a":"b"}}
+GET identity/entity/name/e
+POST sys/mounts/ssh {"type":"ssh"}
+POST ssh/roles/a {"key_type":"otp","default_user":"u","cidr_list":"ABC"}
+POST ssh/roles/a {"key_type":"otp","default_user":"u","cidr_list":"FE80::/16","exclude_cidr_list":"FE80:A::/32"}
+GET ssh/roles/a
+POST ssh/roles/a {"key_type":"otp","default_user":"u","cidr_list":"0.0.0.0/0","exclude_cidr_list":"ABC"}
+POST ssh/roles/a {"key_type":"otp","default_user":"u","cidr_list":"0.0.0.0/0"," allowed_users":"ABC"}
+POST sys/policy/A {"rules":"{}"}
+POST sys/policy/A {"policy":"{}"}
+POST sys/policy/ A {"policy":"{}"}
+POST sys/policies/acl/A {"policy":"{}"}
+POST sys/policies/acl/A {"rules":"{}"}
+POST sys/policy/a {"policy":"{}"}
+POST sys/auth/ldap {"type":"ldap"}
+POST auth/ldap/config {"client_tls_cert":"foo","client_tls_key":"bar"}
+POST auth/ldap/config {"rotation_policy":"x","disable_automated_rotation":true}
+POST auth/ldap/config {"rotation_policy":"x"}
+POST auth/ldap/config {"rotation_policy":"","disable_automated_rotation":false}
+POST auth/ldap/config {"rotation_policy":"x","disable_automated_rotation":true,"rotation_period":5}
+POST auth/ldap/config {"rotation_schedule":"* * * * *"}
+POST auth/ldap/config {"rotation_schedule":"* * *"}

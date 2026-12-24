@@ -1,0 +1,147 @@
+# Making, reading, changing, listing and deleting namespaces
+OPENBAO
+ANYORDER
+LIST sys/namespaces
+GET sys/namespaces/a
+POST sys/namespaces/a {}
+POST sys/namespaces/a {}
+GET sys/namespaces/a
+GET sys/namespaces/a/
+POST sys/namespaces/b/ {"custom_metadata":{"x":"1"}}
+GET sys/namespaces/b
+POST sys/namespaces/b {"custom_metadata":{"y":"2"}}
+POST sys/namespaces/b {}
+POST sys/namespaces/b {"custom_metadata":{}}
+DIFF own words, and 400 in place of 500
+POST sys/namespaces/b {"custom_metadata":"q=r"}
+DIFF own words, and 400 in place of 500
+POST sys/namespaces/b {"custom_metadata":["q=r"]}
+DIFF own words, and 400 in place of 500
+POST sys/namespaces/b {"custom_metadata":5}
+POST sys/namespaces/b {"custom_metadata":{"a":5,"b":true,"c":null}}
+PATCH sys/namespaces/b {"custom_metadata":{"z":"3","a":null}}
+DIFF own words
+PATCH sys/namespaces/b {"custom_metadata":{"z":4}}
+DIFF own words
+PATCH sys/namespaces/b {"custom_metadata":{"z":{"a":1}}}
+PATCH sys/namespaces/b {}
+PATCH sys/namespaces/b {"custom_metadata":null}
+PATCH sys/namespaces/nope {"custom_metadata":{"z":"3"}}
+GET sys/namespaces/b
+PUT sys/namespaces/p {}
+POST sys/namespaces/ {}
+POST sys/namespaces/a/b {}
+POST sys/namespaces/root {}
+POST sys/namespaces/sys {}
+POST sys/namespaces/audit {}
+POST sys/namespaces/auth {}
+POST sys/namespaces/cubbyhole {}
+POST sys/namespaces/identity {}
+POST sys/namespaces/secret {}
+POST sys/namespaces/a%20b {}
+POST sys/namespaces/%C3%A9 {}
+POST sys/namespaces/. {}
+POST sys/namespaces/a.b {}
+POST sys/namespaces/a- {}
+POST sys/namespaces/A {}
+POST sys/namespaces/%2A {}
+POST sys/namespaces/%2B {}
+DIFF an empty answer
+POST sys/namespaces/a%0Ab {}
+POST sys/namespaces/a%2Fb {}
+ANYORDER
+LIST sys/namespaces
+DIFF the reference leaves limit and after out of account here
+LIST sys/namespaces?limit=2
+DIFF the reference leaves limit and after out of account here
+LIST sys/namespaces?after=a/&limit=2
+DIFF the reference leaves limit and after out of account here
+LIST sys/namespaces?after=b
+DIFF the reference does not know limit here
+LIST sys/namespaces?limit=0
+DIFF the reference does not know limit here
+LIST sys/namespaces?limit=-1
+DIFF the reference takes any text as a limit
+LIST sys/namespaces?limit=x
+ANYORDER
+SCAN sys/namespaces
+GET sys/namespaces
+ANYORDER
+GET sys/namespaces?list=true
+ANYORDER
+GET sys/namespaces?scan=true
+ANYORDER
+GET sys/internal/ui/namespaces
+NS a
+ANYORDER
+LIST sys/namespaces
+POST sys/namespaces/c {}
+GET sys/namespaces/c
+ANYORDER
+LIST sys/namespaces
+NS a/c
+POST sys/namespaces/d {}
+GET sys/namespaces/d
+LIST sys/mounts
+GET sys/mounts
+DIFF default-service as in the root namespace
+GET sys/auth
+ANYORDER
+GET sys/internal/ui/namespaces
+NS a/c/
+GET sys/namespaces/d
+NS /a/c/
+GET sys/namespaces/d
+NS 
+GET a/c/sys/namespaces/d
+LIST a/c/sys/namespaces
+ANYORDER
+LIST a/sys/namespaces
+ANYORDER
+SCAN sys/namespaces
+ANYORDER
+SCAN a/sys/namespaces
+ANYORDER
+GET sys/internal/ui/namespaces
+DELETE sys/namespaces/a
+WAIT 300
+GET sys/namespaces/a
+DELETE a/c/sys/namespaces/d
+WAIT 300
+DELETE a/sys/namespaces/c
+WAIT 300
+ANYORDER
+LIST a/sys/namespaces
+DELETE sys/namespaces/a
+WAIT 300
+GET sys/namespaces/a
+DELETE sys/namespaces/a
+DELETE sys/namespaces/nope
+DELETE sys/namespaces/b/x
+NS nope
+GET sys/mounts
+GET secret/data/x
+POST sys/namespaces/x {}
+ANYORDER
+LIST sys/namespaces
+NS root
+GET sys/namespaces/b
+NS b/nope
+GET sys/mounts
+NS a%20b
+GET sys/mounts
+NS 
+GET nope/sys/mounts
+DIFF the short form of Vault too
+GET b/sys/mounts
+GET b/nope/sys/mounts
+POST sys/mounts/m1 {"type":"kv"}
+POST sys/namespaces/m1 {}
+POST sys/mounts/m2/x {"type":"kv"}
+POST sys/namespaces/m2 {}
+DIFF own words
+POST sys/mounts/b {"type":"kv"}
+DIFF own words
+POST sys/mounts/b/c {"type":"kv"}
+POST sys/mounts/bb {"type":"kv"}
+POST sys/auth/b {"type":"userpass"}

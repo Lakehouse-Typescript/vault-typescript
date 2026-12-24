@@ -1,0 +1,136 @@
+# Tokens and policies in and across namespaces
+OPENBAO
+POST sys/namespaces/a {}
+NS a
+POST sys/namespaces/b {}
+NS a/b
+POST sys/mounts/kv {"type":"kv"}
+POST kv/x {"v":"ab"}
+NS a
+POST sys/mounts/kv {"type":"kv"}
+POST kv/x {"v":"a"}
+LIST sys/policy
+LIST sys/policies/acl
+DIFF own text of the policy
+GET sys/policy/default
+DIFF 404 as in Vault
+GET sys/policy/root
+PUT sys/policy/r {"policy":"path \"kv/*\" { capabilities = [\"read\",\"list\"] }"}
+PUT sys/policy/deep {"policy":"path \"b/kv/*\" { capabilities = [\"read\",\"list\"] }"}
+PUT sys/policy/plus {"policy":"path \"+/kv/*\" { capabilities = [\"read\"] }"}
+PUT sys/policy/root {"policy":"path \"kv/*\" { capabilities = [\"read\"] }"}
+GET sys/policy/r
+POST auth/token/create {"policies":["r"]}
+SAVE tr
+POST auth/token/create {"policies":["deep"]}
+SAVE td
+POST auth/token/create {"policies":["plus"]}
+SAVE tp
+POST auth/token/create {"policies":["root"]}
+SAVE troot
+POST auth/token/create {"policies":["nope"]}
+SAVE tn
+GET auth/token/lookup-self
+POST auth/token/lookup {"token":"$tr.auth.client_token"}
+POST auth/token/create {"id":"custom","policies":["r"]}
+SAVE tc
+POST auth/token/create {"id":"cust.om","policies":["r"]}
+LIST auth/token/accessors
+TOKEN $tr.auth.client_token
+GET kv/x
+GET b/kv/x
+GET auth/token/lookup-self
+DIFF shows the times in force as Vault does
+GET sys/internal/ui/mounts
+DIFF own text of the default policy
+GET sys/internal/ui/resultant-acl
+POST sys/capabilities-self {"paths":["kv/x","b/kv/x","sys/mounts"]}
+NS 
+GET a/kv/x
+GET a/b/kv/x
+GET kv/x
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+GET a/auth/token/lookup-self
+NS a/b
+GET kv/x
+GET auth/token/lookup-self
+NS a
+TOKEN $td.auth.client_token
+GET b/kv/x
+GET kv/x
+NS a/b
+GET kv/x
+GET auth/token/lookup-self
+POST sys/capabilities-self {"paths":["kv/x"]}
+NS 
+GET a/b/kv/x
+TOKEN $tp.auth.client_token
+GET a/b/kv/x
+GET a/kv/x
+NS a/b
+GET kv/x
+NS a
+TOKEN $troot.auth.client_token
+GET kv/x
+GET b/kv/x
+GET sys/mounts
+POST sys/mounts/k9 {"type":"kv"}
+GET auth/token/lookup-self
+LIST sys/namespaces
+POST sys/namespaces/z {}
+NS a/b
+GET sys/mounts
+GET kv/x
+NS 
+GET sys/mounts
+GET auth/token/lookup-self
+LIST sys/namespaces
+POST sys/namespaces/z {}
+TOKEN $tn.auth.client_token
+GET a/kv/x
+GET a/auth/token/lookup-self
+TOKEN root
+NS a
+POST auth/token/lookup {"token":"$tr.auth.client_token"}
+POST auth/token/lookup-accessor {"accessor":"$tr.auth.accessor"}
+NS 
+POST auth/token/lookup {"token":"$tr.auth.client_token"}
+POST auth/token/lookup-accessor {"accessor":"$tr.auth.accessor"}
+POST auth/token/revoke-accessor {"accessor":"$tr.auth.accessor"}
+POST auth/token/renew {"token":"$tr.auth.client_token"}
+POST auth/token/renew-accessor {"accessor":"$tr.auth.accessor"}
+NS a/b
+POST auth/token/lookup {"token":"$tr.auth.client_token"}
+POST auth/token/revoke {"token":"$tr.auth.client_token"}
+NS a
+POST auth/token/lookup {"token":"$tr.auth.client_token"}
+POST auth/token/create-orphan {"policies":["r"]}
+POST auth/token/roles/ro {"allowed_policies":["r"]}
+POST auth/token/create/ro {}
+SAVE t4
+DIFF zeros are shown as in Vault
+GET auth/token/roles/ro
+NS 
+GET auth/token/roles/ro
+POST auth/token/create/ro {}
+NS a
+POST auth/token/revoke {"token":"$tr.auth.client_token"}
+POST auth/token/lookup {"token":"$tr.auth.client_token"}
+TOKEN $td.auth.client_token
+POST auth/token/revoke-self {}
+GET auth/token/lookup-self
+TOKEN root
+PUT sys/policies/password/pw {"policy":"length = 10\nrule \"charset\" { charset = \"ab\" }"}
+LIST sys/policies/password
+NS 
+LIST sys/policies/password
+GET sys/policies/password/pw
+DELETE sys/policy/r
+DIFF the short form of Vault too
+GET a/sys/policy/r
+NS a
+DELETE sys/policy/r
+GET sys/policy/r
+DELETE sys/policy/default
+DELETE sys/policy/root

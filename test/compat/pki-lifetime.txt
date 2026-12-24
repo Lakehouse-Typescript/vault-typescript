@@ -1,0 +1,51 @@
+LET f_w_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIB6zCCAZACAQAwgYgxCzAJBgNVBAYTAkRFMRAwDgYDVQQIDAdCYXZhcmlhMQ0w\nCwYDVQQKDARBY21lMQ0wCwYDVQQLDARVbml0MRgwFgYDVQQDDA9jc3IuZXhhbXBs\nZS5jb20xDjAMBgNVBAUTBUNTUlNOMR8wHQYJKoZIhvcNAQkBFhBtYWlsQGV4YW1w\nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEn3iP+goyvchSHyxYlPtb\nTrzdo6eZ5SXKipIcKbYS/bQ/BsG28lBZpF5k1DfKe3zbf+6pwWLoVOOE2obNZjlX\nRqCBpDCBoQYJKoZIhvcNAQkOMYGTMIGQME4GA1UdEQRHMEWCD2Nzci5leGFtcGxl\nLmNvbYIPYWx0LmV4YW1wbGUuY29tgQ14QGV4YW1wbGUuY29thwQKAQEBhgxzcGlm\nZmU6Ly94L3kwDgYDVR0PAQH/BAQDAgKEMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggr\nBgEFBQcDAzAPBgQqAwQFBAcMBWhlbGxvMAoGCCqGSM49BAMCA0kAMEYCIQDuGZM2\nctgdUpxxzlcBVLg11auY097puOajtUMr3+qRDwIhAMjgEy6UbTyc0HzO5/8dve6u\nTjie1EeAE9eMtUuAEjWe\n-----END CERTIFICATE REQUEST-----\n"
+LET f_m_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIBbzCCARUCAQAwdzELMAkGA1UEBhMCREUxDzANBgNVBAsMBlVuaXQgQjEPMA0G\nA1UECwwGVW5pdCBBMRcwFQYDVQQDDA56ei5leGFtcGxlLmNvbTEXMBUGA1UEAwwO\nYWEuZXhhbXBsZS5jb20xFDASBgoJkiaJk/IsZAEBDAR1aWQxMFkwEwYHKoZIzj0C\nAQYIKoZIzj0DAQcDQgAENOrWFsAGzFUqHJrZpm0ahsHewaT5vV0mcYu4l4BF7nhg\nyaHHih3fYNiheQvrBtzxX98uimnFHAMuJp9/D+icCaA8MDoGCSqGSIb3DQEJDjEt\nMCswKQYDVR0RBCIwIIIOenouZXhhbXBsZS5jb22CDmFhLmV4YW1wbGUuY29tMAoG\nCCqGSM49BAMCA0gAMEUCIQD0XKUhMtXU/dSnjaQwma72SVm80QOjigo5rwk0m783\nwQIgSv7QkH87QvFnkK5V7g3J6wtPGey09Wy0rj9iSKinTzk=\n-----END CERTIFICATE REQUEST-----\n"
+LET f_ecs_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIHWMH8CAQAwHTEbMBkGA1UEAwwSc2ltcGxlLmV4YW1wbGUuY29tMFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAECcnbQtYpk+OQQHMkbz/H5crsxseXcr/bUX21AA81\n93+eGTOt4GK7n5K2M2nGgifzhaJs91YnKj03yG1QLpBZfaAAMAoGCCqGSM49BAMC\nA0cAMEQCIE7uaQcf+dUpxtLIfePHlP0Xqace1Acm2+6Mz5t9jTF2AiAE+802Dvov\n6SLGrliPau6CZvJXROn+q1Az2314bPtAMA==\n-----END CERTIFICATE REQUEST-----\n"
+LET f_v_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIB+TCCAZ4CAQAwgYgxCzAJBgNVBAYTAkRFMRAwDgYDVQQIDAdCYXZhcmlhMQ0w\nCwYDVQQKDARBY21lMQ0wCwYDVQQLDARVbml0MRgwFgYDVQQDDA9jc3IuZXhhbXBs\nZS5jb20xDjAMBgNVBAUTBUNTUlNOMR8wHQYJKoZIhvcNAQkBFhBtYWlsQGV4YW1w\nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJ/+LJFtozaE9LQD3yPg9\nehS8uu09gICTD/NnvfS3DGJWnW/zYs1j/XsVayJcyNQMp9JOJdnQsrhU7YaoW5Uq\nqqCBsjCBrwYJKoZIhvcNAQkOMYGhMIGeMFwGA1UdEQRVMFOCD2Nzci5leGFtcGxl\nLmNvbYIPYWx0LmV4YW1wbGUuY29tgQ14QGV4YW1wbGUuY29thwQKAQEBhgxzcGlm\nZmU6Ly94L3mgDAYDKgMEoAUMA2ZvbzAOBgNVHQ8BAf8EBAMCAoQwHQYDVR0lBBYw\nFAYIKwYBBQUHAwEGCCsGAQUFBwMDMA8GBCoDBAUEBwwFaGVsbG8wCgYIKoZIzj0E\nAwIDSQAwRgIhAOffZkcg9OoE9RmwTV7q/aIieVFJr6SUiwKzC+ml1PEzAiEA7+b7\ncmrQzwgDySg0gwNgGz5DgiTGc0t7DvHAZJ4daHU=\n-----END CERTIFICATE REQUEST-----\n"
+X509
+POST sys/mounts/p7 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST p7/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root","not_before_duration":"2h"}
+SAVE root
+POST p7/config/urls {"issuing_certificates":"http://a.b/ca","crl_distribution_points":["http://a.b/crl"],"ocsp_servers":"http://a.b/ocsp"}
+POST p7/sign-verbatim {"csr":"${f_w_csr}"}
+POST p7/sign-verbatim {"csr":"${f_m_csr}"}
+POST p7/sign-verbatim {"csr":"${f_ecs_csr}","common_name":"foo","alt_names":"a.b","key_usage":"","ext_key_usage":"ClientAuth","ext_key_usage_oids":"1.2.3.4","ttl":"2h"}
+POST p7/sign-verbatim {"csr":"${f_ecs_csr}","key_usage":"KeyAgreement"}
+POST p7/roles/lim {"key_type":"rsa","allowed_domains":"x.com","ttl":"3h","no_store":true,"ou":"RoleOU","key_usage":"KeyAgreement","ext_key_usage":"CodeSigning","server_flag":false,"policy_identifiers":"1.2.3","basic_constraints_valid_for_non_ca":true,"not_before_duration":"10m","use_csr_common_name":false,"use_csr_sans":false,"require_cn":true}
+POST p7/sign-verbatim/lim {"csr":"${f_v_csr}"}
+POST p7/sign-verbatim/lim {"csr":"${f_ecs_csr}"}
+POST p7/roles/full {"key_type":"ec","allow_any_name":true,"ttl":"3h","ou":["B","A"],"organization":"O1","country":"DE","locality":"L","province":"P","street_address":"S","postal_code":"1","key_usage":"KeyAgreement,CRLSign,EncipherOnly,DecipherOnly,ContentCommitment,DataEncipherment,foo","ext_key_usage":"CodeSigning,EmailProtection,TimeStamping,OCSPSigning,IPSECUser,any,foo","ext_key_usage_oids":"1.2.3.4","server_flag":false,"client_flag":false,"code_signing_flag":true,"email_protection_flag":true,"policy_identifiers":["1.2.3","{\"oid\":\"1.2.4\",\"cps\":\"http://x.y\",\"notice\":\"hey\"}"],"basic_constraints_valid_for_non_ca":true,"not_before_duration":"10m"}
+POST p7/issue/full {"common_name":"a.b"}
+POST p7/sign/full {"csr":"${f_m_csr}"}
+POST p7/roles/full2 {"key_type":"ec","allow_any_name":true,"ttl":"3h","csr_extra_names_oids":"2.5.4.11,0.9.2342.19200300.100.1.1","ext_key_usage":"any,ServerAuth,ClientAuth,CodeSigning,EmailProtection,IPSECEndSystem,IPSECTunnel,IPSECUser,TimeStamping,OCSPSigning,MicrosoftServerGatedCrypto,NetscapeServerGatedCrypto,MicrosoftCommercialCodeSigning,MicrosoftKernelCodeSigning"}
+POST p7/sign/full2 {"csr":"${f_m_csr}"}
+POST p7/roles/na {"key_type":"ec","allow_any_name":true,"not_after":"2027-02-01T00:00:00Z"}
+POST p7/issue/na {"common_name":"a.b"}
+POST p7/issue/na {"common_name":"a.b","ttl":"1h"}
+POST p7/roles/na {"key_type":"ec","allow_any_name":true,"ttl":"1h","not_after":"2027-02-01T00:00:00Z"}
+POST p7/issue/na {"common_name":"a.b"}
+POST p7/roles/na {"key_type":"ec","allow_any_name":true,"not_after":"foo"}
+POST p7/issue/na {"common_name":"a.b"}
+POST p7/issue/na {"common_name":"a.b","not_after":"bar"}
+POST p7/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"20h","key_usage":"DigitalSignature"}
+POST p7/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"20h","key_usage":"foo,DigitalSignature,KeyAgreement"}
+POST p7/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"20h","use_csr_values":true}
+POST p7/root/sign-intermediate {"csr":"${f_m_csr}","ttl":"20h"}
+POST p7/root/sign-intermediate {"csr":"${f_w_csr}","ttl":"20h","alt_names":"q.r"}
+POST p7/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"Root","ttl":"20h"}
+POST p7/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","not_after":"2050-02-01T00:00:00Z"}
+POST p7/root/sign-intermediate {"csr":"${f_ecs_csr}","common_name":"X","ttl":"99999h"}
+POST p7/roles/pss {"key_type":"rsa","allow_any_name":true,"use_pss":true,"signature_bits":384,"ttl":"1h"}
+POST p7/issue/pss {"common_name":"a.b"}
+POST p7/root/generate/internal {"common_name":"RSA Root","ttl":"8000h","key_type":"rsa","issuer_name":"rsa"}
+POST p7/issuer/rsa/issue/pss {"common_name":"a.b"}
+POST p7/roles/pss {"key_type":"ec","allow_any_name":true,"signature_bits":100,"ttl":"1h"}
+POST p7/issuer/rsa/issue/pss {"common_name":"a.b"}
+POST p7/roles/pss {"key_type":"ec","allow_any_name":true,"signature_bits":512,"ttl":"1h","issuer_ref":"rsa"}
+POST p7/issue/pss {"common_name":"a.b"}
+POST p7/issue/pss {"common_name":"a.b","format":"pkcs12_bundle"}
+POST p7/issue/pss {"common_name":"a.b","format":"pkcs12_bundle","pkcs12_encoder":"modern2023","pkcs12_password":"x"}
+POST p7/issue/pss {"common_name":"a.b","format":"pkcs12_bundle","pkcs12_encoder":"foo"}
+POST p7/issue/pss {"common_name":"a.b","format":"jks_bundle"}
+POST p7/issue/pss {"common_name":"a.b","format":"jks_bundle","jks_password":"abc"}
+POST p7/issue/pss {"common_name":"a.b","format":"pkcs12_bundle","pkcs12_password":""}

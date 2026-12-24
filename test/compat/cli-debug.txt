@@ -1,0 +1,29 @@
+ANYORDER
+vault debug extra
+DIFF without anything to do there is nothing to wait for
+timeout -s KILL 2 vault debug -target=nope -output=x0 | grep -v Version
+vault debug -target=config -target=nope -duration=5s -output=x1
+vault debug -target=config -duration=5s -interval=5s -output=x2.tar.gz | sed -E 's/(Client|Server) Version.*//'
+tar tzf x2.tar.gz | sort
+tar xzOf x2.tar.gz x2/index.json | sed -E 's/"(client|server)_version".*//;s/"timestamp".*//'
+vault debug -target=config -duration=5s -output=x2.tar.gz
+vault debug -target=server-status -target=replication-status -duration=5s -interval=5s -compress=false -output=x3 2> x3.log | sed -E 's/(Client|Server) Version.*//'; sed 's/.*\] *//' x3.log | sort
+DIFF order of the fields
+ls -l x3 | cut -c1-10; ls x3; cat x3/server_status.json | sed -E 's/"(server_time_utc|version|build_date|last_wal|echo_duration_ms|cluster_id)".*//' | head -60
+vault debug -target=config -duration=5s -compress=false -output=x3
+vault debug -target=host -target=requests -target=metrics -duration=1s -interval=1s -metrics-interval=1s -output=x4 -log-format=json 2> /dev/null | sed -E 's/(Client|Server) Version.*//'
+ls -d x4*
+vault debug -target=config -duration=5s -interval=1m -output=x5 2>/dev/null | grep -v Version
+vault debug -target=config -duration=nope
+vault debug -target=log -duration=5s -interval=5s -log-format=nope -output=x6 | grep -v Version
+DIFF names can be separated by commas
+VAULT_TOKEN= vault debug -target=config,host -duration=5s -interval=5s -output=x7.tgz | grep -v Version
+DIFF names can be separated by commas
+tar xzOf x7.tgz x7/index.json | sed -E 's/"(client|server)_version".*//;s/"timestamp".*//'
+tar xzOf x7.tar.gz.tgz x7/index.json; ls -d x7*
+VAULT_ADDR=http://127.0.0.1:1 vault debug -target=config -duration=5s -output=x8
+DIFF the end of the time is no error for the log
+vault debug -target=pprof -target=log -duration=11s -interval=5s -metrics-interval=5s -output=x9 > /dev/null 2>&1; tar tzf x9.tar.gz | sed -E 's/20[0-9T-]+Z/T/'; tar xzOf x9.tar.gz x9/index.json | grep -A3 error
+timeout -s INT 3 vault debug -target=server-status -duration=20s -interval=5s -output=x10 | grep -v Version; tar tzf x10.tar.gz
+(sleep 1; vault secrets enable -path=k9 kv > /dev/null; vault secrets disable k9 >/dev/null) & timeout -s INT -k 3 3 vault monitor -log-level=trace; echo $?
+(sleep 1; vault secrets enable -path=k9 kv > /dev/null; vault secrets disable k9 >/dev/null) & timeout -s INT -k 3 3 vault monitor -log-level=trace -log-format=json; echo $?

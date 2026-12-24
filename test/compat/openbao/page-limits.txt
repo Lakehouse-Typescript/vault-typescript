@@ -1,0 +1,79 @@
+# Page limits set by policies
+OPENBAO
+POST sys/policies/acl/p1 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = 2 }"}
+POST sys/policies/acl/p2 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] }"}
+POST sys/policies/acl/p3 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = 2 required_parameters=[\"limit\"] }"}
+POST sys/policies/acl/p4 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = \"3\" }"}
+POST sys/policies/acl/p5 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = -1 }"}
+DIFF own words
+POST sys/policies/acl/p6 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = 1.5 }"}
+DIFF own words
+POST sys/policies/acl/p7 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = true }"}
+POST sys/policies/acl/p8 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = 0 }"}
+DIFF own words
+POST sys/policies/acl/p9 {"policy":"path \"sys/policies/acl*\" { capabilities = [\"list\"] pagination_limit = \"\" }"}
+DIFF pages work here too
+LIST sys/policies/acl?limit=max
+DIFF pages work here too
+LIST sys/policies/acl?limit=MAX
+POST auth/token/create {"policies":["p1"]}
+SAVE t1
+POST auth/token/create {"policies":["p2"]}
+SAVE t2
+POST auth/token/create {"policies":["p3"]}
+SAVE t3
+POST auth/token/create {"policies":["p4"]}
+SAVE t4
+POST auth/token/create {"policies":["p5"]}
+SAVE t5
+POST auth/token/create {"policies":["p1","p4"]}
+SAVE t6
+POST auth/token/create {"policies":["p1","p2"]}
+SAVE t7
+TOKEN $t1.auth.client_token
+DIFF pages work here too
+LIST sys/policies/acl
+DIFF pages work here too
+LIST sys/policies/acl?limit=1
+DIFF pages work here too
+LIST sys/policies/acl?limit=2
+LIST sys/policies/acl?limit=3
+DIFF pages work here too
+LIST sys/policies/acl?limit=0
+LIST sys/policies/acl?limit=-1
+DIFF pages work here too
+LIST sys/policies/acl?limit=max
+LIST sys/policies/acl?limit=x
+TOKEN $t2.auth.client_token
+DIFF pages work here too
+LIST sys/policies/acl?limit=max
+DIFF pages work here too
+LIST sys/policies/acl
+TOKEN $t3.auth.client_token
+DIFF pages work here too
+LIST sys/policies/acl
+DIFF pages work here too
+LIST sys/policies/acl?limit=1
+DIFF pages work here too
+LIST sys/policies/acl?limit=max
+LIST sys/policies/acl?limit=5
+TOKEN $t4.auth.client_token
+DIFF pages work here too
+LIST sys/policies/acl
+DIFF pages work here too
+LIST sys/policies/acl?limit=4
+TOKEN $t5.auth.client_token
+DIFF pages work here too
+LIST sys/policies/acl
+DIFF pages work here too
+LIST sys/policies/acl?limit=4
+TOKEN $t6.auth.client_token
+DIFF pages work here too
+LIST sys/policies/acl
+LIST sys/policies/acl?limit=3
+DIFF pages work here too
+LIST sys/policies/acl?limit=4
+TOKEN $t7.auth.client_token
+DIFF pages work here too
+LIST sys/policies/acl
+LIST sys/policies/acl?limit=5

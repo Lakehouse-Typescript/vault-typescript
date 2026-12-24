@@ -1,0 +1,86 @@
+# Static roles.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+POST database/roles/own {"db_name":"pg","creation_statements":"CREATE ROLE \"{{name}}\" LOGIN PASSWORD '{{password}}'"}
+GET database/creds/own
+SAVE a
+POST database/static-roles/s1 {}
+POST database/static-roles/s1 {"db_name":"nope"}
+POST database/static-roles/s1 {"db_name":"nope","username":"$a.data.username"}
+POST database/static-roles/s1 {"db_name":"nope","username":"$a.data.username","rotation_period":"1h"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_period":"1"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_period":"1h","rotation_schedule":"0 0 * * *"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_schedule":"0 0 * * * *"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_schedule":"0 0 * *"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_schedule":"@daily"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_schedule":"0 0 * * *","rotation_window":"10m"}
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_period":"1h","rotation_window":"2h"}
+POST database/static-roles/s1 {"db_name":"pg","username":"nouser","rotation_period":"1h"}
+GET database/static-roles/s1
+POST database/static-roles/s1 {"db_name":"pg","username":"$a.data.username","rotation_period":"1h"}
+GET database/static-roles/s1
+GET database/static-creds/s1
+POST database/rotate-role/s1
+GET database/static-creds/s1
+GET database/static-roles/s1
+POST database/static-roles/s1 {"username":"app2"}
+POST database/static-roles/s1 {"db_name":"x"}
+POST database/static-roles/s1 {"username":"$a.data.username","rotation_period":"2h"}
+GET database/static-roles/s1
+POST database/static-roles/s1 {"rotation_schedule":"0 0 * * *"}
+GET database/static-roles/s1
+GET database/static-creds/s1
+POST database/static-roles/s1 {"rotation_schedule":"0 0 * * SAT","rotation_window":"1h"}
+GET database/static-roles/s1
+GET database/static-creds/s1
+LIST database/static-roles
+POST database/static-roles/s2 {"db_name":"pg","username":"$a.data.username","rotation_period":"1h"}
+GET database/static-roles/s2
+POST database/roles/s1 {"db_name":"pg"}
+POST database/static-roles/r {"db_name":"pg","username":"$a.data.username","rotation_period":"1h"}
+DELETE database/static-roles/s1
+GET database/static-creds/s1
+DELETE database/static-roles/s1
+GET database/static-creds/r
+GET database/creds/s1
+POST database/static-roles/s3 {"db_name":"pg","username":"$a.data.username","rotation_schedule":"0 0 * * SAT","rotation_window":"1h","rotation_statements":["ALTER USER \"{{name}}\" WITH PASSWORD '{{password}}';","SELECT '{{username}} {{expiration}}'"]}
+GET database/static-roles/s3
+GET database/static-creds/s3
+POST database/static-roles/s3 {"username":"$a.data.username","rotation_window":"30m"}
+POST database/static-roles/s3 {"username":"$a.data.username","rotation_window":"3h"}
+GET database/static-roles/s3
+POST database/static-roles/s3 {"username":"$a.data.username","rotation_window":0}
+GET database/static-roles/s3
+POST database/static-roles/s3 {"username":"$a.data.username","rotation_schedule":"*/5 * * * *"}
+GET database/static-roles/s3
+GET database/static-creds/s3
+POST database/static-roles/s3 {"username":"$a.data.username","rotation_period":"1h"}
+GET database/static-roles/s3
+GET database/static-creds/s3
+POST database/static-roles/s3 {"username":"$a.data.username","rotation_schedule":"*/5 * * * *"}
+GET database/static-roles/s3
+POST database/static-roles/s3 {"username":"$a.data.username","db_name":"zz"}
+GET database/static-roles/s3
+GET database/static-creds/s3
+POST database/rotate-role/s3
+DELETE database/static-roles/s3
+POST database/static-roles/s4 {"db_name":"pg","username":"$a.data.username","rotation_period":"5","credential_type":"rsa_private_key"}
+POST database/static-roles/s4 {"db_name":"pg","username":"$a.data.username","rotation_period":"5","credential_config":{"password_policy":"nn"}}
+POST database/static-roles/s4 {"db_name":"pg","username":"$a.data.username","rotation_period":"5","skip_import_rotation":true}
+POST database/static-roles/s4 {"db_name":"pg","username":"$a.data.username","rotation_period":"5","self_managed_password":"x"}
+POST database/static-roles/s4 {"db_name":"pg","username":"$a.data.username","rotation_period":"5"}
+GET database/static-creds/s4
+POST database/static-roles/s5 {"db_name":"pg","username":"$a.data.username","rotation_period":"1h","self_managed_password":"apppw"}
+GET database/static-roles/s5
+GET database/static-creds/s5
+DELETE database/static-roles/s5
+POST database/static-roles/s5 {"db_name":"pg","username":"$a.data.username","rotation_period":"1h","skip_import_rotation":true}
+GET database/static-roles/s5
+GET database/static-creds/s5
+POST database/static-roles/s5 {"username":"$a.data.username","password":"abc"}
+GET database/static-creds/s5
+POST database/rotate-role/s5
+GET database/static-creds/s5
+DELETE database/static-roles/s5

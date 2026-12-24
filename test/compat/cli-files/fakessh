@@ -1,0 +1,10 @@
+#!/bin/bash
+echo "ssh called with $# arguments:"
+for a in "$@"; do echo "  [$a]" | sed -E 's#/tmp/[^]]*#TEMP#'; done
+for a in "$@"; do
+  f="${a#-o UserKnownHostsFile=}"
+  [ "$f" != "$a" ] && [ -s "$f" ] && { echo "known hosts, $(stat -c %a "$f"):"; cut -c1-60 "$f" | od -c | tail -1; cut -c1-40 "$f"; }
+  case "$a" in /tmp/*) echo "certificate, $(stat -c %a "$a"):"; cut -c1-32 "$a"; ssh-keygen -L -f "$a" 2>&1 | grep -v '^/tmp\|Key ID\|Serial\|cert:\|Public key\|Signing CA';; esac
+done
+[ -n "$SSHPASS" ] && echo "SSHPASS is set"
+exit ${FAKE_EXIT:-0}

@@ -1,0 +1,26 @@
+# Which namespaces a caller sees
+OPENBAO
+DIFF as in Vault
+GET sys/internal/ui/namespaces
+POST sys/namespaces/a {}
+POST sys/namespaces/b {}
+POST sys/namespaces/a/c {}
+POST sys/namespaces/a/d {}
+PUT sys/policy/p {"policy":"path \"a/c/*\" { capabilities = [\"read\"] }"}
+POST auth/token/create {"policies":["p"]}
+SAVE t
+POST auth/token/create {"policies":["default"]}
+SAVE d
+GET sys/internal/ui/namespaces
+TOKEN $t.auth.client_token
+GET sys/internal/ui/namespaces
+GET a/sys/internal/ui/namespaces
+GET b/sys/internal/ui/namespaces
+TOKEN $d.auth.client_token
+GET sys/internal/ui/namespaces
+GET a/sys/internal/ui/namespaces
+TOKEN bad
+GET sys/internal/ui/namespaces
+TOKEN none
+GET sys/internal/ui/namespaces
+GET a/sys/internal/ui/namespaces

@@ -1,0 +1,49 @@
+POST auth/token/roles/r {"allowed_entity_aliases":"*"}
+POST sys/policy/all {"policy":"path \"*\" {capabilities=[\"read\",\"update\",\"list\"]}"}
+POST auth/token/create/r {"entity_alias":"x","policies":["all"]}
+SAVE x
+POST identity/oidc/scope/s1 {"template":"{\"q\":1,\"a\":1}"}
+POST identity/oidc/scope/s2 {"template":"{\"q\":2,\"a\":1}"}
+POST identity/oidc/client/ce {"redirect_uris":["http://127.0.0.1:1/cb"],"assignments":"allow_all"}
+GET identity/oidc/client/ce
+SAVE ce
+ANYORDER
+POST identity/oidc/provider/p {"allowed_client_ids":["*"],"scopes_supported":["s1","s2"]}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid s2 s1","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+DIFF the reference names the two scopes in a random order
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid s1","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE t
+POST identity/oidc/provider/p/authorize {"scope":"openid s1","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+TOKEN root
+DELETE identity/oidc/scope/s1
+POST identity/oidc/provider/p {"scopes_supported":["s2"]}
+DELETE identity/oidc/scope/s1
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid s1","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+TOKEN root
+POST identity/entity/id/$x.auth.entity_id {"disabled":true}
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN root
+POST identity/entity/id/$x.auth.entity_id {"disabled":false}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid s1","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+TOKEN root
+DELETE identity/entity/id/$x.auth.entity_id
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}

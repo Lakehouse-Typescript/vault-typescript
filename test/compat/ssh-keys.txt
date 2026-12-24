@@ -1,0 +1,189 @@
+POST sys/mounts/ssh {"type":"ssh"}
+POST ssh/config/ca {"key_type":"rsa","key_bits":2048}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":2048}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":[2048,3072]}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":"2048,3072"}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":"2048"}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":"abc"}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":0}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":[]}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":true}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":{"a":1}}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"foo":1}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ssh-rsa":2048}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ec":256}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ecdsa":[256,384]}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ecdsa":0}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ecdsa-sha2-nistp256":0}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ed25519":0}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ed25519":1}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"ssh-ed25519":0}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"dsa":1024}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"RSA":2048}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":2048,"ed25519":0}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":2.5}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":-1}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":{"rsa":null}}
+GET ssh/roles/k
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6WO4jN3ToMuiTDInFGZjHzZ569jakXUgaI8nsUgWg2 x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCWHzgK+hzGCL/o4+CD9/h7pN8jcYnFUhJj7H/4i8NqHkGNyQjASO1eHlQF0NqbO7LMV4AzjALOaKrfObmn4oLE3GPADPfZs2ff5vXDsOY50mmAvrBrFxzw+zXJiv1qHzj21kDEaxJwdjPIZG52ZHC63c5ivkH36l1SXrTEOEjS/ycjj34gzKqAQbHYY7A4U1gNb2lkE4FSl0NHug+aTLF/6pa8ZE9CU6ab8HpmInKyEIBNxTEu09yhuNvDGodc2V6LAaKbE0EFwv0Iyak8kmN8+1pXihnHMVwvJyiwr5wJHa8lBEAr0ftFzjgw80SkiKFdOjDUA1ddWwEljbBb7rph me@host"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFBpCKq4gm4LZs/9ChseS+s7W8UiHdneWapFYMgwb6/uPZDXvf9HdEdeYgcuqhMiQNMCOvuc78XxPw0nr/6ujRY= x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAU70YJAYqpMiS9qjOaJIfcNNJErvZDmYY05OIsBj/VfMJZcGp+Gjuao9cybB4RXxCzAsiWJF7lJlPanfW6xKksJIE0Iep2Vn4xG8oDtn4aZxzBdUee4bSBC5BudrH7HeQ== x"}
+POST ssh/sign/k {"valid_principals":"x","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCyj83m4mjRIjjlR4M8PgG9v9a/8M9R79ins1crgd9dVWlH9S98i7sTnGjSzL/Q/sVk8EGkwW08Y8FsALzK7rTBd1Q4Ky5rxFHwsYXDQdygSu2Bs3dnVQQH8tStfgZp0psmK0S0rfGy6r55ghyb4ai37MDMk7sWqtZRpsSOtQt8QQ=="}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":"x"}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":[1]}
+POST ssh/roles/k {"key_type":"ca","allow_user_certificates":true,"allowed_users":"*","allowed_user_key_lengths":"{\"rsa\":2048}"}
+GET ssh/roles/kPOST ssh/issue/k {"key_type":"ed25519"}
+POST ssh/issue/k {"key_type":"ec"}
+POST ssh/issue/k {}
+POST ssh/issue/k {"key_type":"rsa","key_bits":2048}
+POST ssh/issue/k {"key_type":"rsa","key_bits":1024}
+POST ssh/issue/k {"key_type":"foo"}
+POST ssh/issue/k {"key_type":"ec","key_bits":255}
+POST ssh/issue/k {"key_type":"ed25519","key_bits":255}
+POST ssh/issue/k {"key_type":"ssh-rsa"}
+POST ssh/issue/k {"key_type":""}
+POST ssh/issue/k {"key_type":"rsa","key_bits":3072}
+POST ssh/issue/k {"key_type":"rsa","key_bits":5000}
+POST ssh/issue/k {"key_type":"rsa","key_bits":8192}
+POST ssh/issue/k {"key_type":"ec","key_bits":224}
+POST ssh/issue/k {"key_type":"rsa","key_bits":4096}
+POST ssh/issue/k {"key_type":"ec","key_bits":521}

@@ -1,0 +1,21 @@
+POST identity/mfa/method/duo {"secret_key":"s","integration_key":"i","api_hostname":"foo.baz","push_info":"p","username_format":"{}"}
+SAVE m
+GET identity/mfa/method/duo/$m.data.method_id
+POST identity/mfa/method/duo/$m.data.method_id {"secret_key":"s2","integration_key":"i2","api_hostname":"foo.baz","push_info":"p2","username_format":""}
+GET identity/mfa/method/duo/$m.data.method_id
+POST identity/mfa/method/duo/$m.data.method_id {"secret_key":"s2","integration_key":"i2","api_hostname":"foo.baz","username_format":"x"}
+GET identity/mfa/method/duo/$m.data.method_id
+POST identity/mfa/method/duo/$m.data.method_id {"secret_key":"s2","integration_key":"i2","api_hostname":"foo.baz"}
+GET identity/mfa/method/duo/$m.data.method_id
+POST identity/mfa/method/duo/$m.data.method_id {"secret_key":"s2","integration_key":"i2","api_hostname":"foo.baz","username_format":null}
+GET identity/mfa/method/duo/$m.data.method_id
+POST identity/mfa/method/okta {"org_name":"o","api_token":"t","username_format":"{}","base_url":"foo.baz","primary_email":true}
+SAVE m
+POST identity/mfa/method/okta/$m.data.method_id {"org_name":"o2","api_token":"t2"}
+GET identity/mfa/method/okta/$m.data.method_id
+POST identity/mfa/method/okta/$m.data.method_id {"org_name":"o2","api_token":"t2","username_format":"","base_url":"","primary_email":false}
+GET identity/mfa/method/okta/$m.data.method_id
+POST identity/mfa/method/totp {"issuer":"a","period":60,"digits":8,"skew":0,"max_validation_attempts":9,"qr_size":100,"algorithm":"SHA512","key_size":30}
+SAVE m
+POST identity/mfa/method/totp/$m.data.method_id {"issuer":"b"}
+GET identity/mfa/method/totp/$m.data.method_id

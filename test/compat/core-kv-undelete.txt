@@ -1,0 +1,42 @@
+# Versions with an end of life, deleted and brought back
+POST sys/mounts/kv2 {"type":"kv-v2"}
+POST kv2/metadata/b {"delete_version_after":5}
+GET kv2/metadata/b
+POST kv2/data/b {"options":{},"data":{}}
+GET kv2/metadata/b
+POST kv2/undelete/b {"versions":"1"}
+GET kv2/metadata/b
+POST kv2/undelete/b {"versions":"7"}
+GET kv2/metadata/b
+POST kv2/data/b {"options":{},"data":{}}
+POST kv2/undelete/b {"versions":"a,b"}
+GET kv2/metadata/b
+POST kv2/delete/b {"versions":[2]}
+GET kv2/metadata/b
+POST kv2/undelete/b {"versions":[2]}
+GET kv2/metadata/b
+POST kv2/metadata/b {"delete_version_after":"24h"}
+GET kv2/metadata/b
+POST kv2/data/b {"data":{}}
+GET kv2/metadata/b
+DELETE kv2/data/b
+GET kv2/metadata/b
+POST kv2/undelete/b {"versions":[3]}
+GET kv2/metadata/b
+GET kv2/data/b
+POST kv2/config {"delete_version_after":"1h"}
+POST kv2/metadata/c {"max_versions":5}
+POST kv2/data/c {"data":{}}
+POST kv2/config {"delete_version_after":"0s"}
+POST kv2/undelete/c {"versions":[1]}
+GET kv2/metadata/c
+POST kv2/config {"delete_version_after":"2h"}
+POST kv2/undelete/c {"versions":[1]}
+GET kv2/metadata/c
+POST kv2/destroy/c {"versions":[1]}
+POST kv2/undelete/c {"versions":[1]}
+GET kv2/metadata/c
+POST kv2/metadata/c {"delete_version_after":"0s"}
+POST kv2/data/c {"data":{}}
+POST kv2/undelete/c {"versions":[2]}
+GET kv2/metadata/c

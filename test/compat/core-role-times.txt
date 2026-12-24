@@ -1,0 +1,53 @@
+# Old and new names of the times of a token role
+POST auth/token/roles/a {"token_explicit_max_ttl":"100000h"}
+GET auth/token/roles/a
+POST auth/token/roles/a {}
+GET auth/token/roles/a
+POST auth/token/roles/b {"explicit_max_ttl":"100000h"}
+GET auth/token/roles/b
+POST auth/token/roles/b {}
+GET auth/token/roles/b
+POST auth/token/roles/b {"token_explicit_max_ttl":"200000h"}
+GET auth/token/roles/b
+POST auth/token/roles/b {}
+GET auth/token/roles/b
+POST auth/token/roles/c {"explicit_max_ttl":"100000h","token_explicit_max_ttl":"200000h"}
+GET auth/token/roles/c
+POST auth/token/roles/c {}
+POST auth/token/roles/d {"explicit_max_ttl":"100000h","token_explicit_max_ttl":"1h"}
+GET auth/token/roles/d
+POST auth/token/roles/d {}
+POST auth/token/roles/e {"explicit_max_ttl":"1h","token_explicit_max_ttl":"100000h"}
+GET auth/token/roles/e
+POST auth/token/roles/e {}
+POST auth/token/roles/a {"token_period":"100000h"}
+GET auth/token/roles/a
+POST auth/token/roles/a {}
+GET auth/token/roles/a
+POST auth/token/roles/b {"period":"100000h"}
+GET auth/token/roles/b
+POST auth/token/roles/b {}
+GET auth/token/roles/b
+POST auth/token/roles/b {"token_period":"200000h"}
+GET auth/token/roles/b
+POST auth/token/roles/b {}
+GET auth/token/roles/b
+POST auth/token/roles/c {"period":"100000h","token_period":"200000h"}
+GET auth/token/roles/c
+POST auth/token/roles/c {}
+POST auth/token/roles/d {"period":"100000h","token_period":"1h"}
+GET auth/token/roles/d
+POST auth/token/roles/d {}
+POST auth/token/roles/e {"period":"1h","token_period":"100000h"}
+GET auth/token/roles/e
+POST auth/token/roles/e {}
+POST auth/token/roles/p {"period":"1h","explicit_max_ttl":"2h"}
+POST auth/token/create/p {}
+POST auth/token/roles/p {"token_period":0}
+GET auth/token/roles/p
+POST auth/token/create/p {}
+POST auth/token/roles/p {"token_explicit_max_ttl":0}
+GET auth/token/roles/p
+POST auth/token/create/p {}
+SAVE t
+POST auth/token/lookup {"token":"$t.auth.client_token"}

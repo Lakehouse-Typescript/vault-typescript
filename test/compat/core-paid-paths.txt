@@ -1,0 +1,593 @@
+# Paths of the paid edition with every method, signature algorithms, group types and paid key types.
+X509
+GET sys/license
+LIST sys/license
+POST sys/license {}
+PUT sys/license {}
+PATCH sys/license {}
+DELETE sys/license
+GET sys/license/
+LIST sys/license/
+POST sys/license/ {}
+PUT sys/license/ {}
+PATCH sys/license/ {}
+DELETE sys/license/
+GET sys/license/status
+LIST sys/license/status
+POST sys/license/status {}
+PUT sys/license/status {}
+PATCH sys/license/status {}
+DELETE sys/license/status
+GET sys/control-group
+LIST sys/control-group
+POST sys/control-group {}
+PUT sys/control-group {}
+PATCH sys/control-group {}
+DELETE sys/control-group
+GET sys/control-group/
+LIST sys/control-group/
+POST sys/control-group/ {}
+PUT sys/control-group/ {}
+PATCH sys/control-group/ {}
+DELETE sys/control-group/
+GET sys/control-group/authorize
+LIST sys/control-group/authorize
+POST sys/control-group/authorize {}
+PUT sys/control-group/authorize {}
+PATCH sys/control-group/authorize {}
+DELETE sys/control-group/authorize
+GET sys/control-group/request
+LIST sys/control-group/request
+POST sys/control-group/request {}
+PUT sys/control-group/request {}
+PATCH sys/control-group/request {}
+DELETE sys/control-group/request
+GET sys/config/control-group
+LIST sys/config/control-group
+POST sys/config/control-group {}
+PUT sys/config/control-group {}
+PATCH sys/config/control-group {}
+DELETE sys/config/control-group
+GET sys/config/control-group/
+LIST sys/config/control-group/
+POST sys/config/control-group/ {}
+PUT sys/config/control-group/ {}
+PATCH sys/config/control-group/ {}
+DELETE sys/config/control-group/
+GET sys/config/group-policy-application
+LIST sys/config/group-policy-application
+POST sys/config/group-policy-application {}
+PUT sys/config/group-policy-application {}
+PATCH sys/config/group-policy-application {}
+DELETE sys/config/group-policy-application
+GET sys/config/group-policy-application/
+LIST sys/config/group-policy-application/
+POST sys/config/group-policy-application/ {}
+PUT sys/config/group-policy-application/ {}
+PATCH sys/config/group-policy-application/ {}
+DELETE sys/config/group-policy-application/
+GET sys/mfa/method
+LIST sys/mfa/method
+POST sys/mfa/method {}
+PUT sys/mfa/method {}
+PATCH sys/mfa/method {}
+DELETE sys/mfa/method
+GET sys/mfa/method/
+LIST sys/mfa/method/
+POST sys/mfa/method/ {}
+PUT sys/mfa/method/ {}
+PATCH sys/mfa/method/ {}
+DELETE sys/mfa/method/
+GET sys/mfa/method/x
+LIST sys/mfa/method/x
+POST sys/mfa/method/x {}
+PUT sys/mfa/method/x {}
+PATCH sys/mfa/method/x {}
+DELETE sys/mfa/method/x
+GET sys/mfa/method/totp/x
+LIST sys/mfa/method/totp/x
+POST sys/mfa/method/totp/x {}
+PUT sys/mfa/method/totp/x {}
+PATCH sys/mfa/method/totp/x {}
+DELETE sys/mfa/method/totp/x
+GET sys/mfa/validate
+LIST sys/mfa/validate
+POST sys/mfa/validate {}
+PUT sys/mfa/validate {}
+PATCH sys/mfa/validate {}
+DELETE sys/mfa/validate
+GET sys/well-known
+LIST sys/well-known
+POST sys/well-known {}
+PUT sys/well-known {}
+PATCH sys/well-known {}
+DELETE sys/well-known
+GET sys/well-known/
+LIST sys/well-known/
+POST sys/well-known/ {}
+PUT sys/well-known/ {}
+PATCH sys/well-known/ {}
+DELETE sys/well-known/
+GET sys/well-known/x
+LIST sys/well-known/x
+POST sys/well-known/x {}
+PUT sys/well-known/x {}
+PATCH sys/well-known/x {}
+DELETE sys/well-known/x
+GET sys/managed-keys
+LIST sys/managed-keys
+POST sys/managed-keys {}
+PUT sys/managed-keys {}
+PATCH sys/managed-keys {}
+DELETE sys/managed-keys
+GET sys/managed-keys/
+LIST sys/managed-keys/
+POST sys/managed-keys/ {}
+PUT sys/managed-keys/ {}
+PATCH sys/managed-keys/ {}
+DELETE sys/managed-keys/
+GET sys/managed-keys/pkcs11
+LIST sys/managed-keys/pkcs11
+POST sys/managed-keys/pkcs11 {}
+PUT sys/managed-keys/pkcs11 {}
+PATCH sys/managed-keys/pkcs11 {}
+DELETE sys/managed-keys/pkcs11
+GET sys/managed-keys/pkcs11/x
+LIST sys/managed-keys/pkcs11/x
+POST sys/managed-keys/pkcs11/x {}
+PUT sys/managed-keys/pkcs11/x {}
+PATCH sys/managed-keys/pkcs11/x {}
+DELETE sys/managed-keys/pkcs11/x
+GET sys/managed-keys/pkcs11/x/test/sign
+LIST sys/managed-keys/pkcs11/x/test/sign
+POST sys/managed-keys/pkcs11/x/test/sign {}
+PUT sys/managed-keys/pkcs11/x/test/sign {}
+PATCH sys/managed-keys/pkcs11/x/test/sign {}
+DELETE sys/managed-keys/pkcs11/x/test/sign
+GET sys/policies/rgp
+LIST sys/policies/rgp
+POST sys/policies/rgp {}
+PUT sys/policies/rgp {}
+PATCH sys/policies/rgp {}
+DELETE sys/policies/rgp
+GET sys/policies/rgp/
+LIST sys/policies/rgp/
+POST sys/policies/rgp/ {}
+PUT sys/policies/rgp/ {}
+PATCH sys/policies/rgp/ {}
+DELETE sys/policies/rgp/
+GET sys/policies/rgp/x
+LIST sys/policies/rgp/x
+POST sys/policies/rgp/x {}
+PUT sys/policies/rgp/x {}
+PATCH sys/policies/rgp/x {}
+DELETE sys/policies/rgp/x
+GET sys/policies/egp
+LIST sys/policies/egp
+POST sys/policies/egp {}
+PUT sys/policies/egp {}
+PATCH sys/policies/egp {}
+DELETE sys/policies/egp
+GET sys/policies/egp/
+LIST sys/policies/egp/
+POST sys/policies/egp/ {}
+PUT sys/policies/egp/ {}
+PATCH sys/policies/egp/ {}
+DELETE sys/policies/egp/
+GET sys/policies/egp/x
+LIST sys/policies/egp/x
+POST sys/policies/egp/x {}
+PUT sys/policies/egp/x {}
+PATCH sys/policies/egp/x {}
+DELETE sys/policies/egp/x
+GET sys/policies/x
+LIST sys/policies/x
+POST sys/policies/x {}
+PUT sys/policies/x {}
+PATCH sys/policies/x {}
+DELETE sys/policies/x
+GET sys/quotas/lease-count
+LIST sys/quotas/lease-count
+POST sys/quotas/lease-count {}
+PUT sys/quotas/lease-count {}
+PATCH sys/quotas/lease-count {}
+DELETE sys/quotas/lease-count
+GET sys/quotas/lease-count/
+LIST sys/quotas/lease-count/
+POST sys/quotas/lease-count/ {}
+PUT sys/quotas/lease-count/ {}
+PATCH sys/quotas/lease-count/ {}
+DELETE sys/quotas/lease-count/
+GET sys/quotas/lease-count/x
+LIST sys/quotas/lease-count/x
+POST sys/quotas/lease-count/x {}
+PUT sys/quotas/lease-count/x {}
+PATCH sys/quotas/lease-count/x {}
+DELETE sys/quotas/lease-count/x
+GET sys/replication
+LIST sys/replication
+POST sys/replication {}
+PUT sys/replication {}
+PATCH sys/replication {}
+DELETE sys/replication
+GET sys/replication/status
+LIST sys/replication/status
+POST sys/replication/status {}
+PUT sys/replication/status {}
+PATCH sys/replication/status {}
+DELETE sys/replication/status
+GET sys/replication/
+LIST sys/replication/
+POST sys/replication/ {}
+PUT sys/replication/ {}
+PATCH sys/replication/ {}
+DELETE sys/replication/
+GET sys/replication/dr/status
+LIST sys/replication/dr/status
+DIFF the usual form of the error
+POST sys/replication/dr/status {}
+DIFF the usual form of the error
+PUT sys/replication/dr/status {}
+DIFF the usual form of the error
+PATCH sys/replication/dr/status {}
+DIFF the usual form of the error
+DELETE sys/replication/dr/status
+GET sys/replication/performance/status
+LIST sys/replication/performance/status
+DIFF the usual form of the error
+POST sys/replication/performance/status {}
+DIFF the usual form of the error
+PUT sys/replication/performance/status {}
+DIFF the usual form of the error
+PATCH sys/replication/performance/status {}
+DIFF the usual form of the error
+DELETE sys/replication/performance/status
+GET sys/replication/performance/primary/enable
+LIST sys/replication/performance/primary/enable
+POST sys/replication/performance/primary/enable {}
+PUT sys/replication/performance/primary/enable {}
+PATCH sys/replication/performance/primary/enable {}
+DELETE sys/replication/performance/primary/enable
+GET sys/replication/recover
+LIST sys/replication/recover
+POST sys/replication/recover {}
+PUT sys/replication/recover {}
+PATCH sys/replication/recover {}
+DELETE sys/replication/recover
+GET sys/replication/merkle-check
+LIST sys/replication/merkle-check
+POST sys/replication/merkle-check {}
+PUT sys/replication/merkle-check {}
+PATCH sys/replication/merkle-check {}
+DELETE sys/replication/merkle-check
+GET sys/replication/dr/secondary/x
+LIST sys/replication/dr/secondary/x
+POST sys/replication/dr/secondary/x {}
+PUT sys/replication/dr/secondary/x {}
+PATCH sys/replication/dr/secondary/x {}
+DELETE sys/replication/dr/secondary/x
+DIFF the path also exists without the slash at its end
+GET sys/storage/raft/snapshot-auto/config
+LIST sys/storage/raft/snapshot-auto/config
+DIFF the path also exists without the slash at its end
+POST sys/storage/raft/snapshot-auto/config {}
+DIFF the path also exists without the slash at its end
+PUT sys/storage/raft/snapshot-auto/config {}
+DIFF the path also exists without the slash at its end
+PATCH sys/storage/raft/snapshot-auto/config {}
+DIFF the path also exists without the slash at its end
+DELETE sys/storage/raft/snapshot-auto/config
+GET sys/storage/raft/snapshot-auto/config/
+LIST sys/storage/raft/snapshot-auto/config/
+POST sys/storage/raft/snapshot-auto/config/ {}
+PUT sys/storage/raft/snapshot-auto/config/ {}
+PATCH sys/storage/raft/snapshot-auto/config/ {}
+DELETE sys/storage/raft/snapshot-auto/config/
+GET sys/storage/raft/snapshot-auto/config/x
+LIST sys/storage/raft/snapshot-auto/config/x
+POST sys/storage/raft/snapshot-auto/config/x {}
+PUT sys/storage/raft/snapshot-auto/config/x {}
+PATCH sys/storage/raft/snapshot-auto/config/x {}
+DELETE sys/storage/raft/snapshot-auto/config/x
+GET sys/storage/raft/snapshot-auto/status/x
+LIST sys/storage/raft/snapshot-auto/status/x
+POST sys/storage/raft/snapshot-auto/status/x {}
+PUT sys/storage/raft/snapshot-auto/status/x {}
+PATCH sys/storage/raft/snapshot-auto/status/x {}
+DELETE sys/storage/raft/snapshot-auto/status/x
+GET sys/storage/raft/snapshot-load
+LIST sys/storage/raft/snapshot-load
+POST sys/storage/raft/snapshot-load {}
+PUT sys/storage/raft/snapshot-load {}
+PATCH sys/storage/raft/snapshot-load {}
+DELETE sys/storage/raft/snapshot-load
+GET sys/storage/raft/snapshot-load/x
+LIST sys/storage/raft/snapshot-load/x
+POST sys/storage/raft/snapshot-load/x {}
+PUT sys/storage/raft/snapshot-load/x {}
+PATCH sys/storage/raft/snapshot-load/x {}
+DELETE sys/storage/raft/snapshot-load/x
+GET sys/sync
+LIST sys/sync
+POST sys/sync {}
+PUT sys/sync {}
+PATCH sys/sync {}
+DELETE sys/sync
+GET sys/sync/
+LIST sys/sync/
+POST sys/sync/ {}
+PUT sys/sync/ {}
+PATCH sys/sync/ {}
+DELETE sys/sync/
+GET sys/sync/config
+LIST sys/sync/config
+POST sys/sync/config {}
+PUT sys/sync/config {}
+PATCH sys/sync/config {}
+DELETE sys/sync/config
+GET sys/sync/destinations
+LIST sys/sync/destinations
+POST sys/sync/destinations {}
+PUT sys/sync/destinations {}
+PATCH sys/sync/destinations {}
+DELETE sys/sync/destinations
+GET sys/sync/destinations/
+LIST sys/sync/destinations/
+POST sys/sync/destinations/ {}
+PUT sys/sync/destinations/ {}
+PATCH sys/sync/destinations/ {}
+DELETE sys/sync/destinations/
+GET sys/sync/destinations/aws-sm/x
+LIST sys/sync/destinations/aws-sm/x
+POST sys/sync/destinations/aws-sm/x {}
+PUT sys/sync/destinations/aws-sm/x {}
+PATCH sys/sync/destinations/aws-sm/x {}
+DELETE sys/sync/destinations/aws-sm/x
+GET sys/sync/associations
+LIST sys/sync/associations
+POST sys/sync/associations {}
+PUT sys/sync/associations {}
+PATCH sys/sync/associations {}
+DELETE sys/sync/associations
+GET sys/sync/github-apps
+LIST sys/sync/github-apps
+POST sys/sync/github-apps {}
+PUT sys/sync/github-apps {}
+PATCH sys/sync/github-apps {}
+DELETE sys/sync/github-apps
+GET sys/config/dr
+LIST sys/config/dr
+POST sys/config/dr {}
+PUT sys/config/dr {}
+PATCH sys/config/dr {}
+DELETE sys/config/dr
+GET sys/config/entropy
+LIST sys/config/entropy
+POST sys/config/entropy {}
+PUT sys/config/entropy {}
+PATCH sys/config/entropy {}
+DELETE sys/config/entropy
+GET sys/config/seal
+LIST sys/config/seal
+POST sys/config/seal {}
+PUT sys/config/seal {}
+PATCH sys/config/seal {}
+DELETE sys/config/seal
+GET sys/seal-backend-status
+LIST sys/seal-backend-status
+POST sys/seal-backend-status {}
+PUT sys/seal-backend-status {}
+PATCH sys/seal-backend-status {}
+DELETE sys/seal-backend-status
+GET sys/sealwrap/rewrap
+LIST sys/sealwrap/rewrap
+POST sys/sealwrap/rewrap {}
+PUT sys/sealwrap/rewrap {}
+PATCH sys/sealwrap/rewrap {}
+DELETE sys/sealwrap/rewrap
+GET sys/internal/ui/authenticated-messages
+LIST sys/internal/ui/authenticated-messages
+DIFF the usual form of the error
+POST sys/internal/ui/authenticated-messages {}
+DIFF the usual form of the error
+PUT sys/internal/ui/authenticated-messages {}
+DIFF the usual form of the error
+PATCH sys/internal/ui/authenticated-messages {}
+DIFF the usual form of the error
+DELETE sys/internal/ui/authenticated-messages
+GET sys/internal/ui/unauthenticated-messages
+LIST sys/internal/ui/unauthenticated-messages
+POST sys/internal/ui/unauthenticated-messages {}
+PUT sys/internal/ui/unauthenticated-messages {}
+PATCH sys/internal/ui/unauthenticated-messages {}
+DELETE sys/internal/ui/unauthenticated-messages
+GET sys/config/ui/custom-messages
+LIST sys/config/ui/custom-messages
+POST sys/config/ui/custom-messages {}
+PUT sys/config/ui/custom-messages {}
+PATCH sys/config/ui/custom-messages {}
+DELETE sys/config/ui/custom-messages
+GET sys/config/ui/custom-messages/
+LIST sys/config/ui/custom-messages/
+POST sys/config/ui/custom-messages/ {}
+PUT sys/config/ui/custom-messages/ {}
+PATCH sys/config/ui/custom-messages/ {}
+DELETE sys/config/ui/custom-messages/
+GET sys/config/ui/custom-messages/x
+LIST sys/config/ui/custom-messages/x
+POST sys/config/ui/custom-messages/x {}
+PUT sys/config/ui/custom-messages/x {}
+PATCH sys/config/ui/custom-messages/x {}
+DELETE sys/config/ui/custom-messages/x
+GET sys/config/ui/login/default-auth
+LIST sys/config/ui/login/default-auth
+POST sys/config/ui/login/default-auth {}
+PUT sys/config/ui/login/default-auth {}
+PATCH sys/config/ui/login/default-auth {}
+DELETE sys/config/ui/login/default-auth
+GET sys/config/ui/login/default-auth/
+LIST sys/config/ui/login/default-auth/
+POST sys/config/ui/login/default-auth/ {}
+PUT sys/config/ui/login/default-auth/ {}
+PATCH sys/config/ui/login/default-auth/ {}
+DELETE sys/config/ui/login/default-auth/
+GET sys/config/ui/login/default-auth/x
+LIST sys/config/ui/login/default-auth/x
+POST sys/config/ui/login/default-auth/x {}
+PUT sys/config/ui/login/default-auth/x {}
+PATCH sys/config/ui/login/default-auth/x {}
+DELETE sys/config/ui/login/default-auth/x
+GET sys/reporting/scan
+LIST sys/reporting/scan
+POST sys/reporting/scan {}
+PUT sys/reporting/scan {}
+PATCH sys/reporting/scan {}
+DELETE sys/reporting/scan
+GET sys/utilization
+LIST sys/utilization
+POST sys/utilization {}
+PUT sys/utilization {}
+PATCH sys/utilization {}
+DELETE sys/utilization
+GET sys/utilization-report
+LIST sys/utilization-report
+POST sys/utilization-report {}
+PUT sys/utilization-report {}
+PATCH sys/utilization-report {}
+DELETE sys/utilization-report
+DIFF usage numbers are not collected
+GET sys/billing/overview
+LIST sys/billing/overview
+DIFF usage numbers are not collected
+POST sys/billing/overview {}
+DIFF usage numbers are not collected
+PUT sys/billing/overview {}
+DIFF usage numbers are not collected
+PATCH sys/billing/overview {}
+DIFF usage numbers are not collected
+DELETE sys/billing/overview
+GET sys/billing/config
+LIST sys/billing/config
+DIFF usage numbers are not collected
+POST sys/billing/config {}
+DIFF usage numbers are not collected
+PUT sys/billing/config {}
+PATCH sys/billing/config {}
+DELETE sys/billing/config
+GET sys/billing/certificates
+LIST sys/billing/certificates
+POST sys/billing/certificates {}
+PUT sys/billing/certificates {}
+PATCH sys/billing/certificates {}
+DELETE sys/billing/certificates
+GET sys/redirect
+LIST sys/redirect
+POST sys/redirect {}
+PUT sys/redirect {}
+PATCH sys/redirect {}
+DELETE sys/redirect
+GET sys/plugins/runtimes/catalog
+LIST sys/plugins/runtimes/catalog
+POST sys/plugins/runtimes/catalog {}
+PUT sys/plugins/runtimes/catalog {}
+PATCH sys/plugins/runtimes/catalog {}
+DELETE sys/plugins/runtimes/catalog
+GET sys/plugins/runtimes/catalog/
+LIST sys/plugins/runtimes/catalog/
+POST sys/plugins/runtimes/catalog/ {}
+PUT sys/plugins/runtimes/catalog/ {}
+PATCH sys/plugins/runtimes/catalog/ {}
+DELETE sys/plugins/runtimes/catalog/
+GET sys/plugins/runtimes/catalog/container
+LIST sys/plugins/runtimes/catalog/container
+POST sys/plugins/runtimes/catalog/container {}
+PUT sys/plugins/runtimes/catalog/container {}
+PATCH sys/plugins/runtimes/catalog/container {}
+DELETE sys/plugins/runtimes/catalog/container
+GET sys/plugins/runtimes/catalog/container/x
+LIST sys/plugins/runtimes/catalog/container/x
+DIFF all engines are built in
+POST sys/plugins/runtimes/catalog/container/x {}
+DIFF all engines are built in
+PUT sys/plugins/runtimes/catalog/container/x {}
+PATCH sys/plugins/runtimes/catalog/container/x {}
+DELETE sys/plugins/runtimes/catalog/container/x
+GET sys/unknown
+LIST sys/unknown
+POST sys/unknown {}
+PUT sys/unknown {}
+PATCH sys/unknown {}
+DELETE sys/unknown
+GET sys/unknown/
+LIST sys/unknown/
+POST sys/unknown/ {}
+PUT sys/unknown/ {}
+PATCH sys/unknown/ {}
+DELETE sys/unknown/
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"a","key_type":"ed25519"}
+PATCH pki/issuer/default {"revocation_signature_algorithm":"pureed25519"}
+PATCH pki/issuer/default {"revocation_signature_algorithm":"PureEd25519"}
+PATCH pki/issuer/default {"revocation_signature_algorithm":"ed25519"}
+PATCH pki/issuer/default {"revocation_signature_algorithm":"Ed25519"}
+DIFF the reference lists the names in random order
+PATCH pki/issuer/default {"revocation_signature_algorithm":"pure-ed25519"}
+PATCH pki/issuer/default {"revocation_signature_algorithm":"mldsa44"}
+PATCH pki/issuer/default {"revocation_signature_algorithm":"MLDSA44"}
+DIFF the reference lists the names in random order
+PATCH pki/issuer/default {"revocation_signature_algorithm":"ml-dsa-44"}
+DIFF the reference lists the names in random order
+PATCH pki/issuer/default {"revocation_signature_algorithm":"x"}
+PATCH pki/issuer/default {"revocation_signature_algorithm":""}
+DIFF the reference lists the names in random order
+PATCH pki/issuer/default {"revocation_signature_algorithm":"ecdsawithsha1"}
+DIFF the reference lists the names in random order
+PATCH pki/issuer/default {"revocation_signature_algorithm":"sha1withrsa"}
+DIFF the reference lists the names in random order
+PATCH pki/issuer/default {"revocation_signature_algorithm":"dsawithsha1"}
+DIFF the reference lists the names in random order
+PATCH pki/issuer/default {"revocation_signature_algorithm":"unknown"}
+GET pki/issuer/default
+POST sys/mounts/pkr {"type":"pki"}
+POST pkr/root/generate/internal {"common_name":"a","key_type":"rsa"}
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"pureed25519"}
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"ed25519"}
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"sha256withrsa"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"sha-256-with-rsa"}
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"sha256withrsapss"}
+POST identity/group {"name":"a","type":"internal"}
+POST identity/group {"name":"a","type":"","scim_client_id":"x"}
+POST identity/group {"name":"a","type":"external","scim_client_id":"x"}
+POST identity/group {"name":"a","type":"x","scim_client_id":"x"}
+POST identity/group {"name":"a","type":"internal","scim_client_id":"x"}
+POST identity/group {"name":"a","scim_client_id":"x"}
+POST identity/group {"name":"b","type":"x","scim_client_id":"x"}
+POST identity/group {"name":"b","type":"","scim_client_id":"x"}
+POST identity/group {"name":"b","scim_client_id":"x"}
+POST identity/group {"name":"a","type":"","member_entity_ids":["nope"]}
+POST identity/group {"name":"a","scim_client_id":"x","member_entity_ids":["nope"]}
+POST identity/group {"name":"a","scim_client_id":"x","member_group_ids":["nope"]}
+POST identity/group/name/a {"type":"","scim_client_id":"x"}
+POST identity/group {"name":"a","type":"external","member_entity_ids":["nope"]}
+POST identity/group {"name":"a","scim_client_id":"x","metadata":"x"}
+POST identity/group {"name":"a","type":"","metadata":"x"}
+POST identity/group {"name":"a","scim_client_id":""}
+GET identity/group/name/a
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/a {"type":"hybrid"}
+POST transit/keys/a {"type":"hybrid","parameter_set":"44"}
+POST transit/keys/a {"type":"hybrid","parameter_set":"44","hybrid_key_type_pqc":"ml-dsa"}
+POST transit/keys/a {"type":"hybrid","parameter_set":"44","hybrid_key_type_pqc":"ml-dsa","hybrid_key_type_ec":"ed25519"}
+POST transit/keys/a {"type":"hybrid","parameter_set":"44","hybrid_key_type_pqc":"ml-dsa","hybrid_key_type_ec":"ed25519","key_size":2}
+POST transit/keys/a {"type":"hybrid","parameter_set":"44","hybrid_key_type_pqc":"ml-dsa","hybrid_key_type_ec":"x"}
+POST transit/keys/a {"type":"hybrid","parameter_set":"45","hybrid_key_type_pqc":"ml-dsa","hybrid_key_type_ec":"ed25519"}
+POST transit/keys/a {"type":"hybrid","hybrid_key_type_pqc":"x"}
+POST transit/keys/a {"type":"slh-dsa"}
+POST transit/keys/a {"type":"slh-dsa","parameter_set":"44"}
+POST transit/keys/a {"type":"slh-dsa","parameter_set":"slh-dsa-sha2-128s"}
+POST transit/keys/a {"type":"slh-dsa","key_size":2}
+POST transit/keys/a {"type":"aes128-cmac"}
+POST transit/keys/a {"type":"aes128-cmac","key_size":2}
+POST transit/keys/a {"type":"aes256-cmac","derived":true}
+POST transit/keys/a {"type":"managed_key"}

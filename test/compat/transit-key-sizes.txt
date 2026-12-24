@@ -1,0 +1,22 @@
+# Key sizes for types that have none.
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/a {"key_size":2,"type":"service"}
+POST transit/keys/a {"key_size":2,"type":"service","managed_key_id":"1"}
+POST transit/keys/a {"key_size":2,"type":"managed_key","managed_key_id":"1"}
+POST transit/keys/a {"key_size":2,"type":"managed_key"}
+POST transit/keys/a {"key_size":32,"type":"service"}
+POST transit/keys/a {"key_size":0,"type":"service"}
+POST transit/keys/a {"key_size":0,"type":"aes256-gcm96"}
+POST transit/keys/a {"key_size":2,"type":"aes256-gcm96"}
+POST transit/keys/a {"key_size":2,"type":""}
+POST transit/keys/a {"key_size":2,"type":"hmac"}
+POST transit/keys/a {"key_size":2,"type":"service","derived":true}
+POST transit/keys/a {"key_size":2,"type":"service","auto_rotate_period":"8760h"}
+POST transit/keys/a {"key_size":2,"type":"service","auto_rotate_period":"1m"}
+POST transit/keys/a {"key_size":2,"type":"aes256-gcm96","auto_rotate_period":"1m"}
+POST transit/keys/a {"key_size":2,"type":"service","convergent_encryption":true}
+POST transit/keys/a {"key_size":2,"type":"aes256-gcm96","convergent_encryption":true}
+POST transit/keys/a {"key_size":2,"type":"aes256-gcm96","parameter_set":"44"}
+POST transit/keys/a {"type":"service","parameter_set":"44"}
+POST transit/keys/a {"type":"ml-dsa","parameter_set":"45","key_size":2}
+POST transit/keys/a {"type":"hybrid","key_size":2}

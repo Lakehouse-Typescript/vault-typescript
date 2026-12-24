@@ -1,0 +1,54 @@
+POST sys/mounts/r2x {"type":"pki"}
+POST r2x/config/urls {"issuing_certificates":["http://a/{{x}}"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/{x"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/a b"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/<b"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/|"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/^"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/`"]}
+POST r2x/config/urls {"issuing_certificates":["http://a{b/"]}
+POST r2x/config/urls {"issuing_certificates":["http://a b/"]}
+POST r2x/config/urls {"issuing_certificates":["http://a|b/"]}
+DIFF a client could not fetch this address
+POST r2x/config/urls {"issuing_certificates":["http://a\"b/"]}
+DIFF a client could not fetch this address
+POST r2x/config/urls {"issuing_certificates":["http://a<b/"]}
+POST r2x/config/urls {"issuing_certificates":["http:///x"]}
+DIFF a client could not fetch this address
+POST r2x/config/urls {"issuing_certificates":["http://"]}
+POST r2x/config/urls {"issuing_certificates":["http:a"]}
+DIFF a client could not fetch this address
+POST r2x/config/urls {"issuing_certificates":["http:/a"]}
+POST r2x/config/urls {"issuing_certificates":["/a/b"]}
+POST r2x/config/urls {"issuing_certificates":["a/b"]}
+POST r2x/config/urls {"issuing_certificates":["ftp://x"]}
+POST r2x/config/urls {"issuing_certificates":["ldap://x/cn=a,dc=b?x"]}
+POST r2x/config/urls {"issuing_certificates":["HTTP://x"]}
+POST r2x/config/urls {"issuing_certificates":["1http://x"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/%zz"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/%"]}
+POST r2x/config/urls {"issuing_certificates":["http://a:x/"]}
+POST r2x/config/urls {"issuing_certificates":["http://a:99999/"]}
+POST r2x/config/urls {"issuing_certificates":["http://[::1]/x"]}
+POST r2x/config/urls {"issuing_certificates":["http://[::1/x"]}
+DIFF certificates hold addresses in ASCII
+POST r2x/config/urls {"issuing_certificates":["http://a/ü"]}
+DIFF certificates hold addresses in ASCII
+POST r2x/config/urls {"issuing_certificates":["http://ü/"]}
+POST r2x/config/urls {"issuing_certificates":["http://u:p@h/"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/?q=%zz"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/#%zz"]}
+POST r2x/config/urls {"issuing_certificates":["*"]}
+POST r2x/config/urls {"issuing_certificates":["http://a?b c"]}
+POST r2x/config/urls {"issuing_certificates":["urn:foo:bar"]}
+DIFF a client could not fetch this address
+POST r2x/config/urls {"issuing_certificates":["mailto:a@b"]}
+POST r2x/config/urls {"issuing_certificates":[" http://a"]}
+POST r2x/config/urls {"issuing_certificates":["http://a/\\\\b"]}
+POST r2x/config/cluster {"path":"http://a/{b"}
+POST r2x/config/cluster {"path":"a b"}
+POST r2x/config/cluster {"path":"/a"}
+POST r2x/config/cluster {"path":"urn:x"}
+POST r2x/config/cluster {"path":"http://a b"}
+POST r2x/config/cluster {"path":"http://a/ b","aia_path":"http://a/|"}
+DELETE sys/mounts/r2x

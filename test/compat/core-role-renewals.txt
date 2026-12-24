@@ -1,0 +1,141 @@
+# Renewals of tokens made through a role, also after the role changed.
+X509
+POST auth/token/roles/a {"token_type":"service","token_num_uses":3}
+POST auth/token/create/a {"policies":["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/a {"policies":["default"],"num_uses":2}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/b {"token_type":"service","token_period":"30m"}
+POST auth/token/create/b {"policies":["default"],"period":"10m"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/renew-self {}
+GET auth/token/lookup-self
+TOKEN root
+POST auth/token/create/b {"policies":["default"],"explicit_max_ttl":"10m"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew-self {}
+DIFF follows from the renewal before it
+GET auth/token/lookup-self
+TOKEN root
+POST auth/token/roles/c {"token_type":"service","token_explicit_max_ttl":"20m"}
+POST auth/token/create/c {"policies":["default"],"explicit_max_ttl":"10m"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+GET auth/token/lookup-self
+TOKEN root
+POST auth/token/create/c {"policies":["default"],"period":"30m"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew-self {}
+GET auth/token/lookup-self
+TOKEN root
+POST auth/token/roles/c {"token_type":"service","token_explicit_max_ttl":"20m"}
+POST auth/token/roles/p {"token_type":"service","token_period":"20m"}
+POST auth/token/roles/n {"token_type":"service"}
+POST auth/token/create {"policies":["default"],"ttl":"5m","explicit_max_ttl":"10m"}
+SAVE t
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create {"policies":["default"],"period":"30m","explicit_max_ttl":"10m"}
+SAVE t
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create {"policies":["default"],"ttl":"30m"}
+SAVE t
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create {"policies":["default"],"period":"999h"}
+SAVE t
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create/c {"policies":["default"],"ttl":"5m"}
+SAVE t
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create/c {"policies":["default"],"ttl":"5m","explicit_max_ttl":"10m"}
+SAVE t
+WAIT 1100
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create/p {"policies":["default"],"ttl":"5m","explicit_max_ttl":"10m"}
+SAVE t
+WAIT 1100
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create/n {"policies":["default"],"ttl":"5m","explicit_max_ttl":"10m"}
+SAVE t
+WAIT 1100
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create/n {"policies":["default"],"period":"30m","explicit_max_ttl":"10m"}
+SAVE t
+WAIT 1100
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/create/c {"policies":["default"],"period":"30m","explicit_max_ttl":"10m"}
+SAVE t
+WAIT 1100
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/roles/x {"token_type":"service"}
+POST auth/token/create/x {"policies":["default"],"ttl":"30m"}
+SAVE t
+POST auth/token/roles/x {"token_explicit_max_ttl":"10m"}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/roles/x {"token_period":"25m"}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+POST auth/token/roles/x {"token_period":"25m","token_explicit_max_ttl":0}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"5m"}
+POST auth/token/roles/y {"token_type":"service","token_period":"25m"}
+POST auth/token/create/y {"policies":["default"]}
+SAVE t
+POST auth/token/roles/y {"token_period":0}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token"}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"5m"}
+POST auth/token/roles/y {"renewable":false}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"5m"}
+POST sys/auth/userpass {"type":"userpass"}
+POST auth/userpass/users/u {"password":"x","token_period":"30m","token_explicit_max_ttl":"10m"}
+POST auth/userpass/login/u {"password":"x"}
+SAVE t
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token"}
+POST auth/userpass/users/u {"token_period":"30m","token_explicit_max_ttl":"5m"}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token"}
+POST auth/userpass/users/u {"token_period":"30m","token_explicit_max_ttl":0}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token"}
+POST auth/userpass/users/u {"token_period":0,"token_max_ttl":"3m"}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token"}
+WAIT 1100
+POST auth/token/renew {"token":"$t.auth.client_token","increment":"999h"}

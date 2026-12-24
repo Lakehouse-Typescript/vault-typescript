@@ -1,0 +1,287 @@
+# Roles and settings of the jwt and oidc login methods. Logins are in auth-jwt-login.txt and auth-jwt-live.ts.
+POST sys/auth/jwt {"type":"jwt"}
+POST sys/auth/oidc {"type":"oidc"}
+GET sys/auth/jwt
+GET sys/auth/oidc
+GET auth/jwt/config
+GET auth/oidc/config
+POST auth/jwt/login {"role":"r","jwt":"x"}
+POST auth/oidc/oidc/auth_url {"role":"r","redirect_uri":"http://x"}
+TOKEN none
+POST auth/jwt/login {"role":"r","jwt":"x"}
+POST auth/oidc/oidc/auth_url {"role":"r","redirect_uri":"http://x"}
+GET auth/oidc/oidc/callback?state=x&code=y
+GET auth/jwt/config
+LIST auth/jwt/role
+TOKEN root
+POST auth/jwt/config {}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n"}
+GET auth/jwt/config
+POST auth/jwt/config {"default_role":"x"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":["-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAAtsQYPZs7wB19F3cap05XYxm4boOhNhq4Ev6wL3QYKI=\n-----END PUBLIC KEY-----\n"],"bound_issuer":"me","default_role":"Dev"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"x"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":[]}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN RSA PRIVATE KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","jwks_url":"http://127.0.0.1:1/x"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_url":"http://127.0.0.1:1/x"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_url":"nota url"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_url":"ftp://127.0.0.1/x"}
+GET auth/jwt/config
+POST auth/jwt/config {"oidc_discovery_url":"http://127.0.0.1:1"}
+GET auth/jwt/config
+POST auth/jwt/config {"oidc_discovery_url":"://"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_pairs":[]}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_pairs":[5]}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_pairs":["x"]}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_pairs":{}}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_pairs":[{}]}
+GET auth/jwt/config
+POST auth/jwt/config {"jwks_pairs":"x"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","oidc_client_id":"a"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","oidc_client_secret":"a"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","oidc_client_id":"a","oidc_client_secret":"b"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","jwt_supported_algs":"ES256,RS256"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","jwt_supported_algs":"es256"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","jwt_supported_algs":[]}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","oidc_response_mode":"query","oidc_response_types":"code"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","oidc_response_types":"id_token"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","oidc_response_mode":"x"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","provider_config":{"provider":"azure"}}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","provider_config":{"provider":"x"}}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","provider_config":null}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","namespace_in_state":false}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","namespace_in_state":true}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","namespace_in_state":"maybe"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","default_role":5,"bound_issuer":6}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","default_role":["x"]}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","jwks_ca_pem":"x","oidc_discovery_ca_pem":"y"}
+GET auth/jwt/config
+POST auth/jwt/config {"jwt_validation_pubkeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECQl/Q4+Zwc52gxO/1sJEpnI77PEw\n+B0twV9RT0/Tx/A8z5m4b+sxoKnJIKjC8bMMbtjh8Z+OiSCxo68oDtQctg==\n-----END PUBLIC KEY-----\n","foo":1,"bar":2}
+GET auth/jwt/config
+DELETE auth/jwt/config
+LIST auth/jwt/config
+GET auth/jwt
+GET auth/jwt/login
+GET auth/jwt/nothing
+POST auth/jwt/nothing {}
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","policies":"a"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","bound_audiences":"a"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","bound_subject":"a"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","token_bound_cidrs":"127.0.0.1/32"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","bound_claims":{"a":1}}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"oidc"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","bound_audiences":"a"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"x"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"","allowed_redirect_uris":"http://a"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"oidc","allowed_redirect_uris":"http://a, http://b"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_audiences":"a"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"","role_type":"jwt","bound_audiences":"a"}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","bound_audiences":"a","num_uses":-1}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","bound_audiences":"a","token_num_uses":-1}
+GET auth/jwt/role/r
+DELETE auth/jwt/role/r
+POST auth/jwt/role/r {"user_claim":"sub","role_type":"jwt","bound_audiences":"a"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims_type":"x"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims_type":"glob","bound_claims":{"a":"b*","c":["d*","e"]}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims_type":"glob","bound_claims":{"a":1}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims_type":"glob","bound_claims":{"a":["x",1]}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims_type":"glob","bound_claims":{"a":true}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims_type":"string","bound_claims":{"a":1,"b":true,"c":1.5,"d":["x",1],"e":{"f":1},"g":null}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims":"x"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims":{}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","claim_mappings":{"a":"b","c":"b"}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","claim_mappings":{"a":"role"}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","claim_mappings":{"a":"b","/x/y":"z"}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","claim_mappings":"a=b,c=d"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","claim_mappings":"x"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","claim_mappings":{"a":5}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","oidc_scopes":"a, b","max_age":"5m"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","max_age":-1}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","max_age":0}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","max_age":"x"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","verbose_oidc_logging":true}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","verbose_oidc_logging":false}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","clock_skew_leeway":-1,"expiration_leeway":"-1s","not_before_leeway":"10m"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","clock_skew_leeway":0,"expiration_leeway":"0","not_before_leeway":"-5m"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","expiration_leeway":"x"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","user_claim_json_pointer":true,"user_claim":"/a/b"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","user_claim":"sub","user_claim_json_pointer":false}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","groups_claim":"/groups"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","groups_claim":""}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","policies":"a","token_policies":"b,c"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","policies":"a,b","ttl":5,"max_ttl":"10m","period":"5m","num_uses":5,"bound_cidrs":"10.0.0.0/8"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","token_ttl":50,"token_max_ttl":"10"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","ttl":50,"max_ttl":"10"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","token_type":"batch"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","token_type":"batch","num_uses":0,"period":0}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","token_type":"default"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","token_type":"foo"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","alias_metadata":{"a":"b"}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","alias_metadata":{"role":"b"}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","alias_metadata":"x"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","alias_metadata":["x=1","y=2"]}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","token_bound_cidrs":"x"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","token_no_default_policy":true,"token_explicit_max_ttl":"1h"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","foo":1,"bar":2}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","name":"zz"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","allowed_redirect_uris":["nota uri","http://[::1"]}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","allowed_redirect_uris":""}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_audiences":["a","b"]}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_audiences":""}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_subject":"s"}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_subject":""}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","user_claim":["a"]}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_audiences":{"a":1}}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_claims":null}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","bound_subject":null}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","oidc_scopes":null}
+GET auth/jwt/role/r
+POST auth/jwt/role/r {"role_type":"jwt","ttl":null}
+GET auth/jwt/role/r
+POST auth/jwt/role/a%20b {"user_claim":"sub","role_type":"jwt","bound_audiences":"a"}
+POST auth/jwt/role/ABC {"user_claim":"sub","role_type":"jwt","bound_audiences":"a"}
+GET auth/jwt/role/abc
+GET auth/jwt/role/ABC
+LIST auth/jwt/role
+LIST auth/jwt/role/
+GET auth/jwt/role?list=true
+GET auth/jwt/role
+PATCH auth/jwt/role/abc {}
+PUT auth/jwt/role/new {"user_claim":"sub","role_type":"jwt","bound_audiences":"a"}
+POST sys/capabilities-self {"path":"auth/jwt/role/new"}
+DELETE auth/jwt/role/abc
+DELETE auth/jwt/role/abc
+GET auth/jwt/role/abc
+DELETE auth/jwt/role
+DELETE sys/auth/jwt
+GET auth/jwt/config
+POST sys/auth/jwt {"type":"jwt"}
+LIST auth/jwt/role

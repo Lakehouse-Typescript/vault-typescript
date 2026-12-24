@@ -1,0 +1,111 @@
+POST identity/oidc/key/a {"algorithm":"ES256"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a/rotate
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/b {"algorithm":"ES384"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/default/rotate
+ANYORDER
+GET identity/oidc/.well-known/keys
+ANYORDER
+GET identity/oidc/provider/default/.well-known/keys
+POST identity/oidc/role/ra {"key":"a","ttl":"1h"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+DELETE identity/oidc/role/ra
+POST identity/oidc/key/b/rotate
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/role/ra {"key":"a","ttl":"1h"}
+GET identity/oidc/role/ra
+SAVE ra
+GET identity/oidc/token/ra
+GET identity/oidc/token/nope
+LIST identity/oidc/token
+POST identity/entity {"name":"eve","metadata":{"color":"green"}}
+SAVE eve
+POST sys/auth/up {"type":"userpass"}
+POST auth/up/users/eve {"password":"pw","policies":"default"}
+POST sys/policy/tok {"policy":"path \"identity/oidc/token/*\" {capabilities=[\"read\"]}\npath \"identity/oidc/introspect\" {capabilities=[\"update\"]}"}
+POST auth/up/users/eve {"password":"pw","token_policies":"tok,default"}
+GET sys/auth
+SAVE au
+POST identity/entity-alias {"name":"eve","mount_accessor":"$au.data.up/.accessor","canonical_id":"$eve.data.id","custom_metadata":{"cm":"cv"}}
+POST identity/group {"name":"g1","member_entity_ids":["$eve.data.id"]}
+POST identity/group {"name":"g0","member_group_ids":[]}
+POST auth/up/login/eve {"password":"pw"}
+SAVE login
+TOKEN $login.auth.client_token
+GET identity/oidc/token/ra
+TOKEN root
+POST identity/oidc/key/a {"allowed_client_ids":"$ra.data.client_id"}
+TOKEN $login.auth.client_token
+GET identity/oidc/token/ra
+SAVE t
+POST identity/oidc/introspect {"token":"$t.data.token"}
+POST identity/oidc/introspect {"token":"$t.data.token","client_id":"$ra.data.client_id"}
+POST identity/oidc/introspect {"token":"$t.data.token","client_id":"nope"}
+POST identity/oidc/introspect {"token":"zz"}
+POST identity/oidc/introspect {"token":"a.b.c"}
+POST identity/oidc/introspect {"token":"$t.data.tokenx"}
+POST identity/oidc/introspect {}
+POST identity/oidc/introspect {"client_id":"x"}
+TOKEN root
+POST identity/oidc/config {"issuer":"http://other"}
+TOKEN $login.auth.client_token
+POST identity/oidc/introspect {"token":"$t.data.token"}
+TOKEN root
+POST identity/oidc/config {"issuer":""}
+POST identity/entity/id/$eve.data.id {"disabled":true}
+POST identity/oidc/introspect {"token":"$t.data.token"}
+POST identity/entity/id/$eve.data.id {"disabled":false}
+POST identity/oidc/role/ra {"client_id":"other"}
+POST identity/oidc/introspect {"token":"$t.data.token"}
+POST identity/oidc/role/ra {"client_id":"$ra.data.client_id"}
+POST identity/oidc/key/a/rotate {"verification_ttl":0}
+POST identity/oidc/introspect {"token":"$t.data.token"}
+POST identity/oidc/key/a/rotate {"verification_ttl":0}
+POST identity/oidc/introspect {"token":"$t.data.token"}
+POST identity/oidc/role/ra {"template":"{\"id\":{{identity.entity.id}},\"name\":{{identity.entity.name}},\"gn\":{{identity.entity.groups.names}},\"gi\":{{identity.entity.groups.ids}},\"now\":{{time.now}},\"plus\":{{time.now.plus.1h}},\"minus\":{{time.now.minus.90}},\"md\":{{identity.entity.metadata}},\"mc\":{{identity.entity.metadata.color}},\"mn\":{{identity.entity.metadata.nope}},\"an\":{{identity.entity.aliases.${au.data.up/.accessor}.name}},\"ai\":{{identity.entity.aliases.${au.data.up/.accessor}.id}},\"am\":{{identity.entity.aliases.${au.data.up/.accessor}.metadata}},\"ac\":{{identity.entity.aliases.${au.data.up/.accessor}.custom_metadata}},\"acc\":{{identity.entity.aliases.${au.data.up/.accessor}.custom_metadata.cm}},\"acn\":{{identity.entity.aliases.${au.data.up/.accessor}.custom_metadata.nope}},\"xn\":{{identity.entity.aliases.nope.name}},\"xm\":{{identity.entity.aliases.nope.metadata}},\"xmm\":{{identity.entity.aliases.nope.metadata.x}},\"xc\":{{identity.entity.aliases.nope.custom_metadata}},\"lit\":{{\"x\"}}}"}
+POST identity/oidc/role/ra {"template":"{\"id\":{{identity.entity.id}},\"name\":{{identity.entity.name}},\"gn\":{{identity.entity.groups.names}},\"gi\":{{identity.entity.groups.ids}},\"now\":{{time.now}},\"plus\":{{time.now.plus.1h}},\"minus\":{{time.now.minus.90s}},\"md\":{{identity.entity.metadata}},\"mc\":{{identity.entity.metadata.color}},\"mn\":{{identity.entity.metadata.nope}},\"an\":{{identity.entity.aliases.${au.data.up/.accessor}.name}},\"ai\":{{identity.entity.aliases.${au.data.up/.accessor}.id}},\"am\":{{identity.entity.aliases.${au.data.up/.accessor}.metadata}},\"ac\":{{identity.entity.aliases.${au.data.up/.accessor}.custom_metadata}},\"acc\":{{identity.entity.aliases.${au.data.up/.accessor}.custom_metadata.cm}},\"acn\":{{identity.entity.aliases.${au.data.up/.accessor}.custom_metadata.nope}},\"xn\":{{identity.entity.aliases.nope.name}},\"xi\":{{identity.entity.aliases.nope.id}},\"xm\":{{identity.entity.aliases.nope.metadata}},\"xmm\":{{identity.entity.aliases.nope.metadata.x}},\"xc\":{{identity.entity.aliases.nope.custom_metadata}}}"}
+TOKEN $login.auth.client_token
+GET identity/oidc/token/ra
+SAVE t2
+TOKEN root
+DELETE identity/entity/id/$eve.data.id
+POST identity/oidc/introspect {"token":"$t2.data.token"}
+POST identity/entity {"name":"eve2","metadata":{"color":"green"}}
+SAVE eve2
+POST auth/token/create {"entity_alias":"x"}
+POST auth/token/roles/r {"allowed_entity_aliases":"*"}
+POST auth/token/create/r {"entity_alias":"x","policies":["tok"]}
+SAVE x
+POST identity/oidc/role/ra {"ttl":"1s","template":""}
+TOKEN $x.auth.client_token
+GET identity/oidc/token/ra
+SAVE t3
+WAIT 1200
+POST identity/oidc/introspect {"token":"$t3.data.token"}
+TOKEN root
+POST identity/oidc/role/ra {"ttl":"1h"}
+TOKEN $x.auth.client_token
+GET identity/oidc/token/ra
+SAVE t3
+TOKEN root
+DELETE identity/oidc/role/ra
+POST identity/oidc/introspect {"token":"$t3.data.token"}
+POST identity/oidc/key/b/rotate
+POST identity/oidc/introspect {"token":"$t3.data.token"}
+DELETE identity/oidc/key/a
+POST identity/oidc/introspect {"token":"$t3.data.token"}
+POST identity/oidc/role/ra {"key":"b","client_id":"me"}
+POST identity/oidc/role/ra {"client_id":""}
+GET identity/oidc/role/ra
+POST identity/oidc/role/ra {"client_id":"me"}
+GET identity/oidc/role/ra
+POST identity/oidc/key/b {"allowed_client_ids":"*"}
+TOKEN $x.auth.client_token
+GET identity/oidc/token/ra

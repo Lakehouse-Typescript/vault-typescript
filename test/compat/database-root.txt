@@ -1,0 +1,66 @@
+# Rotating the password of the root user. Every server makes its own administrator first.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+POST database/config/boot {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+POST database/roles/mk {"db_name":"boot","creation_statements":"CREATE ROLE \"{{name}}\" SUPERUSER LOGIN PASSWORD '{{password}}'"}
+GET database/creds/mk
+SAVE a
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"$a.data.username","password":"$a.data.password","allowed_roles":"*"}
+POST database/roles/r {"db_name":"pg","creation_statements":"SELECT 1"}
+POST database/rotate-root/pg
+GET database/config/pg
+GET database/creds/r
+POST database/rotate-root/pg
+POST database/reset/pg
+GET database/creds/r
+POST database/config/pg {"root_rotation_statements":["ALTER ROLE nouser2 PASSWORD '{{password}}'"]}
+POST database/rotate-root/pg
+GET database/creds/r
+POST database/config/pg {"root_rotation_statements":["ALTER ROLE \"{{username}}\" PASSWORD '{{password}}'","SELECT '{{name}} {{expiration}}'"]}
+POST database/rotate-root/pg
+GET database/creds/r
+POST database/config/pg {"password_policy":"nope"}
+POST database/rotate-root/pg
+GET database/creds/r
+POST database/config/pg {"password_policy":"","password":"wrong"}
+POST database/config/pg {"password_policy":"","password":"wrong","verify_connection":false}
+POST database/rotate-root/pg
+GET database/creds/r
+POST database/config/pu {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://vaultadm:x@127.0.0.1:23200/postgres?sslmode=disable","verify_connection":false}
+POST database/rotate-root/pu
+POST database/config/pu {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://plainuser:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","verify_connection":false,"password":"x"}
+POST database/rotate-root/pu
+POST database/config/pu {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"$a.data.username","verify_connection":false,"password":"wrong","password_authentication":"scram-sha-256"}
+POST database/rotate-root/pu
+POST database/config/pu {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"$a.data.username","verify_connection":false,"password":"$a.data.password","password_authentication":"scram-sha-256"}
+GET database/config/pu
+POST database/rotate-root/pu
+POST database/config/boot {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+POST database/roles/mk {"db_name":"boot","creation_statements":"CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'; GRANT ALL ON *.* TO '{{name}}'@'%' WITH GRANT OPTION"}
+GET database/creds/mk
+SAVE a
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"$a.data.username","password":"$a.data.password","allowed_roles":"*"}
+POST database/roles/m {"db_name":"my","creation_statements":"SELECT 1"}
+POST database/rotate-root/my
+GET database/config/my
+GET database/creds/m
+POST database/config/my {"root_rotation_statements":["ALTER USER '{{username}}'@'%' IDENTIFIED BY '{{password}}'; SELECT '{{name}}'"]}
+POST database/rotate-root/my
+GET database/creds/m
+POST database/config/my {"root_rotation_statements":["ALTER USER 'nouser'@'%' IDENTIFIED BY '{{password}}'"]}
+POST database/rotate-root/my
+GET database/creds/m
+POST database/config/my {"password":"wrong"}
+POST database/config/my {"allowed_roles":["m"]}
+GET database/creds/m
+POST database/config/boot {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23220,"username":"default","password":"rootpw","allowed_roles":"*"}
+POST database/roles/mk {"db_name":"boot","creation_statements":"[\"~*\",\"&*\",\"+@all\"]"}
+GET database/creds/mk
+SAVE a
+POST database/config/rd {"plugin_name":"redis-database-plugin","host":"127.0.0.1","port":23220,"username":"$a.data.username","password":"$a.data.password","allowed_roles":"*"}
+POST database/rotate-root/rd
+POST database/roles/rr {"db_name":"rd"}
+GET database/creds/rr
+POST database/rotate-root/rd
+GET database/creds/rr
+GET database/config/rd

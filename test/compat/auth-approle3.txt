@@ -1,0 +1,69 @@
+POST sys/auth/az {"type":"approle"}
+POST auth/az/role/n {"role_id":"n"}
+POST auth/az/role/n/bind-secret-id {"bind_secret_id":false}
+POST auth/az/login {"role_id":"n"}
+POST auth/az/login {"role_id":"n","secret_id":"x"}
+POST auth/az/role/n/secret-id
+POST auth/az/role/n/policies {"token_policies":"root"}
+POST auth/az/login {"role_id":"n"}
+POST auth/az/role/n {"token_policies":""}
+POST auth/az/role/n {"bind_secret_id":true,"secret_id_bound_cidrs":"10.0.0.0/8","secret_id_num_uses":1}
+POST auth/az/role/n/secret-id
+SAVE s
+DIFF the real text ends in a formatting mistake
+POST auth/az/login {"role_id":"n","secret_id":"$s.data.secret_id"}
+POST auth/az/role/n/secret-id/lookup {"secret_id":"$s.data.secret_id"}
+POST auth/az/role/n {"token_ttl":"1000h"}
+POST auth/az/role/n {"token_ttl":0,"token_max_ttl":"1000h"}
+POST auth/az/role/n {"token_period":"1000h"}
+POST auth/az/role/n/token-max-ttl {"token_max_ttl":"2000h"}
+POST auth/az/role/n/period {"token_period":"2000h"}
+POST auth/az/role/n/secret-id-ttl {"secret_id_ttl":"2000h"}
+POST auth/az/role/n {"token_ttl":"1000h","token_max_ttl":0,"token_period":0,"token_explicit_max_ttl":0}
+POST auth/az/role/n {"secret_id_bound_cidrs":"","secret_id_num_uses":0}
+POST auth/az/role/n/custom-secret-id {"secret_id":"k"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+POST auth/az/role/n {"token_ttl":"1000h","token_max_ttl":"1001h","token_explicit_max_ttl":"900h"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+POST auth/az/role/n {"token_ttl":"1000h","token_max_ttl":"1001h","token_explicit_max_ttl":"10h"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+POST auth/az/role/n {"token_ttl":"10h","token_max_ttl":"11h","token_explicit_max_ttl":"9h"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token","increment":"20h"}
+POST auth/az/role/n {"token_ttl":"10h","token_max_ttl":"11h","token_explicit_max_ttl":"0"}
+POST auth/token/renew {"token":"$l.auth.client_token","increment":"20h"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token","increment":"20h"}
+POST auth/az/role/n {"token_ttl":"10h","token_max_ttl":"11h","token_explicit_max_ttl":"5h"}
+POST auth/token/renew {"token":"$l.auth.client_token","increment":"20h"}
+POST auth/az/role/n {"token_period":"30m","token_explicit_max_ttl":0,"token_max_ttl":"15m","token_ttl":"10m"}
+POST auth/token/renew {"token":"$l.auth.client_token","increment":"20h"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token","increment":"20h"}
+POST auth/token/lookup {"token":"$l.auth.client_token"}
+POST auth/az/role/n {"token_period":"900h"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+POST auth/az/role/n {"period":"900h"}
+POST auth/az/role/n {"token_period":"900h","token_ttl":0,"token_max_ttl":0,"token_explicit_max_ttl":"5m"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+POST auth/az/role/n/period {"period":"900h"}
+POST auth/az/role/n {"token_period":"5m","token_explicit_max_ttl":"3m"}
+POST auth/az/login {"role_id":"n","secret_id":"k"}
+SAVE l
+POST auth/token/renew {"token":"$l.auth.client_token","increment":"20h"}
+POST auth/az/role/n {"token_period":0,"token_max_ttl":"769h","token_ttl":10}
+POST auth/az/role/n {"token_ttl":11}
+POST auth/az/role/n {"token_max_ttl":"768h"}
+POST auth/az/role/n2 {"token_num_uses":3,"role_id":"n2"}
+POST auth/az/role/n2/custom-secret-id {"secret_id":"k","num_uses":2}
+POST auth/az/login {"role_id":"n2","secret_id":"k"}
+SAVE l
+TOKEN $l.auth.client_token
+GET auth/token/lookup-self
+GET auth/token/lookup-self
+GET auth/token/lookup-self
+GET auth/token/lookup-self
+TOKEN root

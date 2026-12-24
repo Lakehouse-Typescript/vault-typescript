@@ -1,0 +1,48 @@
+# How statements are read and split.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+POST database/roles/b {"db_name":"pg","creation_statements":"U0VMRUNUIDE="}
+GET database/roles/b
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":"[\"SELECT 5\",\"SELECT 6;SELECT 7\"]"}
+GET database/roles/b
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":"SELECT 1, 2"}
+GET database/roles/b
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":"WyJTRUxFQ1QgOCIsIlNFTEVDVCA5Il0="}
+GET database/roles/b
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["SELECT ';'; SELECT '{{foo}}'; -- a;b\n SELECT $$a;b$$"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["DO $$ BEGIN PERFORM 1; END $$;"]}
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["CREATE DATABASE \"{{name}}\""]}
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["INSERT INTO nope VALUES(1)"]}
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":{"a":1}}
+POST database/roles/b {"db_name":"pg","creation_statements":[1,true]}
+POST database/roles/b {"db_name":"pg","creation_statements":["CREATE OR REPLACE FUNCTION f1() RETURNS int AS $$ SELECT 1; $$ LANGUAGE sql;"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["SELECT 1; DO $$ BEGIN PERFORM 1; END $$;"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["do $$ BEGIN PERFORM 1; END $$; SELECT 3"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["  DO $$ BEGIN PERFORM 1; END $$; SELECT 3"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["DO $x$ BEGIN PERFORM 1; END $x$; SELECT 3"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["DOX; SELECT 3"]}
+GET database/creds/b
+POST database/roles/b {"db_name":"pg","creation_statements":["CREATE ROLE \"{{name}}\" LOGIN PASSWORD '{{password}}'"],"revocation_statements":["DO $$ BEGIN PERFORM 1; END $$; SELECT '{{name}}'"]}
+GET database/creds/b
+SAVE l
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}

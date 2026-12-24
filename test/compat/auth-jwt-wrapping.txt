@@ -1,0 +1,154 @@
+# Wrapped answers whose token is a signed JWT.
+POST secret/data/w {"data":{"a":"b"}}
+HDR X-Vault-Wrap-TTL 300
+HDR X-Vault-Wrap-Format jwt
+GET secret/data/w
+SAVE w
+POST auth/token/create {"ttl":"1h","policies":["default"]}
+SAVE t
+POST sys/wrapping/wrap {"q":1}
+SAVE q
+GET secret/data/none
+LIST secret/metadata/
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/q {}
+POST auth/approle/role/q/secret-id {}
+SAVE s
+HDR X-Vault-Wrap-Format JWT
+GET secret/data/w
+HDR X-Vault-Wrap-Format x
+GET secret/data/w
+HDR X-Vault-Wrap-Format jwt
+HDR X-Vault-Wrap-TTL
+GET secret/data/w
+HDR X-Vault-Wrap-Format
+POST sys/wrapping/lookup {"token":"$w.wrap_info.token"}
+POST sys/wrapping/lookup {"token":"$t.wrap_info.token"}
+POST sys/wrapping/lookup {"token":"$s.wrap_info.token"}
+POST sys/wrapping/rewrap {"token":"$w.wrap_info.token"}
+SAVE r
+POST sys/wrapping/unwrap {"token":"$w.wrap_info.token"}
+POST sys/wrapping/lookup {"token":"$w.wrap_info.token"}
+POST sys/wrapping/rewrap {"token":"$w.wrap_info.token"}
+POST sys/wrapping/lookup {"token":"$r.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$r.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$r.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$t.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$q.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$s.wrap_info.token"}
+# With the wrapping token as the caller, or with no caller at all.
+HDR X-Vault-Wrap-TTL 300
+HDR X-Vault-Wrap-Format jwt
+GET secret/data/w
+SAVE a
+GET secret/data/w
+SAVE b
+GET secret/data/w
+SAVE c
+GET secret/data/w
+SAVE d
+HDR X-Vault-Wrap-TTL
+HDR X-Vault-Wrap-Format
+TOKEN $a.wrap_info.token
+GET sys/wrapping/lookup
+POST sys/wrapping/unwrap {}
+POST sys/wrapping/unwrap {}
+TOKEN none
+POST sys/wrapping/lookup {"token":"$b.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$b.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$b.wrap_info.token"}
+TOKEN root
+# Tokens that were changed or made up.
+POST sys/wrapping/lookup {"token":"$c.wrap_info.token.x"}
+POST sys/wrapping/lookup {"token":"${c.wrap_info.token}AAAA"}
+POST sys/wrapping/unwrap {"token":"${c.wrap_info.token}AAAA"}
+POST sys/wrapping/unwrap {"token":"eyJhbGciOiJub25lIn0.eyJqdGkiOiJ4In0."}
+POST sys/wrapping/unwrap {"token":"eyJhbGciOiJFUzUxMiJ9.eyJqdGkiOiJ4In0.AAAA"}
+POST sys/wrapping/unwrap {"token":"eyJhbGciOiJFUzUxMiJ9.b.c"}
+POST sys/wrapping/unwrap {"token":""}
+POST sys/wrapping/unwrap {"token":"hvs.x"}
+POST sys/wrapping/unwrap {"token":5}
+# Revoking.
+POST auth/token/revoke {"token":"$c.wrap_info.token"}
+POST sys/wrapping/lookup {"token":"$c.wrap_info.token"}
+POST auth/token/revoke-accessor {"accessor":"$c.wrap_info.accessor"}
+POST sys/wrapping/lookup {"token":"$c.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$c.wrap_info.token"}
+DIFF ours says that the token is unknown, the real server fails inside
+POST auth/token/lookup {"token":"$d.wrap_info.token"}
+DIFF ours says that the token is unknown, the real server fails inside
+POST auth/token/renew {"token":"$d.wrap_info.token"}
+TOKEN $d.wrap_info.token
+DIFF ours refuses the caller, the real server fails inside
+GET auth/token/lookup-self
+DIFF ours refuses the caller, the real server fails inside
+GET cubbyhole/response
+TOKEN root
+# The time runs out.
+HDR X-Vault-Wrap-Format jwt
+HDR X-Vault-Wrap-TTL 1
+GET secret/data/w
+SAVE e
+HDR X-Vault-Wrap-TTL
+WAIT 1600
+POST sys/wrapping/lookup {"token":"$e.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$e.wrap_info.token"}
+# What is checked first.
+POST sys/wrapping/lookup {"token":""}
+POST sys/wrapping/lookup {"token":5}
+POST sys/wrapping/lookup {"token":null}
+POST sys/wrapping/lookup {"token":["a"]}
+POST sys/wrapping/lookup {}
+POST sys/wrapping/unwrap {"token":null}
+POST sys/wrapping/unwrap {"token":["a"]}
+POST sys/wrapping/unwrap {"token":""}
+POST sys/wrapping/unwrap {}
+POST sys/wrapping/rewrap {"token":""}
+POST sys/wrapping/rewrap {"token":5}
+POST sys/wrapping/rewrap {"token":null}
+POST sys/wrapping/rewrap {}
+TOKEN none
+POST sys/wrapping/lookup {"token":""}
+POST sys/wrapping/lookup {"token":5}
+POST sys/wrapping/lookup {}
+POST sys/wrapping/unwrap {"token":""}
+POST sys/wrapping/unwrap {"token":5}
+POST sys/wrapping/unwrap {}
+POST sys/wrapping/rewrap {"token":""}
+POST sys/wrapping/rewrap {}
+TOKEN hvs.x
+POST sys/wrapping/lookup {"token":""}
+POST sys/wrapping/unwrap {"token":5}
+POST sys/wrapping/unwrap {}
+POST sys/wrapping/rewrap {}
+POST sys/wrapping/unwrap {"token":"hvs.y"}
+POST sys/wrapping/rewrap {"token":"hvs.y"}
+TOKEN none
+POST sys/wrapping/unwrap {"token":"hvs.y"}
+POST sys/wrapping/rewrap {"token":"hvs.y"}
+POST sys/wrapping/lookup {"token":"hvs.y"}
+POST sys/wrapping/lookup {"token":null}
+TOKEN root
+POST sys/policies/acl/nowrap {"policy":"path \"sys/wrapping/*\" { capabilities = [\"deny\"] }"}
+POST auth/token/create {"policies":"nowrap"}
+SAVE n
+POST auth/token/create {"policies":"default","num_uses":2}
+SAVE m
+HDR X-Vault-Wrap-TTL 300
+GET secret/data/w
+SAVE f
+HDR X-Vault-Wrap-TTL
+TOKEN $n.auth.client_token
+POST sys/wrapping/unwrap {"token":"hvs.y"}
+POST sys/wrapping/unwrap {"token":"$f.wrap_info.token"}
+POST sys/wrapping/rewrap {"token":"$f.wrap_info.token"}
+POST sys/wrapping/lookup {"token":"$f.wrap_info.token"}
+TOKEN hvs.x
+POST sys/wrapping/unwrap {"token":"$f.wrap_info.token"}
+TOKEN none
+POST sys/wrapping/rewrap {"token":"$f.wrap_info.token"}
+TOKEN $m.auth.client_token
+POST sys/wrapping/unwrap {"token":"hvs.y"}
+POST sys/wrapping/unwrap {"token":"$f.wrap_info.token"}
+GET auth/token/lookup-self
+GET auth/token/lookup-self

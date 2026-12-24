@@ -1,0 +1,58 @@
+DIFF the agent registry
+GET sys/mounts
+GET sys/auth
+POST sys/mounts/kv1 {"type":"kv","description":"d","config":{"default_lease_ttl":"1h","max_lease_ttl":"2h","audit_non_hmac_request_keys":["a"],"listing_visibility":"unauth","passthrough_request_headers":["X-A"],"allowed_response_headers":["X-B"]}}
+GET sys/mounts/kv1
+GET sys/mounts/kv1/tune
+POST sys/auth/up {"type":"userpass","config":{"token_type":"batch"}}
+GET sys/auth/up
+GET sys/auth/up/tune
+GET sys/mounts/auth/up/tune
+POST sys/auth/up/tune {"user_lockout_config":{"lockout_threshold":3,"lockout_duration":"10m"},"token_type":"service"}
+GET sys/auth/up/tune
+GET sys/auth/token/tune
+GET sys/mounts/sys/tune
+GET sys/mounts/cubbyhole/tune
+POST sys/mounts/k22 {"type":"kv-v2"}
+GET sys/mounts/k22
+POST sys/mounts/k23 {"type":"kv","plugin_version":"v9.9.9"}
+POST sys/mounts/k24 {"type":"nope"}
+POST sys/mounts/k25 {"type":"kv","config":{"default_lease_ttl":"zz"}}
+POST sys/mounts/k25 {"type":"kv","config":{"default_lease_ttl":"3h","max_lease_ttl":"1h"}}
+POST sys/mounts/k25 {"type":"kv","config":{"zz":"3h"}}
+POST sys/mounts/k25 {"type":"kv","options":{"version":"3"}}
+POST sys/mounts/k26 {"type":"kv","config":{"force_no_cache":true,"options":{"version":"2"}}}
+GET sys/mounts/k26
+POST sys/remount {"from":"kv1","to":"kvx"}
+SAVE m
+GET sys/remount/status/$m.data.migration_id
+POST sys/remount {"from":"none","to":"kvy"}
+POST sys/remount {"from":"kvx","to":"k22"}
+POST sys/remount {"from":"kvx"}
+POST sys/remount {"from":"kvx","to":"sys/a"}
+POST sys/remount {"from":"kvx","to":"auth/a"}
+POST sys/auth/x1 {"type":"zz"}
+POST sys/auth/x1 {"type":"kv"}
+POST sys/mounts/x1 {"type":"userpass"}
+DIFF the agent registry
+GET sys/internal/ui/mounts
+GET sys/internal/ui/mounts/kvx
+GET sys/internal/ui/mounts/kvx/a/b
+GET sys/internal/ui/mounts/nope
+GET sys/internal/ui/mounts/auth/up
+GET sys/internal/ui/resultant-acl
+DIFF the engines of this server
+GET sys/plugins/catalog
+DIFF the engines of this server
+LIST sys/plugins/catalog
+DIFF the engines of this server
+LIST sys/plugins/catalog/secret
+GET sys/plugins/catalog/secret/kv
+GET sys/plugins/catalog/kv
+GET sys/plugins/catalog/secret/nope
+POST sys/plugins/catalog/secret/x {"sha256":"aa","command":"x"}
+DELETE sys/plugins/catalog/secret/x
+POST sys/plugins/reload/backend {"plugin":"kv"}
+POST sys/plugins/reload/backend {"mounts":["kvx/"]}
+POST sys/plugins/reload/backend {}
+POST sys/plugins/reload/secret/kv {}

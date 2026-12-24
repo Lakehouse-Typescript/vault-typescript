@@ -1,0 +1,36 @@
+POST k2/config {"max_versions":3}
+POST k2/metadata/v5 {"max_versions":5}
+POST k2/data/v5 {"data":{"a":1}}
+POST k2/data/v5 {"data":{"a":1}}
+POST k2/data/v5 {"data":{"a":1}}
+POST k2/data/v5 {"data":{"a":1}}
+POST k2/data/v5 {"data":{"a":1}}
+POST k2/data/v5 {"data":{"a":{"b":{"c":1},"l":[{"x":1}]},"e":{}}}
+GET k2/metadata/v5
+GET k2/data/v5?version=1
+GET k2/data/v5?version=2
+POST k2/delete/v5 {"versions":[5]}
+GET k2/metadata/v5?exclude_deleted=true
+GET k2/subkeys/v5
+GET k2/subkeys/v5?depth=1
+GET k2/subkeys/v5?version=2
+POST k2/metadata/v5 {"delete_version_after":"1h"}
+POST k2/data/v5 {"data":{"a":1},"options":{"cas":0}}
+POST k2/data/new {"data":{"a":1},"options":{"cas":1}}
+POST k2/data/new {"data":{"a":1},"options":{"cas":0}}
+POST k2/data/v5 {"data":{"a":1}}
+POST k2/data/v5?zz=1 {"data":{"a":1},"foo":2}
+HDR Content-Type application/json
+PATCH k2/data/v5 {"data":{"b":1}}
+HDR Content-Type
+PATCH k2/data/v5 {"data":{"b":null,"c":{"d":null,"e":1}}}
+GET k2/data/v5
+GET k2/data/new/
+POST k2/data/new/ {"data":{"a":1}}
+LIST k2/metadata/
+GET k2/data/v5?version=x
+DELETE k2/metadata/zz
+POST k2/config {"delete_version_after":"-1s"}
+POST k2/metadata/dd {"delete_version_after":"0s"}
+POST k2/data/dd {"data":{"a":1}}
+POST k2/metadata/cc {"custom_metadata":{"":"x"}}

@@ -1,0 +1,185 @@
+POST auth/token/roles/r {"allowed_entity_aliases":"*"}
+POST sys/policy/all {"policy":"path \"*\" {capabilities=[\"read\",\"update\",\"list\"]}"}
+POST auth/token/create/r {"entity_alias":"x","policies":["all"]}
+SAVE x
+POST auth/token/create/r {"entity_alias":"y","policies":["all"]}
+SAVE y
+POST identity/group {"name":"sub","member_entity_ids":["$y.auth.entity_id"]}
+SAVE sub
+POST identity/group {"name":"top","member_group_ids":["$sub.data.id"]}
+SAVE top
+POST identity/oidc/assignment/byent {"entity_ids":["$x.auth.entity_id"]}
+POST identity/oidc/assignment/bygr {"group_ids":["$top.data.id"]}
+POST identity/oidc/scope/s1 {"template":"{\"q\":1,\"nm\":{{identity.entity.name}}}"}
+POST identity/oidc/scope/s2 {"template":"{\"q\":2}"}
+POST identity/oidc/key/es {"algorithm":"ES256","rotation_period":"1h","verification_ttl":"2h","allowed_client_ids":"*"}
+POST identity/oidc/client/ce {"redirect_uris":["http://127.0.0.1:1/cb","https://b.example/cb"],"assignments":"byent","key":"es","id_token_ttl":"1h"}
+POST identity/oidc/client/cg {"redirect_uris":["http://localhost/cb","http://[::1]:5/cb"],"assignments":"bygr"}
+POST identity/oidc/client/pub {"redirect_uris":["http://127.0.0.1:1/cb"],"assignments":["byent","bygr"],"client_type":"public"}
+GET identity/oidc/client/ce
+SAVE ce
+GET identity/oidc/client/cg
+SAVE cg
+GET identity/oidc/client/pub
+SAVE pub
+POST identity/oidc/provider/p {"allowed_client_ids":["*"],"scopes_supported":["s1","s2"]}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$cg.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$cg.data.client_id","redirect_uri":"http://localhost:99/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$cg.data.client_id","redirect_uri":"http://[::1]:99/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$cg.data.client_id","redirect_uri":"http://localhost:99/cb?x"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"https://b.example:443/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"https://127.0.0.1:44/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.2:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"token","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"OPENID","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+TOKEN -
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"https://b.example/cb"}
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$cg.data.client_id","client_secret":"$cg.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+BASE64 b $ce.data.client_id:$ce.data.client_secret
+TOKEN -
+HDR Authorization Basic $b
+HDR Content-Type application/x-www-form-urlencoded
+POST identity/oidc/provider/p/token grant_type=authorization_code&code=$c.code&redirect_uri=http%3A%2F%2F127.0.0.1%3A1%2Fcb
+SAVE t
+HDR Authorization Basic zz
+POST identity/oidc/provider/p/token grant_type=authorization_code&code=$c.code&redirect_uri=http%3A%2F%2F127.0.0.1%3A1%2Fcb
+BASE64 b $ce.data.client_id:nope
+HDR Authorization Basic $b
+POST identity/oidc/provider/p/token grant_type=authorization_code&code=$c.code&redirect_uri=http%3A%2F%2F127.0.0.1%3A1%2Fcb&client_id=$ce.data.client_id&client_secret=$ce.data.client_secret
+HDR Authorization Bearer x
+POST identity/oidc/provider/p/token grant_type=authorization_code&code=$c.code&redirect_uri=http%3A%2F%2F127.0.0.1%3A1%2Fcb&client_id=$ce.data.client_id&client_secret=$ce.data.client_secret
+HDR Authorization
+HDR Content-Type
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$pub.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$pub.data.client_id","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/token {"client_id":"$pub.data.client_id","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$pub.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$pub.data.client_id","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"short"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$pub.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$pub.data.client_id","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJKx"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$pub.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$pub.data.client_id","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$pub.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK","code_challenge_method":"plain"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$pub.data.client_id","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$pub.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$pub.data.client_id","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"short"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJKx"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"R8FfBNLWAK3pMmKk3mGca-ZY-_tlSW7Ol_pXsrOLk9Y","code_challenge_method":"S256"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK","code_challenge_method":"plain"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb","code_verifier":"abcdefghijklmnopqrstuvwxyz0123456789-._~ABCDEFGHIJK"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","code_challenge_method":""}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$pub.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","code_challenge":""}
+POST identity/oidc/provider/p/authorize {"scope":"openid s1 s2","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+DIFF the reference names the two scopes in a random order
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid s1","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"ü &","nonce":"zz"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE t
+TOKEN $t.access_token
+GET identity/oidc/provider/p/userinfo
+TOKEN root
+POST identity/oidc/assignment/byent {"entity_ids":[]}
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+TOKEN root
+POST identity/oidc/assignment/byent {"entity_ids":["$x.auth.entity_id"]}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+TOKEN root
+POST identity/oidc/assignment/byent {"entity_ids":[]}
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/assignment/byent {"entity_ids":["$x.auth.entity_id"]}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$ce.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE c
+TOKEN root
+POST identity/entity/id/$x.auth.entity_id {"disabled":true}
+POST identity/oidc/provider/p/token {"client_id":"$ce.data.client_id","client_secret":"$ce.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://127.0.0.1:1/cb"}
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN root
+POST identity/entity/id/$x.auth.entity_id {"disabled":false}
+POST identity/oidc/provider/p {"allowed_client_ids":[]}
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN root
+POST identity/oidc/provider/p {"allowed_client_ids":["*"],"scopes_supported":[]}
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN root
+DELETE identity/oidc/client/ce
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization
+TOKEN root
+TOKEN $y.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$cg.data.client_id","redirect_uri":"http://localhost:99/cb"}
+SAVE c
+POST identity/oidc/provider/p/token {"client_id":"$cg.data.client_id","client_secret":"$cg.data.client_secret","grant_type":"authorization_code","code":"$c.code","redirect_uri":"http://localhost/cb"}
+WAIT 2100
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$cg.data.client_id","redirect_uri":"http://localhost:99/cb","max_age":1}
+TOKEN root
+DELETE identity/oidc/provider/p
+HDR Authorization Bearer $t.access_token
+TOKEN -
+GET identity/oidc/provider/p/userinfo
+HDR Authorization

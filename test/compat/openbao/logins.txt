@@ -1,0 +1,98 @@
+# Logins, roles and token settings in namespaces
+OPENBAO
+POST sys/namespaces/a {}
+POST sys/namespaces/a/b {}
+NS a
+POST sys/auth/up {"type":"userpass"}
+POST sys/auth/ar {"type":"approle"}
+PUT sys/policy/r {"policy":"path \"kv/*\" { capabilities = [\"read\",\"create\",\"update\",\"list\"] } path \"b/kv/*\" { capabilities = [\"read\"] } path \"+/kv2/*\" { capabilities = [\"read\"] }"}
+POST auth/up/users/u {"password":"p","token_policies":"r","token_ttl":"1h"}
+POST auth/up/login/u {"password":"p"}
+SAVE u
+POST auth/up/login/u {"password":"q"}
+NS 
+POST a/auth/up/login/u {"password":"p"}
+POST auth/up/login/u {"password":"p"}
+NS a/b
+POST auth/up/login/u {"password":"p"}
+POST sys/mounts/kv {"type":"kv"}
+POST kv/x {"v":1}
+NS a
+POST sys/mounts/kv {"type":"kv"}
+POST auth/ar/role/x {"token_policies":"r","secret_id_num_uses":2}
+GET auth/ar/role/x/role-id
+SAVE rid
+POST auth/ar/role/x/secret-id {}
+SAVE sid
+POST auth/ar/login {"role_id":"$rid.data.role_id","secret_id":"$sid.data.secret_id"}
+SAVE ar
+NS a/b
+POST auth/ar/login {"role_id":"$rid.data.role_id","secret_id":"$sid.data.secret_id"}
+TOKEN $u.auth.client_token
+NS a
+GET kv/none
+POST kv/x {"v":1}
+GET kv/x
+GET b/kv/x
+POST b/kv/x {"v":2}
+DIFF the short display name of the login, as in Vault
+GET auth/token/lookup-self
+POST sys/capabilities-self {"paths":["kv/x","b/kv/x","b/kv2/x","sys/mounts"]}
+DIFF own default policy
+GET sys/internal/ui/resultant-acl
+NS a/b
+GET kv/x
+POST kv/x {"v":2}
+POST sys/capabilities-self {"paths":["kv/x","a/b/kv/x","x"]}
+GET sys/internal/ui/resultant-acl
+DIFF a token of another namespace gets 403 here as everywhere
+GET sys/internal/ui/mounts
+GET sys/internal/ui/mounts/kv
+NS 
+GET a/kv/x
+GET kv/x
+DIFF a token of another namespace gets 403 here as everywhere
+GET sys/internal/ui/mounts
+GET sys/internal/ui/namespaces
+TOKEN $ar.auth.client_token
+NS a
+DIFF the short display name of the login, as in Vault
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/revoke-self {}
+GET kv/x
+TOKEN root
+POST identity/lookup/entity {"name":"nope"}
+DIFF names made up by the server
+LIST identity/entity/name
+LIST auth/token/accessors
+DIFF the short display name of the login, as in Vault
+POST auth/token/lookup-accessor {"accessor":"$u.auth.accessor"}
+DIFF the short display name of the login, as in Vault
+POST auth/token/lookup {"token":"$u.auth.client_token"}
+POST auth/token/roles/tr {"allowed_policies":"r"}
+POST auth/token/create/tr {"policies":["r"]}
+SAVE tr
+POST auth/token/create {"policies":["r"],"type":"batch","ttl":"60"}
+SAVE bt
+TOKEN $bt.auth.client_token
+GET kv/x
+GET auth/token/lookup-self
+NS 
+GET a/kv/x
+TOKEN root
+NS a/b
+POST auth/token/create/tr {}
+NS a
+POST auth/token/revoke {"token":"$tr.auth.client_token"}
+POST auth/token/lookup {"token":"$tr.auth.client_token"}
+POST auth/up/users/lock {"password":"p"}
+POST sys/auth/up/tune {"user_lockout_config":{"lockout_threshold":"2","lockout_duration":"1m"}}
+POST auth/up/login/lock {"password":"x"}
+POST auth/up/login/lock {"password":"x"}
+POST auth/up/login/lock {"password":"p"}
+GET sys/locked-users
+NS 
+DIFF namespaces without locked users are left out
+GET sys/locked-users
+GET sys/internal/ui/namespaces

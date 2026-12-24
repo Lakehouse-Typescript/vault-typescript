@@ -1,0 +1,1 @@
+{"audit_visibility":{"enabled":false},"ca_validity_period":{"root_expiry_warning":"36500d","root_expiry_critical":"1d"},"tidy_last_run":{"last_run_critical":"300d"},"role_no_store_false":{"allowed_roles":["loc"]},"hardware_backed_root":{"enabled":true}}

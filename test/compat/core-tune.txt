@@ -1,0 +1,62 @@
+POST sys/mounts/y {"type":"kv","config":{"identity_token_key":"nope"}}
+POST sys/mounts/y {"type":"kv","config":{"identity_token_key":"default"}}
+GET sys/mounts/y
+POST sys/mounts/y/tune {"identity_token_key":"nope"}
+POST sys/mounts/y/tune {"identity_token_key":"default"}
+POST sys/mounts/y/tune {"identity_token_key":""}
+GET sys/mounts/y/tune
+POST identity/oidc/key/k1 {}
+POST sys/mounts/y/tune {"identity_token_key":"k1"}
+GET sys/mounts/y/tune
+POST sys/mounts/z {"type":"kv","config":{"force_no_cache":true}}
+GET sys/mounts/z
+POST sys/mounts/z/tune {"force_no_cache":false}
+GET sys/mounts/z
+POST sys/auth/z {"type":"userpass","options":{"a":"b"}}
+POST sys/auth/z/tune {"options":{"a":"c"}}
+GET sys/auth/z/tune
+POST sys/auth/z/tune {"options":{"a":null}}
+POST sys/auth/z/tune {"options":{"a":""}}
+GET sys/auth/z/tune
+POST sys/mounts/z/tune {"options":{"version":"2"}}
+POST sys/mounts/z/tune {"options":{"version":""}}
+POST sys/mounts/z/tune {"options":{"foo":"2"}}
+POST sys/auth/up {"type":"userpass"}
+POST sys/auth/up/tune {"default_lease_ttl":"1h","max_lease_ttl":"2h","description":"d","token_type":"batch","passthrough_request_headers":["a"],"listing_visibility":"unauth","force_no_cache":true,"trim_request_trailing_slashes":true,"options":{"a":"b"},"user_lockout_config":{"lockout_threshold":3}}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"token_type":""}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"token_type":"batch"}
+POST sys/auth/up/tune {"force_no_cache":null}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"trim_request_trailing_slashes":null}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"identity_token_key":null}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"options":null}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"user_lockout_config":null}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"passthrough_request_headers":""}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"passthrough_request_headers":["a"],"allowed_response_headers":["b"],"audit_non_hmac_request_keys":["c"]}
+POST sys/auth/up/tune {"passthrough_request_headers":[],"allowed_response_headers":null,"audit_non_hmac_request_keys":null}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"listing_visibility":""}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"max_lease_ttl":""}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"default_lease_ttl":0}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"plugin_version":null}
+POST sys/mounts/x {"type":"kv","config":{"default_lease_ttl":null,"listing_visibility":null,"passthrough_request_headers":null,"token_type":null},"options":null,"description":null,"local":null}
+GET sys/mounts/x
+POST sys/mounts/x/tune {"options":{"version":"2"}}
+POST sys/mounts/x/tune {"options":{}}
+GET sys/mounts/x/tune
+POST sys/mounts/x/tune {"options":{"version":null}}
+POST sys/mounts/x/tune {"token_type":null}
+POST sys/mounts/x/tune {"token_type":""}
+POST auth/token/roles/r {"token_type":null}
+POST auth/token/roles/r {"token_type":""}
+GET auth/token/roles/r

@@ -1,0 +1,320 @@
+# Order of checks and odd values: what counts when several things are wrong at once
+POST sys/auth/userpass {"type":"userpass"}
+POST auth/userpass/users/c {"password":"a","token_type":"x","token_num_uses":-1}
+POST auth/userpass/users/c {"password":"a","token_bound_cidrs":"x","token_num_uses":-1}
+POST auth/userpass/users/c {"password":"a","token_bound_cidrs":"x","token_type":"y"}
+POST auth/userpass/users/c {"password":"a","token_ttl":"5h","token_max_ttl":"1h","token_type":"y"}
+POST auth/userpass/users/c {"password":"a","token_ttl":"5h","token_max_ttl":"1h","token_num_uses":-1}
+POST auth/userpass/users/c {"password":"a","token_ttl":"5h","token_max_ttl":"1h","token_type":"batch","token_period":5}
+POST auth/userpass/users/c {"password":"a","token_num_uses":-1,"token_type":"batch","token_period":5}
+POST auth/userpass/users/c {"password_hash":"x","token_num_uses":-1}
+POST sys/config/ui/custom-messages {}
+GET sys/config/ui/custom-messages/a
+POST sys/config/ui/custom-messages/a {}
+GET sys/internal/ui/default-auth-methods
+GET sys/config/ui/login/default-auth/a
+POST sys/config/ui/login/default-auth/a {}
+GET sys/config/group-policy-application
+POST sys/config/control-group {}
+GET sys/config/oauth-resource-server
+POST sys/config/ui/headers/a.b {"values":["a"]}
+POST sys/config/ui/headers/x_y {"values":["a"]}
+POST sys/config/ui/headers/x-y {"values":["a","b"]}
+POST sys/config/ui/headers/Abc-dEf {"values":"x"}
+POST sys/config/ui/headers/-a {"values":"x"}
+POST sys/config/ui/headers/empty {"values":[]}
+POST sys/config/ui/headers/empty {"values":""}
+POST sys/config/ui/headers/empty {"values":[""]}
+POST sys/config/ui/headers/X-Vault-Foo {"values":["a"]}
+POST sys/config/ui/headers/x-vault {"values":["a"]}
+POST sys/config/ui/headers/x-vault-foo {}
+ANYORDER
+LIST sys/config/ui/headers
+GET sys/config/ui/headers/x-y
+GET sys/config/ui/headers/x-y?multivalue=true
+GET sys/config/ui/headers/X-Y
+GET sys/config/ui/headers/nope
+GET sys/config/ui/headers/abc-def
+DELETE sys/config/ui/headers/abc-def
+GET sys/config/ui/headers/Abc-dEf
+DELETE sys/config/ui/headers/nope
+GET sys/internal/counters/config
+POST sys/internal/counters/config {}
+POST sys/internal/counters/config {"enabled":"enable"}
+POST sys/internal/counters/config {"enabled":"disable"}
+POST sys/internal/counters/config {"enabled":"default"}
+POST sys/internal/counters/config {"enabled":"x"}
+POST sys/internal/counters/config {"enabled":""}
+POST sys/internal/counters/config {"retention_months":-1}
+POST sys/internal/counters/config {"retention_months":0}
+POST sys/internal/counters/config {"retention_months":0,"enabled":"enable"}
+POST sys/internal/counters/config {"retention_months":61}
+POST sys/internal/counters/config {"retention_months":60}
+POST sys/internal/counters/config {"default_report_months":0}
+POST sys/internal/counters/config {"default_report_months":-1}
+POST sys/internal/counters/config {"default_report_months":null}
+POST sys/internal/counters/config {"default_report_months":3,"retention_months":99,"enabled":"enable"}
+GET sys/internal/counters/config
+POST sys/leases/lookup {"lease_id":"a.b"}
+POST sys/leases/lookup {"lease_id":"a/b.root"}
+POST sys/leases/renew {"lease_id":"a.b"}
+POST sys/leases/renew {"lease_id":"a/b.root"}
+POST sys/leases/renew {"lease_id":"a.b/c"}
+POST sys/leases/renew {"lease_id":"a.b/c.d"}
+POST sys/leases/revoke {"lease_id":"a.b"}
+POST sys/leases/revoke {"lease_id":"a.b","sync":false}
+POST sys/leases/revoke {"lease_id":"a","sync":false}
+POST sys/leases/revoke {"lease_id":"a","sync":true}
+POST sys/leases/revoke-prefix/a.b {}
+POST sys/leases/revoke-prefix/a {"sync":false}
+POST sys/leases/revoke-force/a {"sync":false}
+POST sys/leases/renew {"lease_id":"a","sync":"x"}
+POST sys/leases/revoke {"lease_id":"a","increment":"x"}
+POST sys/leases/lookup {"lease_id":"a","increment":"x","sync":"y"}
+POST sys/leases/revoke {"sync":"x"}
+POST auth/token/create {"meta":{}}
+POST sys/internal/counters/config {"enabled":"disable"}
+GET sys/internal/counters/config
+POST sys/internal/counters/config {"enabled":"disable"}
+POST sys/internal/counters/config {"enabled":"default"}
+GET sys/internal/counters/config
+POST sys/internal/counters/config {"enabled":"enable"}
+GET sys/internal/counters/config
+POST sys/internal/counters/config {"enabled":"enable"}
+POST sys/internal/counters/config {"enabled":"default"}
+POST sys/internal/counters/config {"enabled":"enable"}
+POST sys/internal/counters/config {"enabled":"disable","retention_months":0}
+GET sys/internal/counters/config
+POST sys/internal/counters/config {"enabled":"enable"}
+POST sys/internal/counters/config {"enabled":"default"}
+GET sys/internal/counters/config
+POST sys/internal/counters/config {"retention_months":3}
+POST sys/internal/counters/config {"enabled":"enable"}
+POST sys/internal/counters/config {"retention_months":0}
+POST sys/internal/counters/config {"retention_months":-3,"enabled":"x","default_report_months":1}
+POST sys/internal/counters/config {"retention_months":-3,"default_report_months":1}
+POST sys/internal/counters/config {"retention_months":70,"enabled":"disable","default_report_months":1}
+GET sys/internal/counters/config
+POST sys/mounts/transit {"type":"transit"}
+POST transit/random/5/x {}
+POST transit/random/seal/7/8 {"bytes":3}
+DIFF random
+POST transit/random {"source":"x","bytes":3}
+POST transit/hash/ {"input":"YQ=="}
+POST transit/hash {"input":"YQ==","urlalgorithm":"sha2-512"}
+POST transit/hash {"input":"YQ==","urlalgorithm":"sha2-512","algorithm":"sha2-256"}
+POST transit/hash {"input":"YQ==","algorithm":""}
+POST sys/tools/hash {"input":"YQ==","algorithm":""}
+POST sys/tools/hash/ {"input":"YQ=="}
+GET sys/plugins/catalog/x/y
+GET sys/plugins/catalog/secret/kv
+GET sys/plugins/catalog/x/kv
+GET sys/plugins/catalog/kv
+GET sys/plugins/catalog/kv/x
+LIST sys/plugins/catalog/x
+LIST sys/plugins/catalog/x/y
+DELETE sys/plugins/catalog/x/y
+POST sys/plugins/catalog/x/y {}
+POST sys/plugins/catalog/secret/x/y {}
+GET sys/plugins/pins
+GET sys/plugins/pins/secret
+GET sys/plugins/pins/x/kv
+GET sys/plugins/pins/secret/kv
+POST sys/plugins/pins/secret/kv {}
+POST sys/plugins/pins/secret/kv {"version":"v1.0.0"}
+DELETE sys/plugins/pins/secret/kv
+POST sys/plugins/reload/secret/kv {}
+POST sys/plugins/reload/x/kv {}
+POST sys/plugins/reload/secret/nope {}
+POST sys/plugins/reload/auth/kv {}
+POST sys/plugins/reload/unknown/kv {}
+POST sys/plugins/reload/database/kv {}
+POST sys/plugins/reload/secret/kv {"scope":"global"}
+POST sys/plugins/reload/secret/kv {"scope":"x"}
+POST sys/plugins/reload/backend {"plugin":"kv"}
+POST sys/plugins/reload/backend {}
+POST sys/plugins/reload/backend {"mounts":"secret/"}
+POST sys/plugins/reload/backend {"mounts":"nope/"}
+POST sys/plugins/reload/backend {"mounts":"secret/","plugin":"kv"}
+POST sys/locked-users/a/unlock/b {}
+POST sys/locked-users/a/b/unlock/c {}
+POST sys/locked-users/a/unlock/b/unlock/c {}
+GET sys/loggers/x
+GET sys/loggers/core
+POST sys/loggers/x {"level":"debug"}
+POST sys/loggers/x {}
+DELETE sys/loggers/x
+POST sys/loggers {}
+POST sys/loggers {"level":"x"}
+POST sys/mounts/pki {"type":"pki"}
+POST sys/mounts/ssh {"type":"ssh"}
+POST sys/auth/jwt {"type":"jwt"}
+POST sys/auth/cert {"type":"cert"}
+POST sys/auth/ldap {"type":"ldap"}
+POST pki/issuer/x/resign-crls {"crl_number":-1,"delta_crl_base_number":-5}
+POST pki/issuer/x/resign-crls {"next_update":"a","delta_crl_base_number":-5}
+POST pki/issuer/x/resign-crls {"next_update":"a","crl_number":-5}
+POST pki/issuer/x/resign-crls {"next_update":"a","format":"b"}
+POST pki/issuer/x/resign-crls {"next_update":"-1s","crls":["a"]}
+POST pki/issuer/x/resign-crls {"crls":["a"]}
+POST pki/issuer/x/resign-crls {"crls":["a"],"format":"b"}
+POST pki/issuer/x/resign-crls {"crls":["a"],"crl_number":-5}
+POST pki/issuer/x/resign-crls {}
+POST pki/issuer/x/sign-revocation-list {"crl_number":-1,"delta_crl_base_number":-5}
+POST pki/issuer/x/sign-revocation-list {"next_update":"a","delta_crl_base_number":-5}
+POST pki/issuer/x/sign-revocation-list {"next_update":"a","format":"b"}
+POST pki/issuer/x/sign-revocation-list {"format":"b","crl_number":-1}
+POST pki/issuer/x/sign-revocation-list {"next_update":"a","revoked_certs":["b"]}
+POST pki/issuer/x/sign-revocation-list {"revoked_certs":["b"]}
+POST pki/issuer/x/sign-revocation-list {"revoked_certs":[{}]}
+POST pki/issuer/x/sign-revocation-list {"revoked_certs":[{}],"extensions":["a"]}
+POST pki/issuer/x/sign-revocation-list {"revoked_certs":[{}],"extensions":[{}]}
+POST pki/issuer/x/sign-revocation-list {"extensions":["a"]}
+POST pki/issuer/x/sign-revocation-list {"extensions":[{}]}
+POST pki/issuer/x/sign-revocation-list {"extensions":"a"}
+POST pki/issuer/x/sign-revocation-list {"extensions":{"a":1}}
+POST pki/issuer/x/sign-revocation-list {"extensions":[{"id":"x"},"a"]}
+POST pki/issuer/x/sign-revocation-list {"revoked_certs":"a"}
+POST pki/issuer/x/sign-revocation-list {"revoked_certs":[{"serial_number":"x"}, "a"]}
+POST pki/issuers/import/bundle {"certificate":"1"}
+POST pki/issuers/import/cert {"certificate":"1"}
+POST pki/config/ca {"certificate":"1"}
+POST pki/intermediate/set-signed {"certificate":"1"}
+POST pki/issuers/import/bundle {"pem_bundle":"1"}
+POST pki/issuers/import/cert {"pem_bundle":"1"}
+POST pki/config/ca {"pem_bundle":"1"}
+POST pki/intermediate/set-signed {"pem_bundle":"1"}
+POST pki/issuers/import/bundle {"certificate":["1"]}
+POST pki/issuers/import/cert {"certificate":["1"]}
+POST pki/config/ca {"certificate":["1"]}
+POST pki/intermediate/set-signed {"certificate":["1"]}
+POST pki/intermediate/set-signed {"certificate":"1","pem_bundle":"2"}
+POST pki/intermediate/set-signed {}
+POST pki/issuers/import/cert {}
+POST pki/keys/import {"export_key_hmac":"a"}
+POST pki/keys/import {"wrapped_key":"a"}
+POST pki/keys/import {"wrapped_key":"a","key_name":"{}"}
+POST pki/keys/import {"wrapped_key":"a","export_key_hmac":"a","key_name":"{}"}
+POST pki/keys/import {"wrapped_key":"a","export_key_hmac":"a"}
+POST pki/keys/import {"wrapped_key":"a","export_key_hmac":"a","pem_bundle":"c"}
+POST pki/keys/import {"key_name":"{}"}
+POST pki/keys/import {"key_name":"default"}
+POST pki/keys/import {"key_name":"{}","pem_bundle":"foo"}
+POST pki/keys/import {}
+POST pki/roles/c {"cn_validations":["x"],"key_type":"true"}
+POST pki/roles/c {"cn_validations":["x"],"policy_identifiers":"[{"}
+POST pki/roles/c {"cn_validations":["x"],"ttl":"5h","max_ttl":"1h"}
+POST pki/roles/c {"cn_validations":["x"],"signature_bits":7}
+POST pki/roles/c {"cn_validations":["x"],"serial_number_source":"x"}
+POST pki/roles/c {"cn_validations":["x"],"allowed_other_sans":"x"}
+POST pki/roles/c {"cn_validations":["x"],"allow_wildcard_certificates":null}
+POST pki/roles/c {"cn_validations":["x"],"allowed_uri_sans":"a","issuer_ref":""}
+POST pki/roles/c {"cn_validations":["x"],"ext_key_usage_oids":"a"}
+POST pki/roles/c {"cn_validations":["x"],"issuer_ref":"nope"}
+POST pki/roles/c {"cn_validations":["x"],"not_after":"nope"}
+POST transit/datakey/p/a.b {"context":"-1","bits":100,"key_version":2}
+POST transit/datakey/p/a.b {"bits":100}
+POST transit/datakey/p/a.b {"nonce":"-1"}
+POST transit/datakey/plaintext/a.b {"bits":100}
+POST transit/datakey/plaintext/a.b {"nonce":"-1","context":"-1"}
+POST transit/datakey/plaintext/a.b {"nonce":"-1","bits":100}
+POST transit/datakey/plaintext/a.b {"nonce":"-1","bits":100,"key_version":-3}
+POST transit/keys/a {}
+POST transit/datakey/p/a {"bits":100}
+POST transit/datakey/plaintext/a {"bits":100}
+POST transit/datakey/plaintext/a {"bits":100,"key_version":7}
+POST transit/keys/nope/trim {}
+POST transit/keys/a/trim {}
+POST transit/keys/nope/trim {"min_available_version":"a"}
+POST transit/keys/nope/config {}
+POST transit/keys/nope/rotate {}
+POST ssh/roles/b {"exclude_cidr_list":"0"}
+POST ssh/roles/b {"cidr_list":"0"}
+POST ssh/roles/b {"cidr_list":"0","exclude_cidr_list":"1"}
+POST ssh/roles/b {"cidr_list":"0","key_type":"ca"}
+POST ssh/roles/b {"exclude_cidr_list":"0","key_type":"ca"}
+POST ssh/roles/b {"exclude_cidr_list":"0","key_type":"x"}
+POST ssh/roles/b {"exclude_cidr_list":"0","key_type":"dynamic"}
+POST ssh/roles/b {"cidr_list":"0","exclude_cidr_list":"1","key_type":"otp"}
+POST ssh/roles/b {"cidr_list":"0","default_user":"a","exclude_cidr_list":"1","key_type":"otp"}
+POST ssh/roles/b {"allowed_users":"","key_type":""}
+POST auth/jwt/role/p {"token_period":"100000h"}
+POST auth/jwt/role/p {"token_period":"100000h","user_claim":"a"}
+POST auth/jwt/role/p {"token_ttl":"100000h"}
+POST auth/jwt/role/p {"token_ttl":"100000h","user_claim":"a"}
+POST auth/jwt/role/p {"token_ttl":"100000h","user_claim":"a","role_type":"x"}
+POST auth/jwt/role/p {"token_period":"100000h","role_type":"x"}
+POST auth/jwt/role/p {"role_type":"x"}
+POST auth/jwt/role/p {"role_type":"x","token_num_uses":-1}
+POST auth/jwt/role/p {"token_num_uses":-1}
+POST auth/jwt/role/p {"token_max_ttl":"100000h","token_period":"100000h"}
+POST auth/ldap/config {"token_bound_cidrs":[""]}
+POST auth/ldap/config {"token_bound_cidrs":["","a"]}
+POST auth/ldap/config {"token_bound_cidrs":",a"}
+POST auth/ldap/config {"token_bound_cidrs":","}
+POST auth/ldap/config {"token_bound_cidrs":" "}
+POST auth/ldap/config {"token_bound_cidrs":[" "]}
+POST auth/ldap/config {"token_bound_cidrs":[" 127.0.0.1 "]}
+POST auth/ldap/config {"token_bound_cidrs":" 127.0.0.1 , 10.0.0.0/8"}
+POST auth/cert/crls/a {"url":"1"}
+POST auth/cert/crls/a {"url":"1://x"}
+POST auth/cert/crls/a {"url":"ftp://x"}
+POST auth/cert/crls/a {"url":"http://"}
+POST auth/cert/crls/a {"url":"a b"}
+POST auth/cert/crls/a {"url":":"}
+POST auth/cert/crls/a {"url":"http://127.0.0.1:1/x"}
+DIFF own words for broken DER
+POST auth/cert/crls/a {"crl":""}
+POST auth/cert/crls/a {}
+GET sys/auth
+POST identity/entity {"name":"e"}
+POST identity/group {"name":"g"}
+POST identity/lookup/entity {}
+POST identity/lookup/entity {"id":""}
+POST identity/lookup/entity {"id":"x"}
+POST identity/lookup/entity {"id":"x","name":""}
+POST identity/lookup/entity {"id":"","name":"e"}
+POST identity/lookup/entity {"name":"e","alias_id":""}
+POST identity/lookup/entity {"name":"e","alias_name":""}
+POST identity/lookup/entity {"name":"e","alias_mount_accessor":""}
+POST identity/lookup/entity {"name":"e","alias_mount_accessor":"a"}
+POST identity/lookup/entity {"alias_name":""}
+POST identity/lookup/entity {"alias_name":"a"}
+POST identity/lookup/entity {"alias_mount_accessor":"a"}
+POST identity/lookup/entity {"alias_name":"","alias_mount_accessor":""}
+POST identity/lookup/entity {"alias_name":"a","alias_mount_accessor":"b"}
+POST identity/lookup/entity {"alias_name":"a","alias_mount_accessor":"b","id":""}
+POST identity/lookup/entity {"id":null}
+POST identity/lookup/entity {"id":null,"name":"e"}
+POST identity/lookup/group {}
+POST identity/lookup/group {"id":""}
+POST identity/lookup/group {"id":"x","name":""}
+POST identity/lookup/group {"id":"","name":"g"}
+POST identity/lookup/group {"name":"g","alias_id":""}
+POST identity/lookup/group {"alias_name":"a"}
+POST identity/lookup/group {"alias_mount_accessor":"a"}
+POST identity/lookup/group {"alias_mount_accessor":""}
+POST identity/lookup/group {"name":"g","alias_mount_accessor":""}
+POST identity/group {"scim_client_id":"","name":"h"}
+POST identity/group {"scim_client_id":"x","name":"i"}
+POST identity/group {"scim_client_id":"x","name":"g"}
+POST identity/group {"scim_client_id":"","name":"g"}
+POST identity/group {"scim_client_id":"x","type":"x"}
+POST identity/group {"scim_client_id":"x","name":"g","type":"external"}
+POST identity/group {"scim_client_id":"x","id":"nope"}
+POST identity/group {"scim_client_id":"x","member_group_ids":"q"}
+POST identity/group {"scim_client_id":"x","type":"external","member_group_ids":"q"}
+POST identity/group {"scim_client_id":"x","metadata":{"":"a"}}
+POST identity/group {"scim_client_id":"x","policies":"root"}
+POST identity/group/name/g {"scim_client_id":"x"}
+POST identity/group/name/new {"scim_client_id":"x"}
+POST identity/entity {"scim_client_id":"x","name":"q"}
+POST identity/mfa/method/totp/admin-destroy {"method_id":"a","entity_id":"b"}
+POST identity/mfa/method/totp/admin-destroy {"method_id":"a"}
+POST identity/mfa/method/totp/admin-destroy {"entity_id":"a"}
+POST identity/mfa/method/totp/admin-destroy {}
+POST identity/mfa/method/totp/admin-generate {"method_id":"a","entity_id":"b"}
+POST identity/mfa/method/totp/admin-generate {"method_id":"a"}
+POST identity/mfa/method/totp/admin-generate {"entity_id":"a"}
+POST identity/mfa/method/totp/generate {"method_id":"a"}
+POST identity/mfa/method/totp/generate {}

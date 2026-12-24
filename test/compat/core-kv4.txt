@@ -1,0 +1,16 @@
+POST sys/mounts/k2 {"type":"kv","options":{"version":"2"}}
+POST k2/data/a {"data":{"x":1}}
+POST k2/data/f/b {"data":{"x":1}}
+POST k2/metadata/a {"custom_metadata":{"a":"b"}}
+DIFF from OpenBao
+LIST k2/detailed-metadata/
+DIFF from OpenBao
+SCAN k2/metadata/
+DIFF pages are from OpenBao
+LIST k2/metadata/?after=a&limit=1
+DIFF from OpenBao
+SCAN k2/detailed-metadata/
+DIFF pages are from OpenBao
+LIST k2/metadata/?limit=0
+DIFF from OpenBao
+SCAN k2/data/

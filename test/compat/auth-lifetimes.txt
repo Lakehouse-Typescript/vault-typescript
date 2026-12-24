@@ -1,0 +1,39 @@
+# Lifetimes of users and roles that do not fit together.
+POST sys/auth/userpass {"type":"userpass"}
+POST auth/userpass/users/a {"password":"x","ttl":"30s","max_ttl":"1h"}
+GET auth/userpass/users/a
+POST auth/userpass/users/a {"ttl":"1d"}
+GET auth/userpass/users/a
+POST auth/userpass/users/a {"password_hash":"","ttl":"1d"}
+GET auth/userpass/users/a
+POST auth/userpass/users/a/policies {"policies":["p"]}
+GET auth/userpass/users/a
+POST auth/userpass/users/a/password {"password":"y"}
+POST auth/userpass/login/a {"password":"y"}
+POST auth/userpass/users/a {}
+POST auth/userpass/users/a {"token_policies":"p"}
+POST auth/userpass/users/a {"token_ttl":"1d"}
+POST auth/userpass/users/a {"token_max_ttl":"1m"}
+GET auth/userpass/users/a
+POST auth/userpass/users/b {"password":"x","ttl":"1d","max_ttl":"1h"}
+GET auth/userpass/users/b
+POST auth/userpass/users/c {"password":"x","ttl":"1d","token_max_ttl":"1h"}
+GET auth/userpass/users/c
+POST auth/userpass/users/d {"password":"x","token_ttl":"1d","max_ttl":"1h"}
+GET auth/userpass/users/d
+POST auth/userpass/users/d/policies {"policies":"p"}
+POST auth/userpass/users/d/policies {"token_policies":"p"}
+POST auth/userpass/users/d/policies {}
+POST auth/userpass/users/d/password {"password":"z"}
+POST auth/userpass/users/d {}
+POST auth/userpass/users/d {"token_ttl":0}
+POST auth/userpass/users/d/policies {"token_policies":"q"}
+GET auth/userpass/users/d
+POST sys/auth/ldap {"type":"ldap"}
+POST auth/ldap/config {"url":"ldap://127.0.0.1:1","token_ttl":"1d","token_max_ttl":"1h"}
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/a {"token_ttl":"1h","token_max_ttl":"2h"}
+POST auth/approle/role/a/token-ttl {"token_ttl":"3h"}
+POST auth/approle/role/a/token-max-ttl {"token_max_ttl":"1m"}
+POST auth/approle/role/a/policies {"token_policies":"p"}
+GET auth/approle/role/a

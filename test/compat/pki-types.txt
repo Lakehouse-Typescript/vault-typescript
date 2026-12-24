@@ -1,0 +1,227 @@
+X509
+POST sys/mounts/t1 {"type":"pki","config":{"max_lease_ttl":"8760h"}}
+POST t1/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root"}
+POST t1/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST t1/issue/r {"common_name":{"a":1}}
+POST t1/issue/r {"common_name":[1]}
+POST t1/issue/r {"common_name":5}
+POST t1/issue/r {"common_name":"a.b","alt_names":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","alt_names":[1]}
+POST t1/issue/r {"common_name":"a.b","alt_names":5}
+POST t1/issue/r {"common_name":"a.b","ip_sans":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","ip_sans":5}
+POST t1/issue/r {"common_name":"a.b","ip_sans":""}
+POST t1/issue/r {"common_name":"a.b","uri_sans":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","uri_sans":5}
+POST t1/issue/r {"common_name":"a.b","uri_sans":""}
+POST t1/issue/r {"common_name":"a.b","other_sans":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","other_sans":5}
+POST t1/issue/r {"common_name":"a.b","other_sans":""}
+POST t1/issue/r {"common_name":"a.b","exclude_cn_from_sans":"foo"}
+POST t1/issue/r {"common_name":"a.b","exclude_cn_from_sans":2}
+POST t1/issue/r {"common_name":"a.b","exclude_cn_from_sans":"1"}
+POST t1/issue/r {"common_name":"a.b","serial_number":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","serial_number":[1]}
+POST t1/issue/r {"common_name":"a.b","serial_number":5}
+POST t1/issue/r {"common_name":"a.b","ttl":"foo"}
+POST t1/issue/r {"common_name":"a.b","ttl":-5}
+POST t1/issue/r {"common_name":"a.b","ttl":"1.5h"}
+POST t1/issue/r {"common_name":"a.b","not_after":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","not_after":[1]}
+POST t1/issue/r {"common_name":"a.b","not_after":5}
+POST t1/issue/r {"common_name":"a.b","format":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","format":[1]}
+POST t1/issue/r {"common_name":"a.b","format":5}
+POST t1/issue/r {"common_name":"a.b","private_key_format":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","private_key_format":[1]}
+POST t1/issue/r {"common_name":"a.b","private_key_format":5}
+POST t1/issue/r {"common_name":"a.b","pkcs12_encoder":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","pkcs12_encoder":[1]}
+POST t1/issue/r {"common_name":"a.b","pkcs12_encoder":5}
+POST t1/issue/r {"common_name":"a.b","pkcs12_password":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","pkcs12_password":[1]}
+POST t1/issue/r {"common_name":"a.b","pkcs12_password":5}
+POST t1/issue/r {"common_name":"a.b","jks_password":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","jks_password":[1]}
+POST t1/issue/r {"common_name":"a.b","jks_password":5}
+POST t1/issue/r {"common_name":"a.b","user_ids":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","user_ids":5}
+POST t1/issue/r {"common_name":"a.b","user_ids":""}
+POST t1/issue/r {"common_name":"a.b","remove_roots_from_chain":"foo"}
+POST t1/issue/r {"common_name":"a.b","remove_roots_from_chain":2}
+POST t1/issue/r {"common_name":"a.b","remove_roots_from_chain":"1"}
+POST t1/issue/r {"common_name":"a.b","cert_metadata":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","cert_metadata":[1]}
+POST t1/issue/r {"common_name":"a.b","cert_metadata":5}
+POST t1/issue/r {"common_name":"a.b","key_usage":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","key_usage":5}
+POST t1/issue/r {"common_name":"a.b","key_usage":""}
+POST t1/issue/r {"common_name":"a.b","ext_key_usage":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","ext_key_usage":5}
+POST t1/issue/r {"common_name":"a.b","ext_key_usage":""}
+POST t1/issue/r {"common_name":"a.b","ext_key_usage_oids":{"a":1}}
+POST t1/issue/r {"common_name":"a.b","ext_key_usage_oids":5}
+POST t1/issue/r {"common_name":"a.b","ext_key_usage_oids":""}
+POST t1/issue/r {"common_name":"a.b","signature_bits":"foo"}
+POST t1/issue/r {"common_name":"a.b","signature_bits":"7"}
+POST t1/issue/r {"common_name":"a.b","signature_bits":1.5}
+POST t1/issue/r {"common_name":"a.b","use_pss":"foo"}
+POST t1/issue/r {"common_name":"a.b","use_pss":2}
+POST t1/issue/r {"common_name":"a.b","use_pss":"1"}
+POST t1/issue/r {}
+POST t1/issue/r {"foo":1}
+POST t1/sign/r {}
+POST t1/sign/r {"csr":5}
+POST t1/sign/r {"csr":["a"]}
+POST t1/sign-verbatim {}
+POST t1/revoke {}
+POST t1/revoke {"serial_number":5}
+POST t1/revoke {"serial_number":["a"]}
+POST t1/revoke {"serial_number":{"a":1}}
+POST t1/revoke {"certificate":5}
+POST t1/revoke-with-key {"serial_number":"11:22"}
+POST t1/root/sign-intermediate {}
+POST t1/root/sign-intermediate {"csr":"x"}
+POST t1/root/sign-self-issued {}
+POST t1/root/sign-self-issued {"certificate":5}
+POST t1/config/ca {}
+POST t1/config/ca {"pem_bundle":5}
+POST t1/config/ca {"pem_bundle":["a"]}
+POST t1/issuers/import/cert {}
+POST t1/issuers/import/bundle {}
+POST t1/issuers/import/bundle {"pem_bundle":""}
+POST t1/keys/import {}
+POST t1/keys/import {"pem_bundle":"","key_name":"x"}
+POST t1/keys/import {"pem_bundle":"x","key_name":"default"}
+POST t1/intermediate/set-signed {}
+POST t1/intermediate/set-signed {"certificate":"x"}
+POST t1/intermediate/cross-sign {}
+POST t1/intermediate/cross-sign {"key_ref":"nope","common_name":"x"}
+POST t1/config/issuers {}
+POST t1/config/issuers {"default":5}
+POST t1/config/issuers {"default":["a"]}
+POST t1/config/keys {}
+POST t1/config/keys {"default":"nope"}
+POST t1/config/cluster {}
+POST t1/config/cluster {"path":5}
+POST t1/config/cluster {"path":""}
+POST t1/config/cluster {"aia_path":"x"}
+POST t1/config/urls {}
+POST t1/config/urls {"enable_templating":"foo"}
+POST t1/config/urls {"ocsp_servers":{"a":1}}
+POST t1/config/crl {}
+POST t1/config/crl {"disable":"foo"}
+POST t1/config/crl {"expiry":5}
+POST t1/config/crl {"expiry":"0"}
+POST t1/config/crl {"max_crl_entries":"x"}
+POST t1/config/auto-tidy {"enabled":"foo"}
+POST t1/config/auto-tidy {"interval_duration":"foo"}
+POST t1/config/auto-tidy {"interval_duration":"-1h"}
+POST t1/tidy {"tidy_cert_store":"foo"}
+POST t1/tidy {"safety_buffer":"foo"}
+POST t1/issuer/root {"usage":5}
+POST t1/issuer/root {"usage":"foo"}
+POST t1/issuer/root {"issuer_name":5}
+POST t1/issuer/root {"manual_chain":"nope"}
+POST t1/issuer/root {"issuer_name":"a b"}
+POST t1/issuer/root {"leaf_not_after_behavior":"foo"}
+POST t1/issuer/root {"enable_aia_url_templating":"foo"}
+POST t1/issuer/root {"ocsp_servers":["x"]}
+POST t1/issuer/nope {}
+POST t1/issuer/root/issue/r {}
+POST t1/issuer/root/sign/r {}
+POST t1/issuer/root/sign-verbatim {}
+POST t1/issuer/root/sign-verbatim/r {}
+POST t1/issuer/root/sign-intermediate {}
+POST t1/issuer/root/sign-self-issued {}
+POST t1/issuer/root/resign-crls {}
+POST t1/issuer/root/sign-revocation-list {}
+POST t1/issuer/root/revoke {"foo":1}
+POST t1/config/acme {"enabled":"foo"}
+POST t1/config/acme {"allowed_roles":5}
+POST t1/config/acme {"eab_policy":5}
+LIST t1/issuers
+GET t1/issuers?list=true
+LIST t1/keys
+GET t1/keys?list=true
+LIST t1/roles
+GET t1/roles?list=true
+LIST t1/certs
+GET t1/certs?list=true
+LIST t1/certs/revoked
+GET t1/certs/revoked?list=true
+LIST t1/certs/revocation-queue
+GET t1/certs/revocation-queue?list=true
+LIST t1/certs/unified-revoked
+GET t1/certs/unified-revoked?list=true
+LIST t1/certs/foo
+GET t1/certs/foo?list=true
+LIST t1/issuers/
+GET t1/issuers/?list=true
+LIST t1/eab
+GET t1/eab?list=true
+LIST t1/acme/mgmt/account/keyid
+GET t1/acme/mgmt/account/keyid?list=true
+DELETE t1/roles/r
+DELETE t1/roles/nope
+DELETE t1/issuer/root
+DELETE t1/key/nope
+DELETE t1/root
+DELETE t1/foo
+DELETE t1/config/urls
+DELETE t1/issue/r
+DELETE t1/tidy
+DELETE t1/certs
+GET t1/roles/r
+GET t1/issue/r
+GET t1/sign/r
+GET t1/config/ca
+GET t1/tidy
+GET t1/root/generate/internal
+GET t1/revoke
+GET t1/issuers/import/cert
+GET t1/config/foo
+GET t1/issuer
+GET t1/key
+GET t1/issuer/root/issue
+GET t1/issuer/root/issue/r
+GET t1/root/rotate
+GET t1/root/rotate/internal
+GET t1/intermediate/set-signed
+GET t1/crl/rotate-delta
+GET t1/crl/delta/der
+GET t1/issuer/root/crl/pem
+GET t1/issuer/root/crl/der
+GET t1/issuer/root/crl/delta/pem
+PATCH t1/roles/r {"ttl":"2h"}
+PATCH t1/roles/r {"ttl":"foo"}
+PATCH t1/roles/r {}
+PATCH t1/roles/nope {"ttl":"2h"}
+PATCH t1/roles/r {"max_ttl":"1m"}
+PATCH t1/roles/r {"foo":1}
+PATCH t1/roles/r {"ou":null}
+PATCH t1/key/nope {"key_name":"x"}
+PATCH t1/config/urls {}
+GET t1/roles/r
+POST t1/config/cluster {"aia_path":""}
+POST t1/roles/us {"key_type":"any","allow_any_name":true,"ttl":"1h","country":"USA","ou":"x"}
+POST t1/issue/us {"common_name":"a.b"}
+POST t1/roles/us {"key_type":"ec","allow_any_name":true,"ttl":"1h","country":"USA","ou":"x"}
+POST t1/issue/us {"common_name":"a.b"}
+POST t1/roles/us {"key_type":"ec","country":"É"}
+POST t1/roles/us {"key_type":"ec","country":"us,X"}
+POST t1/root/generate/internal {"common_name":"Root2","ttl":"8000h","key_type":"ec","country":"X"}
+POST t1/intermediate/generate/internal {"common_name":"Root2","key_type":"ec","country":"DEU"}
+POST t1/roles/o {"key_type":"ec","allow_any_name":true,"ttl":"1h","ext_key_usage_oids":"1.40"}
+POST t1/issue/o {"common_name":"a.b"}
+POST t1/roles/o {"key_type":"ec","ext_key_usage_oids":"-1,+5"}
+POST t1/roles/o {"key_type":"ec","ext_key_usage_oids":"1..2"}
+POST t1/roles/o {"key_type":"ec","ext_key_usage_oids":"99999999999999999999.1"}
+POST t1/roles/o {"key_type":"ec","ext_key_usage_oids":["1.2.3 "]}
+POST t1/roles/o {"key_type":"ec","policy_identifiers":"1.40"}
+POST t1/roles/o {"key_type":"ec","policy_identifiers":"1.2.x"}
+POST t1/roles/o {"key_type":"ec","policy_identifiers":"x"}
+POST t1/roles/o {"key_type":"ec","policy_identifiers":["{\"oid\":\"5\"}"]}
+POST t1/roles/o {"key_type":"ec","policy_identifiers":["{\"a\":1}"]}
+POST t1/roles/o {"key_type":"ec","policy_identifiers":["{\"oid\":\"1.2.3\",\"cps\":\"http://a\",\"notice\":\"n\"}"]}
+POST t1/issue/r {"common_name":"a.b","format":"pkcs12_bundle","pkcs12_encoder":"foo"}

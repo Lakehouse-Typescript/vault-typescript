@@ -1,0 +1,5 @@
+#!/bin/bash
+echo "sshpass called with $# arguments:"
+for a in "$@"; do echo "  [$a]" | sed -E 's/[0-9a-f]{8}-[0-9a-f-]{27}/UUID/'; done
+[ -n "$SSHPASS" ] && echo "SSHPASS is set to ${#SSHPASS} characters"
+exit ${FAKE_EXIT:-0}

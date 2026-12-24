@@ -1,0 +1,16 @@
+# Address templates, with and without an issuer, and what a new root does with them
+POST sys/mounts/pki {"type":"pki"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"a"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"{{cluster_path}}"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"http://a","ocsp_servers":"a"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"","ocsp_servers":"a"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h","issuer_name":"one"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"","ocsp_servers":"a"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"a","ocsp_servers":""}
+POST pki/config/issuers {"default":""}
+POST pki/issuer/one {"issuer_name":"q"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"a","ocsp_servers":""}
+DELETE pki/issuer/q
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"a","ocsp_servers":""}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"{{cluster_path}}","ocsp_servers":""}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"{{cluster_path}}/a b","ocsp_servers":""}

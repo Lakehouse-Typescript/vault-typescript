@@ -1,0 +1,105 @@
+# Locks, leases, wrapping and deletion in namespaces
+OPENBAO
+POST sys/namespaces/a {}
+POST sys/namespaces/a/b {}
+NS a
+POST sys/namespaces/b {}
+POST sys/auth/up {"type":"userpass"}
+POST auth/up/users/u {"password":"p","token_policies":"default"}
+POST auth/up/login/u {"password":"p"}
+SAVE lu
+LIST sys/leases/lookup/auth/up/login/
+LIST sys/leases/lookup/
+SAVE lk
+NS 
+LIST sys/leases/lookup/
+LIST sys/leases/lookup/a/
+LIST a/sys/leases/lookup/auth/up/login
+POST sys/namespaces/api-lock/lock {}
+POST sys/namespaces/api-lock/lock/nope {}
+POST sys/namespaces/api-lock/lock/a {}
+SAVE lock
+POST sys/namespaces/api-lock/lock/a {}
+GET sys/namespaces/a
+GET a/sys/mounts
+GET a/b/sys/mounts
+POST a/auth/up/login/u {"password":"p"}
+NS a
+GET sys/mounts
+POST sys/namespaces/api-lock/unlock {}
+POST sys/namespaces/api-lock/unlock {"unlock_key":"x"}
+NS a/b
+POST sys/namespaces/api-lock/unlock {}
+GET sys/mounts
+NS 
+POST sys/namespaces/api-lock/unlock/a {"unlock_key":"x"}
+POST sys/namespaces/api-lock/unlock/a {"unlock_key":"$lock.data.unlock_key"}
+POST sys/namespaces/api-lock/unlock/a {"unlock_key":"$lock.data.unlock_key"}
+DIFF the short form of Vault too
+GET a/sys/mounts
+POST sys/namespaces/api-lock/lock/a/b {}
+GET a/b/sys/mounts
+DIFF the short form of Vault too
+GET a/sys/mounts
+POST sys/namespaces/api-lock/lock/a {}
+POST sys/namespaces/api-lock/unlock/a/b {}
+POST sys/namespaces/api-lock/unlock/a {}
+POST sys/namespaces/api-lock/unlock/a/b {}
+NS a
+POST sys/namespaces/api-lock/lock {}
+SAVE lock
+GET sys/mounts
+POST sys/namespaces/api-lock/unlock {"unlock_key":"$lock.data.unlock_key"}
+POST sys/namespaces/api-lock/lock/b {}
+POST sys/namespaces/api-lock/unlock/b {}
+HDR X-Vault-Wrap-TTL 60
+POST sys/wrapping/wrap {"x":1}
+SAVE w
+HDR X-Vault-Wrap-TTL
+POST sys/wrapping/lookup {"token":"$w.wrap_info.token"}
+NS 
+POST sys/wrapping/lookup {"token":"$w.wrap_info.token"}
+NS a/b
+POST sys/wrapping/lookup {"token":"$w.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$w.wrap_info.token"}
+POST sys/wrapping/unwrap {"token":"$w.wrap_info.token"}
+NS 
+HDR X-Vault-Wrap-TTL 60
+POST sys/wrapping/wrap {"x":1}
+SAVE w
+HDR X-Vault-Wrap-TTL
+NS a
+TOKEN $w.wrap_info.token
+POST sys/wrapping/unwrap {}
+TOKEN root
+GET sys/config/state/sanitized
+GET sys/config/cors
+POST sys/audit/f {"type":"file","options":{"file_path":"/dev/null"}}
+GET sys/audit
+GET sys/host-info
+GET sys/quotas/config
+GET sys/quotas/rate-limit/x
+LIST sys/quotas/rate-limit
+GET sys/config/ui/headers/x
+GET sys/internal/counters/activity
+GET sys/loggers
+TOKEN none
+DIFF 403 as for any request without a token
+GET sys/audit
+TOKEN root
+NS 
+DELETE a/sys/namespaces/b
+WAIT 500
+DELETE sys/namespaces/a
+WAIT 1000
+GET sys/namespaces/a
+POST auth/token/lookup {"token":"$lu.auth.client_token"}
+TOKEN $lu.auth.client_token
+GET auth/token/lookup-self
+NS a
+GET auth/token/lookup-self
+TOKEN root
+NS 
+POST sys/namespaces/a {}
+GET a/sys/auth/up
+LIST a/sys/namespaces

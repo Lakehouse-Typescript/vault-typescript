@@ -1,0 +1,53 @@
+START raft
+vault operator raft list-peers
+vault operator init -key-shares=1 -key-threshold=1 -format=json > init.json
+grep -oE '"[A-Za-z0-9+/]{44}"|"[A-Za-z0-9+/]{43}="' init.json | tr -d '"' > keys; wc -l < keys; grep -o 'hvs[^"]*' init.json > ~/.vault-token
+ENV VAULT_TOKEN=
+vault operator unseal $(cat keys) | head -13
+sleep 2; vault status | sed -E 's/Index +[0-9]+/Index N/'
+vault status -format=json | sed -E 's/index": [0-9]+/index": N/'
+vault operator raft list-peers
+vault operator raft list-peers -format=json
+vault operator raft list-peers x
+vault operator raft autopilot state | sed -E 's/Index: +[0-9]+/Index N/;s/Last Contact:.*/LC/'
+vault operator raft autopilot state -format=json | sed -E 's/index": [0-9]+/index": N/'
+vault operator raft autopilot get-config
+vault operator raft autopilot get-config -format=json
+vault operator raft autopilot set-config
+vault operator raft autopilot set-config -cleanup-dead-servers=true -min-quorum=3 -dead-server-last-contact-threshold=1h -last-contact-threshold=20s -max-trailing-logs=500 -server-stabilization-time=30s -disable-upgrade-migration=true
+vault operator raft autopilot set-config -cleanup-dead-servers=true -min-quorum=1
+vault operator raft autopilot set-config -min-quorum=3 -dead-server-last-contact-threshold=1h
+vault operator raft autopilot get-config
+vault operator raft remove-peer nope
+vault operator raft remove-peer
+vault operator raft join
+vault operator raft join $VAULT_ADDR
+vault operator raft join -retry -non-voter -leader-ca-cert=@f.txt -leader-client-cert=x -leader-client-key=y -format=json $VAULT_ADDR
+vault operator raft join -leader-ca-cert=@nofile $VAULT_ADDR
+vault operator raft join '' 
+vault operator raft join a b
+vault secrets enable -path=secret -version=2 kv
+vault kv put secret/a x=1 | wc -l
+vault operator raft snapshot save snap; echo $?; stat -c %a snap
+vault operator raft snapshot save
+vault operator raft snapshot save none/x
+vault operator raft snapshot inspect snap | sed -E 's/[0-9.]+(KB|B)$/N/'
+vault operator raft snapshot inspect -format=json -depth=1 snap | sed -E 's/("Size"|SizeKV"): [0-9]+/N/'
+vault operator raft snapshot inspect -details=false snap | sed -E 's/[0-9.]+(KB|B|MB)?/N/g;s/ +/ /g'
+vault operator raft snapshot inspect -depth=1 snap | sed -E 's/[0-9.]+(KB|B|MB)?/N/g;s/ +/ /g'
+vault operator raft snapshot inspect -filter=core snap | sed -E 's/[0-9.]+(KB|B|MB)?/N/g;s/ +/ /g'
+vault operator raft snapshot inspect f.txt
+vault operator raft snapshot inspect nofile
+vault operator raft snapshot inspect
+vault kv put secret/a x=2 | wc -l
+vault operator raft snapshot restore snap; echo $?
+sleep 2; vault kv get -field=x secret/a
+vault operator raft snapshot restore -force snap
+vault operator raft snapshot restore f.txt
+vault operator raft snapshot restore nofile
+vault operator raft snapshot restore
+vault operator members | sed -E 's/  +/  /g'
+vault operator members -format=json
+vault operator usage
+vault operator usage -format=json
+vault operator step-down

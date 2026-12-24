@@ -1,0 +1,104 @@
+vault status
+DIFF the reference reports success after the error
+vault status -format=pretty
+vault status foo
+vault path-help cubbyhole/x -format=yaml
+vault path-help -format=json cubbyhole/x | head -c 200
+vault path-help sys
+vault path-help /secret/ | head -5
+vault version-history
+vault version-history -format=yaml
+vault version-history x
+vault token lookup -accessor nope
+vault token create -policy=a,b -policy=c -entity-alias=x
+vault token create -metadata=a=b,c=d -metadata=e=f -no-default-policy | sort
+vault token create -orphan
+vault token create -role=x
+vault token create -orphan -role=x
+vault token create -id=t1 -policy=root
+vault token create -wrap-ttl=60
+vault token create -type=batch -policy=default
+vault token create -type=bad
+vault token renew t1
+vault token renew -increment=1h t1
+vault token renew -accessor -increment=60 nope
+vault token renew -fail-if-not-fulfilled t1
+vault token revoke t1
+vault token revoke -mode=orphan t1
+vault token revoke -mode=path t1
+vault token revoke -accessor x
+vault token revoke -self -mode=orphan
+vault token revoke -mode=path -accessor t1
+vault token revoke -mode=path -self
+vault token revoke -accessor -self
+vault token capabilities secret/foo
+vault token capabilities -format=yaml secret/foo
+vault token capabilities x secret/foo
+vault token capabilities -accessor x secret/foo
+vault token lookup -format=yaml
+vault lease lookup
+vault lease lookup nope
+vault lease renew nope
+vault lease renew
+vault lease revoke
+vault lease revoke nope
+vault lease revoke -sync nope
+vault lease revoke -prefix nope
+vault lease revoke -prefix -sync nope
+vault lease revoke -force nope
+vault lease revoke -force -prefix nope
+vault lease revoke -force -prefix -sync nope
+vault lease revoke a b
+vault namespace list
+vault namespace list -detailed -format=json
+vault namespace create a/b
+vault namespace create -custom-metadata=a=b x
+vault namespace lookup x
+vault namespace patch -custom-metadata=a=b -remove-custom-metadata=c x
+vault namespace delete x/
+vault namespace lock
+vault namespace lock x
+vault namespace unlock x
+vault namespace unlock -unlock-key=k x
+vault namespace unlock
+vault namespace unlock a b
+vault plugin list | head -5
+vault plugin list -detailed | head -5
+vault plugin list auth
+vault plugin list nope
+vault plugin list -format=json secret | head -20
+vault plugin list -detailed -format=json auth | head -20
+vault plugin list a b
+vault plugin info auth userpass
+vault plugin info userpass
+vault plugin info -format=json auth userpass
+vault plugin info -field=version auth userpass
+vault plugin info -version=v1 auth userpass
+vault plugin info auth nope
+vault plugin info
+vault plugin register
+vault plugin register -sha256=abc auth foo
+vault plugin register auth foo
+vault plugin register -sha256=d3f0a8be02f6c074cf38c9c99d4d04c9c6466249 -command=x -args=a -args=b -env=c=d -version=v1.0.0 auth foo
+vault plugin deregister
+vault plugin deregister auth foo
+vault plugin deregister -version=v1.0.0 auth foo
+vault plugin deregister auth userpass
+vault plugin reload
+vault plugin reload -plugin=kv
+vault plugin reload -type=secret -plugin=kv
+vault plugin reload -mounts=secret/
+vault plugin reload -mounts=secret/ -plugin=kv
+vault plugin reload -plugin=kv -scope=global
+vault plugin reload -plugin=nope
+vault plugin reload -type=auth
+vault plugin reload-status x
+vault plugin reload-status
+vault plugin runtime list
+vault plugin runtime list -type=container
+vault plugin runtime register -type=container -oci_runtime=runc foo
+vault plugin runtime register foo
+vault plugin runtime info -type=container foo
+vault plugin runtime info foo
+vault plugin runtime deregister -type=container foo
+vault plugin runtime deregister foo

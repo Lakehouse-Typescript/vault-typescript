@@ -1,0 +1,23 @@
+# Requests with broken JSON
+POST sys/policy/x A
+POST sys/policy A
+POST sys/policies/acl/x A
+POST cubbyhole/x A
+POST sys/mounts/x A
+POST auth/token/create A
+DIFF broken JSON always answers 400
+POST sys/policy/x [1]
+DIFF broken JSON always answers 400
+POST sys/policy/x {"a":}
+DIFF broken JSON always answers 400
+POST auth/token/create {"a":
+POST sys/auth/userpass {"type":"userpass"}
+POST auth/userpass/login/x A
+POST sys/capabilities-self A
+DIFF broken JSON always answers 400
+POST sys/unseal A
+POST sys/seal-status A
+POST sys/wrapping/lookup A
+POST sys/tools/random A
+DIFF broken JSON always answers 400
+POST sys/tools/hash {"input":}

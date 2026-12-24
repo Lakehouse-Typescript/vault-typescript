@@ -1,0 +1,79 @@
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/a {"exportable":true}
+POST transit/keys/k128 {"type":"aes128-gcm96","exportable":true,"allow_plaintext_backup":true}
+POST transit/keys/cc {"type":"chacha20-poly1305","allow_plaintext_backup":true}
+POST transit/keys/ed {"type":"ed25519"}
+POST transit/keys/edd {"type":"ed25519","derived":true}
+POST transit/keys/p256 {"type":"ecdsa-p256"}
+POST transit/keys/p384 {"type":"ecdsa-p384"}
+POST transit/keys/p521 {"type":"ecdsa-p521"}
+POST transit/keys/r2 {"type":"rsa-2048"}
+POST transit/keys/h2 {"type":"hmac","key_size":512}
+POST transit/keys/d {"derived":true}
+POST transit/keys/conv {"derived":true,"convergent_encryption":true}
+POST transit/keys/x1 {"type":"rsa-2048"}
+POST transit/keys/x2 {"type":"ed25519"}
+POST transit/keys/x3 {"type":"ecdsa-p256"}
+POST transit/keys/x4 {}
+POST transit/keys/x5 {"type":"ed25519","derived":true}
+GET transit/export/public-key/x1
+GET transit/export/public-key/x1/1
+GET transit/export/public-key/x1/latest
+GET transit/export/public-key/x1/2
+GET transit/export/public-key/x2
+GET transit/export/public-key/x3
+GET transit/export/public-key/x4
+GET transit/export/public-key/x5
+GET transit/export/certificate-chain/x1
+GET transit/export/certificate-chain/x4
+GET transit/export/signing-key/x1
+GET transit/export/encryption-key/x1
+GET transit/export/hmac-key/x1
+GET transit/export/cmac-key/x4
+GET transit/export/nope/x4
+GET transit/export/public-key/none
+POST transit/keys/y1 {"type":"rsa-2048","exportable":true}
+POST transit/keys/y2 {"type":"ed25519","exportable":true}
+POST transit/keys/y3 {"type":"ecdsa-p384","exportable":true}
+POST transit/keys/y4 {"exportable":true}
+POST transit/keys/y5 {"type":"hmac","key_size":32,"exportable":true}
+POST transit/keys/y6 {"type":"ed25519","derived":true,"exportable":true}
+GET transit/export/public-key/y1
+GET transit/export/public-key/y2
+GET transit/export/public-key/y3
+GET transit/export/public-key/y4
+GET transit/export/public-key/y5
+GET transit/export/public-key/y6
+GET transit/export/certificate-chain/y1
+GET transit/export/certificate-chain/y2
+GET transit/export/certificate-chain/y4
+GET transit/export/signing-key/y4
+GET transit/export/encryption-key/y2
+GET transit/export/encryption-key/y3
+GET transit/export/encryption-key/y5
+GET transit/export/signing-key/y5
+GET transit/export/hmac-key/y5/9
+GET transit/export/hmac-key/y5/0
+GET transit/export/hmac-key/y5/-1
+GET transit/export/hmac-key/y5/x
+GET transit/wrapping_key/x
+POST transit/wrapping_key {}
+POST transit/keys/y1/csr {}
+POST transit/keys/y1/csr {"csr":"x"}
+POST transit/keys/y4/csr {}
+POST transit/keys/none/csr {}
+POST transit/keys/y1/csr {"version":5}
+POST transit/keys/y1/set-certificate {}
+POST transit/keys/y1/set-certificate {"certificate_chain":"x"}
+POST transit/keys/none/set-certificate {"certificate_chain":"x"}
+GET transit/byok-export/y1/y4
+GET transit/byok-export/y1/y4/1
+GET transit/byok-export/y1/y4/3
+GET transit/byok-export/y4/y1
+GET transit/byok-export/y2/y1
+GET transit/byok-export/none/y1
+GET transit/byok-export/y1/none
+GET transit/byok-export/x1/x4
+GET transit/export/cmac-key/none
+GET transit/export/cmac-key/y5
+GET transit/export/nope/none

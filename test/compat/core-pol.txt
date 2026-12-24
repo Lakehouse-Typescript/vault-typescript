@@ -1,0 +1,38 @@
+POST sys/policies/acl/q {"policy":"path \"secret/metadata\" { capabilities=[\"list\"] }"}
+POST auth/token/create {"policies":["q"]}
+SAVE t
+POST sys/capabilities {"token":"$t.auth.client_token","paths":["secret/metadata","secret/metadata/"]}
+TOKEN $t.auth.client_token
+LIST secret/metadata
+LIST secret/metadata/
+TOKEN root
+POST sys/policies/acl/q {"policy":"path \"secret/metadata/\" { capabilities=[\"list\"] }"}
+TOKEN $t.auth.client_token
+LIST secret/metadata
+TOKEN root
+POST sys/policies/acl/q {"policy":"path \"secret/+/a\" { capabilities=[\"read\"] }\npath \"secret/data/*\" {capabilities=[\"create\",\"update\"]\n allowed_parameters={ \"data\"=[] \"options\"=[{\"cas\"=1}]}}\npath \"sys/policies/acl/+\" { capabilities=[\"read\",\"sudo\"] policy=\"read\"}\npath \"sys/mounts\" { policy=\"write\" min_wrapping_ttl=\"10s\" max_wrapping_ttl=60 }"}
+POST sys/capabilities {"token":"$t.auth.client_token","paths":["secret/data/a","secret/data/b","sys/policies/acl/x","sys/mounts","auth/token/create","secret/x/a"]}
+TOKEN $t.auth.client_token
+GET secret/data/a
+GET sys/mounts
+POST secret/data/b {"data":{},"zz":1}
+DIFF control groups belong to the paid edition
+GET sys/internal/ui/resultant-acl
+TOKEN root
+POST sys/policies/acl/x {"policy":"path \"x+/a\" { capabilities=[\"read\"] }"}
+POST sys/policies/acl/x {"policy":"path \"x*/a\" { capabilities=[\"read\"] }"}
+GET sys/policies/acl/x
+POST sys/policies/acl/x {"policy":""}
+POST sys/policies/acl/x {}
+POST sys/policies/acl/x {"policy":"{\"path\":{\"a\":{\"capabilities\":[\"read\"]},\"b/*\":{\"policy\":\"sudo\"}}}"}
+POST sys/policies/acl/x {"policy":"name=\"q\" foo=\"x\" path \"a\" {}"}
+POST sys/policies/acl/x {"policy":"path \"a\" { capabilities = \"read\" }"}
+POST sys/policies/acl/x {"policy":"path \"a\" { capabilities = [\"read\" }"}
+POST sys/policies/acl/x {"policy":"path \"a\" { capabilities = [\"read\"] "}
+POST sys/policies/acl/x {"policy":"garbage"}
+POST sys/policies/acl/x {"policy":"path \"a\" { policy=\"zz\" }"}
+POST sys/policies/acl/x {"policy":"path \"a\" { capabilities=[\"read\"] min_wrapping_ttl=\"5m\" max_wrapping_ttl=\"1m\" }"}
+POST sys/policies/acl/x {"policy":"cGF0aCAieCIgeyBjYXBhYmlsaXRpZXMgPSBbInJlYWQiXSB9"}
+GET sys/policies/acl/x
+LIST sys/policies
+GET sys/policies/password/none

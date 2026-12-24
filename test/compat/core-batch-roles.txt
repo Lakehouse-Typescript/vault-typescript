@@ -1,0 +1,1494 @@
+# Times and uses that a role brings to batch and service tokens.
+X509
+POST auth/token/roles/r1 {"token_type": "batch"}
+GET auth/token/roles/r1
+POST auth/token/create/r1 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r1 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r2 {"token_type": "batch", "token_period": "30m"}
+GET auth/token/roles/r2
+POST auth/token/create/r2 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r2 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r3 {"token_type": "batch", "token_explicit_max_ttl": "1h"}
+GET auth/token/roles/r3
+POST auth/token/create/r3 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r3 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r4 {"token_type": "batch", "token_num_uses": 3}
+GET auth/token/roles/r4
+POST auth/token/create/r4 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r4 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r5 {"token_type": "batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+GET auth/token/roles/r5
+POST auth/token/create/r5 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r5 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r6 {"token_type": "batch", "period": "20m"}
+GET auth/token/roles/r6
+POST auth/token/create/r6 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r6 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r7 {"token_type": "batch", "explicit_max_ttl": "20m"}
+GET auth/token/roles/r7
+POST auth/token/create/r7 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r7 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r8 {"token_type": "batch", "token_period": "60h"}
+GET auth/token/roles/r8
+POST auth/token/create/r8 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r8 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r9 {"token_type": "default-batch"}
+GET auth/token/roles/r9
+POST auth/token/create/r9 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r9 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r10 {"token_type": "default-batch", "token_period": "30m"}
+GET auth/token/roles/r10
+POST auth/token/create/r10 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r10 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r11 {"token_type": "default-batch", "token_explicit_max_ttl": "1h"}
+GET auth/token/roles/r11
+POST auth/token/create/r11 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r11 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r12 {"token_type": "default-batch", "token_num_uses": 3}
+GET auth/token/roles/r12
+POST auth/token/create/r12 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r12 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r13 {"token_type": "default-batch", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+GET auth/token/roles/r13
+POST auth/token/create/r13 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r13 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r14 {"token_type": "default-batch", "period": "20m"}
+GET auth/token/roles/r14
+POST auth/token/create/r14 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r14 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r15 {"token_type": "default-batch", "explicit_max_ttl": "20m"}
+GET auth/token/roles/r15
+POST auth/token/create/r15 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r15 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r16 {"token_type": "default-batch", "token_period": "60h"}
+GET auth/token/roles/r16
+POST auth/token/create/r16 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r16 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r17 {"token_type": "service"}
+GET auth/token/roles/r17
+POST auth/token/create/r17 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r17 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r18 {"token_type": "service", "token_period": "30m"}
+GET auth/token/roles/r18
+POST auth/token/create/r18 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r18 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r19 {"token_type": "service", "token_explicit_max_ttl": "1h"}
+GET auth/token/roles/r19
+POST auth/token/create/r19 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r19 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r20 {"token_type": "service", "token_num_uses": 3}
+GET auth/token/roles/r20
+POST auth/token/create/r20 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r20 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r21 {"token_type": "service", "token_period": "30m", "token_explicit_max_ttl": "1h"}
+GET auth/token/roles/r21
+POST auth/token/create/r21 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r21 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r22 {"token_type": "service", "period": "20m"}
+GET auth/token/roles/r22
+POST auth/token/create/r22 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r22 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r23 {"token_type": "service", "explicit_max_ttl": "20m"}
+GET auth/token/roles/r23
+POST auth/token/create/r23 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r23 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/roles/r24 {"token_type": "service", "token_period": "60h"}
+GET auth/token/roles/r24
+POST auth/token/create/r24 {"policies": ["default"]}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "type": "service"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "ttl": "2h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "period": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "num_uses": 2, "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "explicit_max_ttl": "10m", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+DIFF the limits a token was made with hold, also when it came from a role
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "ttl": "3h"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root
+POST auth/token/create/r24 {"policies": ["default"], "ttl": "999h", "type": "batch"}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+TOKEN root

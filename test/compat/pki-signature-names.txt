@@ -1,0 +1,53 @@
+# Spellings of signature algorithms, and the warning about PSS.
+X509
+POST sys/mounts/pkr {"type":"pki"}
+POST pkr/root/generate/internal {"common_name":"a","key_type":"rsa"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"SHA256-RSA"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"sha256-rsa"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"sha256rsa"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"SHA256-RSAPSS"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"sha256rsapss"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"SHA-256-RSA"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"SHA256-With-RSA"}
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"ECDSA-SHA256"}
+PATCH pkr/issuer/default {"revocation_signature_algorithm":"SHA384WithRSAPSS"}
+PATCH pkr/issuer/default {"issuer_name":"zz"}
+POST pkr/issuer/default {"issuer_name":"zz","revocation_signature_algorithm":"sha512withrsapss"}
+POST pkr/issuer/default {"issuer_name":"zz"}
+GET pkr/issuer/default
+DIFF the reference lists the names in random order
+PATCH pkr/issuer/default {"revocation_signature_algorithm":" sha256withrsa "}
+POST pkr/config/crl {"expiry":"72h"}
+GET pkr/crl
+POST sys/mounts/pke {"type":"pki"}
+POST pke/root/generate/internal {"common_name":"a","key_type":"ec"}
+DIFF the reference lists the names in random order
+PATCH pke/issuer/default {"revocation_signature_algorithm":"ECDSA-SHA256"}
+DIFF the reference lists the names in random order
+PATCH pke/issuer/default {"revocation_signature_algorithm":"ecdsasha256"}
+DIFF the reference lists the names in random order
+PATCH pke/issuer/default {"revocation_signature_algorithm":"ecdsa-with-sha256"}
+PATCH pke/issuer/default {"revocation_signature_algorithm":"ecdsawithsha384"}
+POST sys/mounts/pkd {"type":"pki"}
+POST pkd/root/generate/internal {"common_name":"a","key_type":"ed25519"}
+PATCH pkd/issuer/default {"revocation_signature_algorithm":"Ed25519"}
+PATCH pkd/issuer/default {"revocation_signature_algorithm":"PureEd25519"}
+DIFF the reference lists the names in random order
+PATCH pkd/issuer/default {"revocation_signature_algorithm":"Pure-Ed25519"}
+POST sys/mounts/pkm {"type":"pki"}
+POST pkm/root/generate/internal {"common_name":"a","key_type":"ml-dsa","parameter_set":"44"}
+POST pkm/root/generate/internal {"common_name":"a","key_type":"ml-dsa","parameter_set":"ml-dsa-44"}
+PATCH pkm/issuer/default {"revocation_signature_algorithm":"mldsa44"}
+DIFF the reference lists the names in random order
+PATCH pkm/issuer/default {"revocation_signature_algorithm":"ML-DSA-44"}
+PATCH pkm/issuer/default {"revocation_signature_algorithm":"mldsa65"}
+POST pkr/roles/z {"issuer_ref":"zz"}
+PATCH pkr/issuer/default {"issuer_name":"yy","revocation_signature_algorithm":"sha256withrsapss","delta_crl_distribution_points":"http://x/y","usage":"read-only"}

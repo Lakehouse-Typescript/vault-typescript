@@ -1,0 +1,33 @@
+POST sys/auth/lk {"type":"ldap"}
+POST auth/lk/config {"url":"ldap://127.0.0.1:25850","userattr":"uid","userdn":"ou=Users,dc=example,dc=com","discoverdn":true}
+POST sys/auth/lk/tune {"user_lockout_config":{"lockout_threshold":2,"lockout_duration":"3s","lockout_counter_reset_duration":"2s"}}
+POST auth/lk/login/bob {"password":"no"}
+POST auth/lk/login/BOB {"password":"no"}
+POST auth/lk/login/bob {"password":"bobpw"}
+GET sys/locked-users
+WAIT 3200
+DIFF expired locks are gone from the list at once
+GET sys/locked-users
+POST auth/lk/login/bob {"password":"bobpw"}
+DIFF expired locks are gone from the list at once
+GET sys/locked-users
+POST auth/lk/login/bob {}
+POST auth/lk/login/bob {}
+POST auth/lk/login/bob {}
+DIFF expired locks are gone from the list at once
+GET sys/locked-users
+POST auth/lk/login/alice {"password":"no"}
+POST auth/lk/login/alice {"password":"no"}
+WAIT 3200
+POST auth/lk/login/alice {"password":"no"}
+POST auth/lk/login/alice {"password":"alicepw"}
+POST auth/lk/login/alice {"password":"no"}
+POST auth/lk/login/alice {"password":"no"}
+DIFF expired locks are gone from the list at once
+GET sys/locked-users
+POST sys/locked-users/x/unlock/alice
+GET sys/auth/lk
+SAVE m
+POST sys/locked-users/$m.data.accessor/unlock/alice
+POST auth/lk/login/alice {"password":"alicepw"}
+POST sys/locked-users/$m.data.accessor/unlock/nobody

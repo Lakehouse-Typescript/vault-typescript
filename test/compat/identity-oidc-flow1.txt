@@ -1,0 +1,84 @@
+POST auth/token/roles/r {"allowed_entity_aliases":"*"}
+POST sys/policy/all {"policy":"path \"*\" {capabilities=[\"read\",\"update\"]}"}
+POST auth/token/create/r {"entity_alias":"x","policies":["all"]}
+SAVE x
+POST identity/oidc/scope/s1 {"template":"{\"id2\":{{identity.entity.id}},\"n\":{\"m\":{{identity.entity.metadata.x}} } }"}
+POST identity/oidc/scope/s2 {"template":"{\"id2\":5,\"z\":1}"}
+POST identity/oidc/scope/s3 {"template":"{\"id2\":5,\"z\":1}"}
+POST identity/oidc/scope/s4 {"template":"{\"w\":{{identity.entity.name}}}"}
+POST identity/oidc/client/c1 {"redirect_uris":["http://127.0.0.1:1/cb"," HTTP://b/C "],"assignments":"allow_all","id_token_ttl":"1h","access_token_ttl":"2h"}
+GET identity/oidc/client/c1
+SAVE c1
+POST identity/oidc/client/c2 {"redirect_uris":["http://127.0.0.1:1/cb"],"client_type":"public","assignments":"allow_all"}
+GET identity/oidc/client/c2
+SAVE c2
+POST identity/oidc/client/c3 {"redirect_uris":["http://127.0.0.1:1/cb"]}
+GET identity/oidc/client/c3
+SAVE c3
+ANYORDER
+POST identity/oidc/provider/p {"allowed_client_ids":["z","$c1.data.client_id","$c2.data.client_id","$c3.data.client_id"],"scopes_supported":["s1","s2","s3"]}
+GET identity/oidc/provider/p
+POST identity/oidc/provider/p {"scopes_supported":["s4","s1"]}
+GET identity/oidc/provider/p
+GET identity/oidc/provider/p/.well-known/openid-configuration
+POST identity/oidc/provider/none {}
+GET identity/oidc/provider/p/authorize
+POST identity/oidc/provider/p/authorize {}
+GET identity/oidc/provider/nope/authorize
+POST identity/oidc/provider/p/authorize {"scope":"openid"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"token"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"nope"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id"}
+POST identity/oidc/provider/none/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://x"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:2/cb","state":"st"}
+POST identity/oidc/provider/p/authorize {"scope":"s1","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st"}
+TOKEN $x.auth.client_token
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c3.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c2.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","code_challenge":"abc"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","code_challenge":"abc","code_challenge_method":"x"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","code_challenge_method":"S256"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","max_age":-1}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","max_age":0}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","max_age":"x"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","request":"x"}
+POST identity/oidc/provider/p/authorize {"scope":"openid","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st","request_uri":"x"}
+POST identity/oidc/provider/p/authorize {"scope":"openid s2 nope","response_type":"code","client_id":"$c1.data.client_id","redirect_uri":"http://127.0.0.1:1/cb","state":"st"}
+GET identity/oidc/provider/p/authorize?scope=openid+s1+s1+s4&response_type=code&client_id=$c1.data.client_id&redirect_uri=http://127.0.0.1:1/cb&state=st&nonce=nn&max_age=100
+SAVE a1
+TOKEN -
+POST identity/oidc/provider/p/token {}
+POST identity/oidc/provider/nope/token {}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id"}
+POST identity/oidc/provider/p/token {"client_id":"nope","client_secret":"x"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"x"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret"}
+POST identity/oidc/provider/none/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"x"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"x"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"x","redirect_uri":"y"}
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"$a1.code","redirect_uri":"http://127.0.0.1:1/cb"}
+SAVE t1
+POST identity/oidc/provider/p/token {"client_id":"$c1.data.client_id","client_secret":"$c1.data.client_secret","grant_type":"authorization_code","code":"$a1.code","redirect_uri":"http://127.0.0.1:1/cb"}
+GET identity/oidc/provider/p/userinfo
+HDR Authorization Bearer $t1.access_token
+GET identity/oidc/provider/p/userinfo
+POST identity/oidc/provider/p/userinfo
+POST identity/oidc/provider/p/userinfo {}
+GET identity/oidc/provider/default/userinfo
+GET auth/token/lookup-self
+GET identity/entity/name/x
+HDR Authorization
+TOKEN $x.auth.client_token
+GET identity/oidc/provider/p/userinfo
+TOKEN root
+GET identity/oidc/provider/p/userinfo
+POST auth/token/lookup {"token":"$t1.access_token"}
+ANYORDER
+GET identity/oidc/provider/p/.well-known/keys
+POST identity/oidc/introspect {"token":"$t1.id_token"}

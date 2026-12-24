@@ -1,0 +1,217 @@
+# Settings of ACME and clean-ups, requests with an existing key, revoking, plugins.
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h","issuer_name":"i","key_name":"k"}
+POST pki/config/acme {"allowed_issuers":[""]}
+GET pki/config/acme
+POST pki/config/acme {"allowed_issuers":["","i"]}
+POST pki/config/acme {"allowed_issuers":[]}
+POST pki/config/acme {"allowed_issuers":null}
+POST pki/config/acme {"allowed_issuers":"*"}
+POST pki/config/acme {"allowed_roles":[""]}
+POST pki/config/acme {"allowed_roles":["",""]}
+POST pki/config/acme {"allowed_roles":["","*"]}
+POST pki/config/acme {"challenge_permitted_ip_ranges":["10.0.0.0/8",""]}
+POST pki/config/acme {"challenge_permitted_ip_ranges":[]}
+POST pki/config/acme {"challenge_permitted_ip_ranges":" 10.0.0.0/8 , 11.0.0.0/8"}
+POST pki/config/acme {"challenge_permitted_ip_ranges":null}
+GET pki/config/acme
+POST pki/config/auto-tidy {"tidy_revocation_list":true}
+GET pki/config/auto-tidy
+POST pki/config/auto-tidy {"tidy_revocation_list":false}
+POST pki/config/auto-tidy {"tidy_revocation_list":null}
+POST pki/config/auto-tidy {"tidy_revoked_certs":false}
+POST pki/config/auto-tidy {"tidy_revocation_list":true,"tidy_revoked_certs":false}
+POST pki/config/auto-tidy {"tidy_revocation_list":false,"tidy_revoked_certs":true}
+POST pki/config/auto-tidy {"tidy_revoked_certs":false}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":true}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":false}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":true,"tidy_cert_metadata":true}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":true,"safety_buffer":0}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":true,"pause_duration":"x"}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":true,"min_startup_backoff_duration":0}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":true,"publish_stored_certificate_count_metrics":true}
+POST pki/config/auto-tidy {"tidy_cmpv2_nonce_store":true,"enabled":true}
+POST pki/config/auto-tidy {"tidy_cert_metadata":true,"enabled":true}
+POST pki/config/auto-tidy {"pause_duration":"1h"}
+POST pki/config/auto-tidy {"pause_duration":"1500ms"}
+POST pki/config/auto-tidy {"pause_duration":"1d"}
+POST pki/config/auto-tidy {"pause_duration":"90"}
+POST pki/config/auto-tidy {"pause_duration":"1us"}
+POST pki/config/auto-tidy {"pause_duration":""}
+POST pki/config/auto-tidy {"pause_duration":"-0"}
+POST pki/config/auto-tidy {"pause_duration":"-1s"}
+GET pki/config/auto-tidy
+POST pki/tidy {"tidy_cmpv2_nonce_store":true}
+POST pki/tidy {"tidy_cmpv2_nonce_store":true,"tidy_cert_metadata":true}
+POST pki/tidy {"tidy_cmpv2_nonce_store":true,"pause_duration":"x"}
+POST pki/tidy {"tidy_cmpv2_nonce_store":true,"safety_buffer":0}
+WAIT 300
+GET pki/tidy-status
+POST pki/tidy {"tidy_cert_store":true,"pause_duration":"1h"}
+WAIT 300
+GET pki/tidy-status
+POST pki/tidy-cancel
+WAIT 300
+DIFF a clean-up stops at once
+POST pki/tidy {"tidy_cert_store":true,"pause_duration":""}
+WAIT 300
+DIFF a clean-up stops at once
+GET pki/tidy-status
+POST pki/intermediate/cross-sign {}
+POST pki/intermediate/cross-sign {"key_ref":"k"}
+POST pki/intermediate/cross-sign {"key_ref":" k "}
+POST pki/intermediate/cross-sign {"key_ref":" "}
+POST pki/intermediate/cross-sign {"key_ref":""}
+POST pki/intermediate/cross-sign {"key_ref":null}
+POST pki/intermediate/cross-sign {"key_ref":"nope"}
+POST pki/intermediate/cross-sign {"key_type":"rsa"}
+POST pki/intermediate/cross-sign {"key_type":""}
+POST pki/intermediate/cross-sign {"key_type":null}
+POST pki/intermediate/cross-sign {"key_bits":0}
+POST pki/intermediate/cross-sign {"key_bits":0,"key_ref":""}
+POST pki/intermediate/cross-sign {"key_type":"ec","key_name":"%"}
+POST pki/intermediate/cross-sign {"key_type":"ec","not_after":"x"}
+POST pki/intermediate/cross-sign {"key_type":"ec","format":"x"}
+POST pki/intermediate/cross-sign {"key_name":"n1"}
+GET pki/key/k
+POST pki/intermediate/cross-sign {"key_name":"n 1"}
+POST pki/intermediate/cross-sign {"key_name":""}
+POST pki/intermediate/cross-sign {"key_name":null}
+POST pki/intermediate/cross-sign {"key_name":"k"}
+POST pki/intermediate/cross-sign {"key_name":" k "}
+POST pki/intermediate/cross-sign {"key_name":"default"}
+POST pki/intermediate/cross-sign {"key_name":"n 1","key_ref":"nope"}
+POST pki/intermediate/cross-sign {"key_name":"n 1","format":"x"}
+POST pki/intermediate/cross-sign {"key_name":"n 1","not_after":"x"}
+POST pki/intermediate/cross-sign {"not_after":"x"}
+POST pki/intermediate/cross-sign {"not_after":""}
+POST pki/intermediate/cross-sign {"not_after":null}
+POST pki/intermediate/cross-sign {"not_after":"2030-01-01T00:00:00Z"}
+POST pki/intermediate/cross-sign {"not_after":"2001-01-01T00:00:00Z"}
+POST pki/intermediate/cross-sign {"not_after":"2030-01-01T00:00:00Z","ttl":"1h"}
+POST pki/intermediate/cross-sign {"ttl":"900000h"}
+POST pki/intermediate/cross-sign {"not_after":"x","ip_sans":"x"}
+POST pki/intermediate/cross-sign {"not_after":"x","uri_sans":"%zz"}
+POST pki/intermediate/cross-sign {"not_after":"x","other_sans":"x"}
+POST pki/intermediate/cross-sign {"not_after":"x","key_usage":"x"}
+POST pki/intermediate/cross-sign {"not_after":"x","key_ref":"nope"}
+POST pki/intermediate/cross-sign {"uri_sans":"é"}
+POST pki/intermediate/cross-sign {"uri_sans":"http://é/é?é#é"}
+POST pki/intermediate/generate/internal {"uri_sans":"http://a b/c d"}
+POST pki/intermediate/generate/internal {"common_name":"x","not_after":"x"}
+POST pki/intermediate/generate/internal {"common_name":"x","not_after":"x","key_type":"zz"}
+POST pki/intermediate/generate/internal {"common_name":"x","not_after":"x","key_name":"%"}
+POST pki/intermediate/generate/internal {"common_name":"x","not_after":"x","format":"x"}
+POST pki/intermediate/generate/internal {"common_name":"x","not_after":"2030-01-01T00:00:00Z","ttl":"1h"}
+POST pki/intermediate/generate/existing {"common_name":"x","key_type":"ec"}
+POST pki/intermediate/generate/existing {"common_name":"x","key_bits":256}
+POST pki/intermediate/generate/existing {"common_name":"x","key_name":"zz"}
+POST pki/intermediate/generate/existing {"common_name":"x","key_name":"z z"}
+POST pki/intermediate/generate/existing {"common_name":"x","key_ref":""}
+POST pki/intermediate/generate/existing {"common_name":"x","key_ref":" k "}
+POST pki/root/generate/existing {"common_name":"x","key_type":"ec"}
+POST pki/root/generate/existing {"common_name":"x","key_bits":256}
+POST pki/root/generate/existing {"common_name":"x","key_type":"ec","issuer_name":"%"}
+POST pki/root/generate/existing {"common_name":"x","key_ref":""}
+POST pki/root/generate/existing {"common_name":"x","key_ref":" k ","key_name":"z z"}
+POST pki/root/generate/existing {"common_name":"x","key_ref":" k ","key_name":"zz"}
+GET pki/keys
+LIST pki/keys
+POST pki/revoke {}
+POST pki/revoke {"serial_number":""}
+POST pki/revoke {"serial_number":null}
+POST pki/revoke {"certificate":""}
+POST pki/revoke {"certificate":null}
+POST pki/revoke {"certificate":"","serial_number":""}
+POST pki/revoke {"certificate":"","serial_number":"01"}
+POST pki/revoke {"certificate":"x","serial_number":""}
+POST pki/revoke {"revocation_reason":-1}
+POST pki/revoke {"revocation_reason":-1,"serial_number":""}
+POST pki/revoke {"revocation_reason":-1,"certificate":""}
+POST pki/revoke {"revocation_reason":-1,"serial_number":"01"}
+POST pki/revoke {"revocation_reason":-1,"serial_number":"01","certificate":"x"}
+POST pki/revoke {"revocation_reason":7,"serial_number":"01"}
+POST pki/revoke {"revocation_reason":0,"serial_number":"zz"}
+POST pki/revoke-with-key {}
+POST pki/revoke-with-key {"serial_number":""}
+POST pki/revoke-with-key {"certificate":""}
+POST pki/revoke-with-key {"private_key":""}
+POST pki/revoke-with-key {"private_key":"x"}
+POST pki/revoke-with-key {"private_key":"x","serial_number":"01"}
+POST pki/revoke-with-key {"private_key":"x","serial_number":""}
+POST pki/revoke-with-key {"revocation_reason":-1}
+POST pki/revoke-with-key {"revocation_reason":-1,"serial_number":"01"}
+POST pki/revoke-with-key {"revocation_reason":-1,"serial_number":"01","private_key":"x"}
+POST pki/revoke-with-key {"private_key":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","serial_number":""}
+POST pki/revoke-with-key {"private_key":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","serial_number":"01"}
+POST pki/revoke-with-key {"private_key":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","revocation_reason":-1,"serial_number":"01"}
+POST pki/root/sign-intermediate {"issuer_ref":null}
+POST pki/root/sign-intermediate {"issuer_ref":""}
+POST pki/root/sign-intermediate {"issuer_ref":" "}
+POST pki/root/sign-intermediate {"issuer_ref":" i "}
+POST pki/root/sign-intermediate {"issuer_ref":"","format":"x"}
+POST pki/root/sign-self-issued {"issuer_ref":""}
+POST pki/root/sign-self-issued {"issuer_ref":" i "}
+POST pki/root/sign-self-issued {"issuer_ref":"nope"}
+POST pki/sign/r {"issuer_ref":""}
+POST pki/sign-verbatim {"issuer_ref":""}
+POST sys/plugins/catalog/secret/a {"version":"1h","sha256":"aa","command":"x"}
+POST sys/plugins/catalog/secret/a {"version":"1h"}
+POST sys/plugins/catalog/secret/a {"version":"1"}
+POST sys/plugins/catalog/secret/a {"version":"1.2"}
+POST sys/plugins/catalog/secret/a {"version":"v1.2.3"}
+POST sys/plugins/catalog/secret/a {"version":"1.2.3-a"}
+POST sys/plugins/catalog/secret/a {"version":"1.2.3a"}
+POST sys/plugins/catalog/secret/a {"version":"1.2.3.4"}
+POST sys/plugins/catalog/secret/a {"version":"01.2.3"}
+POST sys/plugins/catalog/secret/a {"version":"x"}
+POST sys/plugins/catalog/secret/a {"version":"1.2.3+ent"}
+POST sys/plugins/catalog/secret/a {"version":"99999999999999999999"}
+POST sys/plugins/pins/secret/a {"version":"1h"}
+POST sys/plugins/pins/secret/a {"version":"1"}
+POST sys/plugins/reload/backend {"mounts":["a","/b/","c//"]}
+POST sys/plugins/reload/backend {"mounts":["a","pki"]}
+POST sys/plugins/reload/backend {"mounts":["pki","a"],"scope":"x"}
+POST sys/plugins/reload/backend {"mounts":["pki","pki/"]}
+POST sys/plugins/reload/backend {"mounts":[""]}
+POST sys/plugins/reload/backend {"mounts":["","a"]}
+POST sys/plugins/reload/backend {"mounts":["pki"],"plugin":"pki","scope":"x"}
+POST sys/plugins/reload/backend {"scope":"x"}
+POST sys/plugins/reload/backend {"scope":"global"}
+POST sys/mounts/ssh {"type":"ssh"}
+POST ssh/config/ca {"key_type":"rsa","key_bits":5}
+POST ssh/config/ca {"key_type":"ssh-rsa","key_bits":5}
+POST ssh/config/ca {"key_bits":5}
+POST ssh/config/ca {"key_type":"ec","key_bits":5}
+POST ssh/config/ca {"key_type":"ecdsa-sha2-nistp256","key_bits":5}
+POST ssh/config/ca {"key_type":"ed25519","key_bits":5}
+POST ssh/config/ca {"key_type":"rsa","key_bits":2047}
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/a
+POST transit/keys/a/import_version {"type":null}
+POST transit/keys/a/import_version {"type":"x"}
+POST transit/keys/a/import_version {"type":"aes256-gcm96"}
+POST transit/keys/a/import_version {"type":"","ciphertext":"x"}
+POST transit/keys/none/import_version {"type":"x"}
+POST transit/keys/none/import_version {"type":""}
+POST transit/restore {"backup":"0x10"}
+POST transit/restore {"backup":"0w=="}
+POST transit/restore {"backup":"w6k="}
+POST transit/restore {"backup":"eyLT"}
+POST transit/restore {"backup":"e9M="}
+POST transit/restore {"backup":"8J+YgA=="}
+POST transit/restore {"backup":"e2Hw"}
+POST auth/approle/role/x
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/c {"token_explicit_max_ttl":0,"role_id":"1","secret_id_ttl":null,"token_max_ttl":60,"token_type":"default-service"}
+POST auth/approle/role/c {"token_type":"default-service"}
+POST auth/approle/role/c {"token_type":"default-batch"}
+POST auth/approle/role/c {"token_type":"batch","token_num_uses":1}
+POST auth/token/roles/r {"token_num_uses":-1,"bound_cidrs":"x"}
+POST auth/token/roles/r {"token_num_uses":-1,"token_bound_cidrs":"x"}
+POST auth/token/roles/r {"token_num_uses":-1,"token_type":"x"}
+POST auth/token/roles/r {"token_period":-1,"bound_cidrs":"x"}
+POST auth/token/roles/r {"token_num_uses":-1,"token_period":-1}
+POST auth/token/roles/r {"token_num_uses":-1,"token_explicit_max_ttl":-1}
+POST auth/token/roles/r {"token_num_uses":-1,"path_suffix":"%"}

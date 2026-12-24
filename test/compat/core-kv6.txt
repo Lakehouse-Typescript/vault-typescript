@@ -1,0 +1,15 @@
+POST sys/mounts/k2 {"type":"kv","options":{"version":"2"}}
+WAIT 1500
+POST k2/data/a {"data":{"x":1}}
+PATCH k2/data/a {"data":{"y":1}}
+GET k2/metadata/a
+DELETE k2/data/a
+GET k2/metadata/a
+POST k2/undelete/a {"versions":[2]}
+GET k2/metadata/a
+POST k2/metadata/a {"max_versions":4}
+GET k2/metadata/a
+POST k2/destroy/a {"versions":[1]}
+GET k2/metadata/a
+PATCH k2/metadata/a {"max_versions":5}
+GET k2/metadata/a

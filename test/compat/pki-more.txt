@@ -1,0 +1,99 @@
+X509
+POST sys/mounts/m1 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST m1/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root","key_name":"rk"}
+POST m1/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST m1/roles/a {"key_type":"ec","allow_any_name":true}
+POST m1/roles/b.c {"key_type":"ec","allow_any_name":true}
+POST m1/roles/d@e {"key_type":"ec","allow_any_name":true}
+POST m1/roles/f/g {"key_type":"ec","allow_any_name":true}
+POST m1/roles/-h {"key_type":"ec","allow_any_name":true}
+LIST m1/roles
+GET m1/roles?list=true
+HEAD m1/ca
+HEAD m1/roles/r
+HEAD m1/crl
+HEAD m1/issuer/root/json
+# A key in use stays
+POST m1/issuers/generate/root/internal {"common_name":"Lost","ttl":"8000h","key_type":"ec","issuer_name":"lost","key_name":"lk"}
+DELETE m1/key/lk
+GET m1/issuer/lost
+POST m1/issuer/lost/issue/r {"common_name":"a.b"}
+POST m1/issuer/lost/sign-intermediate {"csr":"x","common_name":"a.b"}
+GET m1/issuer/lost/crl
+GET m1/issuer/lost/crl/pem
+POST m1/issuer/lost/resign-crls {"crl_number":5,"crls":[]}
+POST m1/issuer/lost/revoke
+GET m1/issuer/lost/crl
+POST m1/issuer/lost {"issuer_name":"lost2","usage":"issuing-certificates"}
+POST m1/issuer/lost {"issuer_name":"lost2","usage":"read-only"}
+POST m1/config/issuers {"default":"lost2"}
+GET m1/config/issuers
+GET m1/ca
+GET m1/ca/pem
+GET m1/ca_chain
+GET m1/cert/ca
+GET m1/cert/ca_chain
+GET m1/cert/ca/raw
+GET m1/cert/ca/raw/pem
+DIFF the issuer may not sign lists any more, and the other server still has its last one
+GET m1/cert/crl
+DIFF the issuer may not sign lists any more, and the other server still has its last one
+GET m1/cert/crl/raw
+DIFF the issuer may not sign lists any more, and the other server still has its last one
+GET m1/crl/pem
+POST m1/issue/r {"common_name":"a.b"}
+POST m1/roles/z {"key_type":"ec","issuer_ref":"lost2"}
+POST m1/roles/z {"key_type":"ec","issuer_ref":"nope"}
+POST m1/roles/z {"key_type":"ec","issuer_ref":""}
+DELETE m1/issuer/lost2
+GET m1/issuer/lost2
+GET m1/config/issuers
+GET m1/ca/pem
+GET m1/cert/ca
+POST m1/config/issuers {"default":"root"}
+DELETE m1/issuer/lost2
+# Revoking the default issuer
+POST m1/issuer/root/revoke
+POST m1/issuer/root/revoke
+GET m1/issuer/root
+GET m1/issuer/root/json
+GET m1/cert/ca
+DIFF the issuer may not sign lists any more, and the other server still has its last one
+GET m1/crl/pem
+POST m1/issue/r {"common_name":"a.b"}
+POST m1/issuer/root {"issuer_name":"root","usage":"issuing-certificates"}
+POST m1/issuer/root {"issuer_name":"root","usage":"crl-signing,read-only"}
+DELETE m1/issuer/root
+DELETE m1/key/rk
+DELETE m1/key/rk
+LIST m1/issuers
+LIST m1/keys
+DELETE m1/root
+# Serial numbers in all their forms
+POST m1/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"new"}
+POST m1/issue/r {"common_name":"a.b"}
+SAVE i
+GET m1/cert/$i.data.serial_number
+GET m1/cert/$i.data.serial_number/raw
+GET m1/cert/$i.data.serial_number/raw/pem
+GET m1/cert/$i.data.serial_number/foo
+HEAD m1/cert/$i.data.serial_number
+GET m1/cert/00:$i.data.serial_number
+GET m1/cert/1
+GET m1/cert/zz
+GET m1/cert/-1
+POST m1/revoke {"serial_number":"$i.data.serial_number","certificate":"$i.data.certificate"}
+POST m1/revoke {"serial_number":" $i.data.serial_number "}
+POST m1/revoke {"certificate":"$i.data.certificate"}
+POST m1/revoke {"certificate":"$i.data.certificate"}
+GET m1/cert/$i.data.serial_number
+LIST m1/certs/revoked
+POST m1/issue/r {"common_name":"a.b","format":"pem_bundle","private_key_format":"pkcs8"}
+SAVE j
+DIFF the other server quotes its parser
+POST m1/revoke-with-key {"certificate":"$j.data.certificate","private_key":"$j.data.private_key"}
+DIFF the other server quotes its parser
+POST m1/revoke {"certificate":"$j.data.certificate"}
+POST m1/issue/r {"common_name":"a.b","format":"der"}
+SAVE k
+POST m1/revoke {"certificate":"$k.data.certificate"}

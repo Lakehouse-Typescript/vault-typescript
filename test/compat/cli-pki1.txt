@@ -1,0 +1,52 @@
+ANYORDER
+vault secrets enable -path=root pki
+vault secrets enable -path=int pki
+vault secrets enable -path=int2 pki
+vault pki list-intermediates root | sort
+vault secrets tune -max-lease-ttl=87600h root
+vault write -field=issuer_id root/root/generate/internal common_name=Root ttl=87600h issuer_name=rootx
+NOREQ
+vault pki health-check root | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+vault pki health-check root > /dev/null
+NOREQ
+vault pki health-check -format=json root | grep -v message | grep -v '^{}$' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+vault pki issue
+vault pki issue root/issuer/rootx
+vault pki issue root/issuer/rootx int/ 
+vault pki issue root/issuer/rootx int2/ common_name=Inter
+vault pki issue -issuer_name=inter1 root/issuer/rootx int/ common_name=Inter o=Org ttl=3000h key_type=ec
+vault pki issue root/issuer/nope int/ common_name=x
+vault pki issue nope/issuer/rootx int/ common_name=x
+vault pki issue root int/ common_name=x
+vault pki issue root/issuer/rootx nope/ common_name=x
+vault pki issue -format=json root/issuer/rootx int/ common_name=Second
+vault pki issue -type=existing root/issuer/rootx int/ common_name=Third
+vault pki issue -type=nope root/issuer/rootx int/ common_name=Third
+vault pki list-intermediates
+vault pki list-intermediates root/issuer/rootx | sort
+vault pki list-intermediates root/issuer/rootx int | sort
+vault pki list-intermediates -format=json root/issuer/rootx int | sort
+vault pki list-intermediates -use_names root/issuer/rootx | sort
+vault pki list-intermediates -path_match -direct_sign=false root/issuer/rootx | sort
+vault pki list-intermediates root | sort
+vault pki list-intermediates root/issuer/nope | sort
+vault pki verify-sign
+vault pki verify-sign root/issuer/rootx | sort
+vault pki verify-sign root/issuer/rootx int/issuer/inter1 | sort
+vault pki verify-sign -format=json root/issuer/rootx int/issuer/inter1 | sort
+vault pki verify-sign int/issuer/inter1 root/issuer/rootx | sort
+vault pki verify-sign root/issuer/rootx root/issuer/rootx | sort
+vault pki verify-sign root/issuer/nope int/issuer/inter1 | sort
+vault pki verify-sign root/issuer/rootx int/issuer/nope | sort
+vault pki verify-sign root int/issuer/inter1 | sort
+vault pki reissue
+vault pki reissue root/issuer/rootx int/issuer/inter1
+vault pki reissue root/issuer/rootx int/issuer/inter1 int2/
+vault pki reissue root/issuer/rootx int/issuer/inter1 int2/ common_name=Other ttl=100h
+vault pki reissue root/issuer/rootx int/issuer/nope int2/
+vault pki health-check -list
+vault pki health-check -list root
+vault pki list-intermediates -format=yaml root/issuer/rootx int
+vault pki verify-sign -format=yaml root/issuer/rootx int/issuer/inter1
+vault pki health-check -list -format=yaml root

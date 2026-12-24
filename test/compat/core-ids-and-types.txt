@@ -1,0 +1,136 @@
+# Empty ids, ids of leases, types of tokens and settings of mounts
+POST sys/mounts/pki {"type":"pki"}
+POST pki/issuers/generate/intermediate/internal {"common_name":"x","key_type":"ec"}
+POST pki/key/default {}
+POST pki/key/default {"key_name":""}
+POST pki/key/default {"key_name":"a"}
+POST pki/key/default {}
+POST pki/key/default {}
+POST pki/key/default {"key_name":"a"}
+POST pki/key/default {"key_name":"a"}
+POST pki/roles/b {"serial_number_source":"é","ext_key_usage_oids":["b","b"]}
+POST pki/roles/b {"serial_number_source":"é","allowed_other_sans":["b","b"]}
+POST pki/roles/b {"serial_number_source":"é","ttl":10,"max_ttl":5}
+POST pki/roles/b {"serial_number_source":"é","key_type":"x"}
+POST pki/roles/b {"serial_number_source":"é","signature_bits":5}
+POST pki/roles/b {"serial_number_source":"é","policy_identifiers":["x"]}
+POST pki/roles/b {"serial_number_source":"é","not_after":"x"}
+POST pki/roles/b {"serial_number_source":"é","allowed_user_ids":["x"],"issuer_ref":"none"}
+POST pki/roles/b {"serial_number_source":"é","cn_validations":["x"]}
+POST auth/token/roles/a {"token_type":"default"}
+POST auth/token/roles/a {"token_type":"x"}
+POST auth/token/roles/a {"token_type":""}
+POST auth/token/roles/a {"token_type":"default-batch"}
+GET auth/token/roles/a
+POST auth/token/roles/a {"token_type":"default-service"}
+GET auth/token/roles/a
+POST auth/token/roles/a {"token_type":"Service"}
+POST auth/token/roles/a {"token_type":"batch"}
+GET auth/token/roles/a
+POST auth/token/roles/a {"token_type":""}
+GET auth/token/roles/a
+POST auth/token/roles/a {"token_type":null}
+GET auth/token/roles/a
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/a {}
+POST auth/approle/role/a/period {"token_period":"100000h","period":"1h"}
+POST auth/approle/role/a/period {"token_period":"1h","period":"100000h"}
+POST auth/approle/role/a/period {"period":"100000h"}
+POST auth/approle/role/a/period {"token_period":"100000h"}
+POST auth/approle/role/a {"token_period":"100000h","period":"1h"}
+POST auth/approle/role/a {"period":"100000h"}
+POST identity/group-alias {"id":""}
+POST identity/group-alias {"id":"","name":"x"}
+POST identity/group-alias {"id":"","name":"x","mount_accessor":"y","canonical_id":"z"}
+POST identity/group-alias {"id":null}
+POST identity/entity-alias {"id":""}
+POST identity/entity-alias {"id":"","name":"x"}
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/k {}
+POST transit/keys/k/config {"key_usages":{"a":"b"}}
+POST transit/keys/k/config {"key_usages":["a"]}
+POST transit/keys/k/config {"key_usages":"encrypt"}
+GET transit/keys/k
+POST transit/keys/k {"key_usages":{"a":"b"}}
+POST transit/keys/z {"key_usages":["a"]}
+POST sys/auth/up {"type":"userpass"}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"force_no_cache":null}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"force_no_cache":true}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"max_lease_ttl":"24h"}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"user_lockout_config":{}}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"user_lockout_config":{"lockout_threshold":"5"}}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"user_lockout_config":{}}
+GET sys/auth/up/tune
+POST sys/auth/up/tune {"user_lockout_config":null}
+GET sys/auth/up/tune
+POST sys/auth/r1 {"type":"approle","external_entropy_access":true}
+GET sys/auth/r1/tune
+POST sys/auth/r2 {"type":"approle","seal_wrap":true}
+GET sys/auth/r2/tune
+POST sys/auth/r2 {"type":"kubernetes","config":{"user_lockout_config":{}}}
+POST sys/auth/r3 {"type":"approle","config":{"user_lockout_config":{}}}
+GET sys/auth/r3/tune
+POST sys/auth/r4 {"type":"approle","user_lockout_config":{}}
+GET sys/auth/r4/tune
+POST sys/leases/revoke/p {"lease_id":1.5}
+POST sys/leases/revoke/p {}
+POST sys/leases/revoke {"lease_id":1.5}
+POST sys/leases/revoke {"lease_id":"1.5"}
+POST sys/leases/revoke/1.5 {}
+POST sys/leases/revoke/p {"lease_id":"q"}
+POST sys/leases/revoke/a/b {}
+POST sys/leases/renew/p {"lease_id":1.5}
+POST sys/leases/revoke/p {"sync":true}
+POST auth/token/roles/a {"allowed_policies_glob":false}
+POST auth/token/roles/a {"allowed_policies":false}
+GET auth/token/roles/a
+POST sys/auth/root {"type":"userpass"}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {"options":["a=b","c=d"],"audit_non_hmac_response_keys":["b","b"],"plugin_version":"a"}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {"plugin_version":1.5}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {"options":["a=b"]}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {"max_lease_ttl":null}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {"force_no_cache":{}}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {"user_lockout_config":"a"}
+GET sys/auth/root/tune
+POST sys/auth/root/tune {"user_lockout_config":{"a":"b"}}
+GET sys/auth/root/tune
+POST sys/auth/token/tune {"user_lockout_config":{"a":"b"}}
+GET sys/auth/token/tune
+POST sys/leases/revoke/p {"lease_id":1.5}
+POST sys/leases/lookup {"lease_id":1.5}
+POST sys/leases/lookup {"lease_id":"a.b"}
+POST sys/leases/lookup {"lease_id":true}
+POST sys/leases/renew {"lease_id":1.5}
+POST sys/leases/renew {"lease_id":"1.5"}
+POST sys/leases/renew {"lease_id":15}
+POST sys/leases/revoke {"lease_id":15}
+POST sys/leases/revoke {"lease_id":true}
+POST sys/leases/revoke {"lease_id":"x.root"}
+POST sys/leases/revoke {"lease_id":"x.zz"}
+POST sys/leases/revoke/x.zz {}
+POST sys/leases/revoke/x.zz {"lease_id":"q"}
+POST sys/leases/revoke/x {"lease_id":"q.zz"}
+POST sys/leases/revoke/x.zz {"lease_id":"q.zz"}
+POST sys/leases/revoke {"lease_id":".5"}
+POST sys/leases/revoke {"lease_id":"5."}
+POST sys/leases/revoke {"lease_id":1e30}
+POST sys/mounts/e1 {"type":"kv","external_entropy_access":true}
+GET sys/mounts/e1/tune
+POST sys/mounts/e1/tune {"external_entropy_access":false}
+GET sys/mounts/e1/tune
+POST sys/auth/t1 {"type":"userpass","seal_wrap":true,"local":true}
+GET sys/auth/t1/tune

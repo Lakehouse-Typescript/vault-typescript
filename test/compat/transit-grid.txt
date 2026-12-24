@@ -1,0 +1,1506 @@
+# Every mix of key kinds, derived, convergent and exportable keys with all operations.
+POST sys/mounts/transit {"type":"transit"}
+POST transit/keys/k1 {"type": "aes256-gcm96"}
+GET transit/keys/k1
+GET transit/keys/k1?context=Y29udGV4dA==
+POST transit/encrypt/k1 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k1 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k1 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k1 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k1 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k1 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k1 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k1 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k1 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k1 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k1 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k1 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k1 {}
+POST transit/encrypt/k1 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k1 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k1 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k1 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k1 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k1 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k1 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k1 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k1 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k1 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k1 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k1 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k1 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k1
+GET transit/export/signing-key/k1
+GET transit/export/hmac-key/k1
+GET transit/export/public-key/k1
+GET transit/backup/k1
+POST transit/keys/k1/rotate {}
+POST transit/keys/k1/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k1/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k1 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k1/trim {"min_available_version": 2}
+GET transit/keys/k1
+DELETE transit/keys/k1
+POST transit/keys/k2 {"type": "aes256-gcm96", "exportable": true}
+GET transit/keys/k2
+GET transit/keys/k2?context=Y29udGV4dA==
+POST transit/encrypt/k2 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k2 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k2 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k2 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k2 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k2 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k2 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k2 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k2 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k2 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k2 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k2 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k2 {}
+POST transit/encrypt/k2 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k2 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k2 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k2 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k2 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k2 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k2 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k2 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k2 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k2 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k2 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k2 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k2 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k2
+GET transit/export/signing-key/k2
+GET transit/export/hmac-key/k2
+GET transit/export/public-key/k2
+GET transit/backup/k2
+POST transit/keys/k2/rotate {}
+POST transit/keys/k2/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k2/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k2 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k2/trim {"min_available_version": 2}
+GET transit/keys/k2
+DELETE transit/keys/k2
+POST transit/keys/k3 {"type": "aes256-gcm96", "convergent_encryption": true}
+GET transit/keys/k3
+GET transit/keys/k3?context=Y29udGV4dA==
+POST transit/encrypt/k3 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k3 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k3 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k3 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k3 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k3 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k3 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k3 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k3 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k3 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k3 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k3 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k3 {}
+POST transit/encrypt/k3 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k3 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k3 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k3 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k3 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k3 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k3 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k3 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k3 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k3 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k3 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k3 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k3 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k3
+GET transit/export/signing-key/k3
+GET transit/export/hmac-key/k3
+GET transit/export/public-key/k3
+GET transit/backup/k3
+POST transit/keys/k3/rotate {}
+POST transit/keys/k3/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k3/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k3 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k3/trim {"min_available_version": 2}
+GET transit/keys/k3
+DELETE transit/keys/k3
+POST transit/keys/k4 {"type": "aes256-gcm96", "convergent_encryption": true, "exportable": true}
+GET transit/keys/k4
+GET transit/keys/k4?context=Y29udGV4dA==
+POST transit/encrypt/k4 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k4 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k4 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k4 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k4 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k4 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k4 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k4 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k4 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k4 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k4 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k4 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k4 {}
+POST transit/encrypt/k4 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k4 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k4 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k4 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k4 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k4 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k4 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k4 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k4 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k4 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k4 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k4 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k4 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k4
+GET transit/export/signing-key/k4
+GET transit/export/hmac-key/k4
+GET transit/export/public-key/k4
+GET transit/backup/k4
+POST transit/keys/k4/rotate {}
+POST transit/keys/k4/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k4/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k4 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k4/trim {"min_available_version": 2}
+GET transit/keys/k4
+DELETE transit/keys/k4
+POST transit/keys/k5 {"type": "aes256-gcm96", "derived": true}
+GET transit/keys/k5
+GET transit/keys/k5?context=Y29udGV4dA==
+POST transit/encrypt/k5 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k5 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k5 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k5 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k5 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k5 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k5 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k5 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k5 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k5 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k5 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k5 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k5 {}
+POST transit/encrypt/k5 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k5 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k5 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k5 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k5 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k5 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k5 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k5 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k5 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k5 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k5 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k5 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k5 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k5
+GET transit/export/signing-key/k5
+GET transit/export/hmac-key/k5
+GET transit/export/public-key/k5
+GET transit/backup/k5
+POST transit/keys/k5/rotate {}
+POST transit/keys/k5/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k5/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k5 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k5/trim {"min_available_version": 2}
+GET transit/keys/k5
+DELETE transit/keys/k5
+POST transit/keys/k6 {"type": "aes256-gcm96", "derived": true, "exportable": true}
+GET transit/keys/k6
+GET transit/keys/k6?context=Y29udGV4dA==
+POST transit/encrypt/k6 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k6 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k6 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k6 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k6 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k6 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k6 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k6 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k6 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k6 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k6 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k6 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k6 {}
+POST transit/encrypt/k6 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k6 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k6 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k6 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k6 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k6 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k6 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k6 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k6 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k6 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k6 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k6 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k6 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k6
+GET transit/export/signing-key/k6
+GET transit/export/hmac-key/k6
+GET transit/export/public-key/k6
+GET transit/backup/k6
+POST transit/keys/k6/rotate {}
+POST transit/keys/k6/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k6/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k6 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k6/trim {"min_available_version": 2}
+GET transit/keys/k6
+DELETE transit/keys/k6
+POST transit/keys/k7 {"type": "aes256-gcm96", "derived": true, "convergent_encryption": true}
+GET transit/keys/k7
+GET transit/keys/k7?context=Y29udGV4dA==
+POST transit/encrypt/k7 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k7 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k7 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k7 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k7 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k7 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k7 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k7 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k7 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k7 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k7 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k7 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k7 {}
+POST transit/encrypt/k7 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k7 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k7 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k7 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k7 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k7 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k7 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k7 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k7 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k7 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k7 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k7 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k7 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k7
+GET transit/export/signing-key/k7
+GET transit/export/hmac-key/k7
+GET transit/export/public-key/k7
+GET transit/backup/k7
+POST transit/keys/k7/rotate {}
+POST transit/keys/k7/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k7/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k7 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k7/trim {"min_available_version": 2}
+GET transit/keys/k7
+DELETE transit/keys/k7
+POST transit/keys/k8 {"type": "aes256-gcm96", "derived": true, "convergent_encryption": true, "exportable": true}
+GET transit/keys/k8
+GET transit/keys/k8?context=Y29udGV4dA==
+POST transit/encrypt/k8 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k8 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k8 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k8 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k8 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k8 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k8 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k8 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k8 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k8 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k8 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k8 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k8 {}
+POST transit/encrypt/k8 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k8 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k8 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k8 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k8 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k8 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k8 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k8 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k8 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k8 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k8 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k8 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k8 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k8
+GET transit/export/signing-key/k8
+GET transit/export/hmac-key/k8
+GET transit/export/public-key/k8
+GET transit/backup/k8
+POST transit/keys/k8/rotate {}
+POST transit/keys/k8/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k8/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k8 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k8/trim {"min_available_version": 2}
+GET transit/keys/k8
+DELETE transit/keys/k8
+POST transit/keys/k25 {"type": "ed25519"}
+GET transit/keys/k25
+GET transit/keys/k25?context=Y29udGV4dA==
+POST transit/encrypt/k25 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k25 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k25 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k25 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k25 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k25 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k25 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k25 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k25 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k25 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k25 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k25 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k25 {}
+POST transit/encrypt/k25 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k25 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k25 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k25 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k25 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k25 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k25 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k25 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k25 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k25 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k25 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k25 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k25 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k25
+GET transit/export/signing-key/k25
+GET transit/export/hmac-key/k25
+GET transit/export/public-key/k25
+GET transit/backup/k25
+POST transit/keys/k25/rotate {}
+POST transit/keys/k25/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k25/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k25 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k25/trim {"min_available_version": 2}
+GET transit/keys/k25
+DELETE transit/keys/k25
+POST transit/keys/k26 {"type": "ed25519", "exportable": true}
+GET transit/keys/k26
+GET transit/keys/k26?context=Y29udGV4dA==
+POST transit/encrypt/k26 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k26 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k26 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k26 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k26 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k26 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k26 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k26 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k26 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k26 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k26 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k26 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k26 {}
+POST transit/encrypt/k26 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k26 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k26 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k26 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k26 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k26 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k26 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k26 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k26 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k26 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k26 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k26 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k26 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k26
+GET transit/export/signing-key/k26
+GET transit/export/hmac-key/k26
+GET transit/export/public-key/k26
+GET transit/backup/k26
+POST transit/keys/k26/rotate {}
+POST transit/keys/k26/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k26/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k26 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k26/trim {"min_available_version": 2}
+GET transit/keys/k26
+DELETE transit/keys/k26
+POST transit/keys/k27 {"type": "ed25519", "convergent_encryption": true}
+GET transit/keys/k27
+GET transit/keys/k27?context=Y29udGV4dA==
+POST transit/encrypt/k27 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k27 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k27 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k27 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k27 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k27 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k27 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k27 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k27 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k27 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k27 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k27 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k27 {}
+POST transit/encrypt/k27 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k27 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k27 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k27 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k27 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k27 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k27 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k27 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k27 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k27 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k27 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k27 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k27 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k27
+GET transit/export/signing-key/k27
+GET transit/export/hmac-key/k27
+GET transit/export/public-key/k27
+GET transit/backup/k27
+POST transit/keys/k27/rotate {}
+POST transit/keys/k27/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k27/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k27 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k27/trim {"min_available_version": 2}
+GET transit/keys/k27
+DELETE transit/keys/k27
+POST transit/keys/k28 {"type": "ed25519", "convergent_encryption": true, "exportable": true}
+GET transit/keys/k28
+GET transit/keys/k28?context=Y29udGV4dA==
+POST transit/encrypt/k28 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k28 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k28 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k28 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k28 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k28 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k28 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k28 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k28 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k28 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k28 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k28 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k28 {}
+POST transit/encrypt/k28 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k28 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k28 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k28 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k28 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k28 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k28 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k28 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k28 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k28 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k28 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k28 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k28 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k28
+GET transit/export/signing-key/k28
+GET transit/export/hmac-key/k28
+GET transit/export/public-key/k28
+GET transit/backup/k28
+POST transit/keys/k28/rotate {}
+POST transit/keys/k28/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k28/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k28 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k28/trim {"min_available_version": 2}
+GET transit/keys/k28
+DELETE transit/keys/k28
+POST transit/keys/k29 {"type": "ed25519", "derived": true}
+GET transit/keys/k29
+GET transit/keys/k29?context=Y29udGV4dA==
+POST transit/encrypt/k29 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k29 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k29 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k29 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k29 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k29 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k29 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k29 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k29 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k29 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k29 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k29 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k29 {}
+POST transit/encrypt/k29 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k29 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k29 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k29 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k29 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k29 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k29 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k29 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k29 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k29 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k29 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k29 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k29 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k29
+GET transit/export/signing-key/k29
+GET transit/export/hmac-key/k29
+GET transit/export/public-key/k29
+GET transit/backup/k29
+POST transit/keys/k29/rotate {}
+POST transit/keys/k29/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k29/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k29 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k29/trim {"min_available_version": 2}
+GET transit/keys/k29
+DELETE transit/keys/k29
+POST transit/keys/k30 {"type": "ed25519", "derived": true, "exportable": true}
+GET transit/keys/k30
+GET transit/keys/k30?context=Y29udGV4dA==
+POST transit/encrypt/k30 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k30 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k30 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k30 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k30 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k30 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k30 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k30 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k30 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k30 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k30 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k30 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k30 {}
+POST transit/encrypt/k30 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k30 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k30 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k30 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k30 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k30 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k30 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k30 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k30 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k30 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k30 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k30 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k30 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k30
+GET transit/export/signing-key/k30
+GET transit/export/hmac-key/k30
+GET transit/export/public-key/k30
+GET transit/backup/k30
+POST transit/keys/k30/rotate {}
+POST transit/keys/k30/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k30/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k30 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k30/trim {"min_available_version": 2}
+GET transit/keys/k30
+DELETE transit/keys/k30
+POST transit/keys/k31 {"type": "ed25519", "derived": true, "convergent_encryption": true}
+GET transit/keys/k31
+GET transit/keys/k31?context=Y29udGV4dA==
+POST transit/encrypt/k31 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k31 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k31 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k31 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k31 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k31 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k31 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k31 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k31 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k31 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k31 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k31 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k31 {}
+POST transit/encrypt/k31 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k31 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k31 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k31 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k31 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k31 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k31 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k31 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k31 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k31 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k31 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k31 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k31 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k31
+GET transit/export/signing-key/k31
+GET transit/export/hmac-key/k31
+GET transit/export/public-key/k31
+GET transit/backup/k31
+POST transit/keys/k31/rotate {}
+POST transit/keys/k31/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k31/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k31 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k31/trim {"min_available_version": 2}
+GET transit/keys/k31
+DELETE transit/keys/k31
+POST transit/keys/k32 {"type": "ed25519", "derived": true, "convergent_encryption": true, "exportable": true}
+GET transit/keys/k32
+GET transit/keys/k32?context=Y29udGV4dA==
+POST transit/encrypt/k32 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k32 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k32 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k32 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k32 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k32 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k32 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k32 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k32 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k32 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k32 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k32 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k32 {}
+POST transit/encrypt/k32 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k32 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k32 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k32 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k32 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k32 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k32 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k32 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k32 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k32 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k32 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k32 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k32 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k32
+GET transit/export/signing-key/k32
+GET transit/export/hmac-key/k32
+GET transit/export/public-key/k32
+GET transit/backup/k32
+POST transit/keys/k32/rotate {}
+POST transit/keys/k32/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k32/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k32 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k32/trim {"min_available_version": 2}
+GET transit/keys/k32
+DELETE transit/keys/k32
+POST transit/keys/k41 {"type": "rsa-2048"}
+GET transit/keys/k41
+GET transit/keys/k41?context=Y29udGV4dA==
+POST transit/encrypt/k41 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k41 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k41 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k41 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k41 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k41 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k41 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k41 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k41 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k41 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k41 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k41 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k41 {}
+POST transit/encrypt/k41 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k41 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k41 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k41 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k41 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k41 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k41 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k41 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k41 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k41 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k41 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k41 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k41 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k41
+GET transit/export/signing-key/k41
+GET transit/export/hmac-key/k41
+GET transit/export/public-key/k41
+GET transit/backup/k41
+POST transit/keys/k41/rotate {}
+POST transit/keys/k41/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k41/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k41 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k41/trim {"min_available_version": 2}
+GET transit/keys/k41
+DELETE transit/keys/k41
+POST transit/keys/k42 {"type": "rsa-2048", "exportable": true}
+GET transit/keys/k42
+GET transit/keys/k42?context=Y29udGV4dA==
+POST transit/encrypt/k42 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k42 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k42 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k42 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k42 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k42 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k42 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k42 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k42 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k42 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k42 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k42 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k42 {}
+POST transit/encrypt/k42 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k42 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k42 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k42 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k42 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k42 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k42 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k42 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k42 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k42 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k42 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k42 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k42 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k42
+GET transit/export/signing-key/k42
+GET transit/export/hmac-key/k42
+GET transit/export/public-key/k42
+GET transit/backup/k42
+POST transit/keys/k42/rotate {}
+POST transit/keys/k42/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k42/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k42 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k42/trim {"min_available_version": 2}
+GET transit/keys/k42
+DELETE transit/keys/k42
+POST transit/keys/k43 {"type": "rsa-2048", "convergent_encryption": true}
+GET transit/keys/k43
+GET transit/keys/k43?context=Y29udGV4dA==
+POST transit/encrypt/k43 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k43 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k43 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k43 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k43 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k43 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k43 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k43 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k43 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k43 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k43 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k43 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k43 {}
+POST transit/encrypt/k43 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k43 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k43 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k43 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k43 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k43 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k43 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k43 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k43 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k43 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k43 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k43 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k43 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k43
+GET transit/export/signing-key/k43
+GET transit/export/hmac-key/k43
+GET transit/export/public-key/k43
+GET transit/backup/k43
+POST transit/keys/k43/rotate {}
+POST transit/keys/k43/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k43/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k43 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k43/trim {"min_available_version": 2}
+GET transit/keys/k43
+DELETE transit/keys/k43
+POST transit/keys/k44 {"type": "rsa-2048", "convergent_encryption": true, "exportable": true}
+GET transit/keys/k44
+GET transit/keys/k44?context=Y29udGV4dA==
+POST transit/encrypt/k44 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k44 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k44 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k44 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k44 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k44 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k44 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k44 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k44 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k44 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k44 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k44 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k44 {}
+POST transit/encrypt/k44 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k44 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k44 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k44 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k44 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k44 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k44 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k44 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k44 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k44 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k44 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k44 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k44 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k44
+GET transit/export/signing-key/k44
+GET transit/export/hmac-key/k44
+GET transit/export/public-key/k44
+GET transit/backup/k44
+POST transit/keys/k44/rotate {}
+POST transit/keys/k44/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k44/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k44 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k44/trim {"min_available_version": 2}
+GET transit/keys/k44
+DELETE transit/keys/k44
+POST transit/keys/k45 {"type": "rsa-2048", "derived": true}
+GET transit/keys/k45
+GET transit/keys/k45?context=Y29udGV4dA==
+POST transit/encrypt/k45 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k45 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k45 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k45 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k45 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k45 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k45 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k45 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k45 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k45 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k45 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k45 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k45 {}
+POST transit/encrypt/k45 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k45 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k45 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k45 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k45 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k45 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k45 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k45 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k45 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k45 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k45 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k45 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k45 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k45
+GET transit/export/signing-key/k45
+GET transit/export/hmac-key/k45
+GET transit/export/public-key/k45
+GET transit/backup/k45
+POST transit/keys/k45/rotate {}
+POST transit/keys/k45/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k45/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k45 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k45/trim {"min_available_version": 2}
+GET transit/keys/k45
+DELETE transit/keys/k45
+POST transit/keys/k46 {"type": "rsa-2048", "derived": true, "exportable": true}
+GET transit/keys/k46
+GET transit/keys/k46?context=Y29udGV4dA==
+POST transit/encrypt/k46 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k46 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k46 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k46 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k46 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k46 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k46 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k46 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k46 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k46 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k46 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k46 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k46 {}
+POST transit/encrypt/k46 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k46 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k46 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k46 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k46 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k46 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k46 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k46 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k46 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k46 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k46 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k46 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k46 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k46
+GET transit/export/signing-key/k46
+GET transit/export/hmac-key/k46
+GET transit/export/public-key/k46
+GET transit/backup/k46
+POST transit/keys/k46/rotate {}
+POST transit/keys/k46/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k46/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k46 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k46/trim {"min_available_version": 2}
+GET transit/keys/k46
+DELETE transit/keys/k46
+POST transit/keys/k47 {"type": "rsa-2048", "derived": true, "convergent_encryption": true}
+GET transit/keys/k47
+GET transit/keys/k47?context=Y29udGV4dA==
+POST transit/encrypt/k47 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k47 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k47 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k47 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k47 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k47 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k47 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k47 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k47 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k47 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k47 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k47 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k47 {}
+POST transit/encrypt/k47 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k47 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k47 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k47 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k47 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k47 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k47 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k47 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k47 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k47 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k47 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k47 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k47 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k47
+GET transit/export/signing-key/k47
+GET transit/export/hmac-key/k47
+GET transit/export/public-key/k47
+GET transit/backup/k47
+POST transit/keys/k47/rotate {}
+POST transit/keys/k47/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k47/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k47 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k47/trim {"min_available_version": 2}
+GET transit/keys/k47
+DELETE transit/keys/k47
+POST transit/keys/k48 {"type": "rsa-2048", "derived": true, "convergent_encryption": true, "exportable": true}
+GET transit/keys/k48
+GET transit/keys/k48?context=Y29udGV4dA==
+POST transit/encrypt/k48 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k48 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k48 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k48 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k48 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k48 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k48 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k48 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k48 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k48 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k48 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k48 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k48 {}
+POST transit/encrypt/k48 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k48 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k48 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k48 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k48 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k48 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k48 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k48 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k48 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k48 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k48 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k48 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k48 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k48
+GET transit/export/signing-key/k48
+GET transit/export/hmac-key/k48
+GET transit/export/public-key/k48
+GET transit/backup/k48
+POST transit/keys/k48/rotate {}
+POST transit/keys/k48/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k48/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k48 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k48/trim {"min_available_version": 2}
+GET transit/keys/k48
+DELETE transit/keys/k48
+POST transit/keys/k49 {"type": "hmac", "key_size": 32}
+GET transit/keys/k49
+GET transit/keys/k49?context=Y29udGV4dA==
+POST transit/encrypt/k49 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k49 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k49 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k49 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k49 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k49 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k49 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k49 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k49 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k49 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k49 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k49 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k49 {}
+POST transit/encrypt/k49 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k49 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k49 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k49 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k49 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k49 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k49 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k49 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k49 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k49 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k49 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k49 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k49 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k49
+GET transit/export/signing-key/k49
+GET transit/export/hmac-key/k49
+GET transit/export/public-key/k49
+GET transit/backup/k49
+POST transit/keys/k49/rotate {}
+POST transit/keys/k49/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k49/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k49 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k49/trim {"min_available_version": 2}
+GET transit/keys/k49
+DELETE transit/keys/k49
+POST transit/keys/k50 {"type": "hmac", "exportable": true, "key_size": 32}
+GET transit/keys/k50
+GET transit/keys/k50?context=Y29udGV4dA==
+POST transit/encrypt/k50 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k50 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k50 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k50 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k50 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k50 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k50 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k50 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k50 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k50 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k50 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k50 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k50 {}
+POST transit/encrypt/k50 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k50 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k50 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k50 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k50 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k50 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k50 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k50 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k50 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k50 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k50 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k50 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k50 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k50
+GET transit/export/signing-key/k50
+GET transit/export/hmac-key/k50
+GET transit/export/public-key/k50
+GET transit/backup/k50
+POST transit/keys/k50/rotate {}
+POST transit/keys/k50/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k50/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k50 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k50/trim {"min_available_version": 2}
+GET transit/keys/k50
+DELETE transit/keys/k50
+POST transit/keys/k51 {"type": "hmac", "convergent_encryption": true, "key_size": 32}
+GET transit/keys/k51
+GET transit/keys/k51?context=Y29udGV4dA==
+POST transit/encrypt/k51 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k51 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k51 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k51 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k51 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k51 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k51 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k51 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k51 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k51 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k51 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k51 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k51 {}
+POST transit/encrypt/k51 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k51 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k51 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k51 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k51 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k51 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k51 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k51 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k51 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k51 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k51 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k51 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k51 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k51
+GET transit/export/signing-key/k51
+GET transit/export/hmac-key/k51
+GET transit/export/public-key/k51
+GET transit/backup/k51
+POST transit/keys/k51/rotate {}
+POST transit/keys/k51/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k51/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k51 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k51/trim {"min_available_version": 2}
+GET transit/keys/k51
+DELETE transit/keys/k51
+POST transit/keys/k52 {"type": "hmac", "convergent_encryption": true, "exportable": true, "key_size": 32}
+GET transit/keys/k52
+GET transit/keys/k52?context=Y29udGV4dA==
+POST transit/encrypt/k52 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k52 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k52 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k52 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k52 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k52 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k52 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k52 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k52 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k52 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k52 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k52 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k52 {}
+POST transit/encrypt/k52 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k52 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k52 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k52 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k52 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k52 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k52 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k52 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k52 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k52 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k52 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k52 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k52 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k52
+GET transit/export/signing-key/k52
+GET transit/export/hmac-key/k52
+GET transit/export/public-key/k52
+GET transit/backup/k52
+POST transit/keys/k52/rotate {}
+POST transit/keys/k52/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k52/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k52 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k52/trim {"min_available_version": 2}
+GET transit/keys/k52
+DELETE transit/keys/k52
+POST transit/keys/k53 {"type": "hmac", "derived": true, "key_size": 32}
+GET transit/keys/k53
+GET transit/keys/k53?context=Y29udGV4dA==
+POST transit/encrypt/k53 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k53 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k53 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k53 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k53 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k53 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k53 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k53 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k53 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k53 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k53 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k53 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k53 {}
+POST transit/encrypt/k53 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k53 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k53 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k53 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k53 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k53 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k53 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k53 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k53 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k53 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k53 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k53 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k53 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k53
+GET transit/export/signing-key/k53
+GET transit/export/hmac-key/k53
+GET transit/export/public-key/k53
+GET transit/backup/k53
+POST transit/keys/k53/rotate {}
+POST transit/keys/k53/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k53/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k53 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k53/trim {"min_available_version": 2}
+GET transit/keys/k53
+DELETE transit/keys/k53
+POST transit/keys/k54 {"type": "hmac", "derived": true, "exportable": true, "key_size": 32}
+GET transit/keys/k54
+GET transit/keys/k54?context=Y29udGV4dA==
+POST transit/encrypt/k54 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k54 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k54 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k54 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k54 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k54 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k54 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k54 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k54 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k54 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k54 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k54 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k54 {}
+POST transit/encrypt/k54 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k54 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k54 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k54 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k54 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k54 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k54 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k54 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k54 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k54 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k54 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k54 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k54 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k54
+GET transit/export/signing-key/k54
+GET transit/export/hmac-key/k54
+GET transit/export/public-key/k54
+GET transit/backup/k54
+POST transit/keys/k54/rotate {}
+POST transit/keys/k54/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k54/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k54 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k54/trim {"min_available_version": 2}
+GET transit/keys/k54
+DELETE transit/keys/k54
+POST transit/keys/k55 {"type": "hmac", "derived": true, "convergent_encryption": true, "key_size": 32}
+GET transit/keys/k55
+GET transit/keys/k55?context=Y29udGV4dA==
+POST transit/encrypt/k55 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k55 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k55 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k55 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k55 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k55 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k55 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k55 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k55 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k55 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k55 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k55 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k55 {}
+POST transit/encrypt/k55 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k55 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k55 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k55 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k55 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k55 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k55 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k55 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k55 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k55 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k55 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k55 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k55 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k55
+GET transit/export/signing-key/k55
+GET transit/export/hmac-key/k55
+GET transit/export/public-key/k55
+GET transit/backup/k55
+POST transit/keys/k55/rotate {}
+POST transit/keys/k55/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k55/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k55 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k55/trim {"min_available_version": 2}
+GET transit/keys/k55
+DELETE transit/keys/k55
+POST transit/keys/k56 {"type": "hmac", "derived": true, "convergent_encryption": true, "exportable": true, "key_size": 32}
+GET transit/keys/k56
+GET transit/keys/k56?context=Y29udGV4dA==
+POST transit/encrypt/k56 {"plaintext": "aGVsbG8="}
+SAVE e
+POST transit/decrypt/k56 {"ciphertext": "$e.data.ciphertext"}
+POST transit/decrypt/k56 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/rewrap/k56 {"ciphertext": "$e.data.ciphertext"}
+POST transit/encrypt/k56 {"plaintext": "aGVsbG8=", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k56 {"plaintext": "aGVsbG8=", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k56 {"input": "aGVsbG8="}
+SAVE s
+POST transit/verify/k56 {"input": "aGVsbG8=", "signature": "$s.data.signature"}
+POST transit/sign/k56 {"input": "aGVsbG8=", "prehashed": true}
+POST transit/sign/k56 {"input": "aGVsbG8=", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k56 {"input": "aGVsbG8="}
+SAVE h
+POST transit/verify/k56 {"input": "aGVsbG8=", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k56 {}
+POST transit/encrypt/k56 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE e
+POST transit/decrypt/k56 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/decrypt/k56 {"ciphertext": "$e.data.ciphertext", "context": "b3RoZXI="}
+POST transit/rewrap/k56 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/encrypt/k56 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "associated_data": "aGVsbG8="}
+POST transit/encrypt/k56 {"plaintext": "aGVsbG8=", "context": "Y29udGV4dA==", "nonce": "AAAAAAAAAAAAAAAA"}
+POST transit/sign/k56 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE s
+POST transit/verify/k56 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "signature": "$s.data.signature"}
+POST transit/sign/k56 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "prehashed": true}
+POST transit/sign/k56 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hash_algorithm": "sha2-512", "signature_algorithm": "pkcs1v15", "marshaling_algorithm": "jws"}
+POST transit/hmac/k56 {"input": "aGVsbG8=", "context": "Y29udGV4dA=="}
+SAVE h
+POST transit/verify/k56 {"input": "aGVsbG8=", "context": "Y29udGV4dA==", "hmac": "$h.data.hmac"}
+POST transit/datakey/plaintext/k56 {"context": "Y29udGV4dA=="}
+GET transit/export/encryption-key/k56
+GET transit/export/signing-key/k56
+GET transit/export/hmac-key/k56
+GET transit/export/public-key/k56
+GET transit/backup/k56
+POST transit/keys/k56/rotate {}
+POST transit/keys/k56/config {"min_decryption_version": 2, "min_encryption_version": 1}
+POST transit/keys/k56/config {"min_encryption_version": 2, "min_decryption_version": 2}
+POST transit/decrypt/k56 {"ciphertext": "$e.data.ciphertext", "context": "Y29udGV4dA=="}
+POST transit/keys/k56/trim {"min_available_version": 2}
+GET transit/keys/k56
+DELETE transit/keys/k56

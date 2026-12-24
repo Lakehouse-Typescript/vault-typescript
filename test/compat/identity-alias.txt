@@ -1,0 +1,64 @@
+POST sys/auth/up {"type":"userpass"}
+POST sys/auth/up2 {"type":"userpass"}
+POST sys/auth/ar {"type":"approle","local":true}
+GET sys/auth
+SAVE au
+POST auth/up/users/joe {"password":"pw","policies":"default"}
+POST auth/up/login/joe {"password":"pw"}
+SAVE lj
+GET identity/entity/id/$lj.auth.entity_id
+SAVE ej
+ANYORDER
+LIST identity/entity-alias/id
+GET identity/entity-alias/id/$ej.data.aliases.0.id
+POST identity/entity-alias {}
+POST identity/entity-alias {"name":"x"}
+POST identity/entity-alias {"name":"x","mount_accessor":"nope"}
+POST identity/entity-alias {"name":"x","mount_accessor":"nope","canonical_id":"nope"}
+POST identity/entity-alias {"name":"x","mount_accessor":"$au.data.up/.accessor"}
+POST identity/entity-alias {"name":"x","mount_accessor":"$au.data.up/.accessor","canonical_id":"nope"}
+POST identity/entity {"name":"bob","metadata":{"a":"b"},"policies":["P2","p1","p1"]}
+SAVE b
+GET identity/entity/name/BOB
+POST identity/entity-alias {"name":"bob","mount_accessor":"$au.data.up/.accessor","canonical_id":"$b.data.id","custom_metadata":{"k":"v"}}
+SAVE ab
+POST identity/entity-alias {"name":"bob","mount_accessor":"$au.data.up/.accessor","canonical_id":"$b.data.id","custom_metadata":{"k":"v2"}}
+POST identity/entity-alias {"name":"BOB","mount_accessor":"$au.data.up/.accessor","canonical_id":"$b.data.id","custom_metadata":{"k":"v2"}}
+POST identity/entity-alias {"name":"bob2","mount_accessor":"$au.data.up/.accessor","canonical_id":"$b.data.id"}
+POST identity/entity-alias {"name":"bob","mount_accessor":"$au.data.up2/.accessor","canonical_id":"$b.data.id"}
+POST identity/entity-alias {"name":"loc","mount_accessor":"$au.data.ar/.accessor","canonical_id":"$b.data.id"}
+POST identity/entity-alias {"name":"tok","mount_accessor":"$au.data.token/.accessor","canonical_id":"$b.data.id"}
+GET identity/entity/name/bob
+GET identity/entity-alias/id/$ab.data.id
+POST identity/entity-alias/id/$ab.data.id {}
+POST identity/entity-alias/id/$ab.data.id {"name":"joe"}
+POST identity/entity-alias/id/$ab.data.id {"name":"bobby","custom_metadata":{"z":"y"}}
+GET identity/entity-alias/id/$ab.data.id
+POST identity/entity-alias/id/$ab.data.id {"canonical_id":"$lj.auth.entity_id"}
+POST identity/entity-alias/id/$ab.data.id {"canonical_id":"nope"}
+POST identity/entity-alias/id/nope {"canonical_id":"nope"}
+POST identity/entity-alias/id/$ab.data.id {"mount_accessor":"$au.data.up2/.accessor"}
+POST identity/entity-alias/id/$ab.data.id {"mount_accessor":"nope"}
+POST identity/entity-alias {"id":"nope","name":"bobby"}
+POST identity/entity-alias {"id":"$ab.data.id","name":"bobbyx"}
+GET identity/entity-alias/id/nope
+DELETE identity/entity-alias/id/nope
+DELETE identity/entity-alias/id/$ab.data.id
+ANYORDER
+LIST identity/entity-alias/id
+ANYORDER
+LIST identity/entity/id
+DELETE sys/auth/up2
+GET identity/entity/name/bob
+ANYORDER
+LIST identity/entity-alias/id
+POST identity/entity-alias {"name":"n1","mount_accessor":"$au.data.up/.accessor","custom_metadata":{"k":"v"}}
+SAVE n1
+GET identity/entity/id/$n1.data.canonical_id
+POST identity/entity-alias {"name":"N1","mount_accessor":"$au.data.up/.accessor"}
+POST identity/entity-alias {"name":"n2","mount_accessor":"$au.data.up/.accessor","canonical_id":"$n1.data.canonical_id"}
+POST identity/entity-alias {"name":"n1","mount_accessor":"$au.data.up/.accessor","canonical_id":"$b.data.id"}
+GET identity/entity/id/$n1.data.canonical_id
+GET identity/entity/id/$b.data.id
+ANYORDER
+LIST identity/entity/id

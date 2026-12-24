@@ -1,0 +1,35 @@
+# The same for a role that makes the key
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/exported {"common_name":"a.test","key_type":"ec"}
+POST pki/roles/b {"allowed_domains":"ok.test","allow_subdomains":true,"key_type":"ec"}
+POST pki/roles/n {"allowed_domains":"ok.test","allow_subdomains":true,"key_type":"ec","allow_ip_sans":false}
+POST pki/roles/s {"allowed_domains":"ok.test","allow_subdomains":true,"key_type":"any","use_csr_sans":false,"use_csr_common_name":false}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"b","alt_names":"bad"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"b","alt_names":"bad@x"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"b","alt_names":"not valid"}
+POST pki/issue/b {"common_name":"bad","alt_names":"not valid"}
+POST pki/issue/b {"common_name":"x.ok.test","serial_number":"u","alt_names":"not valid"}
+POST pki/issue/b {"common_name":"x.ok.test","ip_sans":"a","alt_names":"not valid"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"b","serial_number":"u"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"b","uri_sans":"http://x"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"b","user_ids":"u"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"b","ttl":"8760h"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"1.2.3;UTF8:a","ip_sans":"a"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"1.2.3;UTF8:a","alt_names":"bad"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"1.2.3;UTF8:a","uri_sans":"http://x"}
+POST pki/issue/b {"common_name":"x.ok.test","other_sans":"1.2.3;UTF8:a","serial_number":"u"}
+POST pki/issue/n {"common_name":"x.ok.test","ip_sans":"a","other_sans":"b"}
+POST pki/issue/n {"common_name":"x.ok.test","ip_sans":"a","alt_names":"bad"}
+POST pki/issue/b {"common_name":"x.ok.test","ip_sans":["1.2.3.4","a","b"]}
+POST pki/issue/b {"common_name":"x.ok.test","uri_sans":":x","ip_sans":"a"}
+POST pki/issue/b {"common_name":"x.ok.test","uri_sans":":x"}
+POST pki/issue/b {"common_name":"x.ok.test","uri_sans":":x","other_sans":"b"}
+POST pki/issue/b {"common_name":"bad","uri_sans":":x"}
+POST pki/issue/b {"common_name":"","ip_sans":"a","alt_names":"bad"}
+POST pki/issue/b {"common_name":"bad","ip_sans":"a","ttl":"8760h"}
+POST pki/issue/b {"common_name":"bad","ip_sans":"a","format":"x"}
+POST pki/issue/b {"ip_sans":"a"}
+POST pki/issue/b {"ip_sans":"a","other_sans":"b","serial_number":"u"}
+POST pki/issue/n {"common_name":"x.ok.test","ip_sans":[""]}
+POST pki/issue/n {"common_name":"x.ok.test","ip_sans":["","a"]}

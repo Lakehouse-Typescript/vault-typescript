@@ -1,0 +1,117 @@
+# End dates in every broken form.
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h","issuer_name":"a"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": ""}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "x"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "20"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "20260"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026x"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-1"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-1-1"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-13-01"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-00-01"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12x"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-1"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-1x"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-32"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-02-30T00:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-02-29T00:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-01"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-01 "}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-01T"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2026-12-01t00:00:00z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T0"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T0:"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T24:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:0"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:60:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:0"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:0Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:60Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00."}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00.Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00.5Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00,5Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00.5"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00.1234567891Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00Zx"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00Z "}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+01"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+0100"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+01:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00-01:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+25:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+24:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+01:60"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+01:0"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+1:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00+0a:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T0a:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01Ta:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T9:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T9x:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": " 2030-12-01T00:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "é"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "a\nb"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "a\"b\\c"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "0000-01-01T00:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "9999-12-31T23:59:59Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "-030-12-01T00:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "+030-12-01T00:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00Z07:00"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00-00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00é"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-é"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "99999-01-01T00:00:00Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030-12-01T00:00:00 Z"}
+POST pki/intermediate/generate/existing {"common_name": "x", "not_after": "2030/12/01"}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": [""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "ip_sans": [""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": [""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": [""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": [""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": ["", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "ip_sans": ["", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": ["", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": ["", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": ["", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": ["a", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": ["a", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": ["a", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": ["a", ""]}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": ""}
+POST pki/intermediate/generate/existing {"common_name": "x", "ip_sans": ""}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": ""}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": ""}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": ""}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": "a,,b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": "a,,b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": "a,,b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": "a,,b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": ","}
+POST pki/intermediate/generate/existing {"common_name": "x", "ip_sans": ","}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": ","}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": ","}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": ","}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": "a, b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": "a, b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": "a, b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": "a, b"}
+POST pki/intermediate/generate/existing {"common_name": "x", "uri_sans": " a "}
+POST pki/intermediate/generate/existing {"common_name": "x", "other_sans": " a "}
+POST pki/intermediate/generate/existing {"common_name": "x", "alt_names": " a "}
+POST pki/intermediate/generate/existing {"common_name": "x", "country": " a "}

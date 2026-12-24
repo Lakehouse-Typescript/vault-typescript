@@ -1,0 +1,101 @@
+X509
+POST sys/mounts/q2 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST q2/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root"}
+SAVE root
+POST q2/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST q2/issue/r {"common_name":"a1.b"}
+SAVE c1
+POST q2/revoke {"serial_number":"$c1.data.serial_number","revocation_reason":1}
+GET q2/issuer/root/crl
+SAVE crl1
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"next_update":"24h","revoked_certs":[{"serial_number":"39:dd:2e:90","revocation_time":"2009-11-10T23:00:00Z"},{"serial_number":"40-33","revocation_time":"1257894000","extensions":[{"id":"2.5.29.21","critical":false,"value":"CgEB"}]}],"extensions":[{"id":"1.2.3.4","critical":true,"value":"BQA="}]}
+SAVE crl2
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"delta_crl_base_number":3,"format":"der"}
+POST q2/issuer/root/sign-revocation-list {}
+POST q2/issuer/root/sign-revocation-list {"crl_number":-1}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"delta_crl_base_number":7}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"next_update":"foo"}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"next_update":"-1h"}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"format":"foo"}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"format":"PEM"}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"revoked_certs":[{"serial_number":"zz","revocation_time":"1"}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"revoked_certs":[{"serial_number":"aa"}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"revoked_certs":[{"revocation_time":"1"}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"revoked_certs":[{"serial_number":"aa","revocation_time":"foo"}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"revoked_certs":[{"serial_number":"aa","revocation_time":"1"},{"serial_number":"aa","revocation_time":"1"}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"revoked_certs":"foo"}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"revoked_certs":["foo"]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"extensions":[{"id":"2.5.29.20","value":"BQA="}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"extensions":[{"id":"foo","value":"BQA="}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"extensions":[{"id":"1.2.3"}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"extensions":[{"id":"1.2.3","value":"?"}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"extensions":[{"value":"BQA="}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"extensions":[{"id":"1.2.3","value":"BQA="},{"id":"1.2.3","value":"BQA="}]}
+POST q2/issuer/root/sign-revocation-list {"crl_number":5,"extensions":[{"id":"1.2.3","value":"BQA=","critical":"foo"}]}
+POST q2/issuer/nope/sign-revocation-list {"crl_number":5}
+POST q2/issuer/root/resign-crls {"crl_number":10,"crls":["$crl1.data.crl","$crl2.data.crl"]}
+POST q2/issuer/root/resign-crls {"crl_number":10,"crls":["$crl1.data.crl"],"format":"der","delta_crl_base_number":2,"next_update":"1h"}
+POST q2/issuer/root/resign-crls {"crl_number":10}
+POST q2/issuer/root/resign-crls {"crls":["$crl1.data.crl"]}
+POST q2/issuer/root/resign-crls {"crl_number":10,"crls":["foo"]}
+POST q2/issuer/root/resign-crls {"crl_number":10,"crls":["$c1.data.certificate"]}
+POST q2/issuer/root/resign-crls {"crl_number":10,"crls":"$crl1.data.crl"}
+POST q2/root/generate/internal {"common_name":"Root 2","ttl":"8000h","key_type":"ec","issuer_name":"root2"}
+POST q2/issuer/root2/resign-crls {"crl_number":10,"crls":["$crl1.data.crl"]}
+POST q2/issuer/root2/resign-crls {"crl_number":10,"crls":["$crl1.data.crl"],"delta_crl_base_number":-1,"format":"x"}
+POST q2/issuer/root2/resign-crls {"crl_number":-1,"crls":["$crl1.data.crl"],"delta_crl_base_number":-1}
+POST q2/issuer/root2/resign-crls {"crl_number":4,"crls":["$crl1.data.crl"],"delta_crl_base_number":5}
+DIFF the other server leaves out the request_id
+POST q2/tidy {}
+DIFF the other server leaves out the request_id
+POST q2/tidy {"tidy_cert_store":true,"tidy_revoked_certs":true,"safety_buffer":"1s"}
+WAIT 300
+GET q2/tidy-status
+POST q2/tidy {"tidy_cert_store":true,"safety_buffer":0}
+POST q2/tidy {"tidy_cert_store":true,"safety_buffer":"-1s"}
+POST q2/tidy {"tidy_cert_store":true,"issuer_safety_buffer":0}
+POST q2/tidy {"tidy_cert_store":true,"pause_duration":"foo"}
+POST q2/tidy {"tidy_cert_store":true,"pause_duration":"-1s"}
+POST q2/tidy {"tidy_acme":true,"acme_account_safety_buffer":0}
+POST q2/tidy {"tidy_cert_store":true,"revocation_queue_safety_buffer":0}
+DIFF the other server leaves out the request_id
+POST q2/tidy {"tidy_revocation_queue":true}
+DIFF the other server leaves out the request_id
+POST q2/tidy {"tidy_cross_cluster_revoked_certs":true}
+POST q2/tidy {"tidy_cert_metadata":true}
+DIFF the other server leaves out the request_id
+POST q2/tidy {"tidy_cmpv2_nonce_store":true}
+DIFF the other server leaves out the request_id
+POST q2/tidy {"tidy_expired_issuers":true,"tidy_move_legacy_ca_bundle":true,"tidy_revoked_cert_issuer_associations":true,"tidy_acme":true}
+WAIT 300
+GET q2/tidy-status
+DIFF the other server leaves out the request_id
+POST q2/tidy {"tidy_cert_store":true,"pause_duration":"3s"}
+WAIT 300
+POST q2/tidy {"tidy_cert_store":true}
+GET q2/tidy-status
+POST q2/tidy-cancel
+WAIT 200
+DIFF the other server sleeps until the pause is over before it stops, and counts in another way
+GET q2/tidy-status
+WAIT 3500
+DIFF the other server sleeps until the pause is over before it stops, and counts in another way
+GET q2/tidy-status
+POST q2/config/auto-tidy {"enabled":true}
+POST q2/config/auto-tidy {"enabled":true,"tidy_cert_store":true}
+POST q2/config/auto-tidy {}
+POST q2/config/auto-tidy {"interval_duration":0}
+POST q2/config/auto-tidy {"safety_buffer":0}
+POST q2/config/auto-tidy {"issuer_safety_buffer":0}
+POST q2/config/auto-tidy {"pause_duration":"foo"}
+POST q2/config/auto-tidy {"publish_stored_certificate_count_metrics":true}
+POST q2/config/auto-tidy {"publish_stored_certificate_count_metrics":true,"maintain_stored_certificate_counts":true}
+DIFF the other server sleeps until the pause is over before it stops, and counts in another way
+GET q2/tidy-status
+POST q2/config/auto-tidy {"min_startup_backoff_duration":"0"}
+POST q2/config/auto-tidy {"min_startup_backoff_duration":"100h"}
+POST q2/config/auto-tidy {"max_startup_backoff_duration":"0"}
+POST q2/config/auto-tidy {"max_startup_backoff_duration":"1s"}
+POST q2/config/auto-tidy {"tidy_revocation_queue":true}
+POST q2/config/auto-tidy {"acme_account_safety_buffer":0,"tidy_acme":true}
+POST q2/config/auto-tidy {"revocation_queue_safety_buffer":0}

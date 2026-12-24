@@ -1,0 +1,80 @@
+ANYORDER
+vault secrets enable -path=root pki
+vault secrets enable -path=int pki
+vault secrets tune -max-lease-ttl=87600h root
+NOREQ
+vault pki health-check -health-config=hc.json int | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+vault pki health-check -health-config=hc.json int > /dev/null
+vault write -field=issuer_id root/root/generate/internal common_name=Root ttl=87600h issuer_name=rootx
+vault pki issue -issuer_name=inter1 -format=json root/issuer/rootx int/ common_name=Inter o=Org ttl=100h > /dev/null
+vault pki reissue root/issuer/rootx int/issuer/inter1 int/ > /dev/null
+vault write int/roles/loc allow_localhost=true allow_any_name=true
+vault write int/roles/glob allow_glob_domains=true allowed_domains='*.a.com' no_store=true
+vault write int/roles/glob2 allow_glob_domains=true allow_wildcard_certificates=false allowed_domains='*.a.com' no_store=false allow_localhost=false
+vault write int/roles/csr use_csr_common_name=true use_csr_sans=true
+vault write root/roles/leaf allow_any_name=true > /dev/null
+vault write -field=serial_number root/issue/leaf common_name=leaf.a.com > /dev/null
+vault write root/config/auto-tidy enabled=true tidy_cert_store=true interval_duration=240h pause_duration=2s > /dev/null
+vault write int/config/auto-tidy enabled=true tidy_cert_store=true interval_duration=72h pause_duration=500ms > /dev/null
+vault write root/tidy tidy_cert_store=true safety_buffer=1h 2> /dev/null
+vault secrets tune -audit-non-hmac-request-keys=csr,certificate,issuer_ref,common_name,alt_names,other_sans,ip_sans,uri_sans,user_ids,ttl,not_after,serial_number,key_type,private_key_format,managed_key_name,managed_key_id,ou,organization,country,locality,province,street_address,postal_code,permitted_dns_domains,policy_identifiers,ext_key_usage_oids -audit-non-hmac-response-keys=certificate,issuing_ca,serial_number,error,ca_chain,private_key,csr -passthrough-request-headers=If-Modified-Since -allowed-response-headers=Last-Modified int
+vault secrets tune -audit-non-hmac-request-keys=private_key,pem_bundle,csr -passthrough-request-headers=if-modified-since root
+NOREQ
+sleep 1; vault pki health-check -health-config=hc.json root | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+sleep 1; vault pki health-check -health-config=hc.json root > /dev/null
+NOREQ
+vault pki health-check -health-config=hc4.json root
+NOREQ
+vault pki health-check int | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+vault pki health-check int > /dev/null
+NOREQ
+vault pki health-check -default-disabled int | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+vault pki health-check -default-disabled int > /dev/null
+NOREQ
+vault pki health-check -default-disabled -health-config=hc.json int | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+vault pki health-check -default-disabled -health-config=hc.json int > /dev/null
+NOREQ
+vault pki health-check -health-config=hc2.json int | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+vault pki health-check -health-config=hc2.json int > /dev/null
+NOREQ
+vault pki health-check -health-config=hc3.json int
+NOREQ
+vault pki health-check -health-config=nofile int
+NOREQ
+DIFF the text for wrong JSON is in own words
+vault pki health-check -health-config=f.txt int
+NOREQ
+vault pki health-check -return-indicator=informational int > /dev/null
+NOREQ
+vault pki health-check -return-indicator=permission int > /dev/null
+NOREQ
+vault pki health-check -return-indicator=critical int > /dev/null
+NOREQ
+vault pki health-check -return-indicator=nope int
+NOREQ
+vault pki health-check
+NOREQ
+vault pki health-check a b
+NOREQ
+vault pki health-check nope
+NOREQ
+vault pki health-check secret
+vault write int/config/cluster path=https://127.0.0.1:1/v1/int aia_path=http://127.0.0.1:1/v1/int
+vault write int/config/acme enabled=true
+NOREQ
+vault pki health-check int | awk '/acme/ {print $1, $2}'
+vault secrets tune -passthrough-request-headers=If-Modified-Since -allowed-response-headers=Last-Modified -allowed-response-headers=Location,Replay-Nonce,Link int
+NOREQ
+vault pki health-check int | awk '/acme/ {print $1, $2}'
+NOREQ
+printf 'path "int/certs" { capabilities=["list"] }' | vault policy write lim -; VAULT_TOKEN=$(vault token create -policy=lim -field=token) vault pki health-check int | awk '/^[a-z_]+$/ || /^(ok|warn|crit|info|insuf|not_)/ {print $1, $2}' | sed -E 's/[0-9a-f-]{36}/ID/' | sort
+NOREQ
+printf 'path "int/certs" { capabilities=["list"] }' | vault policy write lim -; VAULT_TOKEN=$(vault token create -policy=lim -field=token) vault pki health-check int > /dev/null
+printf 'path "root/issuer/*" { capabilities=["read"] }' | vault policy write lim2 -; VAULT_TOKEN=$(vault token create -policy=lim2 -field=token) vault pki list-intermediates root/issuer/rootx int
+VAULT_TOKEN=$(vault token create -policy=lim2 -field=token) vault pki list-intermediates root/issuer/rootx

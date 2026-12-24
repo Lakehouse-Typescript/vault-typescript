@@ -1,0 +1,19 @@
+GET sys/generate-root/attempt
+DIFF the one-time code is random
+PUT sys/generate-root/attempt {}
+SAVE g
+DIFF the one-time code is random
+PUT sys/generate-root/attempt {}
+PUT sys/generate-root/update {"key":"root","nonce":"bad"}
+PUT sys/generate-root/update {"key":"abcdabcdabcdabcdabcdabcdabcdabcdabcd","nonce":"bad"}
+PUT sys/generate-root/update {"key":"abcdabcdabcdabcdabcdabcdabcdabcdabcd","nonce":"$g.nonce"}
+GET sys/generate-root/attempt
+DELETE sys/generate-root/attempt
+DIFF the one-time code is random
+PUT sys/generate-root/attempt {"otp":"abc"}
+DIFF the one-time code is random
+PUT sys/generate-root/attempt {"pgp_key":"abc"}
+DIFF belongs to the agent registry
+GET sys/policies/acl/default-ceiling
+DIFF same meaning, other wording
+GET sys/decode-token

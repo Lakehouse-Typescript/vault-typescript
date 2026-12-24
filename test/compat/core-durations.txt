@@ -1,0 +1,187 @@
+# Every way to write a time, right and wrong
+POST sys/auth/u {"type":"userpass"}
+POST auth/u/users/b {"password":"p","token_ttl":"1d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1.5d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1d1h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h1d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"-1d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"xd"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":" 1d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1dd"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"106751d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"106752d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"999999999d"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"9999999h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"2562047h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"2562048h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"2562047h47m16s"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"2562047h47m17s"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":9223372036}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":9223372037}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"9223372036"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"9223372037"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":10000000000}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":9223372036854775807}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":9223372036854775808}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"99999999999999999999"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":1e21}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":1e3}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":1.5}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":1.0}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":-0}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h1"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h1x"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h.5m"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h."}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"."}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1.h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1.2.3h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h -1m"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"--1h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"+-1"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"+1h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"-"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"+"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1H"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1µs"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1us"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"0.9s"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1_000"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1,5h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"0"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"-0"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"+0"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"00"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h30"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1e3s"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"NaN"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"inf"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1ms1"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"é"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1é"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"\n1h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h\n"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1h\""}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":-1}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"-1h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":9999999999999999999999}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"9223372036854775807ns"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"9223372036854775808ns"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"-9223372036854775808ns"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"1000000000000000000000h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"0.99999999999999999999h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":"5000000h5000000h"}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":true}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":[]}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":["1h"]}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":{}}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":[1]}
+GET auth/u/users/b
+POST auth/u/users/b {"password":"p","token_ttl":""}
+GET auth/u/users/b
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"1d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"1.5d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"1d1h"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"1h1d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"xd"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":" 1d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"1dd"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"106751d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"106752d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"999999999d"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"9999999h"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"2562047h"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"2562048h"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"2562047h47m16s"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"2562047h47m17s"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":9223372036}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":9223372037}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"9223372036"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"9223372037"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":10000000000}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":9223372036854775807}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":9223372036854775808}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":"99999999999999999999"}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":1e21}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":1e3}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":1.5}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":1.0}
+POST sys/auth/u/tune {"max_lease_ttl":"system","default_lease_ttl":-0}

@@ -1,0 +1,30 @@
+# The same CA made again and again.
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h","issuer_name":"a"}
+POST pki/root/generate/existing {"common_name":"x"}
+POST pki/root/generate/existing {"common_name":"x"}
+POST pki/root/generate/existing {"common_name":"x"}
+POST pki/root/generate/existing {"common_name":"x"}
+POST pki/root/generate/existing {"common_name":"x"}
+POST pki/root/generate/existing {"common_name":"x"}
+POST pki/root/generate/existing {"common_name":"x"}
+LIST pki/issuers
+POST pki/root/generate/existing {"common_name":"x"}
+POST pki/root/generate/existing {"common_name":"y"}
+LIST pki/issuers
+GET pki/issuer/a
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+LIST pki/issuers
+POST pki/issuer/a {"issuer_name":"b"}
+DELETE pki/issuer/b
+POST pki/root/generate/existing {"common_name":"a.test","issuer_name":"c"}
+POST pki/root/generate/existing {"common_name":"a.test","issuer_name":"d"}
+GET pki/issuer/c
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec"}
+LIST pki/issuers

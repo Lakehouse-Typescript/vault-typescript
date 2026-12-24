@@ -1,0 +1,13 @@
+# A group with a forbidden policy and other mistakes
+POST identity/group/name/A {"policies":"root","type":"transit"}
+POST identity/group/name/A {"type":"transit"}
+POST identity/group {"name":"g","policies":["root"],"type":"transit"}
+POST identity/group {"name":"g","policies":["root"],"type":"external","member_entity_ids":["x"]}
+POST identity/group {"name":"g","type":"transit","member_entity_ids":["x"]}
+POST identity/group {"name":"g","type":"transit","metadata":"x"}
+POST identity/group {"name":"g","policies":["root"],"metadata":"x"}
+POST identity/group {"name":"g","policies":["root"],"member_group_ids":["x"]}
+POST identity/group {"id":"nope","policies":["root"],"type":"transit"}
+POST identity/group {"name":"h"}
+POST identity/group {"name":"h","policies":["root"],"type":"external"}
+POST identity/group {"name":"h","type":"transit","policies":["root"]}

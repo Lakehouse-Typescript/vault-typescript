@@ -1,0 +1,119 @@
+# Which mistake is named first when there are two
+POST sys/policies/acl/lim {"policy":"path \"auth/token/create\" { capabilities=[\"update\"] }"}
+POST auth/token/create {"policies":["","a"]}
+POST auth/token/create {"policies":["a",""]}
+POST auth/token/create {"policies":[" "]}
+POST auth/token/create {"policies":["a b"]}
+POST auth/token/create {"policies":[" a ","A"]}
+POST auth/token/create {"policies":[""],"no_default_policy":true}
+POST auth/token/create {"policies":["a/b","é"]}
+POST auth/token/create {"policies":[null]}
+POST auth/token/create {"policies":["root","a"]}
+POST auth/token/create {"policies":[""],"type":"batch"}
+POST auth/token/create {"policies":["response-wrapping",""]}
+POST auth/token/create-orphan {"policies":[""]}
+POST auth/token/roles/r {"allowed_policies":["","a"]}
+GET auth/token/roles/r
+POST auth/token/create/r {"policies":[""]}
+POST auth/token/create/r {"policies":["","a"]}
+POST auth/token/create {"policies":["lim"]}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/create {"policies":[""]}
+POST auth/token/create {"policies":["","lim"]}
+TOKEN root
+POST sys/auth/kubernetes {"type":"kubernetes"}
+POST auth/kubernetes/role/c {"token_period":"8760h"}
+POST auth/kubernetes/role/c {"token_period":"8760h","token_ttl":10,"token_max_ttl":5}
+POST auth/kubernetes/role/c {"token_ttl":"8760h"}
+POST auth/kubernetes/role/c {"token_max_ttl":"8760h","bound_service_account_names":"a","bound_service_account_namespaces":"b"}
+POST auth/kubernetes/role/c {"token_ttl":"8760h","bound_service_account_names":"a","bound_service_account_namespaces":"b"}
+POST auth/kubernetes/role/c {"token_period":"8760h","bound_service_account_names":"a,*"}
+POST auth/kubernetes/role/c {"period":"8760h"}
+POST sys/mounts/pki {"type":"pki"}
+POST pki/config/urls {"issuing_certificates":[""]}
+POST pki/config/urls {"crl_distribution_points":[""]}
+POST pki/config/urls {"ocsp_servers":[""]}
+POST pki/config/urls {"delta_crl_distribution_points":[""]}
+POST pki/config/urls {"delta_crl_distribution_points":["","http://a"],"enable_templating":true}
+POST pki/config/urls {"delta_crl_distribution_points":""}
+POST pki/config/urls {"ocsp_servers":["","http://a"],"enable_templating":true}
+POST pki/config/urls {"issuing_certificates":["","http://a"],"enable_templating":true}
+POST pki/config/urls {"crl_distribution_points":["","http://a"],"enable_templating":true}
+GET pki/config/urls
+POST pki/config/crl {"unified_crl_on_existing_paths":true}
+POST pki/config/crl {"unified_crl_on_existing_paths":true,"cross_cluster_revocation":true}
+POST pki/config/crl {"cross_cluster_revocation":true}
+POST pki/config/crl {"cross_cluster_revocation":true,"unified_crl":true}
+POST pki/config/crl {"unified_crl":true}
+POST pki/config/crl {"unified_crl":true,"enable_delta":true}
+POST pki/config/crl {"unified_crl_on_existing_paths":true,"enable_delta":true}
+POST pki/config/crl {"cross_cluster_revocation":true,"auto_rebuild":true}
+POST pki/config/crl {"cross_cluster_revocation":true,"auto_rebuild":true,"unified_crl_on_existing_paths":true}
+POST identity/entity {"name":"e"}
+SAVE e
+GET sys/auth
+SAVE a
+POST identity/group {"name":"g","type":"external"}
+SAVE g
+POST identity/group-alias {"name":"x","canonical_id":"b","mount_accessor":"no"}
+POST identity/group-alias {"name":"x","canonical_id":"$g.data.id","mount_accessor":"no"}
+POST identity/group-alias {"name":"","canonical_id":"b","mount_accessor":"no"}
+POST identity/group-alias {"name":"x","canonical_id":"b","mount_accessor":""}
+POST identity/group-alias {"name":"x","canonical_id":"","mount_accessor":"no"}
+POST identity/group-alias {"name":"x","mount_accessor":"no"}
+POST identity/group-alias {"name":"x","id":"zz","mount_accessor":"no"}
+POST identity/entity/merge {"to_entity_id":"x","from_entity_ids":[""]}
+POST identity/entity/merge {"to_entity_id":"$e.data.id","from_entity_ids":[""]}
+POST identity/entity/merge {"to_entity_id":"","from_entity_ids":[""]}
+POST identity/entity/merge {"to_entity_id":"x","from_entity_ids":["y",""]}
+POST identity/entity/merge {"to_entity_id":"x","from_entity_ids":["y"]}
+POST identity/entity/merge {"to_entity_id":"$e.data.id","from_entity_ids":["y",""]}
+POST identity/entity/merge {"to_entity_id":"$e.data.id","from_entity_ids":["$e.data.id"]}
+POST identity/entity/merge {"to_entity_id":"x","from_entity_ids":["x"]}
+POST identity/entity-alias {"id":"x","custom_metadata":{"":"x"}}
+POST identity/entity-alias {"id":"x","custom_metadata":{"":"x"},"name":"a"}
+POST identity/entity-alias {"id":"x","custom_metadata":{"":"x"},"name":"a","mount_accessor":"no"}
+POST identity/entity-alias {"custom_metadata":{"":"x"},"name":"a","mount_accessor":"no"}
+POST identity/entity-alias {"custom_metadata":{"":"x"},"name":"","mount_accessor":"no"}
+POST identity/entity-alias {"custom_metadata":{"":"x"},"name":"a","mount_accessor":"no","canonical_id":"zz"}
+POST identity/entity-alias {"custom_metadata":{"a":"x"},"name":"a","mount_accessor":"no","canonical_id":"zz"}
+POST identity/entity-alias {"id":"x","canonical_id":"zz","name":"a","mount_accessor":"no"}
+POST identity/entity-alias/id/x {"custom_metadata":{"":"x"}}
+POST identity/entity-alias/id/x {"custom_metadata":{"":"x"},"name":"a","mount_accessor":"no"}
+POST identity/group {"name":"h","member_entity_ids":[""],"metadata":{"":"x"}}
+POST identity/group {"name":"h","member_group_ids":[""],"metadata":{"":"x"}}
+POST identity/group {"name":"h","member_entity_ids":["x"],"member_group_ids":["y"]}
+POST identity/group {"name":"h","type":"external","member_entity_ids":["x"],"metadata":{"":"x"}}
+POST identity/group {"name":"h","type":"zzz","member_entity_ids":["x"],"metadata":{"":"x"}}
+POST identity/entity {"name":"k","metadata":{"":"x"}}
+POST auth/token/roles/s {"allowed_policies":"a,,b"}
+POST auth/token/roles/s {"allowed_policies":""}
+POST auth/token/roles/s {"disallowed_policies":["a",""]}
+POST auth/token/roles/s {"allowed_policies_glob":["a*",""]}
+POST auth/token/roles/s {"disallowed_policies_glob":["a*",""]}
+POST auth/token/roles/s {"disallowed_policies":["",""],"allowed_policies":[""]}
+GET auth/token/roles/s
+POST sys/auth/userpass {"type":"userpass"}
+POST auth/userpass/users/u {"password":"x","token_policies":["","a"]}
+GET auth/userpass/users/u
+POST auth/userpass/users/u/policies {"token_policies":[""]}
+GET auth/userpass/users/u
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/r {"token_policies":["","a"]}
+GET auth/approle/role/r
+POST identity/entity {"name":"pp","policies":["","a"]}
+GET identity/entity/name/pp
+POST identity/group {"name":"pg","policies":["","a"]}
+GET identity/group/name/pg
+POST pki/config/crl {"cross_cluster_revocation":true,"auto_rebuild":true,"unified_crl":true}
+POST pki/config/crl {"unified_crl_on_existing_paths":true,"auto_rebuild":true,"auto_rebuild_grace_period":"1000h"}
+POST pki/config/crl {"unified_crl_on_existing_paths":true,"unified_crl":true}
+POST auth/kubernetes/role/d {"token_max_ttl":"8760h","bound_service_account_names":"a","bound_service_account_namespaces":"b","audience":"x"}
+DIFF random
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec"}
+POST pki/config/urls {"delta_crl_distribution_points":[""],"crl_distribution_points":"","ocsp_servers":"","issuing_certificates":""}
+DIFF random
+PATCH pki/issuer/default {"ocsp_servers":[""]}
+DIFF random
+PATCH pki/issuer/default {"ocsp_servers":["","http://b"],"crl_distribution_points":[""]}

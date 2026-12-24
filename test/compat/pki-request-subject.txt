@@ -1,0 +1,10 @@
+X509
+LET f_ord_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIBezCCASACAQAwgb0xGDAWBgNVBAMMD29yZC5leGFtcGxlLmNvbTEKMAgGA1UE\nCgwBQjELMAkGA1UEBhMCREUxCjAIBgNVBAoMAUExGjAYBgkqhkiG9w0BCQEWC2FA\nYi5leGFtcGxlMRAwDgYDVQQHDAdaw7xyaWNoMREwDwYKCZImiZPyLGQBAQwBNzEM\nMAoGA1UEDwwDemVkMQ8wDQYDVQQDDAZzZWNvbmQxDjAMBgNVBAkMBVdheSAxMQww\nCgYDVQQRDAMxKjIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQEWxOabowjZA55\nr/klpu6Gf6hlkjadRZeKCcdgQMOsV3xpq7ib6yUV7UMeInC73rbnlGybRtL7tlhu\nHxshrWEYoAAwCgYIKoZIzj0EAwIDSQAwRgIhALeAlBNP5bXd3BbbmEI9gS84VFKQ\nGhRIp6V+YKlnAbBIAiEA5nlVHvLp7uAMDZncydklfoRVgTuxR1qZEd5kCa/uEGU=\n-----END CERTIFICATE REQUEST-----\n"
+LET f_mrdn_csr "-----BEGIN CERTIFICATE REQUEST-----\nMIIBAjCBqQIBADBHMTgwCAYDVQQKDAFBMAgGA1UECgwBQjAIBgNVBAsMAVowGAYD\nVQQDDBFtdWx0aS5leGFtcGxlLmNvbTELMAkGA1UEBhMCREUwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAAQEWxOabowjZA55r/klpu6Gf6hlkjadRZeKCcdgQMOsV3xp\nq7ib6yUV7UMeInC73rbnlGybRtL7tlhuHxshrWEYoAAwCgYIKoZIzj0EAwIDSAAw\nRQIhAPQhHCOxIrjn41RuxaoVRw4X0cEyAr9E9u/H5vxdGvvFAiAfGxXnP/A2MBLB\nyNx4P9DWTalZ4QfzFje1Oi+uKFqlkw==\n-----END CERTIFICATE REQUEST-----\n"
+POST sys/mounts/q4x {"type":"pki"}
+POST q4x/root/generate/internal {"common_name":"R","ttl":"700h","key_type":"ec","issuer_name":"a"}
+POST q4x/sign-verbatim {"csr":"${f_ord_csr}","ttl":"1h"}
+POST q4x/sign-verbatim {"csr":"${f_mrdn_csr}","ttl":"1h"}
+POST q4x/issuer/a/sign-intermediate {"use_csr_values":true,"csr":"${f_ord_csr}","ttl":"1h"}
+POST q4x/issuer/a/sign-intermediate {"use_csr_values":true,"csr":"${f_mrdn_csr}","ttl":"1h"}
+DELETE sys/mounts/q4x

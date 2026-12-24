@@ -1,0 +1,40 @@
+POST auth/token/create {"policies":["default"],"ttl":"1h","meta":{"a":"b"},"display_name":"Hello World!","num_uses":5}
+SAVE t
+POST auth/token/lookup {"token":"$t.auth.client_token"}
+GET auth/token/lookup?token=$t.auth.client_token
+POST auth/token/lookup-accessor {"accessor":"$t.auth.accessor"}
+TOKEN $t.auth.client_token
+POST auth/token/create {}
+TOKEN root
+POST sys/policies/acl/mk {"policy":"path \"auth/token/create*\" { capabilities=[\"create\",\"update\"] }"}
+POST auth/token/create {"policies":["mk","default"],"ttl":"1h"}
+SAVE m
+TOKEN $m.auth.client_token
+POST auth/token/create {"policies":["root"]}
+POST auth/token/create {"policies":["other"]}
+POST auth/token/create {"id":"abc"}
+POST auth/token/create {"no_parent":true}
+POST auth/token/create {"period":"1h"}
+POST auth/token/create-orphan {}
+POST auth/token/create {"type":"batch"}
+SAVE b
+TOKEN $b.auth.client_token
+POST auth/token/create {}
+TOKEN root
+POST auth/token/create {"type":"nope"}
+POST auth/token/create {"type":"batch","policies":["root"]}
+POST auth/token/create {"type":"batch","policies":["default"],"period":"1h"}
+POST auth/token/create {"type":"batch","policies":["default"],"explicit_max_ttl":"1h"}
+POST auth/token/create {"type":"batch","policies":["default"],"num_uses":2}
+DIFF tokens with a chosen name are kept as strongly as others
+POST auth/token/create {"type":"batch","policies":["default"],"id":"xx"}
+POST auth/token/create {"policies":["default"],"no_default_policy":true}
+POST auth/token/create {"policies":["a"],"no_default_policy":true,"renewable":false}
+POST auth/token/create {"policies":["a"],"ttl":"zz"}
+POST auth/token/create {"policies":["a"],"num_uses":-1}
+POST auth/token/create {"policies":["a"],"explicit_max_ttl":"9999h","period":"1h"}
+POST auth/token/create {"ttl":"1h"}
+SAVE r
+TOKEN $r.auth.client_token
+POST auth/token/create {}
+POST auth/token/create {"ttl":"10m"}

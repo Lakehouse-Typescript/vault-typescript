@@ -1,0 +1,1490 @@
+# Every mix of the settings of a role and of its secret ids, each with a login.
+POST sys/auth/approle {"type":"approle"}
+POST auth/approle/role/r1 {"token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r1
+GET auth/approle/role/r1/role-id
+SAVE i
+POST auth/approle/role/r1/secret-id {}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r1/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r1/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r1/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r4 {"bind_secret_id": false, "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r4
+GET auth/approle/role/r4/role-id
+SAVE i
+POST auth/approle/role/r4/secret-id {}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r4/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r4/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r4/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r7 {"secret_id_bound_cidrs": "127.0.0.1/32", "bind_secret_id": false, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r7
+GET auth/approle/role/r7/role-id
+SAVE i
+POST auth/approle/role/r7/secret-id {}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r7/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r7/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r7/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r10 {"secret_id_bound_cidrs": "10.0.0.0/8", "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r10
+GET auth/approle/role/r10/role-id
+SAVE i
+POST auth/approle/role/r10/secret-id {}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r10/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r10/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r10/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r13 {"secret_id_ttl": "30m", "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r13
+GET auth/approle/role/r13/role-id
+SAVE i
+POST auth/approle/role/r13/secret-id {}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r13/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r13/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r13/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r16 {"secret_id_ttl": "30m", "bind_secret_id": false, "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r16
+GET auth/approle/role/r16/role-id
+SAVE i
+POST auth/approle/role/r16/secret-id {}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r16/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r16/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r16/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r19 {"secret_id_ttl": "30m", "secret_id_bound_cidrs": "127.0.0.1/32", "bind_secret_id": false, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r19
+GET auth/approle/role/r19/role-id
+SAVE i
+POST auth/approle/role/r19/secret-id {}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r19/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r19/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r19/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r22 {"secret_id_ttl": "30m", "secret_id_bound_cidrs": "10.0.0.0/8", "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r22
+GET auth/approle/role/r22/role-id
+SAVE i
+POST auth/approle/role/r22/secret-id {}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r22/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r22/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r22/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r25 {"secret_id_num_uses": 2, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r25
+GET auth/approle/role/r25/role-id
+SAVE i
+POST auth/approle/role/r25/secret-id {}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r25/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r25/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r25/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r28 {"secret_id_num_uses": 2, "bind_secret_id": false, "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r28
+GET auth/approle/role/r28/role-id
+SAVE i
+POST auth/approle/role/r28/secret-id {}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r28/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r28/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r28/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r31 {"secret_id_num_uses": 2, "secret_id_bound_cidrs": "127.0.0.1/32", "bind_secret_id": false, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r31
+GET auth/approle/role/r31/role-id
+SAVE i
+POST auth/approle/role/r31/secret-id {}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r31/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r31/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r31/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r34 {"secret_id_num_uses": 2, "secret_id_bound_cidrs": "10.0.0.0/8", "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r34
+GET auth/approle/role/r34/role-id
+SAVE i
+POST auth/approle/role/r34/secret-id {}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r34/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r34/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r34/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r37 {"secret_id_num_uses": 2, "secret_id_ttl": "30m", "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r37
+GET auth/approle/role/r37/role-id
+SAVE i
+POST auth/approle/role/r37/secret-id {}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r37/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r37/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r37/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r40 {"secret_id_num_uses": 2, "secret_id_ttl": "30m", "bind_secret_id": false, "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r40
+GET auth/approle/role/r40/role-id
+SAVE i
+POST auth/approle/role/r40/secret-id {}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r40/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r40/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r40/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r43 {"secret_id_num_uses": 2, "secret_id_ttl": "30m", "secret_id_bound_cidrs": "127.0.0.1/32", "bind_secret_id": false, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r43
+GET auth/approle/role/r43/role-id
+SAVE i
+POST auth/approle/role/r43/secret-id {}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r43/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r43/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r43/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}
+POST auth/approle/role/r46 {"secret_id_num_uses": 2, "secret_id_ttl": "30m", "secret_id_bound_cidrs": "10.0.0.0/8", "local_secret_ids": true, "token_num_uses": 1, "token_ttl": "5m"}
+GET auth/approle/role/r46
+GET auth/approle/role/r46/role-id
+SAVE i
+POST auth/approle/role/r46/secret-id {}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"num_uses": 1}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"num_uses": 0, "ttl": 0}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"num_uses": 9}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"ttl": "10m"}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"ttl": "2h"}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"cidr_list": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"cidr_list": "127.0.0.0/8"}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"token_bound_cidrs": "127.0.0.1/32"}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"cidr_list": "10.1.0.0/16"}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/role/r46/secret-id {"metadata": "{\"a\":\"b\"}"}
+SAVE s
+POST auth/approle/role/r46/secret-id/lookup {"secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+SAVE l
+POST auth/token/renew {"token": "$l.auth.client_token"}
+POST auth/approle/role/r46/secret-id-accessor/lookup {"secret_id_accessor": "$s.data.secret_id_accessor"}
+POST auth/approle/login {"role_id": "$i.data.role_id", "secret_id": "$s.data.secret_id"}
+POST auth/approle/login {"role_id": "$i.data.role_id"}

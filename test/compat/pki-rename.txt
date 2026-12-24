@@ -1,0 +1,28 @@
+# Renaming issuers that roles point to, and roots under templates
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"http://x/{{issuer_id}},http://y","ocsp_servers":"http://z","crl_distribution_points":"http://a/{{issuer_id}}"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h","issuer_name":"one"}
+POST pki/config/cluster {"path":"http://p","aia_path":"http://q"}
+POST pki/config/urls {"enable_templating":true,"issuing_certificates":"{{cluster_path}}/a","ocsp_servers":"{{cluster_aia_path}}/{{issuer_id}}","crl_distribution_points":""}
+POST pki/root/generate/internal {"common_name":"b.test","key_type":"ec","ttl":"100h","issuer_name":"two"}
+POST pki/intermediate/generate/internal {"common_name":"c.test","key_type":"ec"}
+POST pki/roles/r1 {"issuer_ref":"one","allow_any_name":true,"key_type":"ec"}
+POST pki/roles/r2 {"issuer_ref":"one"}
+POST pki/issue/r1 {"common_name":"x.test"}
+POST pki/issuer/one {"issuer_name":"q"}
+GET pki/roles/r1
+POST pki/issuer/q {"issuer_name":"one"}
+PATCH pki/issuer/one {"issuer_name":"q"}
+PATCH pki/issuer/q {"issuer_name":"one"}
+PATCH pki/issuer/one {"usage":"read-only"}
+POST pki/issuer/one {"issuer_name":"one"}
+POST pki/issuer/one {}
+POST pki/issuer/default {}
+POST pki/issuer/default {"issuer_name":"zwei"}
+POST pki/root/generate/internal {"common_name":"c.test","key_type":"ec","ttl":"100h","key_name":"k1"}
+GET pki/issuer/zwei/json
+POST pki/key/k1 {"key_name":"k2"}
+POST pki/key/k2 {}
+DELETE pki/key/k2
+DELETE pki/issuer/zwei

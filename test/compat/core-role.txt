@@ -1,0 +1,49 @@
+POST auth/token/roles/r1 {}
+GET auth/token/roles/r1
+POST auth/token/roles/r1 {"allowed_policies":["a","b"],"token_ttl":"1h","token_policies":["x"],"token_max_ttl":"2h","path_suffix":"sfx","orphan":true,"token_num_uses":3,"token_bound_cidrs":["127.0.0.1/32"],"token_type":"batch"}
+GET auth/token/roles/r1
+POST auth/token/roles/r2 {"allowed_policies":["a","b"],"path_suffix":"sfx","orphan":true,"token_num_uses":3,"token_bound_cidrs":["127.0.0.1/32"],"allowed_entity_aliases":["al*"],"token_explicit_max_ttl":"5h","token_period":"20m"}
+GET auth/token/roles/r2
+POST auth/token/create/r2 {}
+POST auth/token/create/r2 {"policies":["a"]}
+SAVE c
+POST auth/token/lookup {"token":"$c.auth.client_token"}
+POST auth/token/create/r2 {"policies":["c"]}
+POST auth/token/create/r2 {"policies":["a"],"entity_alias":"zz"}
+POST auth/token/create/r2 {"policies":["a"],"entity_alias":"alx"}
+POST auth/token/roles/r3 {"disallowed_policies":["d"],"disallowed_policies_glob":["e*"],"token_no_default_policy":true}
+POST auth/token/create/r3 {"policies":["d"]}
+POST auth/token/create/r3 {"policies":["ex"]}
+POST auth/token/create/r3 {"policies":["f"]}
+POST auth/token/create/r3 {}
+POST auth/token/roles/r4 {"allowed_policies_glob":["g*"]}
+POST auth/token/create/r4 {"policies":["ga"]}
+POST auth/token/create/r4 {"policies":["h"]}
+POST auth/token/create/r4 {}
+POST auth/token/roles/r5 {"token_explicit_max_ttl":"1h","explicit_max_ttl":"2h"}
+GET auth/token/roles/r5
+POST auth/token/roles/r5 {"path_suffix":"a/b"}
+POST auth/token/roles/r5 {"token_type":"zz"}
+POST auth/token/roles/r5 {"token_type":"default-batch","token_period":"1h"}
+POST auth/token/roles/r5 {"token_bound_cidrs":"zz"}
+LIST auth/token/roles
+GET auth/token/roles/none
+DELETE auth/token/roles/none
+DELETE auth/token/roles/r5
+POST auth/token/renew {"token":"$c.auth.client_token"}
+POST auth/token/renew {"token":"$c.auth.client_token","increment":"10m"}
+POST auth/token/renew-accessor {"accessor":"$c.auth.accessor"}
+POST auth/token/renew-self {}
+POST auth/token/renew {}
+POST auth/token/lookup {}
+GET auth/token/lookup-self
+POST auth/token/lookup-accessor {}
+POST auth/token/revoke {}
+POST auth/token/revoke-accessor {}
+POST auth/token/revoke-accessor {"accessor":"zz"}
+POST auth/token/revoke-orphan {"token":"zz"}
+POST auth/token/revoke-orphan {}
+POST auth/token/revoke {"token":"zz"}
+POST auth/token/create {"policies":["a"],"ttl":"1h","renewable":false}
+SAVE n
+POST auth/token/renew {"token":"$n.auth.client_token"}

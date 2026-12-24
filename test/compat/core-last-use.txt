@@ -1,0 +1,156 @@
+# What a token can do with its last use.
+POST auth/token/roles/a {"token_type":"service","token_num_uses":9}
+POST auth/token/create {"policies":["default"],"num_uses":5}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {}
+POST auth/token/renew {"token":"$t.auth.client_token"}
+GET auth/token/lookup-self
+POST auth/token/renew {"token":"$t.auth.client_token"}
+TOKEN root
+POST auth/token/create {"policies":["default"],"num_uses":5}
+SAVE t
+POST auth/token/renew {"token":"$t.auth.client_token"}
+POST auth/token/renew-accessor {"accessor":"$t.auth.accessor"}
+POST auth/token/lookup {"token":"$t.auth.client_token"}
+POST auth/token/create/a {"policies":["default"],"num_uses":5}
+SAVE t
+POST auth/token/renew {"token":"$t.auth.client_token"}
+POST auth/token/lookup {"token":"$t.auth.client_token"}
+POST auth/token/create {"policies":["default"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/lookup-self
+GET auth/token/lookup-self
+TOKEN root
+POST auth/token/create {"policies":["default"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST sys/capabilities-self {"path":"a"}
+TOKEN root
+POST auth/token/create {"policies":["default"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/revoke-self {}
+TOKEN root
+POST auth/token/create {"policies":["default"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+PUT cubbyhole/x {"a":"b"}
+TOKEN root
+POST auth/token/create {"policies":["default"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/create {}
+TOKEN root
+POST auth/token/create {"policies":["root"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/create {}
+SAVE u
+TOKEN root
+POST auth/token/lookup {"token":"$u.auth.client_token"}
+POST auth/token/create {"policies":["root"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/create {"no_parent":true}
+SAVE u
+TOKEN root
+POST auth/token/lookup {"token":"$u.auth.client_token"}
+POST sys/auth/userpass {"type":"userpass"}
+POST auth/userpass/users/u {"password":"x","token_num_uses":2,"token_period":"5m"}
+POST auth/userpass/login/u {"password":"x"}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/renew-self {}
+POST auth/token/renew-self {}
+TOKEN root
+POST sys/policies/acl/all {"policy":"path \"*\" { capabilities=[\"create\",\"read\",\"update\",\"delete\",\"list\",\"sudo\"] }"}
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/renew {"token":"$t.auth.client_token"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/lookup {"token":"$t.auth.client_token"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/lookup-accessor {"accessor":"$t.auth.accessor"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/renew-accessor {"accessor":"$t.auth.accessor"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/revoke {"token":"$t.auth.client_token"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/revoke-accessor {"accessor":"$t.auth.accessor"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/revoke-orphan {"token":"$t.auth.client_token"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST sys/capabilities {"token":"$t.auth.client_token","path":"a"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST sys/capabilities-accessor {"accessor":"$t.auth.accessor","path":"a"}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+GET sys/internal/ui/mounts
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+GET sys/internal/ui/resultant-acl
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+GET sys/internal/ui/mounts/cubbyhole
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+LIST auth/token/accessors
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+GET auth/token/create
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/create-orphan {}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":1}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/create/a {}
+TOKEN root
+POST auth/token/create {"policies":["all"],"num_uses":3}
+SAVE t
+TOKEN $t.auth.client_token
+POST auth/token/create-orphan {}
+POST sys/wrapping/wrap {"a":"b"}
+SAVE w
+POST auth/token/renew-self {"increment":"999h"}

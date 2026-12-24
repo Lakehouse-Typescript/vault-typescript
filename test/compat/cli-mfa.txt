@@ -1,0 +1,15 @@
+vault auth enable userpass
+vault write auth/userpass/users/sally password=pw policies=a,b
+vault write -field=method_id identity/mfa/method/totp issuer=x generate=true > m
+vault write identity/entity name=e | wc -l
+vault write identity/entity-alias name=sally canonical_id=$(vault read -field=id identity/entity/name/e) mount_accessor=$(vault auth list -format=json | grep -o 'auth_userpass_[a-f0-9]*') | wc -l
+vault write -field=url identity/mfa/method/totp/admin-generate method_id=$(cat m) entity_id=$(vault read -field=id identity/entity/name/e) | wc -c
+vault write identity/mfa/login-enforcement/z mfa_method_ids=$(cat m) auth_method_accessors=$(vault auth list -format=json | grep -o 'auth_userpass_[a-f0-9]*')
+VAULT_TOKEN= vault login -method=userpass username=sally password=pw
+VAULT_TOKEN= vault login -format=json -method=userpass username=sally password=pw
+VAULT_TOKEN= vault login -non-interactive -method=userpass username=sally password=pw
+VAULT_TOKEN= vault login -token-only -method=userpass username=sally password=pw
+VAULT_TOKEN= vault write auth/userpass/login/sally password=pw
+VAULT_TOKEN= vault write -format=json auth/userpass/login/sally password=pw
+VAULT_TOKEN= vault write -field=mfa_requirement auth/userpass/login/sally password=pw
+VAULT_TOKEN= vault login -mfa=$(cat m):123456 -method=userpass username=sally password=pw

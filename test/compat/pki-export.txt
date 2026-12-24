@@ -1,0 +1,15 @@
+LET f_w_pub "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3B3VddrGBxov1dZqRGc4\npUowX8hHEzm3E3DV/DHctfj5M9+oLD68B/DaU9HDSZX61Bn8PgIuqLgfh8+RisrA\nBB5BShAIeuSJizJkv3zy4NME4J3rmmqyuHpdOrRxTz7m7bWqMTvKlxSKCeVEnJh9\n4uDyI2nisHbeq2kuvxCnDw9EG9IfuIvwA1mTdewsPNm2ZTOZkJhEjpEHPJdu6Gu5\ncFJBekN19GqtNn0hTOWaXvcdKDY0zaYl8I7knRQtMVhGyZIzLwwLsVwc/LYX7Fgr\nR2be9NhTjvKUxoJ0x+vgDY6QK4Gc7VPjtrZ+pWo9K+SeQVzSOZjlzCeo1H5wLQhY\nKwIDAQAB\n-----END PUBLIC KEY-----\n"
+LET f_ecw_pub "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECcnbQtYpk+OQQHMkbz/H5crsxseX\ncr/bUX21AA8193+eGTOt4GK7n5K2M2nGgifzhaJs91YnKj03yG1QLpBZfQ==\n-----END PUBLIC KEY-----\n"
+X509
+POST sys/mounts/k1 {"type":"pki"}
+POST k1/keys/generate/internal {"key_type":"ec","key_name":"ka"}
+SAVE k
+DIFF the key is wrapped anew each time
+POST k1/keys/$k.data.key_id/export {"public_key":"${f_w_pub}"}
+DIFF the key is wrapped anew each time
+POST k1/keys/$k.data.key_id/export {"public_key":"${f_ecw_pub}"}
+POST k1/keys/$k.data.key_id/export {"public_key":"foo"}
+POST k1/keys/ka/export {"public_key":"${f_w_pub}"}
+POST k1/export {}
+LIST k1/export
+GET k1/export/550e8400-e29b-41d4-a716-446655440000

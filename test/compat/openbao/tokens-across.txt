@@ -1,0 +1,111 @@
+# What a token may do in and to other namespaces than its own
+OPENBAO
+POST sys/namespaces/a {}
+POST sys/namespaces/c {}
+NS a
+POST sys/namespaces/b {}
+POST auth/token/create {"policies":["default"],"ttl":"1h"}
+SAVE t
+POST auth/token/create {"policies":["default"],"ttl":"1h"}
+SAVE t2
+POST auth/token/create {"policies":["default"],"ttl":"1h","type":"batch"}
+SAVE tb
+POST auth/token/create {"policies":["x"],"ttl":"1h","no_default_policy":true}
+SAVE tn
+TOKEN $t.auth.client_token
+NS c
+GET auth/token/lookup-self
+DIFF a warning about a second
+POST auth/token/renew-self {}
+POST sys/capabilities-self {"path":"sys/mounts"}
+POST auth/token/lookup {"token":"$t2.auth.client_token"}
+GET cubbyhole/x
+POST cubbyhole/x {"a":1}
+POST sys/wrapping/wrap {"a":1}
+DIFF a token of another namespace gets 403 here as everywhere
+GET sys/internal/ui/mounts
+DIFF own text of the default policy
+GET sys/internal/ui/resultant-acl
+POST sys/tools/hash {"input":"AAAA"}
+NS 
+POST sys/capabilities-self {"path":"sys/mounts"}
+GET cubbyhole/x
+POST cubbyhole/x {"a":1}
+DIFF a token of another namespace gets 403 here as everywhere
+GET sys/internal/ui/mounts
+GET auth/token/lookup-self
+NS a
+POST cubbyhole/x {"a":1}
+GET cubbyhole/x
+NS a/b
+GET cubbyhole/x
+GET auth/token/lookup-self
+DIFF a warning about a second
+POST auth/token/renew-self {}
+TOKEN $tn.auth.client_token
+GET auth/token/lookup-self
+NS a
+GET auth/token/lookup-self
+NS 
+GET auth/token/lookup-self
+DIFF a warning about a second
+POST auth/token/renew-self {}
+POST auth/token/revoke-self {}
+TOKEN $tb.auth.client_token
+GET auth/token/lookup-self
+NS c
+GET auth/token/lookup-self
+TOKEN $t.auth.client_token
+POST auth/token/revoke-self {}
+GET auth/token/lookup-self
+TOKEN root
+NS c
+POST auth/token/lookup {"token":"$t2.auth.client_token"}
+POST auth/token/renew {"token":"$t2.auth.client_token"}
+POST auth/token/lookup-accessor {"accessor":"$t2.auth.accessor"}
+POST auth/token/renew-accessor {"accessor":"$t2.auth.accessor"}
+POST auth/token/revoke-accessor {"accessor":"$t2.auth.accessor"}
+POST auth/token/revoke-orphan {"token":"$t2.auth.client_token"}
+NS a
+POST auth/token/lookup {"token":"$t2.auth.client_token"}
+POST auth/token/lookup-accessor {"accessor":"nope"}
+DIFF text of Vault
+POST auth/token/lookup-accessor {"accessor":"nope.nope"}
+DIFF text of Vault
+POST auth/token/lookup-accessor {"accessor":"nope.xxxxxx"}
+POST auth/token/revoke-accessor {"accessor":"nope"}
+GET auth/token/lookup-self
+POST auth/token/create {}
+POST auth/token/create {"policies":["root"]}
+POST auth/token/create {"policies":["default"],"id":"zz"}
+POST auth/token/create {"policies":["default"],"id":"zz.y"}
+LIST auth/token/accessors
+# Who may do what with tokens of other namespaces
+TOKEN root
+NS
+POST auth/token/create {"policies":["default"],"ttl":"1h"}
+SAVE own
+PUT sys/policies/acl/adm {"policy":"path \"*\" { capabilities=[\"create\",\"read\",\"update\",\"delete\",\"list\",\"sudo\",\"patch\"] }"}
+PUT sys/policies/acl/make {"policy":"path \"a/auth/token/create\" { capabilities=[\"update\"] }"}
+POST auth/token/create {"policies":["adm"],"ttl":"1h"}
+SAVE all
+POST auth/token/create {"policies":["make"],"ttl":"1h"}
+SAVE make
+NS a
+PUT sys/policies/acl/adm {"policy":"path \"*\" { capabilities=[\"create\",\"read\",\"update\",\"delete\",\"list\",\"sudo\",\"patch\"] }"}
+POST auth/token/create {"policies":["adm"],"ttl":"1h"}
+SAVE part
+TOKEN $part.auth.client_token
+POST auth/token/renew {"token":"$own.auth.client_token"}
+POST sys/capabilities-accessor {"accessor":"$own.auth.accessor","path":"secret/x"}
+POST sys/capabilities {"token":"$own.auth.client_token","path":"secret/x"}
+TOKEN $make.auth.client_token
+POST auth/token/create {}
+POST auth/token/create {"policies":["adm"]}
+POST auth/token/create {"policies":["make"]}
+TOKEN $all.auth.client_token
+POST auth/token/create {}
+POST auth/token/create {"policies":["adm"]}
+POST auth/token/renew {"token":"$own.auth.client_token"}
+NS
+POST auth/token/renew {"token":"$own.auth.client_token"}

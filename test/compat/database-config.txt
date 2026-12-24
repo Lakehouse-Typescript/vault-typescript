@@ -1,0 +1,83 @@
+# Connections: every setting, errors, what a read shows.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+GET database/config
+LIST database/config
+LIST database/config/
+GET database/config/pg
+POST database/config/pg {}
+POST database/config/pg {"plugin_name":"foo"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":""}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres","username":"vaultadm","password":"wrong"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/nodb","username":"vaultadm","password":"admpw"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:1/postgres","username":"vaultadm","password":"admpw"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres","username":"vaultadm","password":"admpw"}
+GET database/config/pg
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"vaultadm","password":"admpw","allowed_roles":"a,b","verify_connection":false,"foo":"bar","max_open_connections":3,"max_idle_connections":"2","max_connection_lifetime":"5s","root_rotation_statements":["x"],"password_policy":"pp"}
+GET database/config/pg
+POST database/config/pg {"allowed_roles":"*"}
+GET database/config/pg
+LIST database/config
+GET database/config?list=true
+POST database/roles/r {}
+POST database/roles/r {"db_name":"nope"}
+POST database/roles/r {"db_name":"nope","creation_statements":["x"]}
+GET database/roles/r
+GET database/creds/r
+GET database/creds/none
+POST database/roles/r {"db_name":"pg","creation_statements":["CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}';"],"default_ttl":"1h","max_ttl":"24h"}
+GET database/roles/r
+GET database/creds/r
+POST database/config/pg {"password_policy":""}
+GET database/creds/r
+LIST database/roles
+GET database/static-roles/x
+LIST database/static-roles
+GET database/static-creds/x
+POST database/rotate-role/x
+POST database/rotate-root/x
+POST database/reset/x
+POST database/reset/pg
+POST database/reload/x
+POST database/reload/postgresql-database-plugin
+DELETE database/roles/r
+DELETE database/config/pg
+DELETE database/config/pg
+DELETE database/roles/r
+POST database/config/pg {"skip_static_role_import_rotation":true}
+GET database/config/pg
+POST database/static-roles/s5 {"db_name":"pg","username":"app","rotation_period":"1h"}
+GET database/static-roles/s5
+GET database/static-creds/s5
+POST database/config/pg {"rotation_period":"1h"}
+POST database/config/pg {"rotation_schedule":"0 0 * * *"}
+POST database/config/pg {"disable_automated_rotation":true}
+POST database/config/pg {"rotation_policy":"x"}
+POST database/config/pg {"rotation_window":"1h"}
+GET database/config/pg
+POST database/config/pg {"plugin_version":"v1.0.0"}
+POST database/config/pg {"plugin_version":"v2.2.3+builtin"}
+POST database/config/pg {"plugin_name":"mysql-database-plugin"}
+GET database/config/pg
+POST database/config/bad@x {"plugin_name":"postgresql-database-plugin"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"not a url"}
+DIFF text that is no URL is shown as it was written, real Vault escapes it like a path
+GET database/config/x.y
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://127.0.0.1/x"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://a:b@127.0.0.1/x"}
+GET database/config/x.y
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"p%&:@/é","self_managed":true}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","max_open_connections":"x"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","max_connection_lifetime":"x"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","username_template":"{{.Foo}"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","username_template":"{{.Foo}}"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","username_template":"{{foo}}"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","password_authentication":"x"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","password_authentication":"scram-sha-256","disable_escaping":"zz"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","tls_ca":"zz"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","tls_certificate":"zz"}
+POST database/config/x.y {"plugin_name":"postgresql-database-plugin","verify_connection":false,"connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1/x","username":"a","password":"pq7","private_key":"zz"}
+GET database/config/x.y

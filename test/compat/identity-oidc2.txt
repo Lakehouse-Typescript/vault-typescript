@@ -1,0 +1,75 @@
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a {"algorithm":"ES256"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/role/ra {"key":"a"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a/rotate
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a/rotate {"verification_ttl":0}
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a/rotate {"verification_ttl":"2s"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+WAIT 2500
+DIFF the reference shows a list from before the key ran out
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a {"algorithm":"EdDSA"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a/rotate
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/a {"rotation_period":"2h"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+DELETE identity/oidc/key/a
+DELETE identity/oidc/role/ra
+DIFF the reference shows a list from before the role was deleted
+ANYORDER
+GET identity/oidc/.well-known/keys
+DELETE identity/oidc/key/a
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/role/rd {"key":"default"}
+ANYORDER
+GET identity/oidc/.well-known/keys
+POST identity/oidc/key/b {"algorithm":"ES512","verification_ttl":"1h"}
+POST identity/oidc/role/rb {"key":"b","ttl":"2h"}
+POST identity/oidc/role/rb {"key":"b","ttl":"1h"}
+GET identity/oidc/role/rb
+POST identity/oidc/role/rb {"ttl":0}
+GET identity/oidc/role/rb
+POST identity/oidc/role/rb {"ttl":"30m","template":"{\"a\":1}"}
+POST identity/oidc/key/b {"verification_ttl":"10m"}
+POST identity/oidc/role/rb {"template":"{"}
+POST identity/oidc/role/rb {"template":"zzz"}
+POST identity/oidc/role/rb {"template":"[]"}
+POST identity/oidc/role/rb {"template":"5"}
+POST identity/oidc/role/rb {"template":"{}"}
+POST identity/oidc/role/rb {"template":"eyJiIjoyfQ=="}
+GET identity/oidc/role/rb
+POST identity/oidc/role/rb {"template":"{\"iss\":\"x\"}"}
+POST identity/oidc/role/rb {"template":"{\"aud\":\"x\"}"}
+POST identity/oidc/role/rb {"template":"{\"namespace\":\"x\"}"}
+POST identity/oidc/role/rb {"template":"{\"sub\":\"x\"}"}
+POST identity/oidc/role/rb {"template":"{\"nonce\":\"x\"}"}
+POST identity/oidc/role/rb {"template":"{\"at_hash\":\"x\"}"}
+POST identity/oidc/role/rb {"template":"{\"nbf\":\"x\"}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{identity.entity.nope}}}"}
+POST identity/oidc/role/rb {"template":"{\"a\": \"{{identity.entity.id}}\"}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{identity.entity.id}}, \"b\": {{identity.entity.groups.names}}, \"c\": {{time.now}}, \"d\": {{time.now.plus.1h}}, \"e\": {{identity.entity.metadata}}, \"f\": {{identity.entity.metadata.x}}}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{time.now.plus.xx}}}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{ identity.entity.id }}}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{identity.entity.id}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{identity.groups.ids.xx.name}}}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{identity.groups.names.xx.id}}}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{foo}}}"}
+POST identity/oidc/role/rb {"template":"{\"a\": {{}}}"}
+POST identity/oidc/role/rb {"template":""}
+GET identity/oidc/role/rb

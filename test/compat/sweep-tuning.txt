@@ -1,0 +1,97 @@
+# Plugin versions, policies and rate limits in every broken form.
+POST sys/mounts/secret/tune {"plugin_version":"1"}
+POST sys/mounts/secret/tune {"plugin_version":"1.2"}
+POST sys/mounts/secret/tune {"plugin_version":"v1"}
+POST sys/mounts/secret/tune {"plugin_version":"V1"}
+POST sys/mounts/secret/tune {"plugin_version":"1h"}
+POST sys/mounts/secret/tune {"plugin_version":"1-h"}
+POST sys/mounts/secret/tune {"plugin_version":"1-5"}
+POST sys/mounts/secret/tune {"plugin_version":"1-5a"}
+POST sys/mounts/secret/tune {"plugin_version":"1-5a.b"}
+POST sys/mounts/secret/tune {"plugin_version":"1-5.6"}
+POST sys/mounts/secret/tune {"plugin_version":"1-"}
+POST sys/mounts/secret/tune {"plugin_version":"1--"}
+POST sys/mounts/secret/tune {"plugin_version":"1~a"}
+POST sys/mounts/secret/tune {"plugin_version":"1a.b"}
+POST sys/mounts/secret/tune {"plugin_version":"1.a"}
+POST sys/mounts/secret/tune {"plugin_version":"1+a"}
+POST sys/mounts/secret/tune {"plugin_version":"1+a.b"}
+POST sys/mounts/secret/tune {"plugin_version":"1+a_b"}
+POST sys/mounts/secret/tune {"plugin_version":"1-a_b"}
+POST sys/mounts/secret/tune {"plugin_version":"1-a+b"}
+POST sys/mounts/secret/tune {"plugin_version":"1a+b"}
+POST sys/mounts/secret/tune {"plugin_version":"1-a.b.c"}
+POST sys/mounts/secret/tune {"plugin_version":"1.2.3.4"}
+POST sys/mounts/secret/tune {"plugin_version":"1.02.3"}
+POST sys/mounts/secret/tune {"plugin_version":"1-a."}
+POST sys/mounts/secret/tune {"plugin_version":"1.2-3-4"}
+POST sys/mounts/secret/tune {"plugin_version":"1-a-b"}
+POST sys/mounts/secret/tune {"plugin_version":"1 "}
+POST sys/mounts/secret/tune {"plugin_version":"1.."}
+POST sys/mounts/secret/tune {"plugin_version":"1.2."}
+POST sys/mounts/secret/tune {"plugin_version":"+1"}
+POST sys/mounts/secret/tune {"plugin_version":"1+"}
+POST sys/mounts/secret/tune {"plugin_version":"1e+21"}
+POST sys/mounts/secret/tune {"plugin_version":"1-é"}
+POST sys/mounts/secret/tune {"plugin_version":"9223372036854775807"}
+POST sys/mounts/secret/tune {"plugin_version":"9223372036854775808"}
+POST sys/mounts/secret/tune {"plugin_version":"1.9223372036854775808"}
+POST sys/mounts/secret/tune {"plugin_version":"1-~"}
+POST sys/mounts/secret/tune {"plugin_version":"1-A"}
+POST sys/mounts/secret/tune {"plugin_version":"1.2.3-rc.1+build.5"}
+POST sys/mounts/secret/tune {"plugin_version":"1.0.0-0"}
+POST sys/mounts/secret/tune {"plugin_version":"1+5-a"}
+POST sys/mounts/secret/tune {"plugin_version":"1+a+b"}
+POST sys/policies/acl/a {"policy": "1h"}
+POST sys/policies/acl/a {"policy": "1x"}
+POST sys/policies/acl/a {"policy": "1.5x"}
+POST sys/policies/acl/a {"policy": "1 x"}
+POST sys/policies/acl/a {"policy": "-1x"}
+POST sys/policies/acl/a {"policy": "0x1z"}
+POST sys/policies/acl/a {"policy": "5"}
+POST sys/policies/acl/a {"policy": "1.x"}
+POST sys/policies/acl/a {"policy": "1.5.5"}
+POST sys/policies/acl/a {"policy": "1e5x"}
+POST sys/policies/acl/a {"policy": "1eh"}
+POST sys/policies/acl/a {"policy": "a=1h"}
+POST sys/policies/acl/a {"policy": "a = 1.5h b"}
+POST sys/policies/acl/a {"policy": "path \"a\" { x = 1h }"}
+POST sys/policies/acl/a {"policy": "\u00e9"}
+POST sys/policies/acl/a {"policy": "1\u00e9"}
+POST sys/policies/acl/a {"policy": "@"}
+POST sys/policies/acl/a {"policy": "1@"}
+POST sys/policies/acl/a {"policy": ".5"}
+POST sys/policies/acl/a {"policy": "-"}
+POST sys/policies/acl/a {"policy": "-a"}
+POST sys/policies/acl/a {"policy": "+1"}
+POST sys/policies/acl/a {"policy": "1-2"}
+POST sys/policies/acl/a {"policy": "\"a\" 5"}
+POST sys/policies/acl/a {"policy": "a b 5"}
+POST sys/policies/acl/a {"policy": "a 5"}
+POST sys/policies/acl/a {"policy": "a = = 5"}
+POST sys/policies/acl/a {"policy": "a = [1h]"}
+POST sys/quotas/rate-limit/a {"rate":1.5}
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+WAIT 2100
+DELETE sys/quotas/rate-limit/a
+POST sys/quotas/rate-limit/a {"rate":2.5}
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+WAIT 2100
+DELETE sys/quotas/rate-limit/a
+POST sys/quotas/rate-limit/a {"rate":2}
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+WAIT 2100
+POST sys/quotas/rate-limit/a {"rate":0.4}
+GET sys/quotas/rate-limit/a
+GET sys/quotas/rate-limit/a
+WAIT 3100
+GET sys/quotas/rate-limit/a

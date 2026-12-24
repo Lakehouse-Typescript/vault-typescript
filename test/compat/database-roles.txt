@@ -1,0 +1,76 @@
+# Roles and users of PostgreSQL.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"vaultadm","password":"admpw","allowed_roles":"r,s*"}
+POST database/roles/r {"db_name":"pg","creation_statements":["CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}';"],"default_ttl":"1h","max_ttl":"24h"}
+SAVE l
+GET database/creds/r
+PUT sys/leases/lookup {"lease_id":"$l.lease_id"}
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":720000}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+GET database/creds/other
+POST database/roles/other {"db_name":"pg","creation_statements":"SELECT 1"}
+GET database/creds/other
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"foo"}
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"rsa_private_key"}
+GET database/roles/r2
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"client_certificate"}
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"client_certificate","credential_config":{"ca_cert":"x"}}
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"rsa_private_key","credential_config":{"key_bits":1024}}
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"rsa_private_key","credential_config":{"key_bits":3072,"format":"pkcs8"}}
+GET database/roles/r2
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"rsa_private_key","credential_config":{"key_bits":3072,"format":"x"}}
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_type":"rsa_private_key","credential_config":{"foo":3072}}
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_config":{"password_policy":"zz"}}
+GET database/roles/r2
+POST database/roles/r2 {"db_name":"pg","creation_statements":"SELECT 1","credential_config":{"foo":"zz"}}
+POST database/roles/r2 {"db_name":"pg","default_ttl":"2h","max_ttl":"1h"}
+POST database/roles/r2 {"default_ttl":"2h"}
+GET database/roles/r2
+POST database/roles/r2 {"db_name":"","default_ttl":"-2h"}
+POST database/roles/r2 {"db_name":"pg","default_ttl":"-2h"}
+POST database/roles/r2 {"db_name":"pg","default_ttl":"100000h"}
+POST database/roles/r2 {"db_name":"pg","default_ttl":"0","max_ttl":"-1"}
+POST database/roles/r2 {"creation_statements":[],"rollback_statements":["a","b"],"renew_statements":"q","revocation_statements":"x;y"}
+GET database/roles/r2
+POST database/config/pg {"allowed_roles":"*"}
+GET database/creds/r2
+POST database/roles/r2 {"creation_statements":["NONSENSE;"]}
+GET database/creds/r2
+POST database/roles/r2 {"creation_statements":["CREATE ROLE \"{{name}}\"; NONSENSE"],"rollback_statements":["CREATE ROLE rolled"]}
+GET database/creds/r2
+POST database/roles/r2 {"creation_statements":["CREATE ROLE \"{{name}}\"","CREATE ROLE \"{{username}}x\""],"rollback_statements":[],"credential_type":"rsa_private_key"}
+GET database/creds/r2
+POST database/roles/bad@x {"db_name":"pg"}
+POST database/roles/bad.x {"db_name":"pg"}
+POST database/config/pg {"plugin_name":"postgresql-database-plugin","connection_url":"postgresql://{{username}}:{{password}}@127.0.0.1:23200/postgres?sslmode=disable","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+GET database/creds/r
+SAVE l
+PUT sys/leases/lookup {"lease_id":"$l.lease_id"}
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":720000}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/r3 {"db_name":"pg","creation_statements":"SELECT 1","default_ttl":"1h","max_ttl":"2h"}
+GET database/creds/r3
+SAVE l
+POST database/roles/r3 {"renew_statements":["SELECT 'renew {{name}} {{username}} {{expiration}} {{password}}'; SELECT 2","SELECT 3"],"revocation_statements":["SELECT 'revoke {{name}} {{username}} {{expiration}} {{password}}'"]}
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/r3 {"renew_statements":["NONSENSE;"],"revocation_statements":["NONSENSE;"]}
+GET database/creds/r3
+SAVE l
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+DELETE database/roles/r3
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/r2 {"credential_type":"password"}
+POST database/roles/r2 {"creation_statements":["NONSENSE;"]}
+GET database/creds/r2
+POST database/roles/r2 {"creation_statements":["CREATE ROLE \"{{name}}\"; NONSENSE"],"rollback_statements":["CREATE ROLE rolled"],"default_ttl":0,"max_ttl":0}
+GET database/creds/r2
+POST database/roles/r2 {"creation_statements":[]}
+GET database/creds/r2
+POST database/roles/r2 {"creation_statements":[" ; "]}
+GET database/creds/r2

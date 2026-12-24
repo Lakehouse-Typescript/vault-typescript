@@ -1,0 +1,87 @@
+# MySQL and MariaDB.
+# Needs PostgreSQL at 127.0.0.1:23200, MariaDB at :23210 and Redis at :23220, with the administrator vaultadm/admpw (Redis: default/rootpw) and the user app in each of them. Test accounts only.
+POST sys/mounts/database {"type":"database"}
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+POST database/roles/own {"db_name":"my","creation_statements":"CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'"}
+GET database/creds/own
+SAVE a
+DELETE database/config/my
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"vaultadm","password":"wrong"}
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:1)/","username":"vaultadm","password":"admpw"}
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/nodb","username":"vaultadm","password":"admpw"}
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)","username":"vaultadm","password":"admpw"}
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@127.0.0.1:23210/","username":"vaultadm","password":"admpw"}
+POST database/config/my {"plugin_name":"mysql-database-plugin","username":"vaultadm","password":"admpw"}
+DIFF without a user name, real Vault also leaves out the password
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","password":"admpw"}
+POST database/config/my {"plugin_name":"mysql-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+GET database/config/my
+POST database/roles/m {"db_name":"my","creation_statements":["CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'; GRANT SELECT ON *.* TO '{{name}}'@'%';"],"default_ttl":"1h","max_ttl":"24h"}
+GET database/creds/m
+SAVE l
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/m {"renew_statements":["SELECT 'renew {{name}} {{username}} {{expiration}}'"],"revocation_statements":["SELECT 'revoke {{name}} {{username}} {{expiration}}'; DROP USER '{{name}}'@'%'"]}
+GET database/creds/m
+SAVE l
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/m {"creation_statements":["CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'; NONSENSE X"]}
+GET database/creds/m
+POST database/roles/m {"creation_statements":[]}
+GET database/creds/m
+POST database/roles/m {"creation_statements":["SELECT ';'"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/m
+POST database/roles/m {"creation_statements":["BEGIN NOT ATOMIC SELECT 1; SELECT 2; END"]}
+GET database/creds/m
+POST database/roles/m {"creation_statements":["CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}' WITH MAX_USER_CONNECTIONS 2; SELECT '{{expiration}}'"],"credential_type":"rsa_private_key"}
+GET database/creds/m
+POST database/roles/m {"credential_type":"client_certificate"}
+POST database/static-roles/ms {"db_name":"my","username":"nouser","rotation_period":"1h"}
+POST database/static-roles/ms {"db_name":"my","username":"$a.data.username","rotation_period":"1h"}
+GET database/static-creds/ms
+POST database/rotate-role/ms
+DELETE database/static-roles/ms
+POST database/static-roles/ms {"db_name":"my","username":"$a.data.username","rotation_period":"1h","rotation_statements":"ALTER USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'; SELECT '{{username}}'"}
+GET database/static-creds/ms
+DELETE database/static-roles/ms
+POST database/roles/averylongrolename_here {"db_name":"my","creation_statements":["CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'"]}
+GET database/creds/averylongrolename_here
+POST database/config/myl {"plugin_name":"mysql-legacy-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+POST database/roles/averylongrolename_here {"db_name":"myl"}
+GET database/creds/averylongrolename_here
+POST database/config/myl {"plugin_name":"mysql-rds-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+GET database/creds/averylongrolename_here
+POST database/config/myl {"plugin_name":"mysql-aurora-database-plugin","connection_url":"{{username}}:{{password}}@tcp(127.0.0.1:23210)/","username":"vaultadm","password":"admpw","allowed_roles":"*"}
+GET database/creds/averylongrolename_here
+DELETE database/roles/m
+POST database/roles/m {"db_name":"my","creation_statements":["CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'; GRANT SELECT ON *.* TO '{{name}}'@'%';"],"default_ttl":"1h","max_ttl":"24h"}
+GET database/creds/m
+SAVE l
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/m {"renew_statements":["SELECT 'renew {{name}} {{username}} {{expiration}}'"],"revocation_statements":["SELECT 'revoke {{name}} {{username}} {{expiration}}'; DROP USER '{{name}}'@'%'"]}
+GET database/creds/m
+SAVE l
+PUT sys/leases/renew {"lease_id":"$l.lease_id","increment":7200}
+PUT sys/leases/revoke {"lease_id":"$l.lease_id","sync":true}
+POST database/roles/m {"creation_statements":["CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}'; NONSENSE X"],"rollback_statements":["CREATE USER rolled"]}
+GET database/creds/m
+POST database/roles/m {"creation_statements":[]}
+GET database/creds/m
+POST database/roles/m {"creation_statements":["SELECT ';'"]}
+DIFF a semicolon inside of quotes doesn't end a statement
+GET database/creds/m
+POST database/roles/m {"creation_statements":["BEGIN NOT ATOMIC SELECT 1; SELECT 2; END"]}
+GET database/creds/m
+POST database/roles/m {"creation_statements":["CREATE USER '{{name}}'@'%' IDENTIFIED BY '{{password}}' WITH MAX_USER_CONNECTIONS 2; SELECT '{{expiration}}'"]}
+GET database/creds/m
+POST database/roles/m {"creation_statements":["LOCK TABLES mysql.user READ; UNLOCK TABLES"]}
+GET database/creds/m
+GET database/creds/m
+POST database/config/my {"username_template":"{{.DisplayName | uppercase}}_{{.RoleName | truncate 3}}_{{random 5 | len}}"}
+POST database/roles/m {"creation_statements":["SELECT 1"]}
+GET database/creds/m
+POST database/config/my {"username_template":""}
+GET database/config/my

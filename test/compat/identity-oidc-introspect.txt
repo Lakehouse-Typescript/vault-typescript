@@ -1,0 +1,51 @@
+POST identity/oidc/key/a {"algorithm":"ES256","allowed_client_ids":"*"}
+POST identity/oidc/role/ra {"key":"a"}
+GET identity/oidc/token/ra
+ANYORDER
+GET identity/oidc/plugins/.well-known/keys
+GET identity/oidc/plugins/.well-known/openid-configuration
+ANYORDER
+GET identity/oidc/provider/.well-known/keys
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiSFMyNTYifQ.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAibm9uZSJ9.eyJhIjogMX0."}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUlMyNTYifQ.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogIngifQ.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUFMyNTYiLCAia2lkIjogIngifQ.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eyJraWQiOiAieCJ9.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eno.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUlMyNTYifQ.eno.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUlMyNTYifQ..AAAA"}
+POST identity/oidc/introspect {"token": ".."}
+POST identity/oidc/introspect {"token": "a.b"}
+POST identity/oidc/introspect {"token": "a.b.c.d"}
+POST identity/oidc/introspect {"token": "!.b.c"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUlMyNTYifQ.!.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUlMyNTYifQ.eyJhIjogMX0.!"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiA1fQ.eyJhIjogMX0.AA"}
+POST identity/oidc/introspect {"token": "W10.eyJhIjogMX0.AA"}
+POST identity/oidc/introspect {"token": "{}"}
+POST identity/oidc/introspect {"token": "{\"a\":1}"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiUlMyNTYiLCAiY3JpdCI6IFsieCJdLCAieCI6IDF9.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": " eyJhbGciOiAiUlMyNTYifQ.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiRWREU0EifQ.eyJhIjogMX0.AAAA"}
+POST identity/oidc/introspect {"token": "eyJhbGciOiAiRVMyNTYifQ.eyJpc3MiOiA1fQ.AAAA"}
+POST identity/oidc/introspect {"token":5}
+POST identity/oidc/introspect {"token":["a"]}
+POST auth/token/roles/r {"allowed_entity_aliases":"*"}
+POST sys/policy/all {"policy":"path \"*\" {capabilities=[\"read\",\"update\",\"list\"]}"}
+POST auth/token/create/r {"entity_alias":"x","policies":["all"]}
+SAVE x
+POST identity/entity/id/$x.auth.entity_id {"policies":["all"]}
+POST identity/oidc/role/rx {"key":"a","template":"{\"d\":{{time.now.plus.1d}},\"e\":{{time.now.plus.}},\"now\":{{time.now}},\"f\":{{identity.entity.metadata.}},\"g\":{{identity.entity.aliases.x.metadata.a.b}}}"}
+TOKEN $x.auth.client_token
+GET identity/oidc/token/rx
+SAVE t
+TOKEN root
+POST identity/oidc/introspect {"token":"$t.data.token"}
+POST identity/oidc/role/rx {"ttl":"1s"}
+TOKEN $x.auth.client_token
+GET identity/oidc/token/rx
+SAVE t
+WAIT 62500
+POST identity/oidc/introspect {"token":"$t.data.token"}
+POST identity/oidc/introspect {"token":"$t.data.token","client_id":"q"}

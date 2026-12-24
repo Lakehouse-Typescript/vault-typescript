@@ -1,0 +1,168 @@
+POST sys/mounts/transit {"type":"transit"}
+POST transit/cache-config {}
+GET transit/cache-config
+POST transit/cache-config {"size":-1}
+GET transit/cache-config
+POST transit/cache-config {"size":5}
+GET transit/cache-config
+POST transit/cache-config {"size":10}
+GET transit/cache-config
+POST transit/cache-config {"size":0}
+GET transit/cache-config
+POST transit/cache-config {"size":"x"}
+GET transit/cache-config
+GET transit/config/keys
+POST transit/config/keys {"disable_upsert":true}
+POST transit/config/keys {}
+POST transit/config/keys {"disable_upsert":"x"}
+POST transit/config/keys {"disable_upsert":true}
+POST transit/encrypt/nokey {"plaintext":"aGk="}
+POST transit/encrypt/nokey {"batch_input":[{"plaintext":"aGk="}]}
+POST transit/config/keys {"disable_upsert":false}
+POST transit/encrypt/nokey {"plaintext":"aGk="}
+POST transit/random {}
+POST transit/random/platform {}
+POST transit/random/seal {}
+POST transit/random/all {}
+POST transit/random/nope {}
+POST transit/random/32 {}
+POST transit/random/platform/32 {}
+POST transit/random/seal/32 {}
+POST transit/random/0 {}
+POST transit/random/x {}
+POST transit/random {"format":"hex"}
+POST transit/random {"format":"x"}
+POST transit/random {"bytes":0}
+POST transit/random {"bytes":"x"}
+POST transit/random {"bytes":40,"format":"base64"}
+POST transit/hash {"input":"aGk="}
+POST transit/hash/sha2-256 {"input":"aGk="}
+POST transit/hash/sha2-224 {"input":"aGk="}
+POST transit/hash/sha2-384 {"input":"aGk="}
+POST transit/hash/sha2-512 {"input":"aGk="}
+POST transit/hash/sha3-224 {"input":"aGk="}
+POST transit/hash/sha3-256 {"input":"aGk="}
+POST transit/hash/sha3-384 {"input":"aGk="}
+POST transit/hash/sha3-512 {"input":"aGk="}
+POST transit/hash/sha1 {"input":"aGk="}
+POST transit/hash/md5 {"input":"aGk="}
+POST transit/hash {}
+POST transit/hash {"input":"!"}
+POST transit/hash {"input":""}
+POST transit/hash {"input":"aGk=","format":"base64"}
+POST transit/hash {"input":"aGk=","format":"x"}
+POST transit/hash {"input":"aGk=","algorithm":"x"}
+POST transit/keys/pub-rsa-2048/import {"type":"rsa-2048","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1YcBxb4FoVZHI4OQ6ksB\nGGHQHEwtWRQccQovY6wEnEP7zaXFpFuYveWi0/gmmNzHfkSGqO+LDdO3gFSKkbMw\nAFHCejL5I0xM2CIDNbd00Dh4WqOrD0MlHMJ0Wxy6122TyO0zMFON0oGKBJreIwFX\naYN9afXbR/ynJRYd6dUqtRNmMUGRqnt+Zx4v/h6YjXu1MLYnHT/XfbhYUc25lZZV\nuB5nx33TeLC3CH7hJUg6Xotv5qleQsanCATASBY1Yy3OO5eeOu0sW7VuwYdBtClv\nYUGrGqLReHeWz+YRz86MZjO+23+KywXnZ2DfuMcBZTYbd4woD6OfY2jeruvmbUJ4\nlwIDAQAB\n-----END PUBLIC KEY-----\n"}
+GET transit/keys/pub-rsa-2048
+POST transit/keys/pub-rsa-2048/import {"type":"rsa-2048","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1YcBxb4FoVZHI4OQ6ksB\nGGHQHEwtWRQccQovY6wEnEP7zaXFpFuYveWi0/gmmNzHfkSGqO+LDdO3gFSKkbMw\nAFHCejL5I0xM2CIDNbd00Dh4WqOrD0MlHMJ0Wxy6122TyO0zMFON0oGKBJreIwFX\naYN9afXbR/ynJRYd6dUqtRNmMUGRqnt+Zx4v/h6YjXu1MLYnHT/XfbhYUc25lZZV\nuB5nx33TeLC3CH7hJUg6Xotv5qleQsanCATASBY1Yy3OO5eeOu0sW7VuwYdBtClv\nYUGrGqLReHeWz+YRz86MZjO+23+KywXnZ2DfuMcBZTYbd4woD6OfY2jeruvmbUJ4\nlwIDAQAB\n-----END PUBLIC KEY-----\n"}
+POST transit/sign/pub-rsa-2048 {"input":"aGk="}
+POST transit/encrypt/pub-rsa-2048 {"plaintext":"aGk="}
+POST transit/hmac/pub-rsa-2048 {"input":"aGk="}
+POST transit/keys/pub-rsa-2048/rotate {}
+POST transit/keys/pub-rsa-2048/csr {}
+POST transit/keys/pub-rsa-2048/import_version {"public_key":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1YcBxb4FoVZHI4OQ6ksB\nGGHQHEwtWRQccQovY6wEnEP7zaXFpFuYveWi0/gmmNzHfkSGqO+LDdO3gFSKkbMw\nAFHCejL5I0xM2CIDNbd00Dh4WqOrD0MlHMJ0Wxy6122TyO0zMFON0oGKBJreIwFX\naYN9afXbR/ynJRYd6dUqtRNmMUGRqnt+Zx4v/h6YjXu1MLYnHT/XfbhYUc25lZZV\nuB5nx33TeLC3CH7hJUg6Xotv5qleQsanCATASBY1Yy3OO5eeOu0sW7VuwYdBtClv\nYUGrGqLReHeWz+YRz86MZjO+23+KywXnZ2DfuMcBZTYbd4woD6OfY2jeruvmbUJ4\nlwIDAQAB\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/pub-rsa-2048/config {"exportable":true}
+GET transit/export/public-key/pub-rsa-2048
+GET transit/export/signing-key/pub-rsa-2048
+GET transit/backup/pub-rsa-2048
+POST transit/keys/pub-rsa-3072/import {"type":"rsa-3072","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArMMNZkRBW4YvrOjjV7ok\nRPc/A0wip3Tsi7Qa+A3rNMNkvedDMmKCR29urMETcJ+X4LdlzmZAmZm9JIvEv41J\nJln5CwkPOr4t913PG5qjLygatnvoT61Fw0l0n8zot/HQQef12ERzzI7R5IeF59up\nZC50oQS/xdnQISm8CCZ0QYOfhppIbAYZOkTlsqcnLhcCtW+NWzTPln7Akj9uuGzs\nwn8konsXgXFwrxVYFva8XBRU+V9lIffC6mt08IZy6MMOjh0pr++RPy+aqvtyVjal\nY1aF+QABDrEm/oHu/1L+YNbae/n8gS+3DIJnz/aS7f5zuQ4T/FWjuGXj1k956UPy\nkUcXvi7vsrwl9pTatbOAqhyVDMuyQxRs7ShuhGgLEfYsHlW6DkeKsVf9Lzz0EAY6\nk580dPrvh1gn14ADEW5jvjpzAyFCkNPaK3OdtumMPKO3xzTucp6ymXlmgSviGaIV\ni1867faW/DfzuqZ4fLHu77CCAZfs0iwn3kvVEHnwOss/AgMBAAE=\n-----END PUBLIC KEY-----\n"}
+GET transit/keys/pub-rsa-3072
+POST transit/keys/pub-rsa-3072/import {"type":"rsa-3072","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArMMNZkRBW4YvrOjjV7ok\nRPc/A0wip3Tsi7Qa+A3rNMNkvedDMmKCR29urMETcJ+X4LdlzmZAmZm9JIvEv41J\nJln5CwkPOr4t913PG5qjLygatnvoT61Fw0l0n8zot/HQQef12ERzzI7R5IeF59up\nZC50oQS/xdnQISm8CCZ0QYOfhppIbAYZOkTlsqcnLhcCtW+NWzTPln7Akj9uuGzs\nwn8konsXgXFwrxVYFva8XBRU+V9lIffC6mt08IZy6MMOjh0pr++RPy+aqvtyVjal\nY1aF+QABDrEm/oHu/1L+YNbae/n8gS+3DIJnz/aS7f5zuQ4T/FWjuGXj1k956UPy\nkUcXvi7vsrwl9pTatbOAqhyVDMuyQxRs7ShuhGgLEfYsHlW6DkeKsVf9Lzz0EAY6\nk580dPrvh1gn14ADEW5jvjpzAyFCkNPaK3OdtumMPKO3xzTucp6ymXlmgSviGaIV\ni1867faW/DfzuqZ4fLHu77CCAZfs0iwn3kvVEHnwOss/AgMBAAE=\n-----END PUBLIC KEY-----\n"}
+POST transit/sign/pub-rsa-3072 {"input":"aGk="}
+POST transit/encrypt/pub-rsa-3072 {"plaintext":"aGk="}
+POST transit/hmac/pub-rsa-3072 {"input":"aGk="}
+POST transit/keys/pub-rsa-3072/rotate {}
+POST transit/keys/pub-rsa-3072/csr {}
+POST transit/keys/pub-rsa-3072/import_version {"public_key":"-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArMMNZkRBW4YvrOjjV7ok\nRPc/A0wip3Tsi7Qa+A3rNMNkvedDMmKCR29urMETcJ+X4LdlzmZAmZm9JIvEv41J\nJln5CwkPOr4t913PG5qjLygatnvoT61Fw0l0n8zot/HQQef12ERzzI7R5IeF59up\nZC50oQS/xdnQISm8CCZ0QYOfhppIbAYZOkTlsqcnLhcCtW+NWzTPln7Akj9uuGzs\nwn8konsXgXFwrxVYFva8XBRU+V9lIffC6mt08IZy6MMOjh0pr++RPy+aqvtyVjal\nY1aF+QABDrEm/oHu/1L+YNbae/n8gS+3DIJnz/aS7f5zuQ4T/FWjuGXj1k956UPy\nkUcXvi7vsrwl9pTatbOAqhyVDMuyQxRs7ShuhGgLEfYsHlW6DkeKsVf9Lzz0EAY6\nk580dPrvh1gn14ADEW5jvjpzAyFCkNPaK3OdtumMPKO3xzTucp6ymXlmgSviGaIV\ni1867faW/DfzuqZ4fLHu77CCAZfs0iwn3kvVEHnwOss/AgMBAAE=\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/pub-rsa-3072/config {"exportable":true}
+GET transit/export/public-key/pub-rsa-3072
+GET transit/export/signing-key/pub-rsa-3072
+GET transit/backup/pub-rsa-3072
+POST transit/keys/pub-rsa-4096/import {"type":"rsa-4096","public_key":"-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAoSMxZs08mojed7b873Iy\nXy23T/drhjQxGJhyFTYno+t+wJkG8BlJK4IE4FRe4a4uSwW1/D66lH2S9PUTnRxL\nKJW/x+mg6RvCTc2XT3c0mClW6Q0A087c1uBUMJSJrDW8fQqEEeYUKwbUfMBXUJ4t\nw82s2Gd2RsvfvS3fctFKXSIz7A9xYcQ7/LonvPupXWGbbypeqF+s6g9B3cjPdaHO\nCJJlV1fOyeEoNNWXZecBjUc4vaM+0xNvtR/bqrEHmwK/OV+Knsi3xPVD6P41rNvz\nyIfgFzemuVISIMC2K7HI49VaxfjIPM6rkaYmqP53FaqV9mtTKlYDGkHzlUD2EbVI\naHD7cKLYuvW0RS1ArPeIEvJEv2zTglak/m1h//QxtrKm+CNnOc80Dqi2xOSMYrDj\nO9ofNGTGmm5u58rg5vF6NMqVh3SSe4xhR7GbWRLRoPfhVIRix2G9+oVCrostgGdA\naL8S6qcfpjUKC1GqL1jMLIsMW7e3g00wxEuz81XJRm9V2tR/d5upoBcHT889nCmq\n20rPnfhrb/JvywmPxdgn/mV1dexMT3DKOzfKR1YkvYNC/6cmmqgqaxPg4PIGLyS9\njGbKv6ok1aB1hZIlXpZa+XLPUKW6q7aRT5T2BRhLYTCS2X5iDt9YtTCPSBPTEPWS\nIFHYn4Qy2LIxpzoC/zva/BsCAwEAAQ==\n-----END PUBLIC KEY-----\n"}
+GET transit/keys/pub-rsa-4096
+POST transit/keys/pub-rsa-4096/import {"type":"rsa-4096","public_key":"-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAoSMxZs08mojed7b873Iy\nXy23T/drhjQxGJhyFTYno+t+wJkG8BlJK4IE4FRe4a4uSwW1/D66lH2S9PUTnRxL\nKJW/x+mg6RvCTc2XT3c0mClW6Q0A087c1uBUMJSJrDW8fQqEEeYUKwbUfMBXUJ4t\nw82s2Gd2RsvfvS3fctFKXSIz7A9xYcQ7/LonvPupXWGbbypeqF+s6g9B3cjPdaHO\nCJJlV1fOyeEoNNWXZecBjUc4vaM+0xNvtR/bqrEHmwK/OV+Knsi3xPVD6P41rNvz\nyIfgFzemuVISIMC2K7HI49VaxfjIPM6rkaYmqP53FaqV9mtTKlYDGkHzlUD2EbVI\naHD7cKLYuvW0RS1ArPeIEvJEv2zTglak/m1h//QxtrKm+CNnOc80Dqi2xOSMYrDj\nO9ofNGTGmm5u58rg5vF6NMqVh3SSe4xhR7GbWRLRoPfhVIRix2G9+oVCrostgGdA\naL8S6qcfpjUKC1GqL1jMLIsMW7e3g00wxEuz81XJRm9V2tR/d5upoBcHT889nCmq\n20rPnfhrb/JvywmPxdgn/mV1dexMT3DKOzfKR1YkvYNC/6cmmqgqaxPg4PIGLyS9\njGbKv6ok1aB1hZIlXpZa+XLPUKW6q7aRT5T2BRhLYTCS2X5iDt9YtTCPSBPTEPWS\nIFHYn4Qy2LIxpzoC/zva/BsCAwEAAQ==\n-----END PUBLIC KEY-----\n"}
+POST transit/sign/pub-rsa-4096 {"input":"aGk="}
+POST transit/encrypt/pub-rsa-4096 {"plaintext":"aGk="}
+POST transit/hmac/pub-rsa-4096 {"input":"aGk="}
+POST transit/keys/pub-rsa-4096/rotate {}
+POST transit/keys/pub-rsa-4096/csr {}
+POST transit/keys/pub-rsa-4096/import_version {"public_key":"-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAoSMxZs08mojed7b873Iy\nXy23T/drhjQxGJhyFTYno+t+wJkG8BlJK4IE4FRe4a4uSwW1/D66lH2S9PUTnRxL\nKJW/x+mg6RvCTc2XT3c0mClW6Q0A087c1uBUMJSJrDW8fQqEEeYUKwbUfMBXUJ4t\nw82s2Gd2RsvfvS3fctFKXSIz7A9xYcQ7/LonvPupXWGbbypeqF+s6g9B3cjPdaHO\nCJJlV1fOyeEoNNWXZecBjUc4vaM+0xNvtR/bqrEHmwK/OV+Knsi3xPVD6P41rNvz\nyIfgFzemuVISIMC2K7HI49VaxfjIPM6rkaYmqP53FaqV9mtTKlYDGkHzlUD2EbVI\naHD7cKLYuvW0RS1ArPeIEvJEv2zTglak/m1h//QxtrKm+CNnOc80Dqi2xOSMYrDj\nO9ofNGTGmm5u58rg5vF6NMqVh3SSe4xhR7GbWRLRoPfhVIRix2G9+oVCrostgGdA\naL8S6qcfpjUKC1GqL1jMLIsMW7e3g00wxEuz81XJRm9V2tR/d5upoBcHT889nCmq\n20rPnfhrb/JvywmPxdgn/mV1dexMT3DKOzfKR1YkvYNC/6cmmqgqaxPg4PIGLyS9\njGbKv6ok1aB1hZIlXpZa+XLPUKW6q7aRT5T2BRhLYTCS2X5iDt9YtTCPSBPTEPWS\nIFHYn4Qy2LIxpzoC/zva/BsCAwEAAQ==\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/pub-rsa-4096/config {"exportable":true}
+GET transit/export/public-key/pub-rsa-4096
+GET transit/export/signing-key/pub-rsa-4096
+GET transit/backup/pub-rsa-4096
+POST transit/keys/pub-ecdsa-p256/import {"type":"ecdsa-p256","public_key":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdq4XkGKv4lInFJULpFh1oiG6dXmJ\nQ4gwJdyFP6XDHj12I+A2gNGKlHlO/xFls73c+O4Yf2gY8thSRCVuolq4KQ==\n-----END PUBLIC KEY-----\n"}
+GET transit/keys/pub-ecdsa-p256
+POST transit/keys/pub-ecdsa-p256/import {"type":"ecdsa-p256","public_key":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdq4XkGKv4lInFJULpFh1oiG6dXmJ\nQ4gwJdyFP6XDHj12I+A2gNGKlHlO/xFls73c+O4Yf2gY8thSRCVuolq4KQ==\n-----END PUBLIC KEY-----\n"}
+POST transit/sign/pub-ecdsa-p256 {"input":"aGk="}
+POST transit/hmac/pub-ecdsa-p256 {"input":"aGk="}
+POST transit/keys/pub-ecdsa-p256/rotate {}
+POST transit/keys/pub-ecdsa-p256/csr {}
+POST transit/keys/pub-ecdsa-p256/import_version {"public_key":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdq4XkGKv4lInFJULpFh1oiG6dXmJ\nQ4gwJdyFP6XDHj12I+A2gNGKlHlO/xFls73c+O4Yf2gY8thSRCVuolq4KQ==\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/pub-ecdsa-p256/config {"exportable":true}
+GET transit/export/public-key/pub-ecdsa-p256
+GET transit/export/signing-key/pub-ecdsa-p256
+GET transit/backup/pub-ecdsa-p256
+POST transit/keys/pub-ecdsa-p384/import {"type":"ecdsa-p384","public_key":"-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEayqHqPZO6yor0b23KWrQV2qTXIsAJe3h\nNb2hrG+qFtwlr7UzyVUTBrllvc2vnZRSJ7evjDf9Qbq9zZEATe7sIL0cEeEQDP76\nuecvJj6R0YTxZiVrv5OYjgebppdHz/Jb\n-----END PUBLIC KEY-----\n"}
+GET transit/keys/pub-ecdsa-p384
+POST transit/keys/pub-ecdsa-p384/import {"type":"ecdsa-p384","public_key":"-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEayqHqPZO6yor0b23KWrQV2qTXIsAJe3h\nNb2hrG+qFtwlr7UzyVUTBrllvc2vnZRSJ7evjDf9Qbq9zZEATe7sIL0cEeEQDP76\nuecvJj6R0YTxZiVrv5OYjgebppdHz/Jb\n-----END PUBLIC KEY-----\n"}
+POST transit/sign/pub-ecdsa-p384 {"input":"aGk="}
+POST transit/hmac/pub-ecdsa-p384 {"input":"aGk="}
+POST transit/keys/pub-ecdsa-p384/rotate {}
+POST transit/keys/pub-ecdsa-p384/csr {}
+POST transit/keys/pub-ecdsa-p384/import_version {"public_key":"-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEayqHqPZO6yor0b23KWrQV2qTXIsAJe3h\nNb2hrG+qFtwlr7UzyVUTBrllvc2vnZRSJ7evjDf9Qbq9zZEATe7sIL0cEeEQDP76\nuecvJj6R0YTxZiVrv5OYjgebppdHz/Jb\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/pub-ecdsa-p384/config {"exportable":true}
+GET transit/export/public-key/pub-ecdsa-p384
+GET transit/export/signing-key/pub-ecdsa-p384
+GET transit/backup/pub-ecdsa-p384
+POST transit/keys/pub-ecdsa-p521/import {"type":"ecdsa-p521","public_key":"-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAmS1G+bBx+1FbuFqv5GTKINa/ysyH\nWEu2+/dl+JvUSjLDviWrAxltvD9FQKjoD0fJQ4oIN7pwfJYhbJGrrAAhfukAPuMn\nrE46juykbeLphreCRnTIFOiI/hq6HM2BRxGwDv4u7bro4j0Ea3icvDLSTn8tu+oT\nn/MDtQE2OvJBoG2anb0=\n-----END PUBLIC KEY-----\n"}
+GET transit/keys/pub-ecdsa-p521
+POST transit/keys/pub-ecdsa-p521/import {"type":"ecdsa-p521","public_key":"-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAmS1G+bBx+1FbuFqv5GTKINa/ysyH\nWEu2+/dl+JvUSjLDviWrAxltvD9FQKjoD0fJQ4oIN7pwfJYhbJGrrAAhfukAPuMn\nrE46juykbeLphreCRnTIFOiI/hq6HM2BRxGwDv4u7bro4j0Ea3icvDLSTn8tu+oT\nn/MDtQE2OvJBoG2anb0=\n-----END PUBLIC KEY-----\n"}
+POST transit/sign/pub-ecdsa-p521 {"input":"aGk="}
+POST transit/hmac/pub-ecdsa-p521 {"input":"aGk="}
+POST transit/keys/pub-ecdsa-p521/rotate {}
+POST transit/keys/pub-ecdsa-p521/csr {}
+POST transit/keys/pub-ecdsa-p521/import_version {"public_key":"-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAmS1G+bBx+1FbuFqv5GTKINa/ysyH\nWEu2+/dl+JvUSjLDviWrAxltvD9FQKjoD0fJQ4oIN7pwfJYhbJGrrAAhfukAPuMn\nrE46juykbeLphreCRnTIFOiI/hq6HM2BRxGwDv4u7bro4j0Ea3icvDLSTn8tu+oT\nn/MDtQE2OvJBoG2anb0=\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/pub-ecdsa-p521/config {"exportable":true}
+GET transit/export/public-key/pub-ecdsa-p521
+GET transit/export/signing-key/pub-ecdsa-p521
+GET transit/backup/pub-ecdsa-p521
+POST transit/keys/pub-ed25519/import {"type":"ed25519","public_key":"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiIc9oF9//fM/1kabSmxfCgL01GJR381k9FxvuGo73rA=\n-----END PUBLIC KEY-----\n"}
+GET transit/keys/pub-ed25519
+POST transit/keys/pub-ed25519/import {"type":"ed25519","public_key":"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiIc9oF9//fM/1kabSmxfCgL01GJR381k9FxvuGo73rA=\n-----END PUBLIC KEY-----\n"}
+POST transit/sign/pub-ed25519 {"input":"aGk="}
+POST transit/hmac/pub-ed25519 {"input":"aGk="}
+POST transit/keys/pub-ed25519/rotate {}
+POST transit/keys/pub-ed25519/csr {}
+POST transit/keys/pub-ed25519/import_version {"public_key":"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiIc9oF9//fM/1kabSmxfCgL01GJR381k9FxvuGo73rA=\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/pub-ed25519/config {"exportable":true}
+GET transit/export/public-key/pub-ed25519
+GET transit/export/signing-key/pub-ed25519
+GET transit/backup/pub-ed25519
+POST transit/keys/x1/import {}
+POST transit/keys/x1/import {"type":"aes256-gcm96"}
+POST transit/keys/x1/import {"type":"nope","ciphertext":"aGk="}
+POST transit/keys/x1/import {"type":"aes256-gcm96","ciphertext":"!"}
+POST transit/keys/x1/import {"type":"aes256-gcm96","ciphertext":"aGk="}
+POST transit/keys/x1/import {"type":"aes256-gcm96","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1YcBxb4FoVZHI4OQ6ksB\nGGHQHEwtWRQccQovY6wEnEP7zaXFpFuYveWi0/gmmNzHfkSGqO+LDdO3gFSKkbMw\nAFHCejL5I0xM2CIDNbd00Dh4WqOrD0MlHMJ0Wxy6122TyO0zMFON0oGKBJreIwFX\naYN9afXbR/ynJRYd6dUqtRNmMUGRqnt+Zx4v/h6YjXu1MLYnHT/XfbhYUc25lZZV\nuB5nx33TeLC3CH7hJUg6Xotv5qleQsanCATASBY1Yy3OO5eeOu0sW7VuwYdBtClv\nYUGrGqLReHeWz+YRz86MZjO+23+KywXnZ2DfuMcBZTYbd4woD6OfY2jeruvmbUJ4\nlwIDAQAB\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/x1/import {"type":"rsa-2048","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArMMNZkRBW4YvrOjjV7ok\nRPc/A0wip3Tsi7Qa+A3rNMNkvedDMmKCR29urMETcJ+X4LdlzmZAmZm9JIvEv41J\nJln5CwkPOr4t913PG5qjLygatnvoT61Fw0l0n8zot/HQQef12ERzzI7R5IeF59up\nZC50oQS/xdnQISm8CCZ0QYOfhppIbAYZOkTlsqcnLhcCtW+NWzTPln7Akj9uuGzs\nwn8konsXgXFwrxVYFva8XBRU+V9lIffC6mt08IZy6MMOjh0pr++RPy+aqvtyVjal\nY1aF+QABDrEm/oHu/1L+YNbae/n8gS+3DIJnz/aS7f5zuQ4T/FWjuGXj1k956UPy\nkUcXvi7vsrwl9pTatbOAqhyVDMuyQxRs7ShuhGgLEfYsHlW6DkeKsVf9Lzz0EAY6\nk580dPrvh1gn14ADEW5jvjpzAyFCkNPaK3OdtumMPKO3xzTucp6ymXlmgSviGaIV\ni1867faW/DfzuqZ4fLHu77CCAZfs0iwn3kvVEHnwOss/AgMBAAE=\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/x1/import {"type":"ecdsa-p256","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1YcBxb4FoVZHI4OQ6ksB\nGGHQHEwtWRQccQovY6wEnEP7zaXFpFuYveWi0/gmmNzHfkSGqO+LDdO3gFSKkbMw\nAFHCejL5I0xM2CIDNbd00Dh4WqOrD0MlHMJ0Wxy6122TyO0zMFON0oGKBJreIwFX\naYN9afXbR/ynJRYd6dUqtRNmMUGRqnt+Zx4v/h6YjXu1MLYnHT/XfbhYUc25lZZV\nuB5nx33TeLC3CH7hJUg6Xotv5qleQsanCATASBY1Yy3OO5eeOu0sW7VuwYdBtClv\nYUGrGqLReHeWz+YRz86MZjO+23+KywXnZ2DfuMcBZTYbd4woD6OfY2jeruvmbUJ4\nlwIDAQAB\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/x1/import {"type":"ecdsa-p256","public_key":"-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEayqHqPZO6yor0b23KWrQV2qTXIsAJe3h\nNb2hrG+qFtwlr7UzyVUTBrllvc2vnZRSJ7evjDf9Qbq9zZEATe7sIL0cEeEQDP76\nuecvJj6R0YTxZiVrv5OYjgebppdHz/Jb\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/x1/import {"type":"rsa-2048","public_key":"-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKJTqr/NKISIEAAS0GLKeS0Gi3\nXVQ8uAA5w01RQjp+/dM5KAsx11N6xL8GT749gycSGty55HUgguHAq9vLjPxFmcDG\nJ+a5gr6ce432JvDDC1nvqCkm3IUygjpNgPMvjN/vWmzZ37Wvc74CBIgFrSJwa7qp\njM3JcmwuAqJgu5t3JQIDAQAB\n-----END PUBLIC KEY-----\n"}
+POST transit/keys/x1/import {"type":"ed25519","public_key":"x"}
+POST transit/keys/x1/import {"type":"rsa-2048","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1YcBxb4FoVZHI4OQ6ksB\nGGHQHEwtWRQccQovY6wEnEP7zaXFpFuYveWi0/gmmNzHfkSGqO+LDdO3gFSKkbMw\nAFHCejL5I0xM2CIDNbd00Dh4WqOrD0MlHMJ0Wxy6122TyO0zMFON0oGKBJreIwFX\naYN9afXbR/ynJRYd6dUqtRNmMUGRqnt+Zx4v/h6YjXu1MLYnHT/XfbhYUc25lZZV\nuB5nx33TeLC3CH7hJUg6Xotv5qleQsanCATASBY1Yy3OO5eeOu0sW7VuwYdBtClv\nYUGrGqLReHeWz+YRz86MZjO+23+KywXnZ2DfuMcBZTYbd4woD6OfY2jeruvmbUJ4\nlwIDAQAB\n-----END PUBLIC KEY-----\n","ciphertext":"aGk="}
+POST transit/keys/x1/import {"type":"rsa-2048","public_key":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1YcBxb4FoVZHI4OQ6ksB\nGGHQHEwtWRQccQovY6wEnEP7zaXFpFuYveWi0/gmmNzHfkSGqO+LDdO3gFSKkbMw\nAFHCejL5I0xM2CIDNbd00Dh4WqOrD0MlHMJ0Wxy6122TyO0zMFON0oGKBJreIwFX\naYN9afXbR/ynJRYd6dUqtRNmMUGRqnt+Zx4v/h6YjXu1MLYnHT/XfbhYUc25lZZV\nuB5nx33TeLC3CH7hJUg6Xotv5qleQsanCATASBY1Yy3OO5eeOu0sW7VuwYdBtClv\nYUGrGqLReHeWz+YRz86MZjO+23+KywXnZ2DfuMcBZTYbd4woD6OfY2jeruvmbUJ4\nlwIDAQAB\n-----END PUBLIC KEY-----\n","hash_function":"MD5"}
+POST transit/keys/x1/import_version {"ciphertext":"aGk="}
+POST transit/keys/nokey/import_version {"ciphertext":"aGk="}
+POST transit/keys/nokey/import_version {}
+GET transit/keys/x1
+POST transit/keys/c1 {"type":"ecdsa-p256"}
+POST transit/keys/c1/csr {"csr":"-----BEGIN CERTIFICATE REQUEST-----\nMIHJMHECAQAwDzENMAsGA1UEAwwEbGVhZjBZMBMGByqGSM49AgEGCCqGSM49AwEH\nA0IABHauF5Bir+JSJxSVC6RYdaIhunV5iUOIMCXchT+lwx49diPgNoDRipR5Tv8R\nZbO93PjuGH9oGPLYUkQlbqJauCmgADAKBggqhkjOPQQDAgNIADBFAiAMSPHp17MF\nQWsOWf2mLTPJQDIg+2L6CTh391a/3nKktwIhAKu+j8Uj5cqqytbRRc8DKKRIm40F\npgaixXfmk5JlSp7g\n-----END CERTIFICATE REQUEST-----\n"}
+POST transit/keys/c1/csr {"csr":"-----BEGIN CERTIFICATE REQUEST-----\nMIICmDCCAYACAQAwKDEYMBYGA1UEAwwPdHBsLmV4YW1wbGUuY29tMQwwCgYDVQQK\nDANPcmcwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDVhwHFvgWhVkcj\ng5DqSwEYYdAcTC1ZFBxxCi9jrAScQ/vNpcWkW5i95aLT+CaY3Md+RIao74sN07eA\nVIqRszAAUcJ6MvkjTEzYIgM1t3TQOHhao6sPQyUcwnRbHLrXbZPI7TMwU43SgYoE\nmt4jAVdpg31p9dtH/KclFh3p1Sq1E2YxQZGqe35nHi/+HpiNe7UwticdP9d9uFhR\nzbmVllW4HmfHfdN4sLcIfuElSDpei2/mqV5CxqcIBMBIFjVjLc47l5467SxbtW7B\nh0G0KW9hQasaotF4d5bP5hHPzoxmM77bf4rLBednYN+4xwFlNht3jCgPo59jaN6u\n6+ZtQniXAgMBAAGgKzApBgkqhkiG9w0BCQ4xHDAaMBgGA1UdEQQRMA+CDWEuZXhh\nbXBsZS5jb20wDQYJKoZIhvcNAQELBQADggEBAGKT2Ed6i7skwPQUuGYKz4bgB9Qr\n1QJx6kYpf2S3DJSjlpfkjwhVnjsmUe7Y0CoctyfC1rXbuckDXnW0vU9/jUbdrBEC\np3YhCg/vpBEQ8EKCgoDHhmu3jG4gBFzXPMYo7eC0bT0irMczYR97bz+0I58qXqac\nCOPrALu8aBm9cKimaImaa2VnsYcL1Qy7WcWB/ulM3Sp61keT/FJ6AgfoQIkBfgMr\n5WBG0E9BfKiTe5QQOHYJkSGfL13Qh9dH0Wq8oBp/RlT6wNFmR9zCgee78JUTG7ix\nRCUDylirWTvmr8sd17uQ+fECsGyqmZQoTeFm+ZhLvbBdbsWrB0bQ4g49sJ4=\n-----END CERTIFICATE REQUEST-----\n"}
+DIFF the text of the reference lacks the word "not"
+POST transit/keys/c1/set-certificate {"certificate_chain":"-----BEGIN CERTIFICATE-----\nMIIB1zCBwAIUd0BDA+NYdno+4oqwuIKx3NgGfq4wDQYJKoZIhvcNAQELBQAwDTEL\nMAkGA1UEAwwCQ0EwHhcNMjYxMjIzMjAxNDAyWhcNMzYxMjIwMjAxNDAyWjAPMQ0w\nCwYDVQQDDARsZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdq4XkGKv4lIn\nFJULpFh1oiG6dXmJQ4gwJdyFP6XDHj12I+A2gNGKlHlO/xFls73c+O4Yf2gY8thS\nRCVuolq4KTANBgkqhkiG9w0BAQsFAAOCAQEAWNQ9PWK6cADOeOxR1/X/YYbbf5Qi\n9XNsY55SLAl7vVPAJoyWHWGrKtOrmMGN2LoKz4LJe6yoQbztB0124Xh38EEnCxNs\nh6VYWoRMOAOhD/CwTZWiabvAShXCIK7u6VV7xc2ybdailHA70dDLaQFDCgq3I05v\n/oBMMVKOiYQDSFCJnexno3yW6XEZE4IClp6kxlHPEX2/vTscdVCEQiARZKvFOlUU\nZvC0sLuAfGwaZ93TkXNm5IPdNSygsThLhgPEY9VmNRbthpoHDUUHlZOX8Vc6EiTV\nPwy3e2GqxXQ2oW8Rmv3gIOqzqeG3Ur6b/FJSZivjTwgyFywQzPrDro4Rsg==\n-----END CERTIFICATE-----\n"}
+POST transit/keys/c1/set-certificate {"certificate_chain":"-----BEGIN CERTIFICATE-----\nMIIC+zCCAeOgAwIBAgIUNMoGb4hk0m74NzVSiCasa3Ca1F0wDQYJKoZIhvcNAQEL\nBQAwDTELMAkGA1UEAwwCQ0EwHhcNMjYxMjIzMjAxNDAyWhcNMzYxMjIwMjAxNDAy\nWjANMQswCQYDVQQDDAJDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB\nAJtPgmK4KsLuUdWwS7xofaHhs8NAF3XboDzOS9RatAuSBp62g908RfRtjDhX55Oj\nm2rzHsuq6jGnTRHzQOrasbMQwQjasagAwkMr86Iv7pT92jGdMdQApTExWvk+Ao57\ntsUEWDwOpXO8sJFvREaNXSqAudbueKDxaa2LssMnPCyclHwVv0Y5wheJS+/HOgr6\nXWldgEPhpvRngvIFnUYluc4WOC1vUSoutnabPjd54y3I/rm105RSwccWxyr0fubF\no20RB7LH6gwLpwP3sq1Tg0530UWzIFIv8XhSZscPjjnJhUglXPj5Axq0Er6fQLRY\npMiLu1YXZwPRpWWWYab2J2kCAwEAAaNTMFEwHQYDVR0OBBYEFKSigDBI5NrYZR62\ngWp6z3XbZN0vMB8GA1UdIwQYMBaAFKSigDBI5NrYZR62gWp6z3XbZN0vMA8GA1Ud\nEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAJDVbljb90Oted7zlvwY7J0I\nrdRuKQG6Qyvr78/jV0/5GsuyDcB9UTIwPpKbfRwsoLrkomDpnRGki3ex0mQJ6RGO\nRZPlk/15HgkeK52rfpRJHbS9O5eWwOZEuWcnL1r2y42+S1H3VPUPS+vl5Lv85hpC\nqdZjyaf2D+ChGlyWrf+Hm5ikbTLaSphNSsyjWy1JSnM6V0V7lkmdcd+yJGSvG9lv\noEUylJFMka/NO2T1NBsLLl+saieJ8iRzeL1CmnQU5QmK/g7598KYRR2H5MmA3H39\nuF3cdBAlEOeZcLHtNB4aG+ZGIWMOatlJXtDiKJz44aj16n0q4Etk6DEIT/tkZwM=\n-----END CERTIFICATE-----\n"}
+POST transit/keys/pub-ecdsa-p256/set-certificate {"certificate_chain":"-----BEGIN CERTIFICATE-----\nMIIB1zCBwAIUd0BDA+NYdno+4oqwuIKx3NgGfq4wDQYJKoZIhvcNAQELBQAwDTEL\nMAkGA1UEAwwCQ0EwHhcNMjYxMjIzMjAxNDAyWhcNMzYxMjIwMjAxNDAyWjAPMQ0w\nCwYDVQQDDARsZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdq4XkGKv4lIn\nFJULpFh1oiG6dXmJQ4gwJdyFP6XDHj12I+A2gNGKlHlO/xFls73c+O4Yf2gY8thS\nRCVuolq4KTANBgkqhkiG9w0BAQsFAAOCAQEAWNQ9PWK6cADOeOxR1/X/YYbbf5Qi\n9XNsY55SLAl7vVPAJoyWHWGrKtOrmMGN2LoKz4LJe6yoQbztB0124Xh38EEnCxNs\nh6VYWoRMOAOhD/CwTZWiabvAShXCIK7u6VV7xc2ybdailHA70dDLaQFDCgq3I05v\n/oBMMVKOiYQDSFCJnexno3yW6XEZE4IClp6kxlHPEX2/vTscdVCEQiARZKvFOlUU\nZvC0sLuAfGwaZ93TkXNm5IPdNSygsThLhgPEY9VmNRbthpoHDUUHlZOX8Vc6EiTV\nPwy3e2GqxXQ2oW8Rmv3gIOqzqeG3Ur6b/FJSZivjTwgyFywQzPrDro4Rsg==\n-----END CERTIFICATE-----\n"}
+POST transit/keys/pub-ecdsa-p256/set-certificate {"certificate_chain":"-----BEGIN CERTIFICATE-----\nMIIB1zCBwAIUd0BDA+NYdno+4oqwuIKx3NgGfq4wDQYJKoZIhvcNAQELBQAwDTEL\nMAkGA1UEAwwCQ0EwHhcNMjYxMjIzMjAxNDAyWhcNMzYxMjIwMjAxNDAyWjAPMQ0w\nCwYDVQQDDARsZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdq4XkGKv4lIn\nFJULpFh1oiG6dXmJQ4gwJdyFP6XDHj12I+A2gNGKlHlO/xFls73c+O4Yf2gY8thS\nRCVuolq4KTANBgkqhkiG9w0BAQsFAAOCAQEAWNQ9PWK6cADOeOxR1/X/YYbbf5Qi\n9XNsY55SLAl7vVPAJoyWHWGrKtOrmMGN2LoKz4LJe6yoQbztB0124Xh38EEnCxNs\nh6VYWoRMOAOhD/CwTZWiabvAShXCIK7u6VV7xc2ybdailHA70dDLaQFDCgq3I05v\n/oBMMVKOiYQDSFCJnexno3yW6XEZE4IClp6kxlHPEX2/vTscdVCEQiARZKvFOlUU\nZvC0sLuAfGwaZ93TkXNm5IPdNSygsThLhgPEY9VmNRbthpoHDUUHlZOX8Vc6EiTV\nPwy3e2GqxXQ2oW8Rmv3gIOqzqeG3Ur6b/FJSZivjTwgyFywQzPrDro4Rsg==\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIC+zCCAeOgAwIBAgIUNMoGb4hk0m74NzVSiCasa3Ca1F0wDQYJKoZIhvcNAQEL\nBQAwDTELMAkGA1UEAwwCQ0EwHhcNMjYxMjIzMjAxNDAyWhcNMzYxMjIwMjAxNDAy\nWjANMQswCQYDVQQDDAJDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB\nAJtPgmK4KsLuUdWwS7xofaHhs8NAF3XboDzOS9RatAuSBp62g908RfRtjDhX55Oj\nm2rzHsuq6jGnTRHzQOrasbMQwQjasagAwkMr86Iv7pT92jGdMdQApTExWvk+Ao57\ntsUEWDwOpXO8sJFvREaNXSqAudbueKDxaa2LssMnPCyclHwVv0Y5wheJS+/HOgr6\nXWldgEPhpvRngvIFnUYluc4WOC1vUSoutnabPjd54y3I/rm105RSwccWxyr0fubF\no20RB7LH6gwLpwP3sq1Tg0530UWzIFIv8XhSZscPjjnJhUglXPj5Axq0Er6fQLRY\npMiLu1YXZwPRpWWWYab2J2kCAwEAAaNTMFEwHQYDVR0OBBYEFKSigDBI5NrYZR62\ngWp6z3XbZN0vMB8GA1UdIwQYMBaAFKSigDBI5NrYZR62gWp6z3XbZN0vMA8GA1Ud\nEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAJDVbljb90Oted7zlvwY7J0I\nrdRuKQG6Qyvr78/jV0/5GsuyDcB9UTIwPpKbfRwsoLrkomDpnRGki3ex0mQJ6RGO\nRZPlk/15HgkeK52rfpRJHbS9O5eWwOZEuWcnL1r2y42+S1H3VPUPS+vl5Lv85hpC\nqdZjyaf2D+ChGlyWrf+Hm5ikbTLaSphNSsyjWy1JSnM6V0V7lkmdcd+yJGSvG9lv\noEUylJFMka/NO2T1NBsLLl+saieJ8iRzeL1CmnQU5QmK/g7598KYRR2H5MmA3H39\nuF3cdBAlEOeZcLHtNB4aG+ZGIWMOatlJXtDiKJz44aj16n0q4Etk6DEIT/tkZwM=\n-----END CERTIFICATE-----\n"}
+GET transit/export/certificate-chain/pub-ecdsa-p256
+GET transit/keys/pub-ecdsa-p256

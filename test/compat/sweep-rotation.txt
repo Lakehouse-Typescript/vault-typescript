@@ -1,0 +1,28 @@
+# Settings for the rotation of the storage key.
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":false}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":"false"}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":false,"max_operations":5000000}
+GET sys/rotate/config
+POST sys/rotate/config {"max_operations":6000000}
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":false,"interval":"48h"}
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":true}
+DIFF the setting enabled also counts when it comes alone
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":0}
+GET sys/rotate/config
+POST sys/rotate/config {"enabled":false,"interval":"48h","max_operations":6000000}
+GET sys/rotate/config
+POST sys/rotate/config {"interval":"25h30m5s"}
+GET sys/rotate/config
+DIFF this path of OpenBao also answers
+POST sys/rotate/keyring/config {"enabled":false}
+DIFF this path of OpenBao also answers
+GET sys/rotate/keyring/config
+GET sys/rotate/config

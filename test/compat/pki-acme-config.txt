@@ -1,0 +1,91 @@
+X509
+POST sys/mounts/a1 {"type":"pki","config":{"max_lease_ttl":"87600h","allowed_response_headers":["Replay-Nonce","Link","Location"]}}
+GET a1/acme/directory
+POST a1/config/acme {"enabled":true}
+POST a1/config/cluster {"path":"http://127.0.0.1:22100/v1/a1"}
+POST a1/config/acme {"enabled":true}
+GET a1/acme/directory
+POST a1/root/generate/internal {"common_name":"Root","ttl":"8000h","key_type":"ec","issuer_name":"root"}
+GET a1/acme/directory
+GET a1/issuer/root/acme/directory
+GET a1/issuer/nope/acme/directory
+GET a1/roles/nope/acme/directory
+POST a1/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+GET a1/roles/r/acme/directory
+GET a1/issuer/root/roles/r/acme/directory
+POST a1/roles/leaf {"key_type":"ec","allow_any_name":true,"ttl":"1h","no_store":true}
+GET a1/roles/leaf/acme/directory
+POST a1/config/acme {"allowed_roles":"r"}
+GET a1/roles/leaf/acme/directory
+GET a1/acme/directory
+POST a1/config/acme {"allowed_roles":"r,nope"}
+POST a1/config/acme {"allowed_roles":"r","default_directory_policy":"role:r"}
+POST a1/config/acme {"allowed_roles":"r","default_directory_policy":"role:leaf"}
+POST a1/config/acme {"allowed_roles":"*","default_directory_policy":"role:leaf"}
+POST a1/config/acme {"default_directory_policy":"role:nope"}
+POST a1/config/acme {"default_directory_policy":"role:"}
+POST a1/config/acme {"default_directory_policy":"foo"}
+POST a1/config/acme {"default_directory_policy":"forbid"}
+GET a1/acme/directory
+POST a1/config/acme {"default_directory_policy":"external-policy"}
+POST a1/config/acme {"default_directory_policy":"external-policy:foo"}
+POST a1/config/acme {"default_directory_policy":"sign-verbatim","allowed_roles":"*"}
+POST a1/config/acme {"allowed_issuers":""}
+POST a1/config/acme {"allowed_issuers":"nope"}
+POST a1/config/acme {"allowed_issuers":"root"}
+GET a1/issuer/default/acme/directory
+POST a1/config/acme {"allowed_issuers":"default"}
+GET a1/issuer/default/acme/directory
+GET a1/issuer/root/acme/directory
+POST a1/config/acme {"allowed_issuers":"*,root"}
+POST a1/config/acme {"allowed_issuers":"*"}
+POST a1/config/acme {"allowed_roles":""}
+GET a1/roles/r/acme/directory
+POST a1/config/acme {"allowed_roles":"*"}
+POST a1/config/acme {"eab_policy":"foo"}
+POST a1/config/acme {"eab_policy":"always-required"}
+GET a1/acme/directory
+POST a1/config/acme {"eab_policy":"new-account-required"}
+GET a1/acme/directory
+POST a1/config/acme {"eab_policy":"not-required"}
+POST a1/config/acme {"dns_resolver":"foo"}
+POST a1/config/acme {"dns_resolver":"8.8.8.8"}
+POST a1/config/acme {"dns_resolver":"foo:53"}
+POST a1/config/acme {"dns_resolver":"8.8.8.8:53"}
+POST a1/config/acme {"dns_resolver":""}
+POST a1/config/acme {"max_ttl":"foo"}
+POST a1/config/acme {"max_ttl":"0"}
+POST a1/config/acme {"max_ttl":"-1s"}
+POST a1/config/acme {"max_ttl":"100000h"}
+POST a1/config/acme {"max_ttl":"2160h"}
+POST a1/config/acme {"challenge_permitted_ip_ranges":"10.0.0.0"}
+POST a1/config/acme {"challenge_permitted_ip_ranges":"10.0.0.0/8,fe80::/10"}
+POST a1/config/acme {"challenge_excluded_ip_ranges":"10.0.0.1/8"}
+POST a1/config/acme {"challenge_excluded_ip_ranges":"foo"}
+POST a1/config/acme {"challenge_excluded_ip_ranges":"","challenge_permitted_ip_ranges":[]}
+POST a1/config/acme {"allow_role_ext_key_usage":true}
+POST a1/config/acme {"allow_role_ext_key_usage":false}
+POST a1/acme/new-eab {}
+SAVE e
+POST a1/roles/r/acme/new-eab
+POST a1/issuer/root/acme/new-eab {"foo":1}
+POST a1/issuer/root/roles/r/acme/new-eab {}
+POST a1/issuer/nope/acme/new-eab {}
+GET a1/acme/new-eab
+LIST a1/eab
+DELETE a1/eab/$e.data.id
+DELETE a1/eab/nope
+GET a1/eab/nope
+LIST a1/acme/mgmt/account/keyid
+GET a1/acme/mgmt/account/keyid/nope
+POST a1/acme/mgmt/account/keyid/nope {"status":"valid"}
+POST a1/acme/mgmt/account/keyid/nope {}
+DIFF the other server sends no content type with 204
+GET a1/acme/new-nonce
+GET a1/acme/new-account
+POST a1/acme/new-account {}
+POST a1/acme/new-account {"protected":"a","payload":"b","signature":"c"}
+GET a1/acme/account/x
+GET a1/acme/orders
+LIST a1/acme/orders
+POST a1/acme/key-change {}

@@ -1,0 +1,36 @@
+# CRL times that are empty, zero or wrong, and the order of policy names
+POST sys/mounts/pki {"type":"pki"}
+POST pki/config/crl {"expiry":""}
+GET pki/config/crl
+POST pki/config/crl {"expiry":"0"}
+GET pki/config/crl
+POST pki/config/crl {"expiry":"1h"}
+GET pki/config/crl
+POST pki/config/crl {"expiry":""}
+GET pki/config/crl
+POST pki/config/crl {"expiry":null}
+GET pki/config/crl
+POST pki/config/crl {"expiry":"-1"}
+GET pki/config/crl
+POST pki/config/crl {"expiry":0}
+GET pki/config/crl
+POST pki/config/crl {"expiry":"a"}
+GET pki/config/crl
+POST pki/config/crl {"expiry":"5m"}
+GET pki/config/crl
+POST pki/config/crl {"expiry":"0s"}
+GET pki/config/crl
+POST pki/config/crl {"expiry":"-5m"}
+GET pki/config/crl
+POST pki/config/crl {"auto_rebuild":true}
+POST pki/config/crl {"expiry":"","auto_rebuild":true}
+POST pki/config/crl {"expiry":"","ocsp_expiry":"","auto_rebuild_grace_period":"","delta_rebuild_interval":""}
+POST pki/config/crl {"auto_rebuild":false,"expiry":"","ocsp_expiry":"","auto_rebuild_grace_period":"","delta_rebuild_interval":""}
+POST pki/config/crl {"auto_rebuild":true}
+POST sys/policies/acl/z {"policy":"{}"}
+POST sys/policies/acl/s {"policy":"{}"}
+GET sys/policy
+LIST sys/policy
+LIST sys/policies/acl
+DELETE sys/policies/acl/z
+LIST sys/policies/acl

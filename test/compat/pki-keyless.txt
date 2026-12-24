@@ -1,0 +1,122 @@
+# An issuer whose certificate was imported without its key.
+X509
+POST sys/mounts/k1 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST sys/mounts/k2 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST k1/root/generate/internal {"common_name":"Else","ttl":"8000h","key_type":"ec"}
+SAVE else
+POST k2/issuers/import/cert {"pem_bundle":"$else.data.certificate"}
+SAVE in
+LIST k2/issuers
+LIST k2/keys
+GET k2/config/issuers
+GET k2/config/keys
+GET k2/issuer/default
+GET k2/issuer/default/json
+GET k2/ca
+GET k2/ca/pem
+GET k2/ca_chain
+GET k2/cert/ca
+GET k2/cert/ca_chain
+GET k2/cert/ca/raw
+GET k2/cert/ca/raw/pem
+GET k2/cert/crl
+GET k2/crl
+GET k2/crl/pem
+GET k2/crl/rotate
+GET k2/crl/rotate-delta
+GET k2/issuer/default/crl
+POST k2/config/issuers {"default":"default"}
+POST k2/config/issuers {"default":"$in.data.imported_issuers.0"}
+LIST k2/issuers
+GET k2/issuer/default/json
+GET k2/ca
+GET k2/ca/pem
+GET k2/ca_chain
+GET k2/cert/ca
+GET k2/cert/ca_chain
+GET k2/cert/ca/raw
+GET k2/cert/ca/raw/pem
+GET k2/cert/crl
+GET k2/crl
+GET k2/crl/pem
+GET k2/crl/rotate
+GET k2/crl/rotate-delta
+GET k2/issuer/default/crl
+POST k2/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST k2/issue/r {"common_name":"a.b"}
+POST k2/intermediate/generate/internal {"common_name":"I","key_type":"ec"}
+SAVE i
+POST k2/root/sign-intermediate {"csr":"$i.data.csr","common_name":"I"}
+POST k2/issuer/default/revoke
+GET k2/issuer/default
+POST k2/issuers/import/cert {"pem_bundle":"$else.data.certificate"}
+DELETE k2/issuer/default
+LIST k2/issuers
+GET k2/cert/ca
+POST k2/keys/generate/internal {"key_type":"ec"}
+# The default is the next issuer that gets a key, when there is none.
+POST sys/mounts/k3 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST k3/root/generate/exported {"common_name":"A","ttl":"8000h","key_type":"ec","issuer_name":"a","key_name":"ka"}
+SAVE a
+POST k3/issuers/generate/root/exported {"common_name":"B","ttl":"8000h","key_type":"ec","issuer_name":"b","key_name":"kb"}
+SAVE b
+DELETE k3/issuer/a
+LIST k3/issuers
+LIST k3/keys
+POST k3/issuer/b {"issuer_name":"b2"}
+LIST k3/issuers
+POST k3/issuers/generate/root/internal {"common_name":"C","ttl":"8000h","key_type":"ec","issuer_name":"c","key_name":"kc"}
+LIST k3/issuers
+LIST k3/keys
+DELETE k3/issuer/c
+DELETE k3/key/ka
+DELETE k3/key/kc
+LIST k3/keys
+GET k3/config/keys
+POST k3/keys/generate/internal {"key_name":"kd","key_type":"ec"}
+LIST k3/keys
+POST k3/issuers/import/cert {"pem_bundle":"$a.data.certificate"}
+LIST k3/issuers
+POST k3/keys/import {"pem_bundle":"$a.data.private_key"}
+LIST k3/issuers
+GET k3/issuer/default
+DIFF the list is made when it is first asked for
+GET k3/crl/pem
+DIFF the list is made when it is first asked for
+GET k3/cert/crl
+POST k3/roles/r {"key_type":"ec","allow_any_name":true,"ttl":"1h"}
+POST k3/issue/r {"common_name":"a.b"}
+# Following the latest one.
+POST k3/config/issuers {"default":"b2","default_follows_latest_issuer":true}
+POST k3/issuers/import/cert {"pem_bundle":"$else.data.certificate"}
+GET k3/issuer/default
+POST k3/issuers/import/bundle {"pem_bundle":"$else.data.certificate"}
+GET k3/issuer/default
+POST k3/issuers/generate/root/internal {"common_name":"L","ttl":"8000h","key_type":"ec","issuer_name":"l"}
+GET k3/issuer/default
+POST k3/keys/import {"pem_bundle":"$a.data.private_key"}
+GET k3/issuer/default
+GET k3/key/kd
+GET k3/key/ka
+# Several in one text.
+POST sys/mounts/k4 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST k4/issuers/import/bundle {"pem_bundle":"$a.data.certificate\n$b.data.certificate\n$b.data.private_key"}
+GET k4/issuer/default
+GET k4/key/default
+POST k4/issuers/import/bundle {"pem_bundle":"$a.data.private_key"}
+GET k4/issuer/default
+POST sys/mounts/k5 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST k5/root/generate/internal {"common_name":"C","ttl":"8000h","key_type":"ec","issuer_name":"c"}
+POST k5/config/issuers {"default":"c","default_follows_latest_issuer":true}
+POST k5/issuers/import/cert {"pem_bundle":"$else.data.certificate"}
+GET k5/issuer/default
+POST k5/issuers/import/bundle {"pem_bundle":"$a.data.certificate\n$a.data.private_key\n$b.data.certificate\n$b.data.private_key"}
+GET k5/issuer/default
+POST sys/mounts/k6 {"type":"pki","config":{"max_lease_ttl":"87600h"}}
+POST k6/root/generate/internal {"common_name":"C","ttl":"8000h","key_type":"ec","issuer_name":"c"}
+POST k6/config/issuers {"default":"c","default_follows_latest_issuer":true}
+POST k6/issuers/import/bundle {"pem_bundle":"$a.data.certificate\n$b.data.certificate\n$b.data.private_key"}
+GET k6/issuer/default
+POST k6/issuers/import/bundle {"pem_bundle":"$a.data.certificate\n$a.data.private_key"}
+GET k6/issuer/default
+GET k6/ca/pem

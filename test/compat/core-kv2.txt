@@ -1,0 +1,64 @@
+POST sys/mounts/k2 {"type":"kv","options":{"version":"2"}}
+POST sys/mounts/k1 {"type":"kv"}
+POST k2/data/a {"data":{"x":1.50,"big":12345678901234567890,"n":null}}
+GET k2/data/a
+POST k2/data/a {"data":{"x":2},"options":{"cas":1}}
+POST k2/data/a {"data":{"x":2},"options":{"cas":1}}
+POST k2/data/a {"data":{"x":2},"options":{"cas":"x"}}
+POST k2/data/a {"data":null}
+POST k2/data/a {}
+POST k2/data/a {"data":"str"}
+POST k2/data/nulled {"data":null}
+DIFF a patch also works on a key without data
+PATCH k2/data/nulled {"data":{"y":3,"x":null}}
+POST k2/data/a {"data":{"x":1,"z":[1]}}
+PATCH k2/data/a {"data":{"y":3,"x":null}}
+GET k2/data/a
+GET k2/data/a?version=1
+GET k2/data/a?version=9
+PATCH k2/data/none {"data":{"y":3}}
+PATCH k2/data/a {"data":{"y":3},"options":{"cas":9}}
+PATCH k2/data/a {"options":{"cas":3}}
+DELETE k2/data/a
+GET k2/data/a
+PATCH k2/data/a {"data":{"y":3}}
+POST k2/undelete/a {"versions":[3]}
+GET k2/data/a
+POST k2/delete/a {"versions":"1,2"}
+POST k2/destroy/a {"versions":[1]}
+PUT k2/destroy/a {"versions":[1]}
+GET k2/data/a?version=1
+POST k2/delete/a {}
+POST k2/undelete/a {}
+POST k2/destroy/a {}
+POST k2/undelete/none {"versions":[1]}
+POST k2/delete/none {"versions":[1]}
+GET k2/metadata/a
+POST k2/metadata/a {"max_versions":2,"custom_metadata":{"o":"me"},"delete_version_after":"1h","cas_required":true}
+GET k2/metadata/a
+POST k2/data/a {"data":{"z":1}}
+PATCH k2/metadata/a {"custom_metadata":{"o":null,"p":"q"}}
+PATCH k2/metadata/none {"custom_metadata":{"o":null,"p":"q"}}
+GET k2/metadata/none
+LIST k2/metadata
+LIST k2/metadata/
+LIST k2/metadata/a
+GET k2/subkeys/a
+GET k2/subkeys/a?depth=1
+GET k2/config
+POST k2/config {"max_versions":3,"cas_required":false,"delete_version_after":"10m"}
+GET k2/config
+DELETE k2/metadata/a
+GET k2/data/a
+GET k2/data/
+LIST k2/data/
+GET k2/foo
+GET k2/metadata/
+POST k2/metadata/m2 {}
+GET k2/metadata/m2
+GET k2/data/m2
+POST k2/metadata/m2 {"custom_metadata":{"a":1}}
+POST k2/metadata/m2 {"custom_metadata":{"a":{"b":1}}}
+POST k2/metadata/m2 {"max_versions":-1}
+POST k2/metadata/m2 {"delete_version_after":"-1s"}
+GET k2/metadata/m2

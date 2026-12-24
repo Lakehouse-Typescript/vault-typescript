@@ -1,0 +1,24 @@
+POST sys/auth/up {"type":"userpass"}
+POST auth/up/users/joe {"password":"pw","policies":"default"}
+POST auth/up/login/joe {"password":"pw"}
+SAVE joe
+TOKEN $joe.auth.client_token
+GET auth/token/lookup-self
+TOKEN root
+POST identity/entity/id/$joe.auth.entity_id {"policies":["zz","ab","default"]}
+POST identity/group {"name":"g1","policies":["m1","c1"],"member_entity_ids":["$joe.auth.entity_id"]}
+SAVE g1
+POST identity/group {"name":"g2","policies":["k1","x1"],"member_entity_ids":["$joe.auth.entity_id"]}
+SAVE g2
+POST identity/group {"name":"g3","policies":["b1","y1"],"member_entity_ids":["$joe.auth.entity_id"]}
+SAVE g3
+POST identity/group {"name":"g4","policies":["a1","n1"],"member_group_ids":["$g1.data.id","$g2.data.id"]}
+POST identity/group {"name":"g5","policies":["a0","z1"],"member_group_ids":["$g3.data.id"]}
+ANYORDER
+GET identity/entity/id/$joe.auth.entity_id
+TOKEN $joe.auth.client_token
+GET auth/token/lookup-self
+POST auth/token/renew-self {"increment":"1h"}
+POST auth/token/create {}
+TOKEN root
+POST auth/token/lookup {"token":"$joe.auth.client_token"}

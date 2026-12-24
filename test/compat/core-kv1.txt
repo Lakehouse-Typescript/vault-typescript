@@ -1,0 +1,24 @@
+POST k1/a {"x":1.50,"ttl":"30m"}
+GET k1/a
+POST k1/b {"x":1,"lease":"5m"}
+GET k1/b
+POST k1/c {"x":1,"ttl":"zz"}
+GET k1/c
+POST k1/d {}
+POST k1/e/f {"q":[1,{"a":2}]}
+LIST k1
+LIST k1/
+LIST k1/e
+LIST k1/none
+GET k1/none
+DELETE k1/none
+DELETE k1/a
+GET k1/
+POST k1/ {"a":1}
+GET k1/a?x=1
+POST k1/h {"ttl":5}
+GET k1/h
+POST sys/mounts/k1/tune {"options":{"version":"2"}}
+GET k1/config
+LIST k1/metadata
+GET k1/data/b

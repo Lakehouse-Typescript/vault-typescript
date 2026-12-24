@@ -1,0 +1,51 @@
+POST sys/mounts/kv1 {"type":"kv"}
+POST sys/leases/revoke-force/zz
+GET sys/leases
+GET sys/leases/count?type=irrevocable
+POST sys/leases/tidy
+DIFF random
+POST sys/tools/random/4 {"format":"hex"}
+POST sys/tools/random {"bytes":0}
+POST sys/tools/random {"bytes":4,"format":"x"}
+POST sys/tools/hash {"input":"aGk=","algorithm":"sha2-512"}
+POST sys/tools/hash/sha3-256 {"input":"aGk=","format":"base64"}
+POST sys/tools/hash/zz {"input":"aGk="}
+POST sys/tools/hash {"input":"%%"}
+POST sys/wrapping/wrap {"a":1}
+POST sys/policies/password/pp {"policy":"length=20\nrule \"charset\" { charset=\"abc\" min-chars=2 }"}
+GET sys/policies/password/pp
+GET sys/policies/password/pp/generate
+LIST sys/policies/password
+POST sys/policies/password/pp {"policy":"length=2\nrule \"charset\" { charset=\"abc\" min-chars=5 }"}
+POST sys/policies/password/pp {"policy":"length=20"}
+POST sys/quotas/rate-limit/g {"rate":1000}
+GET sys/quotas/rate-limit/g
+LIST sys/quotas/rate-limit
+POST sys/quotas/rate-limit/h {"rate":1000}
+POST sys/quotas/rate-limit/h {"rate":-1,"path":"kv1"}
+POST sys/quotas/rate-limit/h {"rate":5,"path":"nomount/"}
+DELETE sys/quotas/rate-limit/g
+GET sys/leases?type=irrevocable
+POST sys/quotas/rate-limit/i {"rate":2.5,"interval":"2s","block_interval":"5s","role":"x","path":"auth/token"}
+POST sys/quotas/rate-limit/i {"rate":2.5,"interval":"2s","block_interval":"5s","path":"kv1/a"}
+GET sys/quotas/rate-limit/i
+POST sys/remount {"from":"kv1","to":"kv9"}
+GET sys/remount/status/x
+POST sys/mounts/kv9/a {"type":"kv"}
+POST sys/mounts/sys/a {"type":"kv"}
+POST sys/mounts/cubbyhole {"type":"kv"}
+POST sys/mounts/auth/x {"type":"kv"}
+DELETE sys/mounts/sys
+DELETE sys/mounts/none
+DELETE sys/auth/token
+POST sys/auth/tok {"type":"token"}
+POST sys/mounts/c2 {"type":"cubbyhole"}
+POST sys/mounts/c3 {}
+GET sys/mounts/none
+GET sys/mounts/none/tune
+POST sys/mounts/kv9/tune {"default_lease_ttl":"1h","max_lease_ttl":"30m"}
+POST sys/mounts/kv9/tune {"default_lease_ttl":"1h","description":"x","options":{"version":"2"},"audit_non_hmac_request_keys":"a,b","listing_visibility":"unauth"}
+GET sys/mounts/kv9/tune
+POST sys/mounts/kv9/tune {"listing_visibility":"zz"}
+TOKEN
+GET sys/internal/ui/mounts

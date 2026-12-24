@@ -1,0 +1,60 @@
+# Needs the directory of auth-ldap-ad.ts on port 25860.
+POST sys/auth/ld5 {"type":"ldap"}
+POST auth/ld5/groups/admins {"policies":"p_admins"}
+POST auth/ld5/groups/admins-sam {"policies":"p_sam"}
+POST auth/ld5/groups/users {"policies":"p_users"}
+POST auth/ld5/config {"url":"ldap://127.0.0.1:25860","userattr":"sAMAccountName","userdn":"CN=Users,DC=corp,DC=com","groupdn":"DC=corp,DC=com","upndomain":"corp.com"}
+POST auth/ld5/login/alice {"password":"alicepw"}
+SAVE l
+GET identity/entity/id/$l.auth.entity_id
+POST auth/ld5/login/asmith {"password":"alicepw"}
+POST auth/ld5/config {"enable_samaccountname_login":true}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/login/asmith {"password":"alicepw"}
+POST auth/ld5/config {"use_token_groups":true}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/config {"groupattr":"sAMAccountName"}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/config {"binddn":"CN=Vault,DC=corp,DC=com","bindpass":"vaultpw"}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/login/alice@corp.com {"password":"alicepw"}
+POST auth/ld5/login/asmith {"password":"alicepw"}
+POST auth/ld5/config {"userfilter":"(&(objectClass=*)({{.UserAttr}}={{.Username}}))"}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/login/asmith {"password":"alicepw"}
+POST auth/ld5/config {"userfilter":"(&(objectClass=*)(sAMAccountName={{.Username}}))"}
+POST auth/ld5/login/asmith {"password":"alicepw"}
+POST auth/ld5/config {"use_token_groups":false,"anonymous_group_search":true,"groupattr":"cn"}
+DIFF a login clears the count of failures under the name typed in, not under the name of the alias
+POST auth/ld5/login/asmith {"password":"alicepw"}
+POST auth/ld5/config {"binddn":"","bindpass":"","discoverdn":true,"userfilter":""}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/config {"discoverdn":false}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/config {"use_token_groups":true}
+POST auth/ld5/login/alice {"password":"alicepw"}
+POST auth/ld5/config {"upndomain":"","userattr":"cn","use_token_groups":false}
+POST auth/ld5/login/Alice%20Smith {"password":"alicepw"}
+# The typed name is alice, the alias is asmith.
+POST sys/auth/ld7 {"type":"ldap"}
+POST auth/ld7/config {"url":"ldap://127.0.0.1:25860","userattr":"sAMAccountName","userdn":"CN=Users,DC=corp,DC=com","groupdn":"DC=corp,DC=com","upndomain":"corp.com"}
+POST auth/ld7/login/alice {"password":"wrong"}
+POST auth/ld7/login/alice {"password":"wrong"}
+POST auth/ld7/login/alice {"password":"wrong"}
+POST auth/ld7/login/alice {"password":"wrong"}
+POST auth/ld7/login/alice {"password":"alicepw"}
+POST auth/ld7/login/alice {"password":"wrong"}
+DIFF a login clears the count of failures under the name typed in, not under the name of the alias
+POST auth/ld7/login/alice {"password":"wrong"}
+DIFF a login clears the count of failures under the name typed in, not under the name of the alias
+POST auth/ld7/login/alice {"password":"wrong"}
+# The service account has a wrong password.
+POST sys/auth/ld8 {"type":"ldap"}
+POST auth/ld8/config {"url":"ldap://127.0.0.1:25860","userattr":"sAMAccountName","userdn":"CN=Users,DC=corp,DC=com","groupdn":"DC=corp,DC=com","binddn":"CN=Vault,DC=corp,DC=com","bindpass":"wrong"}
+POST auth/ld8/login/asmith {"password":"wrong"}
+POST auth/ld8/login/asmith {"password":"wrong"}
+POST auth/ld8/login/asmith {"password":"wrong"}
+POST auth/ld8/login/asmith {"password":"wrong"}
+POST auth/ld8/login/asmith {"password":"wrong"}
+DIFF a wrong password of the service account does not count against the user
+POST auth/ld8/login/asmith {"password":"wrong"}

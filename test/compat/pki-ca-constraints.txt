@@ -1,0 +1,124 @@
+# Limits for the names below a CA, its warnings and its start.
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h","issuer_name":"a"}
+POST pki/root/generate/existing {"common_name":"b1","max_path_length":0}
+POST pki/root/generate/existing {"common_name":"b2","max_path_length":null}
+POST pki/root/generate/existing {"common_name":"b3","max_path_length":""}
+POST pki/root/generate/existing {"common_name":"b4","max_path_length":0,"key_usage":"x","country":"XYZ"}
+POST pki/root/generate/existing {"common_name":"","max_path_length":0,"key_usage":"x","country":"XYZ"}
+POST pki/root/generate/existing {"common_name":"","max_path_length":0,"key_usage":"x"}
+POST pki/root/generate/existing {"common_name":"b5","max_path_length":-5}
+POST pki/root/generate/existing {"common_name":"b6","key_usage":""}
+POST pki/root/generate/existing {"common_name":"b7","key_usage":[]}
+POST pki/root/generate/existing {"common_name":"b8","key_usage":["a","b"]}
+POST pki/root/generate/existing {"common_name":"b9","key_usage":["a","KeyAgreement"]}
+POST pki/root/generate/existing {"common_name":"c1","key_usage":["DigitalSignature"]}
+POST pki/root/generate/existing {"common_name":"c1a","key_usage":["CertSign"]}
+POST pki/root/generate/existing {"common_name":"c1b","key_usage":["CertSign","a"]}
+POST pki/root/generate/existing {"common_name":"c1c","key_usage":["DigitalSignature","KeyAgreement"]}
+POST pki/root/generate/existing {"common_name":"c1d","key_usage":[""]}
+POST pki/root/generate/existing {"common_name":"c2","not_before_duration":0}
+POST pki/root/generate/existing {"common_name":"c3","not_before_duration":""}
+POST pki/root/generate/existing {"common_name":"c4","not_before_duration":null}
+POST pki/root/generate/existing {"common_name":"c5","not_before_duration":"0"}
+POST pki/root/generate/existing {"common_name":"c6","not_before_duration":"60"}
+POST pki/root/generate/existing {"common_name":"c7","not_before_duration":-60}
+POST pki/root/generate/existing {"common_name":"c8","permitted_dns_domains":"é"}
+POST pki/root/generate/existing {"common_name":"c9","permitted_dns_domains":["a",""]}
+POST pki/root/generate/existing {"common_name":"d1","permitted_dns_domains":["","a"]}
+POST pki/root/generate/existing {"common_name":"d2","permitted_dns_domains":[".a"]}
+POST pki/root/generate/existing {"common_name":"d3","permitted_dns_domains":["a."]}
+POST pki/root/generate/existing {"common_name":"d4","permitted_dns_domains":["a..b"]}
+POST pki/root/generate/existing {"common_name":"d5","permitted_dns_domains":["a b"]}
+POST pki/root/generate/existing {"common_name":"d6","permitted_dns_domains":["*.a"]}
+POST pki/root/generate/existing {"common_name":"d7","permitted_dns_domains":["..a"]}
+POST pki/root/generate/existing {"common_name":"d8","permitted_dns_domains":["."]}
+POST pki/root/generate/existing {"common_name":"d9","permitted_email_addresses":["a@b"]}
+POST pki/root/generate/existing {"common_name":"e1","permitted_email_addresses":["b","@b",".b"]}
+POST pki/root/generate/existing {"common_name":"e2","permitted_email_addresses":[".b"]}
+POST pki/root/generate/existing {"common_name":"e3","permitted_email_addresses":["@b"]}
+POST pki/root/generate/existing {"common_name":"e4","permitted_email_addresses":["a b@c"]}
+POST pki/root/generate/existing {"common_name":"e5","permitted_email_addresses":["a@"]}
+POST pki/root/generate/existing {"common_name":"e6","permitted_email_addresses":["b."]}
+POST pki/root/generate/existing {"common_name":"e7","permitted_email_addresses":["b c"]}
+POST pki/root/generate/existing {"common_name":"e7a","permitted_email_addresses":["a@b c"]}
+POST pki/root/generate/existing {"common_name":"e7b","permitted_email_addresses":["a@b@c"]}
+POST pki/root/generate/existing {"common_name":"e7c","permitted_email_addresses":["\"a b\"@c"]}
+POST pki/root/generate/existing {"common_name":"e8","permitted_uri_domains":["a"]}
+POST pki/root/generate/existing {"common_name":"e9","permitted_uri_domains":[".a"]}
+POST pki/root/generate/existing {"common_name":"f1","permitted_uri_domains":["a b"]}
+POST pki/root/generate/existing {"common_name":"f2","permitted_uri_domains":["1.2.3.4"]}
+POST pki/root/generate/existing {"common_name":"f3","permitted_uri_domains":["::1"]}
+POST pki/root/generate/existing {"common_name":"f3a","permitted_uri_domains":["[::1]"]}
+POST pki/root/generate/existing {"common_name":"f4","permitted_uri_domains":["http://a"]}
+POST pki/root/generate/existing {"common_name":"f5","permitted_uri_domains":["a:80"]}
+POST pki/root/generate/existing {"common_name":"f5a","permitted_uri_domains":["*.a"]}
+POST pki/root/generate/existing {"common_name":"f6","permitted_ip_ranges":["10.0.0.1"]}
+POST pki/root/generate/existing {"common_name":"f7","permitted_ip_ranges":["10.0.0.1/8",""]}
+POST pki/root/generate/existing {"common_name":"f8","permitted_ip_ranges":["::1/64"]}
+POST pki/root/generate/existing {"common_name":"f9","excluded_ip_ranges":["","x"],"permitted_ip_ranges":["y"]}
+POST pki/root/generate/existing {"common_name":"g1","excluded_dns_domains":["é"],"permitted_dns_domains":["a b"]}
+POST pki/root/generate/existing {"common_name":"g2","excluded_dns_domains":["é"],"permitted_email_addresses":["é2"]}
+POST pki/root/generate/existing {"common_name":"g3","excluded_dns_domains":["a b"],"permitted_email_addresses":["a b"]}
+POST pki/root/generate/existing {"common_name":"g4","permitted_dns_domains":["é"],"uri_sans":"http://é"}
+POST pki/root/generate/existing {"common_name":"g5","permitted_dns_domains":["a b"],"uri_sans":"http://é"}
+POST pki/root/generate/existing {"common_name":"g6","permitted_dns_domains":["a b"],"uri_sans":"http://a?é"}
+POST pki/root/generate/existing {"common_name":"g7","permitted_dns_domains":["a"],"permitted_dns_domains_critical":true,"max_path_length":0}
+POST pki/root/generate/existing {"common_name":"g8","excluded_dns_domains":["a", "a"]}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test"}
+POST pki/root/generate/existing {"common_name":"a.test","permitted_dns_domains":["a b"]}
+POST pki/root/generate/existing {"common_name":"h1","permitted_dns_domains":["é"],"uri_sans":"http://a?é"}
+POST pki/root/generate/existing {"common_name":"h2","permitted_email_addresses":["."]}
+POST pki/root/generate/existing {"common_name":"h3","permitted_uri_domains":["."]}
+POST pki/root/generate/existing {"common_name":"h4","permitted_uri_domains":[""]}
+POST pki/root/generate/existing {"common_name":"h5","permitted_email_addresses":["a@"]}
+POST pki/root/generate/existing {"common_name":"h6","permitted_email_addresses":["a@.b"]}
+POST pki/root/generate/existing {"common_name":"h7","permitted_email_addresses":["a.b@c",".a@c"]}
+POST pki/root/generate/existing {"common_name":"h8","permitted_email_addresses":["a..b@c"]}
+POST pki/root/generate/existing {"common_name":"h9","permitted_email_addresses":["a.@c"]}
+POST pki/root/generate/existing {"common_name":"i1","permitted_email_addresses":["a\\b@c"]}
+POST pki/root/generate/existing {"common_name":"i2","permitted_email_addresses":["(a)@c"]}
+POST pki/root/generate/existing {"common_name":"i3","alt_names":"é@x"}
+POST pki/root/generate/existing {"common_name":"i4","alt_names":"a b@x"}
+POST pki/root/generate/existing {"common_name":"i5","alt_names":"a@é"}
+POST pki/root/generate/existing {"common_name":"é@x"}
+POST pki/root/generate/existing {"common_name":"a b@x"}
+POST pki/root/generate/existing {"common_name":"@x"}
+POST pki/root/generate/existing {"common_name":"i6","alt_names":"a@"}
+POST pki/root/generate/existing {"common_name":"i7","alt_names":"a@b@c"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-5,"key_name":"%"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-5,"issuer_name":"%"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-5,"not_after":"x"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-5,"ip_sans":"x"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-5,"permitted_ip_ranges":"x"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-5,"permitted_dns_domains":"é"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-5,"key_ref":"nope"}
+POST pki/root/generate/existing {"common_name":"i8","max_path_length":-2,"format":"x"}
+POST pki/root/generate/existing {"common_name":"i9","max_path_length":-1}
+POST pki/root/generate/existing {"common_name":"i9","permitted_ip_ranges":"x","not_after":"x"}
+POST pki/root/generate/existing {"common_name":"i9","permitted_ip_ranges":"x","ip_sans":"x"}
+POST pki/root/generate/existing {"common_name":"i9","permitted_ip_ranges":"x","excluded_ip_ranges":"y"}
+POST pki/intermediate/generate/exported {"common_name":"z","key_type":"ec"}
+SAVE csr
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","not_before_duration":0}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","not_before_duration":"60"}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","max_path_length":-5}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","max_path_length":-1}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","max_path_length":0,"key_usage":["a","b"]}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","key_usage":[]}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","permitted_dns_domains":["a b"]}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","permitted_dns_domains":["é"]}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","permitted_dns_domains":[""]}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"1h","uri_sans":"http://é"}
+POST pki/issuer/a/sign-intermediate {"common_name":"z","csr":"$csr.data.csr","ttl":"900000h","country":"XYZ","max_path_length":0}
+POST pki/roles/r {"allow_any_name":true,"key_type":"ec","not_before_duration":0,"enforce_hostnames":false}
+POST pki/issue/r {"common_name":"x","ttl":"1h"}
+POST pki/roles/s {"allow_any_name":true,"key_type":"ec","enforce_hostnames":false}
+POST pki/issue/s {"common_name":"x","ttl":"1h","alt_names":"é@x"}
+POST pki/issue/s {"common_name":"x","ttl":"1h","alt_names":"a b@x"}
+POST pki/issue/s {"common_name":"x","ttl":"1h","alt_names":"a@b c"}

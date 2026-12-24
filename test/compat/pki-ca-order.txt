@@ -1,0 +1,191 @@
+# Order of the checks for a CA, addresses as names, and the JSON of a backup.
+X509
+POST sys/mounts/pki {"type":"pki"}
+POST pki/root/generate/internal {"common_name":"a.test","key_type":"ec","ttl":"100h","issuer_name":"i","key_name":"k"}
+POST pki/root/generate/existing {"common_name":"x","not_after":"x","ip_sans":"x"}
+POST pki/root/generate/existing {"common_name":"x","not_after":"x","uri_sans":"%zz"}
+POST pki/root/generate/existing {"common_name":"x","not_after":"x","other_sans":"x"}
+POST pki/root/generate/existing {"common_name":"x","ttl":"1h","not_after":"2030-01-01T00:00:00Z","other_sans":"x"}
+POST pki/root/generate/existing {"common_name":"x","not_after":"x","key_name":"%"}
+POST pki/root/generate/existing {"common_name":"x","key_name":"%","issuer_name":"%"}
+POST pki/root/generate/existing {"common_name":"x","key_name":"%","format":"x"}
+POST pki/root/generate/existing {"common_name":"x","key_type":"ec","format":"x"}
+POST pki/root/generate/existing {"common_name":"x","key_name":"","issuer_name":""}
+POST pki/root/generate/existing {"common_name":"x","issuer_name":""}
+POST pki/root/generate/existing {"common_name":"x","key_ref":"nope","issuer_name":"%"}
+POST pki/root/generate/existing {"common_name":"x","key_ref":"nope","key_name":"%"}
+POST pki/root/generate/existing {"common_name":"x","key_ref":"","key_name":"%"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","key_name":"","issuer_name":""}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","key_name":""}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","issuer_name":" "}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","key_ref":"nope"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"zz"}
+POST pki/root/generate/internal {"common_name":"x","key_type":""}
+POST pki/root/generate/internal {"common_name":"x","key_type":"any"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"zz","not_after":"x"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"zz","ip_sans":"x"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"zz","key_name":"%"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","key_bits":5,"not_after":"x"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","key_bits":5,"ip_sans":"x"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","key_bits":5,"key_name":"%"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","signature_bits":5,"key_name":"%"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"ec","signature_bits":5,"not_after":"x"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"zz"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":""}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"any"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"zz","ip_sans":"x"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"zz","key_name":"%"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","key_bits":5}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","key_bits":5,"not_after":"x"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","key_bits":5,"ip_sans":"x"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","key_name":""}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","key_name":"default"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","key_name":"k"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","not_after":"2001-01-01T00:00:00Z"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","ttl":"900000h"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","ttl":"-1h"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","not_after":"9999-12-31T23:59:59Z"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","not_before_duration":"-1h"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","not_after":"x","country":"XYZ"}
+POST pki/keys/generate/internal {"key_type":"zz"}
+POST pki/keys/generate/internal {"key_type":""}
+POST pki/keys/generate/internal {"key_type":"ec","key_name":""}
+POST pki/revoke {"certificate":"","serial_number":"","revocation_reason":-1}
+POST pki/revoke-with-key {"certificate":"","serial_number":""}
+POST pki/revoke-with-key {"certificate":"","serial_number":"","private_key":"x"}
+POST pki/revoke-with-key {"certificate":"","serial_number":"","revocation_reason":-1}
+POST pki/revoke {"serial_number":" "}
+POST pki/revoke {"serial_number":"01:zz"}
+POST pki/sign-verbatim {"issuer_ref":" i "}
+POST pki/sign-verbatim {"issuer_ref":" "}
+POST pki/sign-verbatim {"issuer_ref":"nope"}
+POST pki/sign-verbatim {"issuer_ref":"nope","csr":"x"}
+POST pki/sign-verbatim {"issuer_ref":"","format":"x"}
+POST pki/sign-verbatim {"issuer_ref":null}
+POST pki/roles/r {"allow_any_name":true,"issuer_ref":"i"}
+POST pki/issue/r {"issuer_ref":"","common_name":"x"}
+POST pki/issue/r {"issuer_ref":"nope","common_name":"x"}
+POST pki/sign/r {"issuer_ref":"nope"}
+POST pki/sign-verbatim/r {"issuer_ref":""}
+POST pki/sign-verbatim/r {"issuer_ref":"nope"}
+POST pki/sign-verbatim/none {"issuer_ref":""}
+POST pki/root/sign-intermediate {"issuer_ref":"nope","format":"x"}
+POST pki/root/sign-self-issued {"issuer_ref":" "}
+POST pki/issuer/nope/sign-verbatim {}
+POST pki/tidy {"tidy_revocation_list":true}
+WAIT 300
+GET pki/tidy-status
+POST pki/tidy {"tidy_cert_store":true,"pause_duration":"1h30m0.5s"}
+WAIT 300
+GET pki/tidy-status
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"é"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/é b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/é%20b/%C3%a9/%2f"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/%41"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"HTTP://A/b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://é.b/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x?q=a b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x?q=é"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x#é b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x#"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x?"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://u:p@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://ü:p w@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://u@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://u:@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"spiffe://a/b\"c<d>e`f{g}h|i^j[k]l"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/b?c\"d<e>"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/b!$&'()*+;=:@c"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://[::1]/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://[fe80::1%25é]:80/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a:80/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a:x/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a%41b/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a%C3%A9b/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a<b/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"urn:é:a b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"urn:a"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"//a/b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"///a/b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"file:///a"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"a:b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"a b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"./a:b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"1a:b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":":b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"*"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://*/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"x?y#z?"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"#a"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"?a"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http:/a"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http:"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a#b%zz"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a?%zz"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://[abc]/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://[::1/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://[::1]x/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://[fe80::1%25a]/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a[b]/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a::b/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a:1:2/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a:/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a./x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://.a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a..b/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://:80/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://u:p:q@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://u%40v:p%3Aq%2F@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://u@v@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://u!'()*@a/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/b[c]"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/b!'()*%2f"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/b%2fé"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/%3f%23"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x#a%20[b]"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x#a%2fé"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x??"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a?b/c"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a#b/c"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"a?b:c"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"a/b:c"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"%61:b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"x:/a//b/../c"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"x://a//b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"x:////b"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a\\b/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a%/x"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a/x%"}
+POST pki/intermediate/generate/existing {"common_name":"x","uri_sans":"http://a b/x"}
+POST pki/roles/u {"allow_any_name":true,"allowed_uri_sans":"*","key_type":"ec"}
+POST pki/issue/u {"common_name":"x","ttl":"1h","uri_sans":"http://a/é"}
+POST pki/issue/u {"common_name":"x","ttl":"1h","uri_sans":"http://é/a"}
+POST pki/issue/u {"common_name":"x","ttl":"1h","uri_sans":"http://a?é"}
+POST pki/roles/v {"allow_any_name":true,"allowed_uri_sans":"http://a/é","key_type":"ec"}
+POST pki/issue/v {"common_name":"x","ttl":"1h","uri_sans":"http://a/é"}
+POST pki/issue/v {"common_name":"x","ttl":"1h","uri_sans":"http://a/%C3%A9"}
+POST pki/root/generate/existing {"common_name":"y","uri_sans":"http://é/a"}
+POST pki/root/generate/existing {"common_name":"y","uri_sans":"http://a?é"}
+POST pki/root/generate/existing {"common_name":"y","uri_sans":"http://a/é","issuer_name":"j"}
+SAVE j
+POST pki/intermediate/generate/exported {"common_name":"z","key_type":"ec"}
+SAVE csr
+POST pki/sign-verbatim {"issuer_ref":"j","csr":"$csr.data.csr","ttl":"1h"}
+POST pki/sign-verbatim {"issuer_ref":"i","csr":"$csr.data.csr","ttl":"1h"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"zz","issuer_name":"%"}
+POST pki/root/generate/internal {"common_name":"x","key_type":"zz","issuer_name":""}
+POST pki/root/rotate/internal {"common_name":"x","key_type":"ec","issuer_name":""}
+POST pki/root/rotate/existing {"common_name":"x","issuer_name":"new"}
+POST pki/issuers/generate/root/existing {"common_name":"x","issuer_name":""}
+POST pki/issuers/generate/intermediate/existing {"common_name":"x","key_name":""}
+POST pki/keys/import {"key_name":"","pem_bundle":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+POST pki/intermediate/generate/internal {"common_name":"x","key_type":"ec","ttl":"900000h","country":"XYZ"}
+POST pki/issuer/i/sign-intermediate {"format":"x"}
+POST pki/config/auto-tidy {"pause_duration":"1.5ms"}
+POST pki/config/auto-tidy {"pause_duration":"10ms"}
+POST pki/config/auto-tidy {"pause_duration":"100us"}
+POST pki/config/auto-tidy {"pause_duration":"7ns"}
+POST pki/config/auto-tidy {"pause_duration":"61.25s"}
+POST pki/config/auto-tidy {"pause_duration":"3600s"}
