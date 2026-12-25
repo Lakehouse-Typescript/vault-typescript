@@ -1,5 +1,5 @@
 /** Version of this package. */
-export const PACKAGE_VERSION = "0.1.0";
+export const PACKAGE_VERSION = "0.1.1";
 
 /** The Vault release whose behaviour the server follows. Clients pick features by this number. */
 export const VAULT_VERSION = "2.2.3";
