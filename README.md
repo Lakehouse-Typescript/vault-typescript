@@ -62,6 +62,21 @@ const sealed = await vault.transit().encrypt("orders", "4111 1111 1111 1111");
 - [Command line](docs/cli.md)
 - [Compatibility](docs/compatibility.md): what is included, and what this server does in its own way
 
+## Budget an individual call
+
+```js
+async function readSettings(vault, signal) {
+  return vault.kv("secret").read("app/settings", { timeout: 2000, retries: 1, signal });
+}
+```
+
+Call options override the scoped client's settings, which inherit the
+connection defaults. This read allows a first attempt and one retry within
+two seconds total. If the first attempt takes 1,200 ms and backoff takes
+300 ms, at most 500 ms remains. The caller's signal can stop the wait
+earlier. `attemptTimeout` separately bounds an eligible attempt when
+another endpoint is available.
+
 ## Development
 
 ```sh
