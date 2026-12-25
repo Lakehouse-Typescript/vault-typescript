@@ -1,7 +1,7 @@
 {
   "name": "vault-typescript",
   "version": "0.1.0",
-  "description": "A Vault compatible secrets server, typed client and command line for Node.js.",
+  "description": "Store and retrieve secrets with a Vault-compatible TypeScript server, client, and CLI.",
   "type": "module",
   "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/Lakehouse-Typescript/vault-typescript.git" },
@@ -23,6 +23,6 @@
     "test": "node --test --test-reporter=dot \"test/*.test.ts\"",
     "prepack": "npm run build"
   },
-  "keywords": ["vault", "secrets", "openbao", "pki", "transit", "encryption", "raft", "typescript"],
+  "keywords": ["vault", "secrets", "openbao", "pki", "transit", "encryption", "raft", "typescript", "secrets-management", "vault-client"],
   "devDependencies": { "@types/node": ">=22.15.0", "typescript": ">=5.8.0" }
 }

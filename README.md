@@ -1,5 +1,7 @@
 # vault-typescript
 
+Node.js 22.15.0+ · [npm][lh-pkg] · [Ecosystem][lh-hub]
+
 A secrets server that speaks the API of Vault 2.2.3, a typed client and a command line, all in TypeScript and without a single runtime dependency.
 
 - **Server**: key/value, transit, PKI with ACME, SSH, TOTP, databases and identity. Logins with tokens, AppRole, passwords, JWT/OIDC, TLS certificates, LDAP and Kubernetes. Policies, leases, wrapping, audit, quotas and namespaces.
@@ -74,3 +76,6 @@ npm run build
 ## License
 
 Apache-2.0. The code is written from public documentation, standards and observed behaviour, see [NOTICE](NOTICE).
+
+[lh-pkg]: https://www.npmjs.com/package/vault-typescript
+[lh-hub]: https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs
