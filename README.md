@@ -11,7 +11,7 @@ A secrets server that speaks the API of Vault 2.2.3, a typed client and a comman
 
 Existing tools keep working: the `vault` command line, Terraform, hvac, node-vault and everything else that talks to Vault over HTTP.
 
-[Start](#start) · [Guides](#guides) · [Development](#development) · [Changelog](CHANGELOG.md) · [License](#license)
+[Start](#start) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Guides](#guides) · [Development](#development) · [License](#license)
 
 ## Start
 

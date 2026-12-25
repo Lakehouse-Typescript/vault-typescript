@@ -8,7 +8,7 @@
   "homepage": "https://github.com/Lakehouse-Typescript/vault-typescript#readme",
   "bugs": { "url": "https://github.com/Lakehouse-Typescript/vault-typescript/issues" },
   "engines": { "node": ">=22.15.0" },
-  "files": ["dist/", "bin/", "docs/", "README.md", "CHANGELOG.md", "NOTICE", "LICENSE"],
+  "files": ["dist/", "bin/", "docs/", "README.md", "NOTICE", "LICENSE"],
   "sideEffects": false,
   "exports": {
     ".": { "types": "./dist/client/index.d.ts", "default": "./dist/client/index.js" },
