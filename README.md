@@ -15,21 +15,30 @@ Existing tools keep working: the `vault` command line, Terraform, hvac, node-vau
 
 ## Start
 
-Node.js 22.15 or newer is all you need.
+Use Node.js 22.15 or newer. This local example uses Zod for runtime validation. Any Standard Schema validator works. Start the development server in one terminal and run the TypeScript in another.
 
 ```sh
-npm install vault-typescript
+npm install vault-typescript zod
 npx vault-ts server -dev -dev-root-token-id=root
 ```
 
 ```ts
-import { VaultClient } from "vault-typescript";
+import { VaultClient, VaultError } from "vault-typescript";
+import { z } from "zod";
 
 await using vault = new VaultClient({ address: "http://127.0.0.1:8200", token: "root" });
+const kv = vault.kv("secret");
+const login = z.object({ user: z.string(), port: z.number() });
+await kv.write("app", { user: "ada", port: 5432 });
+const secret = await kv.readOrThrow("app", { schema: login });
+console.log(secret.data.user);
 
-await vault.kv("secret").write("app", { user: "ada", password: "s3cret" });
-const secret = await vault.kv("secret").read<{ user: string; password: string }>("app");
-console.log(secret?.data.user);
+try {
+  await kv.readOrThrow("app", { schema: z.object({ port: z.string() }) });
+} catch (error) {
+  if (!(error instanceof VaultError) || error.code !== "INVALID_DATA") throw error;
+  console.log(error.code); // INVALID_DATA
+}
 ```
 
 Or without any code:
