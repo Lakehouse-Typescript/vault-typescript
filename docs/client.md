@@ -305,7 +305,7 @@ try {
 | `INVALID_TOKEN` | The token is unknown or has ended |
 | `NOT_FOUND` | There is nothing at this path |
 | `UNKNOWN_ROUTE` | No engine is mounted there |
-| `UNSUPPORTED_OPERATION` | The endpoint cannot do this |
+| `UNSUPPORTED_OPERATION` | Choose an endpoint that handles the requested operation. |
 | `PRECONDITION_FAILED` | The node does not have your last write yet |
 | `TOO_LARGE` | The request is larger than the server allows |
 | `RATE_LIMITED` | Too many calls. `retryAfter` holds the seconds to wait |
