@@ -1,19 +1,42 @@
 {
   "name": "vault-typescript",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Manage secrets through the Vault API with a TypeScript server, typed client, and command-line tools.",
   "type": "module",
   "license": "Apache-2.0",
-  "repository": { "type": "git", "url": "git+https://github.com/Lakehouse-Typescript/vault-typescript.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/vault-typescript.git"
+  },
   "homepage": "https://github.com/Lakehouse-Typescript/vault-typescript#readme",
-  "bugs": { "url": "https://github.com/Lakehouse-Typescript/vault-typescript/issues" },
-  "engines": { "node": ">=22.15.0" },
-  "files": ["dist/", "bin/", "docs/", "README.md", "NOTICE", "LICENSE"],
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/vault-typescript/issues"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "files": [
+    "dist/",
+    "bin/",
+    "docs/",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
   "sideEffects": false,
   "exports": {
-    ".": { "types": "./dist/client/index.d.ts", "default": "./dist/client/index.js" },
-    "./node": { "types": "./dist/client/node-transport.d.ts", "default": "./dist/client/node-transport.js" },
-    "./server": { "types": "./dist/server/index.d.ts", "default": "./dist/server/index.js" },
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./node": {
+      "types": "./dist/client/node-transport.d.ts",
+      "default": "./dist/client/node-transport.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
     "./package.json": "./package.json"
   },
   "bin": {
@@ -27,6 +50,20 @@
     "test": "node --test --test-timeout=120000 --test-reporter=dot \"test/*.test.ts\"",
     "prepack": "npm run build"
   },
-  "keywords": ["vault", "secrets", "openbao", "pki", "transit", "encryption", "raft", "typescript", "secrets-management", "vault-client"],
-  "devDependencies": { "@types/node": ">=22.15.0", "typescript": ">=5.8.0" }
+  "keywords": [
+    "vault",
+    "secrets",
+    "openbao",
+    "pki",
+    "transit",
+    "encryption",
+    "raft",
+    "typescript",
+    "secrets-management",
+    "vault-client"
+  ],
+  "devDependencies": {
+    "@types/node": ">=22.15.0",
+    "typescript": ">=5.8.0"
+  }
 }
