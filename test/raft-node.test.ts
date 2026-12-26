@@ -142,8 +142,10 @@ describe("cluster", { concurrency: true }, () => {
   it("gives up the lease before another server can lead", async (t) => {
     const network = await cluster(t, 3, { electionMs: 300, heartbeatMs: 40 });
     for (let round = 0; round < 5; round++) {
-      const old = await until(() => network.leader(), "a leader");
-      await until(() => old.node!.hasLease, "the lease");
+      const old = await until(() => {
+        const leader = network.leader();
+        return leader?.node?.hasLease ? leader : undefined;
+      }, "a leader with a lease");
       network.isolate(old.id);
       await until(() => {
         const others = [...network.servers.values()].filter((s) => s !== old && s.node!.isLeader);
