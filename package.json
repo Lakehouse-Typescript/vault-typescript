@@ -1,7 +1,7 @@
 {
   "name": "vault-typescript",
   "version": "0.1.1",
-  "description": "Store and retrieve secrets with a Vault-compatible TypeScript server, client, and CLI.",
+  "description": "Manage secrets through the Vault API with a TypeScript server, typed client, and command-line tools.",
   "type": "module",
   "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/Lakehouse-Typescript/vault-typescript.git" },

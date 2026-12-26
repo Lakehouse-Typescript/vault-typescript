@@ -1,8 +1,10 @@
-# vault-typescript
+# Vault TypeScript — Secrets server, client, and CLI
 
-Node.js 22.15.0+ · [npm][lh-pkg] · [Ecosystem][lh-hub]
+Manage secrets through the Vault API with a TypeScript server, typed client, and command-line tools. The server targets Vault 2.2.3 and runs with zero runtime dependencies.
 
-A secrets server that speaks the API of Vault 2.2.3, a typed client and a command line, all in TypeScript and without a single runtime dependency.
+Node.js 22.15.0+ · [`vault-typescript` on npm][lh-pkg] · [Ecosystem][lh-hub]
+
+[Quick start](#start) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Guides](#guides) · [Development](#development) · [License](#license)
 
 - **Server**: key/value, transit, PKI with ACME, SSH, TOTP, databases and identity. Logins with tokens, AppRole, passwords, JWT/OIDC, TLS certificates, LDAP and Kubernetes. Policies, leases, wrapping, audit, quotas and namespaces.
 - **Cluster**: three or more servers with built-in Raft storage, automatic failover and snapshots.
@@ -10,8 +12,6 @@ A secrets server that speaks the API of Vault 2.2.3, a typed client and a comman
 - **Command line**: `vault` supports the standard Vault commands and flags.
 
 Existing tools keep working: the `vault` command line, Terraform, hvac, node-vault and everything else that talks to Vault over HTTP.
-
-[Quick start](#start) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Guides](#guides) · [Development](#development) · [License](#license)
 
 ## Start
 

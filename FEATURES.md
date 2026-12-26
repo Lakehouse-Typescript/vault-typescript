@@ -1,4 +1,6 @@
-# Vault features
+# Vault TypeScript features
+
+[Quick start](README.md#start) · [vault-typescript](README.md)
 
 ## Manage secrets
 
