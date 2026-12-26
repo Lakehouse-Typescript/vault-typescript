@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
-import { compareNames } from "../storage/memory.ts";
+import { storagePage } from "../storage/memory.ts";
 import type { ListOptions, PhysicalStorage, StorageOp } from "../storage/physical.ts";
 import { nowRfc3339 } from "../util/duration.ts";
 import { LogicalError } from "../util/errors.ts";
@@ -405,9 +405,7 @@ class BufferedView extends BaseView {
       const slash = rest.indexOf("/");
       names.add(slash < 0 ? rest : rest.slice(0, slash + 1));
     }
-    let result = [...names].sort(compareNames);
-    if (options?.after) result = result.filter((name) => name > options.after!);
-    return options?.limit && options.limit > 0 ? result.slice(0, options.limit) : result;
+    return storagePage([...names], options);
   }
 
   async #folderLives(folder: string): Promise<boolean> {

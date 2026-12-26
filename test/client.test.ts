@@ -292,6 +292,19 @@ describe("helpers", () => {
     assert.equal(calls.length, 4);
   });
 
+  it("stops if a server ignores the cursor or restarts pagination", async () => {
+    for (const pages of [[["a", "b"]], [["a", "b"], ["c", "d"]]]) {
+      const { vault, calls } = client((_path, n) => {
+        assert.ok(n <= pages.length + 1);
+        return { body: { data: { keys: pages[(n - 1) % pages.length] } } };
+      });
+      const found: string[] = [];
+      for await (const name of vault.kv().entries("", { pageSize: 2 })) found.push(name);
+      assert.deepEqual(found, pages.flat());
+      assert.equal(calls.length, pages.length + 1);
+    }
+  });
+
   it("changes a secret again when somebody else was faster", async () => {
     let version = 1;
     const { vault, fakes } = client((_path, n) => {

@@ -65,14 +65,16 @@ export abstract class Area {
   /** The names below a path, page by page. */
   protected async *pages(path: string, options: PageOptions = {}): AsyncGenerator<string, void, undefined> {
     const limit = options.pageSize ?? 1000;
-    let after = "";
+    let first: string | undefined;
+    let after: string | undefined;
     for (;;) {
-      const page = await this.names(path, options, { limit, after: after || undefined });
-      // A server without paging ignores both values and starts again from the front.
-      if (after !== "" && page[0] !== undefined && page[0] <= after) return;
+      const page = await this.names(path, options, { limit, after });
+      // Detect a restart or an ignored cursor without assuming JavaScript's sort order.
+      if (!page.length || page[0] === first || (after !== undefined && page.includes(after))) return;
+      first ??= page[0];
       yield* page;
       if (page.length !== limit) return;
-      after = page.at(-1)!;
+      after = page.at(-1);
     }
   }
 }

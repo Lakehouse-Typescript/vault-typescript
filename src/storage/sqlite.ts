@@ -81,41 +81,31 @@ export class SqliteTable {
     this.db.prepare("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value").run(key, value);
   }
 
-  /** Walks the children of a prefix and jumps over the content of folders instead of reading it. */
+  /** Consume each batch of children, then seek past the rest of its last folder. */
   list(prefix: string, options?: ListOptions): string[] {
-    const end = prefix === "" ? "\u{10ffff}" : prefix.slice(0, -1) + String.fromCharCode(prefix.charCodeAt(prefix.length - 1) + 1);
+    // SQLite sorts every BLOB after all TEXT keys, including ones starting with U+10FFFF.
+    const end = prefix === "" ? new Uint8Array() : prefix.slice(0, -1) + "0";
     const limit = options?.limit && options.limit > 0 ? options.limit : Infinity;
     const names: string[] = [];
-    let cursor = prefix;
-    let inclusive = true;
-    if (options?.after) {
-      // Continue behind a folder by starting at the first key that can't be inside it.
-      cursor = prefix + (options.after.endsWith("/") ? `${options.after.slice(0, -1)}0` : options.after);
-      inclusive = options.after.endsWith("/");
-    }
+    let after = options?.after ?? "";
+    let batchSize = 1000;
     while (names.length < limit) {
-      const size = Math.min(limit - names.length, 1000);
+      // "0" follows "/" in byte order. A cursor inside a folder also sorts after its name.
+      const slash = after.indexOf("/");
+      const inclusive = after === "" || slash >= 0;
+      const cursor = prefix + (slash < 0 ? after : after.slice(0, slash) + "0");
+      const size = Math.min(limit - names.length, batchSize);
       const rows = (inclusive ? this.#from : this.#fromAfter).all(cursor, end, size) as { key: string }[];
-      if (rows.length === 0) break;
-      let jumped = false;
+      const before = names.length;
       for (const { key } of rows) {
-        const rest = key.slice(prefix.length);
-        const slash = rest.indexOf("/");
-        if (slash < 0) {
-          names.push(rest);
-          continue;
-        }
-        names.push(rest.slice(0, slash + 1));
-        // "0" is the character right after "/".
-        cursor = `${prefix}${rest.slice(0, slash)}0`;
-        inclusive = true;
-        jumped = true;
-        break;
+        const split = key.indexOf("/", prefix.length);
+        const name = key.slice(prefix.length, split < 0 ? undefined : split + 1);
+        if (split < 0 || name !== names.at(-1)) names.push(name);
       }
-      if (jumped) continue;
       if (rows.length < size) break;
-      cursor = rows[rows.length - 1]!.key;
-      inclusive = false;
+      after = names.at(-1)!;
+      // Read fewer rows when most belong to one folder, and grow again for flat ranges.
+      batchSize = Math.min(1000, 2 * (names.length - before));
     }
     return names;
   }

@@ -22,6 +22,26 @@ async function versioned(run: (kit: EngineKit, end: (path: string, version: numb
   }
 }
 
+describe("listing live versions", () => {
+  it("fills pages past deleted, destroyed and expired versions", () => versioned(async (kit, _end, pass) => {
+    await kit.write("metadata/c", { delete_version_after: "1h" });
+    for (const key of ["a", "b", "c", "d", "e/child", "f", "g"]) await kit.write("data/" + key, { data: { n: 1 } });
+    await kit.call("delete", "data/a");
+    await kit.write("destroy/b", { versions: [1] });
+    await kit.call("delete", "data/f");
+    pass(2);
+
+    const page = { exclude_deleted: true, limit: 2 };
+    assert.deepEqual((await kit.call("list", "metadata/", { limit: 2 })).data, { keys: ["a", "b"] });
+    assert.deepEqual((await kit.call("list", "metadata/", { ...page, limit: 1 })).data, { keys: ["d"] });
+    assert.deepEqual((await kit.call("list", "metadata/", page)).data, { keys: ["d", "e/"] });
+    assert.deepEqual((await kit.call("list", "metadata/", { ...page, after: "e/" })).data, { keys: ["g"] });
+    assert.equal((await kit.refused("metadata/", { ...page, after: "g" }, "list")).status, 404);
+    const detail = (await kit.call("list", "detailed-metadata/", page)).data;
+    assert.deepEqual(detail, { keys: ["d", "e/"], key_info: { d: (await kit.read("metadata/d")).data, "e/": {} } });
+  }));
+});
+
 describe("versions with an end of life", () => {
   it("go away by themselves", () => versioned(async (kit, end, pass) => {
     await kit.write("metadata/a", { delete_version_after: "2h" });

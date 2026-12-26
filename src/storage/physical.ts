@@ -16,7 +16,7 @@ export interface PhysicalStorage {
   /** Name shown as `storage_type` in the seal status. */
   readonly type: string;
   get(key: string): Promise<Uint8Array | undefined>;
-  /** Direct children of a prefix that ends in "/", in order. Folders end in "/". */
+  /** Direct children in UTF-8 byte order. The prefix is empty or ends in "/". Folders end in "/". */
   list(prefix: string, options?: ListOptions): Promise<string[]>;
   /** Applies all changes or none. The promise resolves once they survive a crash. */
   commit(ops: readonly StorageOp[]): Promise<void>;

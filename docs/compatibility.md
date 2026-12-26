@@ -28,6 +28,13 @@ These come from OpenBao or from the paid edition of Vault, and they are part of 
 - **Quotas** by role and group mode.
 - **Servers without a vote** in a cluster.
 
+## Listing KV keys
+
+KV lists and scans follow UTF-8 byte order in memory, file storage and Raft.
+For a paged `LIST`, pass the last name returned as `after`, including the trailing
+`/` for a folder. In KV v2, `exclude_deleted=true` skips deleted, expired and
+destroyed versions before counting the keys and folders toward `limit`.
+
 ## In its own way
 
 | Topic | This server |

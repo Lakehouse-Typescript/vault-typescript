@@ -23,7 +23,8 @@ function folder(path: string): string {
 }
 
 async function scanAll(storage: Storage, prefix: string): Promise<string[]> {
-  return (await storage.listAll(prefix)).map((key) => key.slice(prefix.length)).sort();
+  // The recursive walk already visits paths in storage order.
+  return (await storage.listAll(prefix)).map((key) => key.slice(prefix.length));
 }
 
 // ---- Version 1 --------------------------------------------------------------------------------------------------
@@ -313,21 +314,32 @@ async function versioned(config: BackendConfig): Promise<Backend> {
 
   const listMeta = async (data: FieldData, deep: boolean, detailed: boolean): Promise<Response> => {
     const prefix = `meta/${folder(data.string("path"))}`;
-    let keys = deep ? await scanAll(storage, prefix) : await storage.list(prefix, pageOf(data));
-    if (data.bool("exclude_deleted")) {
-      const live = await Promise.all(keys.map(async (key) => {
-        if (key.endsWith("/")) return true;
-        const meta = await storage.getJson<Meta>(prefix + key);
-        const current = meta?.versions[meta.current_version];
-        return !current || !isGone(current);
-      }));
-      keys = keys.filter((_key, i) => live[i]);
-    }
-    if (!detailed) return listResponse(keys);
-    const info: Record<string, unknown> = {};
-    for (const key of keys) {
-      const meta = key.endsWith("/") ? undefined : await storage.getJson<Meta>(prefix + key);
-      info[key] = meta ? showMeta(meta) : {};
+    const exclude = data.bool("exclude_deleted");
+    const page = deep ? {} : pageOf(data);
+    let batch = deep ? await scanAll(storage, prefix) : await storage.list(prefix, page);
+    if (!exclude && !detailed) return listResponse(batch);
+
+    const keys: string[] = [];
+    const info: Record<string, unknown> | undefined = detailed ? {} : undefined;
+    let size = page.limit;
+    for (;;) {
+      // Bound concurrent reads and use the same metadata for filtering and details.
+      for (let i = 0; i < batch.length; i += 64) {
+        const group = batch.slice(i, i + 64);
+        const metadata = await Promise.all(group.map((key) => key.endsWith("/") ? undefined : storage.getJson<Meta>(prefix + key)));
+        for (const [index, key] of group.entries()) {
+          const meta = metadata[index];
+          const current = meta?.versions[meta.current_version];
+          if (exclude && current && isGone(current)) continue;
+          keys.push(key);
+          if (info) info[key] = meta ? showMeta(meta) : {};
+          if (keys.length === page.limit) return listResponse(keys, info);
+        }
+      }
+      if (size === undefined || batch.length < size) break;
+      // Deleted versions don't count towards the limit. Resume after the last key examined.
+      size = Math.min(size * 2, 1000);
+      batch = await storage.list(prefix, { after: batch.at(-1), limit: size });
     }
     return listResponse(keys, info);
   };
