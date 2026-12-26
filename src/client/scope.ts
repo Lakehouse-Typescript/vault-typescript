@@ -12,7 +12,7 @@ export class CallScope {
     this.#until = timeout > 0 && Number.isFinite(timeout) ? Date.now() + timeout : Infinity;
     if (outer?.aborted) this.#abort();
     else outer?.addEventListener("abort", this.#abort, { once: true });
-    if (this.#until !== Infinity) this.#timer = setTimeout(() => this.#stop("timeout", new DOMException("the time limit is over", "TimeoutError")), Math.min(timeout, 2 ** 31 - 1));
+    if (this.#until !== Infinity) this.#timer = setTimeout(this.#timeout, Math.min(timeout, 2 ** 31 - 1));
   }
 
   get signal(): AbortSignal {
@@ -22,6 +22,14 @@ export class CallScope {
   /** Milliseconds that are left. */
   get left(): number {
     return this.#until - Date.now();
+  }
+
+  /** Synchronous work can use up the deadline before the timer gets a turn. */
+  remaining(): number {
+    const left = this.left;
+    if (left <= 0) this.#timeout();
+    this.signal.throwIfAborted();
+    return left;
   }
 
   /** Lifts the time limit. The signal of the user keeps working, for answers that stream. */
@@ -35,6 +43,7 @@ export class CallScope {
   }
 
   readonly #abort = (): void => this.#stop("aborted", this.#outer!.reason);
+  readonly #timeout = (): void => this.#stop("timeout", new DOMException("the time limit is over", "TimeoutError"));
 
   #stop(why: "timeout" | "aborted", reason: unknown): void {
     this.stopped ??= why;

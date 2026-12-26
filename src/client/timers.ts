@@ -35,13 +35,14 @@ export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
 
 /** Waits for some work, but not longer than the signal allows. */
 export async function unless<T>(signal: AbortSignal, work: T | Promise<T>): Promise<T> {
-  if (!(work instanceof Promise)) return work;
-  signal.throwIfAborted();
   const { promise, reject } = Promise.withResolvers<never>();
   const abort = (): void => reject(signal.reason as Error);
-  signal.addEventListener("abort", abort, { once: true });
+  // Work may have aborted its own signal before returning a rejected promise.
+  // Observe both outcomes even then, giving an existing abort priority.
+  if (signal.aborted) abort();
+  else signal.addEventListener("abort", abort, { once: true });
   try {
-    return await Promise.race([work, promise]);
+    return await Promise.race([promise, work]);
   } finally {
     signal.removeEventListener("abort", abort);
   }

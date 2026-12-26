@@ -146,6 +146,11 @@ await kv.undelete("app/db", [3]);
 await vault.kv().update<{ visits: number }>("counter", (now) => ({ visits: (now?.visits ?? 0) + 1 }));
 ```
 
+The timeout for `update` covers all reads, your function, writes and waits between
+conflicts. Your function can run more than once, so keep side effects out of it.
+If the call times out or you cancel it while the function is running, the client
+ignores its result. A write already sent to the server may still take effect.
+
 `walk` goes through all folders, `entries` through one of them:
 
 ```ts
@@ -261,6 +266,10 @@ import { pipeline } from "node:stream/promises";
 await pipeline(await vault.sys.raft.snapshot(), createWriteStream("vault.snap"));
 await vault.sys.raft.restore(createReadStream("vault.snap"));
 ```
+
+For snapshots, `sys.monitor()` and other streamed responses, `timeout` and
+`attemptTimeout` apply until the response headers arrive. Pass a `signal` to
+stop a download or monitor after it starts.
 
 ## Everything else
 

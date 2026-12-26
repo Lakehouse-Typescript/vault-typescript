@@ -2,7 +2,7 @@ import { Area, Setting, absent, callOptions, missing, typed, type PageOptions } 
 import type { VaultConnection } from "./connection.ts";
 import { isVaultError, VaultError } from "./errors.ts";
 import { validate, type InferOutput, type StandardSchema } from "./schema.ts";
-import { backoff, sleep } from "./timers.ts";
+import { backoff, sleep, unless } from "./timers.ts";
 import type { CallOptions, Duration, WithRaw } from "./types.ts";
 import { fromWire, isPlainObject } from "./wire.ts";
 
@@ -172,6 +172,7 @@ export class Kv extends Area {
   /**
    * Changes a secret safely while others write too: reads it, calls your function, and writes the result only when nobody was faster.
    * Otherwise it starts again with the new content. The function gets undefined when there is no secret yet.
+   * One timeout covers reading, changing, writing and waiting between conflicting writes.
    *
    * @example
    * ```ts
@@ -179,14 +180,29 @@ export class Kv extends Area {
    * ```
    */
   async update<T extends object = Record<string, unknown>>(path: string, change: (current: T | undefined) => T | Promise<T>, options?: CallOptions): Promise<WithRaw<KvVersion>> {
-    for (let round = 1; ; round++) {
-      const { data, version } = await this.#current<T>(path, options);
-      try {
-        return await this.write(path, await change(data), { ...callOptions(options), cas: version });
-      } catch (error) {
-        if (round >= 20 || !isVaultError(error, "CAS_MISMATCH")) throw error;
-        await sleep(backoff(round, 10, 500), options?.signal);
+    const scope = this.vault.callScope(options);
+    const call = callOptions(options);
+    try {
+      for (let round = 1; ; round++) {
+        const { data, version } = await this.#current<T>(path, { ...call, timeout: scope.remaining() });
+        scope.remaining();
+        const next = await unless(scope.signal, change(data));
+        try {
+          return await this.write(path, next, { ...call, timeout: scope.remaining(), cas: version });
+        } catch (error) {
+          if (round >= 20 || !isVaultError(error, "CAS_MISMATCH")) throw error;
+          await sleep(backoff(round, 10, 500), scope.signal);
+        }
       }
+    } catch (error) {
+      // Requests already report their method and whether a write may have happened.
+      if (!scope.stopped || error !== scope.signal.reason) throw error;
+      const name = this.at(`data/${secretPath(path)}`);
+      const details = { path: name, cause: scope.signal.reason };
+      if (scope.stopped === "timeout") throw new VaultError("TIMEOUT", `Update ${name}: the time limit is over`, details);
+      throw new VaultError("ABORTED", `Update ${name}: stopped by its signal`, details);
+    } finally {
+      scope.close();
     }
   }
 

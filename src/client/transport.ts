@@ -138,20 +138,30 @@ async function* readParts(stream: ReadableStream<Uint8Array>): AsyncGenerator<Ui
 /** The same stream, with a function that runs once when it is over, and one that explains its errors. */
 export function untilEnd(stream: ReadableStream<Uint8Array>, over: () => void, explain = (error: unknown): unknown => error): ReadableStream<Uint8Array> {
   const reader = stream.getReader();
+  let finished = false;
+  const finish = (): void => {
+    finished = true;
+    reader.releaseLock();
+    over();
+  };
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
         const next = await reader.read();
+        // Cancellation also resolves an outstanding read.
+        if (finished) return;
         if (!next.done) return controller.enqueue(next.value);
         controller.close();
       } catch (error) {
+        if (finished) return;
         controller.error(explain(error));
       }
-      over();
+      finish();
     },
-    async cancel(reason) {
-      over();
-      await reader.cancel(reason);
+    cancel(reason) {
+      const pending = reader.cancel(reason);
+      finish();
+      return pending;
     },
   }, { highWaterMark: 0 });
 }

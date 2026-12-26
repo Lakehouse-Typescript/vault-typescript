@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { getEventListeners } from "node:events";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { describe, it } from "node:test";
 import { inspect } from "node:util";
 import { VaultClient, VaultConnection, VaultError, fetchTransport, isVaultError, type ClientOptions, type VaultErrorCode } from "../src/client/index.ts";
+import { untilEnd } from "../src/client/transport.ts";
 import { FakeTransport, bodyText, brokenConnection, refusedConnection, serve, type FakeAnswer } from "./client-support.ts";
 
 const TOKEN = "hvs.very-secret-token";
@@ -221,6 +223,25 @@ describe("several addresses", () => {
     await assert.rejects(all.vault.request("GET", "x"), code("SEALED"));
     assert.equal(all.calls.length, 2);
   });
+
+  it("stops both timers at the start of a snapshot and keeps the caller's signal", async (t) => {
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    const { vault, fakes, calls } = client(() => ({ body: "snapshot" }), { address, timeout: 100, attemptTimeout: 10 });
+    const controller = new AbortController();
+    const stream = await vault.sys.raft.snapshot({ signal: controller.signal });
+    const transport = fakes.get(address[0]!)!;
+    t.mock.timers.tick(200);
+    assert.equal(transport.calls[0]!.signal!.aborted, false);
+    assert.equal(await new Response(stream as ReadableStream<Uint8Array<ArrayBuffer>>).text(), "snapshot");
+    assert.equal(getEventListeners(controller.signal, "abort").length, 0);
+    assert.equal(calls.length, 1);
+
+    const next = await vault.sys.raft.snapshot({ signal: controller.signal });
+    const reason = new Error("stop streaming");
+    controller.abort(reason);
+    assert.equal(transport.calls[1]!.signal!.reason, reason);
+    await next.cancel();
+  });
 });
 
 describe("redirects", () => {
@@ -318,6 +339,95 @@ describe("helpers", () => {
     assert.deepEqual(JSON.parse(String(fakes.get("http://a.test:8200")!.calls.at(-1)!.body)), { data: { n: 20 }, options: { cas: 2 } });
   });
 
+  it("counts the read and a pending change against the same update deadline", async (t) => {
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    const { vault, calls } = client(() => {
+      t.mock.timers.tick(60);
+      return { status: 404 };
+    });
+    const started = Promise.withResolvers<void>();
+    const change = Promise.withResolvers<{ n: number }>();
+    const pending = vault.with({ timeout: 100 }).kv().update("a", () => {
+      started.resolve();
+      return change.promise;
+    });
+    await started.promise;
+    t.mock.timers.tick(40);
+    await assert.rejects(pending, code("TIMEOUT"));
+    change.resolve({ n: 1 });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepEqual(calls, ["a GET /v1/secret/data/a"]);
+  });
+
+  it("checks the deadline after synchronous changes and serialization", async (t) => {
+    t.mock.timers.enable({ apis: ["Date"] });
+    const { vault, calls } = client(() => ({ status: 404 }));
+    const slow = () => {
+      t.mock.timers.tick(51);
+      return { n: 1 };
+    };
+    await assert.rejects(vault.kv().update("a", slow, { timeout: 50 }), code("TIMEOUT"));
+    await assert.rejects(vault.kv().update("a", () => ({ toJSON: slow }), { timeout: 50 }), code("TIMEOUT"));
+    assert.deepEqual(calls, ["a GET /v1/secret/data/a", "a GET /v1/secret/data/a"]);
+  });
+
+  it("observes a change that cancels the update and then rejects", async () => {
+    const controller = new AbortController();
+    const reason = new Error("stop changing");
+    const { vault, calls } = client(() => ({ status: 404 }));
+    await assert.rejects(vault.kv().update("a", async () => {
+      controller.abort(reason);
+      throw new Error("change failed");
+    }, { signal: controller.signal }), (error) => isVaultError(error, "ABORTED") && error.cause === reason);
+    assert.equal(calls.length, 1);
+  });
+
+  it("uses only the remaining update time for a write that may have happened", async (t) => {
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    const writing = Promise.withResolvers<void>();
+    const { vault, calls } = client((_, n) => {
+      if (n === 1) return { status: 404 };
+      writing.resolve();
+      return new Promise(() => undefined);
+    }, { timeout: 100 });
+    const pending = vault.kv().update("a", () => {
+      t.mock.timers.tick(80);
+      return { n: 1 };
+    });
+    await writing.promise;
+    t.mock.timers.tick(20);
+    await assert.rejects(pending, code("TIMEOUT", /may have happened/));
+    assert.deepEqual(calls, ["a GET /v1/secret/data/a", "a POST /v1/secret/data/a"]);
+  });
+
+  it("stops the wait after a version conflict on abort or timeout", async (t) => {
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    for (const abort of [true, false]) {
+      const controller = new AbortController();
+      const reason = new Error("stop retrying");
+      const { vault, calls } = client((_, n) => n === 1 ? { status: 404 } : { status: 400, body: { errors: ["check-and-set parameter did not match"] } });
+      const pending = vault.kv().update("a", () => ({ n: 1 }), { timeout: 4, signal: controller.signal });
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.equal(calls.length, 2);
+      if (abort) controller.abort(reason);
+      else t.mock.timers.tick(4);
+      await assert.rejects(pending, (error) => abort ? code("ABORTED")(error) && (error as VaultError).cause === reason : code("TIMEOUT")(error));
+      t.mock.timers.tick(500);
+      assert.equal(calls.length, 2);
+      assert.equal(getEventListeners(controller.signal, "abort").length, 0);
+    }
+  });
+
+  it("does not replay a change callback that throws its own CAS error", async () => {
+    const { vault, calls } = client(() => ({ status: 404 }));
+    const conflict = new VaultError("CAS_MISMATCH", "a different update failed");
+    await assert.rejects(vault.kv().update("a", () => {
+      if (calls.length === 1) throw conflict;
+      return { n: 1 };
+    }), (error) => error === conflict);
+    assert.equal(calls.length, 1);
+  });
+
   it("checks secrets with a schema", async () => {
     const { vault } = client(() => ({ body: { data: { data: { port: "x-ray" }, metadata: { version: 1 } } } }));
     const schema = {
@@ -345,6 +455,23 @@ describe("helpers", () => {
 });
 
 describe("fetch transport", () => {
+  it("releases a pending stream once when the reader cancels", async () => {
+    const started = Promise.withResolvers<void>();
+    const reason = new Error("done reading");
+    const source = new ReadableStream<Uint8Array>({
+      pull() { started.resolve(); },
+      cancel(why) { assert.equal(why, reason); },
+    }, { highWaterMark: 0 });
+    let closed = 0;
+    const reader = untilEnd(source, () => { closed++; }).getReader();
+    const pending = reader.read();
+    await started.promise;
+    await reader.cancel(reason);
+    assert.equal((await pending).done, true);
+    assert.equal(source.locked, false);
+    assert.equal(closed, 1);
+  });
+
   it("talks to a server, with streams both ways", async () => {
     const seen: string[] = [];
     const server = await serve(async (request, response) => {

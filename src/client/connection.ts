@@ -156,6 +156,11 @@ export class VaultConnection implements AsyncDisposable {
     return this.#scope.namespace;
   }
 
+  /** @internal One deadline for a call, even when it takes several requests. */
+  callScope(options?: CallOptions): CallScope {
+    return new CallScope(options?.signal, options?.timeout ?? this.#scope.timeout);
+  }
+
   /**
    * A client with other settings on the same connections. It keeps the login of this one unless you give a token.
    *
@@ -260,20 +265,16 @@ export class VaultConnection implements AsyncDisposable {
   request(method: RequestMethod, path: string, options: RequestOptions & { readonly as: "stream" }): Promise<VaultResponse<ReadableStream<Uint8Array>>>;
   request<T = unknown>(method: RequestMethod, path: string, options?: RequestOptions): Promise<VaultResponse<T>>;
   async request(method: RequestMethod, path: string, options: RequestOptions = {}): Promise<VaultResponse> {
-    const call = this.#prepare(method, path, options);
-    const scope = new CallScope(options.signal, options.timeout ?? this.#scope.timeout);
+    const scope = this.callScope(options);
+    let call: Call | undefined;
     let streaming = false;
     try {
+      call = this.#prepare(method, path, options);
       const answer = await this.#send(call, options.token, scope);
-      if (answer.content instanceof ReadableStream) {
-        streaming = true;
-        scope.unlimited();
-        const explain = (error: unknown): VaultError => scope.stopped ? stopped(call, scope, error) : new VaultError("NETWORK", `${call.method} ${call.name}: the connection broke in the middle of the answer${detail(error)}`, { method: call.method, path: call.name, cause: error });
-        return this.#understand(call, { ...answer, content: untilEnd(answer.content, () => scope.close(), explain) });
-      }
+      streaming = answer.content instanceof ReadableStream;
       return this.#understand(call, answer);
     } catch (error) {
-      if (isVaultError(error) || error instanceof Wrapped || !scope.stopped) throw error;
+      if (!call || isVaultError(error) || error instanceof Wrapped || !scope.stopped) throw error;
       throw stopped(call, scope, error);
     } finally {
       if (!streaming) scope.close();
@@ -326,13 +327,14 @@ export class VaultConnection implements AsyncDisposable {
   async #send(call: Call, own: string | null | undefined, scope: CallScope): Promise<Answer> {
     const { pool, delay } = this.#shared;
     const tried = new Set<Endpoint>();
+    scope.remaining();
     let token = await this.#token(own, undefined, scope.signal);
     let redirect: { first: Endpoint; endpoint: Endpoint; path: string } | undefined;
     let redirects = 0;
     let round = 0;
     let renewed = false;
     for (let attempt = 1; ; attempt++) {
-      scope.signal.throwIfAborted();
+      scope.remaining();
       const endpoint = redirect?.endpoint ?? pool.pick(tried)!;
       const result = await this.#try(call, endpoint, redirect?.path ?? call.path, token, scope, attempt, !redirect && pool.size > 1 && pool.pick(new Set([...tried, endpoint])) !== undefined);
       if ("answer" in result) {
@@ -397,8 +399,19 @@ export class VaultConnection implements AsyncDisposable {
       const index = sent.headers["x-vault-index"];
       if (index && this.#shared.readYourWrites) this.#shared.index = index;
       if (sent.status >= 400) return this.#refusal(call, sent.status, sent.headers, await readText(sent));
-      streaming = call.as === "stream" && !isRedirect(sent.status);
-      const content = streaming ? untilEnd(sent.body ?? new Blob([]).stream(), () => limit.close()) : call.as === "bytes" ? await readBytes(sent) : await readText(sent);
+      if (call.as === "stream" && !isRedirect(sent.status)) {
+        // Once the caller has the stream we cannot switch addresses. Keep only cancellation.
+        const explain = (error: unknown): VaultError => scope.stopped ? stopped(call, scope, error) : new VaultError("NETWORK", `${call.method} ${call.name}: the connection broke in the middle of the answer${detail(error)}`, { method: call.method, path: call.name, cause: error });
+        const content = untilEnd(sent.body ?? new Blob([]).stream(), () => {
+          limit.close();
+          scope.close();
+        }, explain);
+        limit.unlimited();
+        scope.unlimited();
+        streaming = true;
+        return { answer: { status: sent.status, headers: sent.headers, content } };
+      }
+      const content = call.as === "bytes" ? await readBytes(sent) : await readText(sent);
       return { answer: { status: sent.status, headers: sent.headers, content } };
     } catch (error) {
       if (scope.stopped || isVaultError(error)) throw error;
