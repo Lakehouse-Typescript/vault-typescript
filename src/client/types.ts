@@ -5,7 +5,7 @@ export type Duration = string | number;
 export interface CallOptions {
   /** Stops the call. It then rejects with the code `ABORTED`. */
   readonly signal?: AbortSignal | undefined;
-  /** Milliseconds for the whole call, repeats included. */
+  /** Milliseconds for the call, repeats included. Stops when a response stream opens. */
   readonly timeout?: number | undefined;
   /** How many times a failed call may be repeated. */
   readonly retries?: number | undefined;

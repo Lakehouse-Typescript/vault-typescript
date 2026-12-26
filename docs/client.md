@@ -323,6 +323,8 @@ The client repeats a call when that is safe:
 
 Give several addresses of a cluster, and the client stays with one that works. A read leaves a silent address after `attemptTimeout`. Before a write the client asks an address for its health first.
 
+For Raft snapshots, live logs and other streamed responses, `timeout` and `attemptTimeout` stop when the client receives successful response headers. The client never retries a stream after handing it to you. To limit a snapshot download to two minutes, use `vault.sys.raft.snapshot({ signal: AbortSignal.timeout(120_000) })`.
+
 ```ts
 import { VaultClient } from "vault-typescript";
 

@@ -20,9 +20,9 @@ export interface ClientOptions {
   /** A token, or a function that gives one for each call. */
   readonly token?: string | TokenSource | undefined;
   readonly namespace?: string | undefined;
-  /** Milliseconds for a whole call, repeats included. 60 000 by default. */
+  /** Milliseconds for a call, repeats included. Stops when a response stream opens. 60 000 by default. */
   readonly timeout?: number | undefined;
-  /** With several addresses: milliseconds for one address before a read moves to the next. 10 000 by default. */
+  /** Milliseconds before a read moves to another address. Stops when a response stream opens. 10 000 by default. */
   readonly attemptTimeout?: number | undefined;
   /** How many times a failed call is repeated where that is safe. 3 by default. */
   readonly retries?: number | undefined;
@@ -398,6 +398,8 @@ export class VaultConnection implements AsyncDisposable {
       if (index && this.#shared.readYourWrites) this.#shared.index = index;
       if (sent.status >= 400) return this.#refusal(call, sent.status, sent.headers, await readText(sent));
       streaming = call.as === "stream" && !isRedirect(sent.status);
+      // Once the caller has the stream we cannot switch addresses. Keep forwarding aborts.
+      if (streaming) limit.unlimited();
       const content = streaming ? untilEnd(sent.body ?? new Blob([]).stream(), () => limit.close()) : call.as === "bytes" ? await readBytes(sent) : await readText(sent);
       return { answer: { status: sent.status, headers: sent.headers, content } };
     } catch (error) {

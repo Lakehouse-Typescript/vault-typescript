@@ -212,6 +212,44 @@ describe("several addresses", () => {
     assert.deepEqual(other.calls, [`a GET ${health}`, `b GET ${health}`, "b POST /v1/x"]);
   });
 
+  it("keeps a snapshot open past both time limits after the headers arrive", async (t) => {
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: Date.now() });
+    const { vault, fakes, calls } = client(() => ({ body: "snapshot" }), { address, attemptTimeout: 100 });
+    const stream = await vault.sys.raft.snapshot({ timeout: 200 });
+    t.mock.timers.tick(300);
+    assert.equal(fakes.get(address[0]!)?.calls[0]?.signal?.aborted, false);
+    assert.equal(await new Response(stream).text(), "snapshot");
+    assert.deepEqual(calls, ["a GET /v1/sys/storage/raft/snapshot"]);
+  });
+
+  it("moves a snapshot request to the next address before the headers arrive", async (t) => {
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: Date.now() });
+    const started = Promise.withResolvers<void>();
+    const { vault, calls } = client((_, n) => {
+      if (n > 1) return { body: "snapshot" };
+      started.resolve();
+      return new Promise<never>(() => undefined);
+    }, { address, attemptTimeout: 100 });
+    const pending = vault.sys.raft.snapshot();
+    await started.promise;
+    t.mock.timers.tick(100);
+    assert.equal(await new Response(await pending).text(), "snapshot");
+    assert.deepEqual(calls, ["a GET /v1/sys/storage/raft/snapshot", "b GET /v1/sys/storage/raft/snapshot"]);
+  });
+
+  it("still lets the caller stop an open monitor stream", async (t) => {
+    const server = await serve((_, response) => { response.write("ready\n"); });
+    t.after(() => server[Symbol.asyncDispose]());
+    const vault = new VaultClient({ address: [server.address, address[1]!] });
+    t.after(() => vault.close());
+    const controller = new AbortController();
+    const lines = vault.sys.monitor({ signal: controller.signal });
+    assert.equal((await lines.next()).value, "ready");
+    const next = lines.next();
+    controller.abort();
+    await assert.rejects(next, code("ABORTED"));
+  });
+
   it("skips sealed nodes, and says so when all are sealed", async () => {
     const sealed = { status: 503, body: { errors: ["Vault is sealed"] } };
     const { vault, calls } = client((_, __, at) => at.includes("a.") ? sealed : OK, { address });
