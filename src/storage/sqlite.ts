@@ -1,3 +1,4 @@
+import { CommitProgress } from "./commit-progress.ts";
 import { closeSync, mkdirSync, openSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname } from "node:path";
@@ -147,10 +148,21 @@ export function openReader(file: string): { applied: Uint8Array | undefined; row
 export class FileStorage implements PhysicalStorage {
   readonly type = "file";
   readonly #table: SqliteTable;
+  readonly #progress: CommitProgress;
   #pending: { ops: readonly StorageOp[]; resolve: () => void; reject: (error: unknown) => void }[] = [];
 
   constructor(directory: string) {
-    this.#table = new SqliteTable(`${directory}/vault.db`, { durable: true });
+    const file = directory + "/vault.db";
+    this.#table = new SqliteTable(file, { durable: true });
+    let progress: CommitProgress | undefined;
+    try {
+      this.#table.transaction(() => { progress = new CommitProgress(this.#table.db, file, loadSqlite().DatabaseSync); });
+      this.#progress = progress!;
+    } catch (error) {
+      progress?.close();
+      this.#table.close();
+      throw error;
+    }
   }
 
   async get(key: string): Promise<Uint8Array | undefined> {
@@ -174,9 +186,12 @@ export class FileStorage implements PhysicalStorage {
     this.#pending = [];
     if (batch.length === 0) return;
     try {
+      let generation = 0;
       this.#table.transaction(() => {
         for (const item of batch) this.#table.apply(item.ops);
+        generation = this.#progress.next();
       });
+      this.#progress.acknowledge(generation);
     } catch (error) {
       for (const item of batch) item.reject(error);
       return;
@@ -186,6 +201,7 @@ export class FileStorage implements PhysicalStorage {
 
   async close(): Promise<void> {
     this.#flush();
+    this.#progress.close();
     this.#table.close();
   }
 }

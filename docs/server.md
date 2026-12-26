@@ -180,3 +180,9 @@ await using server = await startServer({ dev: true, secretsEngines: { greetings 
 - Data is encrypted with AES-256-GCM before it reaches the disk. `vault-ts operator rotate` starts a new key, and it happens on its own after many writes.
 - Put a snapshot in a safe place before you change versions. The seal of the cluster protects it as well.
 - `SIGTERM` ends the server cleanly, `SIGHUP` reads certificates, the log level and the log file again.
+
+## Recovering file storage
+
+Keep `vault.db.progress` with the data directory and back up the whole directory after shutdown. Each durable write batch records its generation there before the caller gets a successful response. This adds a local disk flush. An intact crash copy can recover even if the database is ahead of the last receipt.
+
+If SQLite recovers less than the acknowledged generation, startup fails. Preserve the directory and restore a consistent backup. Do not remove the receipt to retry. This check starts with writes made by this version. It cannot detect rollback of an entire directory to an older consistent copy. Raft recovery uses its own log.
