@@ -39,7 +39,7 @@ destroyed versions before counting the keys and folders toward `limit`.
 
 | Topic | This server |
 |---|---|
-| Data | Has its own storage format. Move secrets with the API, for example with `vault-ts kv` or the client. A cluster consists of vault-typescript servers |
+| Data | Has its own storage format. Move secrets with the API, for example with `vault kv` or the client. A cluster consists of vault-typescript servers |
 | Snapshots | Belong to this server and carry their own checksums |
 | Moving a server | A server that comes back at another cluster address tells the others and goes on |
 | Tuning a mount | A refused change leaves all settings of the mount as they were |

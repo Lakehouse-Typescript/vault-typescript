@@ -1,10 +1,10 @@
 # The server
 
 ```sh
-vault-ts server -config=vault.hcl
+vault server -config=vault.hcl
 ```
 
-The configuration has the same format as that of Vault: HCL or JSON, one file or a directory of files. Your existing file is a good start, and `vault-ts operator diagnose -config=vault.hcl` checks it.
+The configuration has the same format as that of Vault: HCL or JSON, one file or a directory of files. Your existing file is a good start, and `vault operator diagnose -config=vault.hcl` checks it.
 
 ## One server
 
@@ -24,8 +24,8 @@ api_addr = "https://vault.example.com:8200"
 
 ```sh
 export VAULT_ADDR=https://vault.example.com:8200
-vault-ts operator init
-vault-ts operator unseal
+vault operator init
+vault operator unseal
 ```
 
 `operator init` prints the key shares and the first root token once. Give the shares to different people.
@@ -61,11 +61,11 @@ Initialize one server and unseal it, then unseal the others with the same key sh
 
 | Task | Command |
 |---|---|
-| See the members | `vault-ts operator raft list-peers` |
-| See their health | `vault-ts operator raft autopilot state` |
-| Hand over the leadership | `vault-ts operator step-down` |
-| Save everything | `vault-ts operator raft snapshot save backup.snap` |
-| Bring it back | `vault-ts operator raft snapshot restore backup.snap` |
+| See the members | `vault operator raft list-peers` |
+| See their health | `vault operator raft autopilot state` |
+| Hand over the leadership | `vault operator step-down` |
+| Save everything | `vault operator raft snapshot save backup.snap` |
+| Bring it back | `vault operator raft snapshot restore backup.snap` |
 
 | Setting of `storage "raft"` | Meaning | Default |
 |---|---|---|
@@ -177,7 +177,7 @@ await using server = await startServer({ dev: true, secretsEngines: { greetings 
 ## Good to know
 
 - Audit devices write before the answer leaves. With at least one device enabled, only requests that were written down get an answer, so enable two.
-- Data is encrypted with AES-256-GCM before it reaches the disk. `vault-ts operator rotate` starts a new key, and it happens on its own after many writes.
+- Data is encrypted with AES-256-GCM before it reaches the disk. `vault operator rotate` starts a new key, and it happens on its own after many writes.
 - Put a snapshot in a safe place before you change versions. The seal of the cluster protects it as well.
 - `SIGTERM` ends the server cleanly, `SIGHUP` reads certificates, the log level and the log file again.
 

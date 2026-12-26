@@ -1,17 +1,17 @@
 # The command line
 
-`vault-ts` takes the commands and flags of `vault`, prints the same output and ends with the same exit codes. It talks to any Vault server, not only to the one in this package.
+The `vault` command works with any Vault server and supports the standard Vault flags, output and exit codes.
 
 ```sh
 export VAULT_ADDR=https://vault.example.com:8200
-vault-ts login -method=oidc
-vault-ts kv put secret/app user=ada password=@password.txt
-vault-ts kv get -field=user secret/app
+vault login -method=oidc
+vault kv put secret/app user=ada password=@password.txt
+vault kv get -field=user secret/app
 ```
 
-Scripts that call `vault` work after `alias vault=vault-ts`, or with a link named `vault` that points to it.
+Use `vault-ts` or `vault-typescript` to select this implementation when multiple Vault clients share your PATH.
 
-`vault-ts -h` lists all commands, and `-h` after a command explains it.
+`vault -h` lists all commands, and `-h` after a command explains it.
 
 ## Input
 
@@ -69,14 +69,14 @@ Flags go before variables, and variables before defaults.
 ## Signing in
 
 ```sh
-vault-ts login                                          # asks for a token
-vault-ts login -method=userpass username=ada            # asks for the password
-vault-ts login -method=ldap username=ada
-vault-ts login -method=oidc role=dev                    # opens the browser
-vault-ts login -method=jwt role=ci jwt=@token.jwt
-vault-ts login -method=cert -client-cert=me.pem -client-key=me-key.pem
-vault-ts login -method=aws role=web
-vault-ts write auth/approle/login role_id=... secret_id=@secret-id
+vault login                                          # asks for a token
+vault login -method=userpass username=ada            # asks for the password
+vault login -method=ldap username=ada
+vault login -method=oidc role=dev                    # opens the browser
+vault login -method=jwt role=ci jwt=@token.jwt
+vault login -method=cert -client-cert=me.pem -client-key=me-key.pem
+vault login -method=aws role=web
+vault write auth/approle/login role_id=... secret_id=@secret-id
 ```
 
 `login` keeps the token in `~/.vault-token`, which only you can read. `-no-store` leaves the file alone, `-token-only` prints just the token. A line `token_helper = "/path/to/program"` in `~/.vault` (or in the file named by `VAULT_CONFIG_PATH`) hands the token to a program of your choice.
@@ -86,8 +86,8 @@ With `-method=oidc` a small web server listens on `localhost:8250` until the bro
 ## Running a server
 
 ```sh
-vault-ts server -dev -dev-root-token-id=root
-vault-ts server -config=/etc/vault/config.hcl
+vault server -dev -dev-root-token-id=root
+vault server -config=/etc/vault/config.hcl
 ```
 
 `operator init`, `operator unseal` and the other `operator` commands then work as with `vault`.

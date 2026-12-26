@@ -7,7 +7,7 @@ A secrets server that speaks the API of Vault 2.2.3, a typed client and a comman
 - **Server**: key/value, transit, PKI with ACME, SSH, TOTP, databases and identity. Logins with tokens, AppRole, passwords, JWT/OIDC, TLS certificates, LDAP and Kubernetes. Policies, leases, wrapping, audit, quotas and namespaces.
 - **Cluster**: three or more servers with built-in Raft storage, automatic failover and snapshots.
 - **Client**: every part of the API with types, for Node, browsers, Deno, Bun and workers.
-- **Command line**: `vault-ts` takes the commands and flags of `vault`.
+- **Command line**: `vault` supports the standard Vault commands and flags.
 
 Existing tools keep working: the `vault` command line, Terraform, hvac, node-vault and everything else that talks to Vault over HTTP.
 
@@ -15,11 +15,13 @@ Existing tools keep working: the `vault` command line, Terraform, hvac, node-vau
 
 ## Start
 
+The installed command is `vault`. Its aliases are `vault-ts` and `vault-typescript`.
+
 Use Node.js 22.15 or newer. This local example uses Zod for runtime validation. Any Standard Schema validator works. Start the development server in one terminal and run the TypeScript in another.
 
 ```sh
 npm install vault-typescript zod
-npx vault-ts server -dev -dev-root-token-id=root
+npx vault server -dev -dev-root-token-id=root
 ```
 
 ```ts
@@ -45,7 +47,7 @@ Or without any code:
 
 ```sh
 export VAULT_ADDR=http://127.0.0.1:8200
-npx vault-ts kv get -field=user secret/app
+npx vault kv get -field=user secret/app
 ```
 
 ## A server inside your tests

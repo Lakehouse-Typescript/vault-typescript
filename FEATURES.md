@@ -7,7 +7,7 @@
 
 ## Connect applications
 
-- Use the typed client in Node.js, browsers and workers, or run commands with `vault-ts`.
+- Use the typed client in Node.js, browsers and workers, or run commands with `vault`.
 - Authenticate workloads with AppRole, Kubernetes or TLS certificates and users with LDAP or OIDC.
 
 ## Run the service

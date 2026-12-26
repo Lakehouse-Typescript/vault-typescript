@@ -26,7 +26,7 @@ function commandList(commands: Readonly<Record<string, Entry>>, sort = true): st
 }
 
 function rootHelp(program: string): string {
-  return `Usage: ${program} <command> [args]\n\nCommon commands:\n${commandList(COMMON, false)}\n\nOther commands:\n${commandList(OTHER)}`;
+  return `Usage: ${program} <command> [args]\n\nCommon commands:\n${commandList(COMMON, false)}\n\nOther commands:\n${commandList(OTHER)}\n\nGlobal options:\n    -h, --help       Show this help\n    -v, --version    Print the version`;
 }
 
 function groupHelp(program: string, path: readonly string[], group: CommandGroup): string {
@@ -73,7 +73,7 @@ function lateFlags(context: Context): void {
 }
 
 /** Runs one command line and gives its exit code. */
-export async function run(args: readonly string[], io: Io, program = "vault-ts"): Promise<number> {
+export async function run(args: readonly string[], io: Io, program = "vault"): Promise<number> {
   const end = args.indexOf("--");
   const before = end < 0 ? args : args.slice(0, end);
   const help = before.some((arg) => /^--?(?:h|help)$/.test(arg) && arg !== "--h");

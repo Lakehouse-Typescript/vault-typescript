@@ -16,7 +16,11 @@
     "./server": { "types": "./dist/server/index.d.ts", "default": "./dist/server/index.js" },
     "./package.json": "./package.json"
   },
-  "bin": { "vault-ts": "bin/vault-ts.js" },
+  "bin": {
+    "vault": "bin/vault-ts.js",
+    "vault-ts": "bin/vault-ts.js",
+    "vault-typescript": "bin/vault-ts.js"
+  },
   "scripts": {
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
