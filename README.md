@@ -27,7 +27,8 @@ npx vault server -dev -dev-root-token-id=root
 ```
 
 In a second terminal in the same directory, save this as `app.mts` and run
-`node --experimental-strip-types app.mts`. The first read prints `ada`.
+`node --experimental-strip-types app.mts`. The first read has a two-second
+time budget and prints `ada`.
 The second asks for a string where the stored port is a number, so the
 validator reports `INVALID_DATA`.
 
@@ -40,7 +41,7 @@ try {
   const kv = vault.kv("secret");
   const login = z.object({ user: z.string(), port: z.number() });
   await kv.write("app", { user: "ada", port: 5432 });
-  const secret = await kv.readOrThrow("app", { schema: login });
+  const secret = await kv.readOrThrow("app", { schema: login, timeout: 2000 });
   console.log(secret.data.user);
 
   try {
