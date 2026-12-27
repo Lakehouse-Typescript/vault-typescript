@@ -117,6 +117,16 @@ npm run build
 
 [CONTRIBUTING.md](CONTRIBUTING.md) shows how to compare the server with a real Vault.
 
+### Check storage recovery
+
+The fixture commits 40 keys and reopens an intact copy of the database,
+write-ahead log and progress file. It verifies all 40 keys and checks that
+startup detects lost log frames.
+
+```sh
+node --experimental-strip-types --test test/wal-recovery.test.ts
+```
+
 ## License
 
 Apache-2.0. The code is written from public documentation, standards and observed behaviour, see [NOTICE](NOTICE).
