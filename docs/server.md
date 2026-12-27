@@ -32,7 +32,7 @@ vault operator unseal
 
 ## A cluster
 
-Three or five servers with `raft` storage elect a leader on their own. When it fails, another one takes over within seconds, and every write that was confirmed is still there. Any server answers clients: those that are not the leader pass requests on.
+Use three or five servers with `raft` storage. They elect a leader and preserve confirmed writes across leadership changes. With a quorum available, another member takes over within seconds. Clients can connect to any member because followers forward requests to the leader.
 
 ```hcl
 storage "raft" {
@@ -185,4 +185,6 @@ await using server = await startServer({ dev: true, secretsEngines: { greetings 
 
 Keep `vault.db.progress` with the data directory and back up the whole directory after shutdown. Each durable write batch records its generation there before the caller gets a successful response. This adds a local disk flush. An intact crash copy can recover even if the database is ahead of the last receipt.
 
-If SQLite recovers less than the acknowledged generation, startup fails. Preserve the directory and restore a consistent backup. Do not remove the receipt to retry. This check starts with writes made by this version. It cannot detect rollback of an entire directory to an older consistent copy. Raft recovery uses its own log.
+If SQLite recovers a generation older than the acknowledgement, startup stops. Preserve the full directory, keep the receipt in place and restore a consistent backup before retrying.
+
+The check covers writes recorded by this version. Restoring an entire directory to an older, internally consistent copy also restores its receipt, so that rollback escapes detection. Raft uses its own log for recovery.

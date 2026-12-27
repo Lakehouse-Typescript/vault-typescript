@@ -24,6 +24,8 @@
     "LICENSE"
   ],
   "sideEffects": false,
+  "main": "./dist/client/index.js",
+  "types": "./dist/client/index.d.ts",
   "exports": {
     "./errors": {
       "types": "./dist/error-catalog.d.ts",

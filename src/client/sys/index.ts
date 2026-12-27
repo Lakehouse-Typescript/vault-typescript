@@ -251,20 +251,35 @@ export class Sys extends Area {
     const { data } = await this.vault.request("GET", "sys/monitor", { ...callOptions(options), query: { log_level: options?.logLevel, log_format: options?.logFormat }, as: "stream" });
     const reader = data.getReader();
     const decoder = new TextDecoder();
+    const signal = options?.signal;
+    const cancel = (): void => { void reader.cancel(signal?.reason).catch(() => undefined); };
+    signal?.addEventListener("abort", cancel, { once: true });
+    // Only scan newly received text. A long log entry can span many reads.
     let rest = "";
     try {
       for (;;) {
+        signal?.throwIfAborted();
         const { done, value } = await reader.read();
-        const lines = (rest + (done ? decoder.decode() : decoder.decode(value, { stream: true }))).split("\n");
-        rest = lines.pop()!;
-        yield* lines;
+        signal?.throwIfAborted();
+        const text = decoder.decode(value, { stream: !done });
+        let start = 0;
+        for (let end = text.indexOf("\n"); end !== -1; end = text.indexOf("\n", start)) {
+          signal?.throwIfAborted();
+          const line = rest + text.slice(start, end);
+          rest = "";
+          start = end + 1;
+          yield line.endsWith("\r") ? line.slice(0, -1) : line;
+        }
+        rest += text.slice(start);
         if (done) {
           if (rest !== "") yield rest;
           return;
         }
       }
     } finally {
-      await reader.cancel().catch(() => undefined);
+      signal?.removeEventListener("abort", cancel);
+      cancel();
+      reader.releaseLock();
     }
   }
 

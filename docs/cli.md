@@ -26,16 +26,16 @@ Data comes as pairs behind the path.
 | `@file.json` | An object with several fields |
 | `-` | The same from standard input |
 
-A key that comes twice becomes a list. Keep in mind that arguments can end up in the history of the shell. Files and standard input do not.
+Repeated keys form a list. Shells can record command arguments in history. Supply sensitive values through a protected file or standard input to keep the values out of command history.
 
 Flags stand between the command and its first argument, with one dash or two.
 
 ## Output
 
 - `-format=json`, `yaml`, `pretty` or `table` chooses the form, and `VAULT_FORMAT` sets it for all commands. `read` also has `raw`, the bytes as they come from the server.
-- `-field=name` prints one field. The line break at the end is left out when the output is not a terminal.
+- `-field=name` prints one field. Terminal output includes a trailing newline. Piped and redirected output ends with the field value.
 - Data goes to standard output, warnings and errors go to standard error.
-- `-output-curl-string` prints the request as a `curl` command instead of sending it. The token is not in it. `-output-policy` prints the policy that the request needs.
+- `-output-curl-string` previews the request as a `curl` command, omitting the token and skipping transmission. `-output-policy` prints the policy required for the request.
 
 | Exit code | Meaning |
 |---|---|
@@ -81,7 +81,7 @@ vault write auth/approle/login role_id=... secret_id=@secret-id
 
 `login` keeps the token in `~/.vault-token`, which only you can read. `-no-store` leaves the file alone, `-token-only` prints just the token. A line `token_helper = "/path/to/program"` in `~/.vault` (or in the file named by `VAULT_CONFIG_PATH`) hands the token to a program of your choice.
 
-With `-method=oidc` a small web server listens on `localhost:8250` until the browser comes back. `port=`, `listenaddress=`, `callbackhost=` and `skip_browser=true` change that. An answer that does not belong to this sign-in is refused, and the command keeps waiting for the right one.
+With `-method=oidc`, a local server listens on `localhost:8250` for the browser callback. Configure `port=`, `listenaddress=`, `callbackhost=` and `skip_browser=true` to suit your environment. The command accepts only the response for the current sign-in and keeps waiting after unrelated callbacks.
 
 ## Running a server
 
@@ -94,14 +94,18 @@ vault server -config=/etc/vault/config.hcl
 
 ## What is different
 
-These commands only say what to use instead: `agent`, `proxy`, `tpm`, `hcp` and `transit envelope` for files. The login methods gcp, kerberos, alicloud, oci, cf and tpm are missing. `operator init` takes PGP keys from files, not from keybase.io, and does not know Consul.
+The commands `agent`, `proxy`, `tpm`, `hcp` and file-based `transit envelope` print guidance only. Use the upstream CLI for those workflows.
+
+For `gcp`, `kerberos`, `alicloud`, `oci`, `cf`, `pcf` and `tpm` logins, obtain the identity document or signature from the service’s own tools. These methods require direct submission to the configured login endpoint through `vault write auth/<mount>/login`.
+
+Supply `operator init` with local PGP key files. Save keys from Keybase to disk first. Use the upstream CLI for Consul integration.
 
 - Help texts are written anew.
 - `operator migrate` copies between the `file` and `raft` storages of this package. `operator diagnose` has checks of its own.
 - `policy fmt` keeps comments, but sometimes puts them on another line.
 - `kv patch -method=rw -remove-data=key` removes the key. The original stores `null`.
 - `server` writes its errors to standard error.
-- `debug` takes several targets as `-target=a,b` too, and one target that fails does not stop the others.
+- Pass several targets to `debug` as `-target=a,b`. Each target runs independently, including when another target reports an error.
 - Where the original prints in random order, the output is sorted.
 
 ## Comparing with the original

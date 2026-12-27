@@ -30,11 +30,11 @@ await using vault = new VaultClient({ address: "https://vault.example.com:8200" 
 - Fixed parts of the server are fields: `vault.sys`, `vault.identity`, `vault.cubbyhole`, `vault.auth.token`.
 - Names are in camelCase. The client translates them, and it keeps the keys of your secrets and metadata as they are.
 - Things with a name share the same methods: `read`, `readOrThrow`, `write`, `list`, `entries` and `delete`.
-- `read` gives `undefined` for something that is missing. `readOrThrow` throws an error with the code `NOT_FOUND`.
+- For an absent path, `read` returns `undefined`. Use `readOrThrow` to handle that case with the `NOT_FOUND` error code.
 - Every method takes call options as its last argument: `signal`, `timeout`, `retries`, `token`, `namespace` and `headers`.
 - Durations go in as seconds or as text such as `"15m"`. They come back as seconds. Time limits of the client are milliseconds.
 
-Every result has a hidden field `raw` with the whole answer of the server. New fields that the types do not know yet are in the result too.
+Each result includes the full server response in a non-enumerable `raw` field. The result also retains new fields beyond the current type declarations.
 
 ```ts
 const key = await vault.transit().keys.readOrThrow("orders");
@@ -80,7 +80,7 @@ console.log(await guest.sys.isInitialized());
 
 ## Logging in
 
-`vault.login` logs in and keeps the login good. The client uses the new token, renews it after about two thirds of its life, and logs in again when it cannot live longer. When the server refuses the token in between, one new login serves all waiting calls.
+`vault.login` manages the session. The client adopts the token, renews it about two thirds of the way through its lifetime, then signs in again at the renewal limit. If the server rejects a token earlier, all waiting calls share a single new login.
 
 ```ts
 import { readFile } from "node:fs/promises";
@@ -167,7 +167,7 @@ const secret = await vault.kv().readOrThrow("app/db", { schema: login });
 console.log(secret.data.port + 1);
 ```
 
-When a secret does not fit, the error has the code `INVALID_DATA`. Its message names the fields. Libraries may quote values in their reasons, so these are in `error.raw`, which logs leave out.
+Schema validation errors use `INVALID_DATA`. The message identifies the fields to check. Validation libraries may quote secret values in their explanations, so those details stay in `error.raw`. Built-in logs omit this field. Treat it as sensitive in your own logging.
 
 ## Secrets that change
 
@@ -297,30 +297,30 @@ try {
 }
 ```
 
-| Code | Meaning |
+| Code | What to check |
 | --- | --- |
-| `BAD_REQUEST` | The server did not accept the values |
-| `CAS_MISMATCH` | The secret changed in between |
-| `PERMISSION_DENIED` | The policies of the token do not allow this |
-| `INVALID_TOKEN` | The token is unknown or has ended |
-| `NOT_FOUND` | There is nothing at this path |
-| `UNKNOWN_ROUTE` | No engine is mounted there |
+| `BAD_REQUEST` | Validate the request fields against the endpoint’s requirements |
+| `CAS_MISMATCH` | Read the current version and reconcile the changes before writing again |
+| `PERMISSION_DENIED` | Check the token’s policy for the requested path and operation |
+| `INVALID_TOKEN` | Verify that the token is recognized and current |
+| `NOT_FOUND` | Confirm that the selected path contains the requested entry |
+| `UNKNOWN_ROUTE` | Check the engine’s mount path |
 | `UNSUPPORTED_OPERATION` | Choose an endpoint that handles the requested operation. |
-| `PRECONDITION_FAILED` | The node does not have your last write yet |
-| `TOO_LARGE` | The request is larger than the server allows |
-| `RATE_LIMITED` | Too many calls. `retryAfter` holds the seconds to wait |
-| `SEALED`, `NOT_INITIALIZED` | The server needs its operators first |
-| `UNAVAILABLE`, `SERVER_ERROR` | The server has a problem |
-| `TIMEOUT` | The time limit is over |
-| `ABORTED` | Your signal stopped the call, or the session is closed |
-| `NETWORK` | The connection failed |
+| `PRECONDITION_FAILED` | Wait for the node to apply the latest write |
+| `TOO_LARGE` | Reduce the request size to fit the server's limit |
+| `RATE_LIMITED` | Use `retryAfter` to find the wait time in seconds |
+| `SEALED`, `NOT_INITIALIZED` | Ask the operator to check the server's initialization and seal status |
+| `UNAVAILABLE`, `SERVER_ERROR` | Check server health and use the request ID, when available, to find the request in the logs |
+| `TIMEOUT` | Check the request deadline and whether the operation completed on the server |
+| `ABORTED` | Check the caller's abort signal and whether the session is still open |
+| `NETWORK` | Verify the address and connectivity from the client |
 | `REDIRECT_REFUSED` | A redirect would take your token to an unknown host |
 | `MFA_REQUIRED` | The login needs a second factor |
-| `INVALID_RESPONSE` | The answer does not come from a Vault server |
-| `INVALID_DATA` | Your schema did not accept the secret |
-| `INVALID_ARGUMENT` | A value cannot be sent |
+| `INVALID_RESPONSE` | Verify that the configured endpoint returns a Vault response |
+| `INVALID_DATA` | Match the secret’s fields and data types to the supplied schema |
+| `INVALID_ARGUMENT` | Check the value and its encoding before retrying |
 
-An error also has `status`, `errors` with the texts of the server, `requestId`, `method`, `path` and `cause`. Messages never hold a token.
+Errors also include `status`, server messages in `errors`, `requestId`, `method`, `path` and `cause`. Error messages omit tokens.
 
 ## Repeats and several addresses
 
@@ -342,7 +342,7 @@ const vault = new VaultClient({
 });
 ```
 
-Redirects to the active node are followed when its host is in `address` or in `redirectHosts`. The token never goes from https to http.
+The client follows redirects to the active node only for hosts in `address` or `redirectHosts`. It blocks tokens on HTTPS-to-HTTP redirects, including redirects to listed hosts.
 
 ## Certificates, sockets and proxies in Node
 

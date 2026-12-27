@@ -4,22 +4,23 @@ Manage secrets through the Vault API with a TypeScript server, typed client, and
 
 Node.js 22.15.0+ · [`vault-typescript` on npm][lh-pkg] · [Ecosystem][lh-hub]
 
-[Quick start](#start) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Guides](#guides) · [Development](#development) · [License](#license)
+[Quick start](#start) · [Test server](#a-server-inside-your-tests) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Guides](#guides) · [Development](#development) · [License](#license)
 
-- **Server**: key/value, transit, PKI with ACME, SSH, TOTP, databases and identity. Logins with tokens, AppRole, passwords, JWT/OIDC, TLS certificates, LDAP and Kubernetes. Policies, leases, wrapping, audit, quotas and namespaces.
-- **Cluster**: three or more servers with built-in Raft storage, automatic failover and snapshots.
-- **Client**: every part of the API with types, for Node, browsers, Deno, Bun and workers.
-- **Command line**: `vault` supports the standard Vault commands and flags.
+- Store key/value secrets and use transit, PKI with ACME, SSH, TOTP, database and identity services. Manage access with policies, leases, wrapping, auditing, quotas and namespaces.
+- Sign in with tokens, AppRole, passwords, JWT/OIDC, TLS certificates, LDAP or Kubernetes.
+- Run three or more servers with built-in Raft storage, automatic failover and snapshots.
+- Use the typed client from Node.js, browsers, Deno, Bun and workers, or work through the `vault` CLI.
 
-Existing tools keep working: the `vault` command line, Terraform, hvac, node-vault and everything else that talks to Vault over HTTP.
+The Vault HTTP API also works with Terraform, hvac, node-vault and the upstream Vault CLI.
 
 ## Start
 
 The installed command is `vault`. Its aliases are `vault-ts` and `vault-typescript`.
 
-Use Node.js 22.15 or newer. This example uses Zod for runtime validation.
-Any Standard Schema validator works. Start the in-memory server in one
-terminal with the development token `root`.
+Use Node.js 22.15 or newer. The example uses Zod for validation and works with any
+Standard Schema validator. Start the in-memory server in one terminal. Keep the
+development token `root` and the loopback listener for local testing only. For
+persistent deployments, follow the [server guide](docs/server.md).
 
 ```sh
 npm install vault-typescript zod
@@ -28,9 +29,8 @@ npx vault server -dev -dev-root-token-id=root
 
 In a second terminal in the same directory, save this as `app.mts` and run
 `node --experimental-strip-types app.mts`. The first read has a two-second
-time budget and prints `ada`.
-The second asks for a string where the stored port is a number, so the
-validator reports `INVALID_DATA`.
+deadline and prints `ada`. The second read demonstrates schema validation.
+The port is a number, so asking for a string produces `INVALID_DATA`.
 
 ```ts
 import { VaultClient, VaultError } from "vault-typescript";

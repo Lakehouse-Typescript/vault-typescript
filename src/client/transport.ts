@@ -130,7 +130,7 @@ async function* readParts(stream: ReadableStream<Uint8Array>): AsyncGenerator<Ui
       yield next.value;
     }
   } finally {
-    if (!ended) await reader.cancel();
+    if (!ended) void reader.cancel().catch(() => undefined);
     reader.releaseLock();
   }
 }

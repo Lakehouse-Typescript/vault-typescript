@@ -529,3 +529,43 @@ describe("package", () => {
     assert.ok(readdirSync(source).length > 25);
   });
 });
+
+describe("monitor", () => {
+  it("cancels a pending log read even when the transport ignores the signal", async () => {
+    const started = Promise.withResolvers<void>();
+    const controller = new AbortController();
+    const reason = new Error("stop waiting");
+    let canceled: unknown;
+    const body = new ReadableStream<Uint8Array>({
+      pull() { started.resolve(); },
+      cancel(why) { canceled = why; return new Promise<void>(() => {}); },
+    }, { highWaterMark: 0 });
+    const vault = new VaultClient({
+      address: "http://a.test:8200",
+      transport: { async send() { return { status: 200, headers: {}, body }; } },
+    });
+    const pending = vault.sys.monitor({ signal: controller.signal }).next();
+    await started.promise;
+    controller.abort(reason);
+    await assert.rejects(pending, (error) => error === reason);
+    assert.equal(canceled, reason);
+    assert.equal(body.locked, false);
+    assert.equal(getEventListeners(controller.signal, "abort").length, 0);
+  });
+
+  it("keeps the final partial line and strips CRLF separators", async () => {
+    const { vault } = client(() => ({ body: "one\r\ntwo\n\nthree" }));
+    const lines: string[] = [];
+    for await (const line of vault.sys.monitor()) lines.push(line);
+    assert.deepEqual(lines, ["one", "two", "", "three"]);
+  });
+
+  it("stops between buffered log records on abort", async () => {
+    const { vault } = client(() => ({ body: "one\ntwo\n" }));
+    const controller = new AbortController();
+    const stream = vault.sys.monitor({ signal: controller.signal });
+    assert.equal((await stream.next()).value, "one");
+    controller.abort(new Error("stop reading"));
+    await assert.rejects(stream.next(), /stop reading/);
+  });
+});
