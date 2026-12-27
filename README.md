@@ -17,37 +17,49 @@ Existing tools keep working: the `vault` command line, Terraform, hvac, node-vau
 
 The installed command is `vault`. Its aliases are `vault-ts` and `vault-typescript`.
 
-Use Node.js 22.15 or newer. This local example uses Zod for runtime validation. Any Standard Schema validator works. Start the development server in one terminal and run the TypeScript in another.
+Use Node.js 22.15 or newer. This example uses Zod for runtime validation.
+Any Standard Schema validator works. Start the in-memory server in one
+terminal with the development token `root`.
 
 ```sh
 npm install vault-typescript zod
 npx vault server -dev -dev-root-token-id=root
 ```
 
+In a second terminal in the same directory, save this as `app.mts` and run
+`node --experimental-strip-types app.mts`. The first read prints `ada`.
+The second asks for a string where the stored port is a number, so the
+validator reports `INVALID_DATA`.
+
 ```ts
 import { VaultClient, VaultError } from "vault-typescript";
 import { z } from "zod";
 
-await using vault = new VaultClient({ address: "http://127.0.0.1:8200", token: "root" });
-const kv = vault.kv("secret");
-const login = z.object({ user: z.string(), port: z.number() });
-await kv.write("app", { user: "ada", port: 5432 });
-const secret = await kv.readOrThrow("app", { schema: login });
-console.log(secret.data.user);
-
+const vault = new VaultClient({ address: "http://127.0.0.1:8200", token: "root" });
 try {
-  await kv.readOrThrow("app", { schema: z.object({ port: z.string() }) });
-} catch (error) {
-  if (!(error instanceof VaultError) || error.code !== "INVALID_DATA") throw error;
-  console.log(error.code); // INVALID_DATA
+  const kv = vault.kv("secret");
+  const login = z.object({ user: z.string(), port: z.number() });
+  await kv.write("app", { user: "ada", port: 5432 });
+  const secret = await kv.readOrThrow("app", { schema: login });
+  console.log(secret.data.user);
+
+  try {
+    await kv.readOrThrow("app", { schema: z.object({ port: z.string() }) });
+  } catch (error) {
+    if (!(error instanceof VaultError) || error.code !== "INVALID_DATA") throw error;
+    console.log(error.code); // INVALID_DATA
+  }
+} finally {
+  await vault.close();
 }
 ```
 
-Or without any code:
+To read the value you just wrote from the CLI, run this in the second
+terminal. It prints `ada`. Stop the local server with Ctrl+C when finished.
 
 ```sh
 export VAULT_ADDR=http://127.0.0.1:8200
-npx vault kv get -field=user secret/app
+VAULT_TOKEN=root npx vault kv get -field=user secret/app
 ```
 
 ## A server inside your tests
