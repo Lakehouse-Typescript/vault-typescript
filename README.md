@@ -103,8 +103,9 @@ another endpoint is available.
 
 ## Handle errors
 
-Import `VaultError` from
-`vault-typescript/errors`. Use `isVaultError(error, "INVALID_DATA")` to narrow a decoding failure.
+Import `VaultError` and `isVaultError` from `vault-typescript` or
+`vault-typescript/errors`. Use `isVaultError(error, "INVALID_DATA")` to narrow
+a decoding failure.
 
 ## Development
 
