@@ -101,6 +101,11 @@ two seconds total. If the first attempt takes 1,200 ms and backoff takes
 earlier. `attemptTimeout` separately bounds an eligible attempt when
 another endpoint is available.
 
+## Handle errors
+
+Import `VaultError` from
+`vault-typescript/errors`. Use `isVaultError(error, "INVALID_DATA")` to narrow a decoding failure.
+
 ## Development
 
 ```sh

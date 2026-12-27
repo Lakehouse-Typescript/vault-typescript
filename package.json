@@ -25,6 +25,10 @@
   ],
   "sideEffects": false,
   "exports": {
+    "./errors": {
+      "types": "./dist/error-catalog.d.ts",
+      "default": "./dist/error-catalog.js"
+    },
     ".": {
       "types": "./dist/client/index.d.ts",
       "default": "./dist/client/index.js"
