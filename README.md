@@ -2,9 +2,11 @@
 
 Store key-value secrets, validate application settings and manage access through the Vault API. Use the typed client in Node.js or a browser and run the server locally for integration tests.
 
-Node.js 22.15+ · [`vault-typescript` on npm](https://www.npmjs.com/package/vault-typescript) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Client and server examples](docs/usage.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
+Node.js 22.15+ · [`vault-typescript` on npm](https://www.npmjs.com/package/vault-typescript) · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Client and server examples](docs/usage.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
-## Start
+<a id="start"></a>
+
+## Quick start
 
 Start the in-memory development server on loopback. Keep the example token local to this test. For persistent storage, see the [server guide](docs/server.md).
 
@@ -42,4 +44,4 @@ VAULT_TOKEN=root npx vault kv get -field=user secret/app
 
 Start a [temporary test server](docs/usage.md#a-server-inside-your-tests) on an available port. TypeScript resource management closes the client and server at scope exit.
 
-[Client API](docs/client.md) · [Command line](docs/cli.md) · [Compatibility](docs/compatibility.md) · [Contributing](CONTRIBUTING.md)
+[Client API](docs/client.md) · [Command line](docs/cli.md) · [Compatibility](docs/compatibility.md) · [Contributing](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/CONTRIBUTING.md)

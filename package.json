@@ -20,6 +20,7 @@
     "bin/",
     "docs/",
     "README.md",
+    "FEATURES.md",
     "NOTICE",
     "LICENSE"
   ],
