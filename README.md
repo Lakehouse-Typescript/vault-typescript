@@ -1,6 +1,6 @@
-# Vault TypeScript — Secrets management server, client and CLI
+# Vault TypeScript
 
-Store key-value secrets, validate application settings and manage access through the Vault API. Use the typed client in Node.js or a browser and run the server locally for integration tests.
+Load settings from Vault and check their types before your application uses them. The package includes a typed client for Node.js and browsers, a CLI for managing access and a local server for integration tests.
 
 Node.js 22.15+ · [`vault-typescript` on npm](https://www.npmjs.com/package/vault-typescript) · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Client and server examples](docs/usage.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
@@ -8,14 +8,14 @@ Node.js 22.15+ · [`vault-typescript` on npm](https://www.npmjs.com/package/vaul
 
 ## Quick start
 
-Start the in-memory development server on loopback. Keep the example token local to this test. For persistent storage, see the [server guide](docs/server.md).
+In your first terminal, install the client and Zod. Start the in-memory server on `127.0.0.1` using the example root token only for this local test. The [server guide](docs/server.md) covers persistent storage.
 
 ```sh
 npm install vault-typescript zod
 npx vault server -dev -dev-root-token-id=root
 ```
 
-In a second terminal, save this as `app.mts` in the same directory and run `node --experimental-strip-types app.mts`. The client writes settings, validates the response with Zod and prints `ada`.
+In a second terminal, save this as `app.mts` in the same directory. The client stores a username and port. On the way back, Zod checks that the username is a string and the port is a number.
 
 ```ts
 import { VaultClient } from "vault-typescript";
@@ -33,12 +33,14 @@ try {
 }
 ```
 
-Read the same field from the CLI. When you see `ada`, press Ctrl+C in the server terminal.
+Run `node --experimental-strip-types app.mts`. It prints `ada`. You can check the same field from the CLI.
 
 ```sh
 export VAULT_ADDR=http://127.0.0.1:8200
 VAULT_TOKEN=root npx vault kv get -field=user secret/app
 ```
+
+When the CLI also prints `ada`, press Ctrl+C in the server terminal.
 
 ## A server inside your tests
 

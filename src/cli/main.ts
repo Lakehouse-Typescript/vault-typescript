@@ -26,7 +26,7 @@ function commandList(commands: Readonly<Record<string, Entry>>, sort = true): st
 }
 
 function rootHelp(program: string): string {
-  return `Usage: ${program} <command> [args]\n\nCommon commands:\n${commandList(COMMON, false)}\n\nOther commands:\n${commandList(OTHER)}\n\nGlobal options:\n    -h, --help       Show this help\n    -v, --version    Print the version`;
+  return `Usage: ${program} <command> [args]\n\nCommon commands:\n${commandList(COMMON, false)}\n\nOther commands:\n${commandList(OTHER)}\n\nGlobal options:\n    -h, --help       Show this help\n    -v, --version    Print the version\n\nExample:\n    ${program} status -format=json`;
 }
 
 function groupHelp(program: string, path: readonly string[], group: CommandGroup): string {
@@ -89,6 +89,10 @@ export async function run(args: readonly string[], io: Io, program = "vault"): P
       io.err("Invalid flags before the subcommand. If these flags are for\nthe subcommand, please put them after the subcommand.\n\n");
       io.err(`${isGroup(command.node) ? groupHelp(program, command.path, command.node) : await commandHelp(program, command.path, command.node)}\n`);
       return 1;
+    }
+    if (args.length === 1) {
+      io.err(`Unknown option ${args[0].split("=")[0]}. Run ${program} --help for usage.\n`);
+      return 127;
     }
   }
   if (!node) {
