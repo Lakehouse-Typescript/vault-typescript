@@ -55,7 +55,10 @@
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test --test-timeout=120000 --test-reporter=dot \"test/*.test.ts\"",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "keywords": [
     "vault",
@@ -71,6 +74,7 @@
   ],
   "devDependencies": {
     "@types/node": ">=22.15.0",
+    "oxlint": ">=1.95.0",
     "typescript": ">=5.8.0"
   }
 }
