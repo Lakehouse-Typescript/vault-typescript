@@ -2,7 +2,7 @@
 
 Load settings from Vault and check their types before your application uses them. The package includes a typed client for Node.js and browsers, a CLI for managing access and a local server for integration tests.
 
-Node.js 22.15+ · [`vault-typescript` on npm](https://www.npmjs.com/package/vault-typescript) · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Client and server examples](docs/usage.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
+Node.js 22.15+ · [`vault-typescript` on npm](https://www.npmjs.com/package/vault-typescript) · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/FEATURES.md) · [Client and server examples](docs/usage.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
 <a id="start"></a>
 
@@ -53,3 +53,15 @@ Use `npx vault --help` for options and `npx vault --version` to check the instal
 With the local server running, use `npx vault status -format=json` to read its initialization and seal status in a script. Use the same server address as the client example.
 
 [Client API](docs/client.md) · [Command line](docs/cli.md) · [Compatibility](docs/compatibility.md) · [Contributing](https://github.com/Lakehouse-Typescript/vault-typescript/blob/main/CONTRIBUTING.md)
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `vault` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/vault" --version
+```

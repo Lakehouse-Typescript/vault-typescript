@@ -32,3 +32,4 @@ export type * from "./sys/info.ts";
 export * from "./sys/mounts.ts";
 export * from "./sys/access.ts";
 export * from "./sys/operator.ts";
+export type { CallScope } from "./scope.ts";
