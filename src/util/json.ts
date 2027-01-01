@@ -5,8 +5,8 @@ const JsonExtra = JSON as unknown as {
   isRawJSON(value: unknown): boolean;
 };
 
-/** Numbers a double can't hold exactly: long digit runs, decimals with a trailing zero, exponents. */
-const RISKY_NUMBER = /\d{16}|\.\d*0(?!\d)|\d[eE][+-]?\d/;
+/** A decimal can lose precision even when the digit runs on each side of the point are short. */
+const RISKY_NUMBER = /\d{16}|\d\.\d|\d[eE][+-]?\d|-0\b/;
 
 /**
  * Parses JSON and keeps numbers that JavaScript would change as raw JSON, so that a secret comes back

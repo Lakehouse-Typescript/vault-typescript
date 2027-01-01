@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it, mock } from "node:test";
 import { kvBackend } from "../src/builtin/logical/kv.ts";
+import { parseJson } from "../src/util/json.ts";
 import { EngineKit } from "./engine-kit.ts";
 
 const HOUR = 3_600_000;
@@ -74,4 +75,45 @@ describe("versions with an end of life", () => {
     await kit.write("data/a", { data: {} });
     assert.equal(await end("a", 3), "");
   }));
+});
+
+describe("numeric values in versioned secrets", () => {
+  for (const migrate of [false, true]) {
+    it(`keeps exact JSON through ${migrate ? "a v1 upgrade" : "a v2 write"}, PATCH and restart`, async () => {
+      let version = migrate ? "1" : "2";
+      const kit = await EngineKit.start(async (config) => {
+        const backend = await kvBackend({ ...config, options: { version } });
+        await backend.initialize?.();
+        return backend;
+      });
+      const original = '{"id":9007199254740993,"parts":[1.2300,{"n":-9007199254740995}],"status":"new"}';
+      const data = parseJson(original) as Record<string, unknown>;
+      if (migrate) {
+        await kit.write("order", data);
+        version = "2";
+        await kit.restart();
+        assert.deepEqual(await kit.stored("kv/"), []);
+      } else {
+        await kit.write("data/order", { data });
+      }
+      const read = async (version: number) => {
+        const response = await kit.call("read", "data/order", { version });
+        const result = response.data as { data: unknown; metadata: { version: number } };
+        assert.equal(result.metadata.version, version);
+        return JSON.stringify(result.data);
+      };
+      assert.equal(await read(1), original);
+      await kit.call("patch", "data/order", { options: { cas: 1 }, data: { status: "done" } });
+      const updated = original.replace("new", "done");
+      assert.equal(await read(2), updated);
+      await kit.call("patch", "data/order", { data: parseJson('{"id":9007199254740997,"parts":[1.20e+30],"status":null}') });
+      const decimal = '{"amount":900719925474099.3}';
+      await kit.write("data/price", { data: parseJson(decimal) });
+      await kit.restart();
+      assert.equal(JSON.stringify((await kit.read("data/price")).data?.["data"]), decimal);
+      assert.equal(await read(1), original);
+      assert.equal(await read(2), updated);
+      assert.equal(await read(3), '{"id":9007199254740997,"parts":[1.20e+30]}');
+    });
+  }
 });

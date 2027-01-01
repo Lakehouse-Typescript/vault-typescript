@@ -192,7 +192,7 @@ async function versioned(config: BackendConfig): Promise<Backend> {
   const write = async (request: Request, data: FieldData): Promise<Response> => {
     const path = checkPath(request);
     if (!Object.hasOwn(request.data, "data")) throw badRequest("no data provided");
-    const value = data.has("data") ? (floats(data.map("data")) as Record<string, unknown>) : null;
+    const value = data.has("data") ? data.map("data") : null;
     return locks.run(path, async () => {
       const meta = await readMeta(path);
       checkCas(meta, data.map("options"));
@@ -210,8 +210,8 @@ async function versioned(config: BackendConfig): Promise<Backend> {
       if (meta.current_version === 0) return { status: 404 };
       const current = meta.versions[meta.current_version];
       if (!current || isGone(current)) return { status: 404, data: describe(meta, meta.current_version) };
-      const before = await storage.getJson<Record<string, unknown>>(dataKey(path, meta.current_version));
-      return store(path, meta, mergePatch(before ?? {}, floats(data.map("data"))) as Record<string, unknown>, actor(request));
+      const before = await readRaw(storage, dataKey(path, meta.current_version));
+      return store(path, meta, mergePatch(before ?? {}, data.map("data")) as Record<string, unknown>, actor(request));
     });
   };
 
@@ -223,7 +223,7 @@ async function versioned(config: BackendConfig): Promise<Backend> {
     const version = meta?.versions[number];
     if (!meta || !version) throw notFound();
     const gone = isGone(version);
-    return { meta, number, gone, value: gone ? null : ((await storage.getJson<Record<string, unknown>>(dataKey(path, number))) ?? null) };
+    return { meta, number, gone, value: gone ? null : ((await readRaw(storage, dataKey(path, number))) ?? null) };
   };
 
   /** Changes the state of several versions. */
@@ -491,7 +491,7 @@ async function versioned(config: BackendConfig): Promise<Backend> {
       if (keys.length === 0) return;
       config.logger.info("upgrading to versioned secrets", { keys: keys.length });
       for (const path of keys) {
-        const saved = await old.getJson<Record<string, unknown>>(path);
+        const saved = await readRaw(old, path);
         const time = formatTimeNs(nowNs());
         const meta: Meta = { ...newMeta(time), current_version: 1, versions: { 1: { created_time: time, deletion_time: "", destroyed: false, created_by: null, deleted_by: null } } };
         await storage.write([
@@ -507,14 +507,6 @@ function notFoundHint(request: Request): LogicalError {
   const error = new LogicalError(404, [], null);
   error.warnings = [`Invalid path for a versioned K/V secrets engine. See the API docs for the appropriate API endpoints to use. If using the Vault CLI, use 'vault kv ${verb}' for this operation.`];
   return error;
-}
-
-/** Versioned secrets keep numbers as doubles, like every JSON reader does. */
-function floats(value: unknown): unknown {
-  const plain = plainNumber(value);
-  if (Array.isArray(plain)) return plain.map(floats);
-  if (isObject(plain)) return Object.fromEntries(Object.entries(plain).map(([k, v]) => [k, floats(v)]));
-  return plain;
 }
 
 /** RFC 7396: null removes a key, objects are merged, everything else replaces. */
