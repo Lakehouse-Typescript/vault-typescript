@@ -1,6 +1,6 @@
 {
   "name": "vault-typescript",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Manage secrets through the Vault API with a TypeScript server, typed client, and command-line tools.",
   "type": "module",
   "license": "Apache-2.0",
