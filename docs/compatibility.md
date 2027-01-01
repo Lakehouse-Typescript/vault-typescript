@@ -44,7 +44,7 @@ destroyed versions before counting the keys and folders toward `limit`.
 | Moving a server | A server that comes back at another cluster address tells the others and goes on |
 | Tuning a mount | A refused change leaves all settings of the mount as they were |
 | Numbers | Keep every digit, also beyond 2^53 and in `cubbyhole` |
-| Broken JSON | Answers 400 with the reason |
+| JSON syntax error | Returns HTTP 400 with the reason |
 | `default` policy | Has its own wording with the same rights |
 | Help texts | `?help=1` and the OpenAPI document use their own words |
 | PKI | An `issuer_ref` belongs into the role or the path. CRLs are built when somebody asks for them, and again right after an issuer changed |

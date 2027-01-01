@@ -1,6 +1,6 @@
 # The client
 
-The client is the main export of the package. It runs in Node, browsers, Deno, Bun and workers, and it needs no other packages.
+The client is the main export of the package. It runs on platform APIs in Node, browsers, Deno, Bun and workers.
 
 ```ts
 import { VaultClient } from "vault-typescript";
@@ -368,7 +368,7 @@ It follows `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY`. A socket has an address s
 
 ## Browsers
 
-The main entry holds no modules of Node. Allow the page on the server first:
+The browser entry uses standard web APIs. Allow the page on the server first.
 
 ```ts
 await vault.sys.config.cors.write({

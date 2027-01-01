@@ -7,7 +7,7 @@ npm test
 node bin/vault-ts.js server -dev
 ```
 
-Node 22.18 or newer runs the sources directly, so there is no build step while you work. `npm run build` writes `dist/`.
+Node.js 22.18 or newer runs the sources directly during development. Use `npm run build` to write `dist/`.
 
 ## Side by side with Vault
 
@@ -31,5 +31,5 @@ node test/compat/random/requests.ts http://127.0.0.1:18201 transit sweep > trans
 ## Rules
 
 - **Clean room.** Work from the public documentation, standards and the behaviour of the real programs. Leave the source code of Vault, its SDK and its plugins, and that of OpenBao, closed.
-- **No runtime dependencies.** Everything comes with Node.
+- **Node.js built-ins.** Node provides the entire runtime.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org): `fix:`, `feat:`, `perf:`, `chore:`.

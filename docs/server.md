@@ -112,7 +112,7 @@ await using server = await startServer({ config: loadConfig(["vault.hcl"]).confi
 | `enable_unauthenticated_access` | Operator endpoints that work without a token, such as `["rekey", "generate-root"]` | none |
 | `user_lockout "userpass" { }` | `lockout_threshold`, `lockout_duration`, `lockout_counter_reset`, `disable_lockout` | 5 tries, 15 minutes |
 | `log_level`, `log_format`, `log_file`, `log_rotate_bytes`, `log_rotate_duration`, `log_rotate_max_files` | Logging | `info` to standard error |
-| `raw_storage_endpoint`, `introspection_endpoint` | Endpoints that help to look for problems | off |
+| `raw_storage_endpoint`, `introspection_endpoint` | Diagnostic endpoints | off |
 
 | Setting of a listener | Meaning |
 |---|---|

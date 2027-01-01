@@ -41,7 +41,7 @@ Flags stand between the command and its first argument, with one dash or two.
 |---|---|
 | 0 | All went well |
 | 1 | Wrong flags or arguments, or an error on this machine |
-| 2 | The server refused, or it did not answer |
+| 2 | The server declined the request or the client encountered a communication error |
 
 Some commands have codes of their own: `status` ends with 2 for a sealed server, `operator init -status` with 2 for a server without data, `pki health-check` with the severity of the worst finding, and `ssh` with the code of `ssh`.
 
