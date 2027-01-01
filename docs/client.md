@@ -1,5 +1,7 @@
 # The client
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](usage.md)
+
 The client is the main export of the package. It runs on platform APIs in Node, browsers, Deno, Bun and workers.
 
 ```ts
@@ -124,7 +126,7 @@ const vault = new VaultClient({
 
 ## Secrets
 
-`vault.kv()` is the engine with versions, `vault.kvV1()` the one without.
+Use `vault.kv()` for versioned secrets and `vault.kvV1()` for the KV v1 engine.
 
 ```ts
 const kv = vault.kv("secret");

@@ -1,5 +1,9 @@
 # The command line
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](usage.md)
+
+[Input](#input) · [Output](#output) · [Settings](#settings) · [Signing in](#signing-in) · [Running a server](#running-a-server) · [What is different](#what-is-different) · [Comparing with the original](#comparing-with-the-original)
+
 The `vault` command works with any Vault server and supports the standard Vault flags, output and exit codes.
 
 ```sh

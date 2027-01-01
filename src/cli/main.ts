@@ -26,7 +26,7 @@ function commandList(commands: Readonly<Record<string, Entry>>, sort = true): st
 }
 
 function rootHelp(program: string): string {
-  return `Usage: ${program} <command> [args]\n\nCommon commands:\n${commandList(COMMON, false)}\n\nOther commands:\n${commandList(OTHER)}\n\nGlobal options:\n    -h, --help       Show this help\n    -v, --version    Print the version\n\nExample:\n    ${program} status -format=json`;
+  return `Usage: ${program} <command> [args]\n\nCommon commands:\n${commandList(COMMON, false)}\n\nOther commands:\n${commandList(OTHER)}\n\nGlobal options:\n    -h, --help       Show this help\n    -v, --version    Print the installed version\n\nExample:\n    ${program} status -format=json`;
 }
 
 function groupHelp(program: string, path: readonly string[], group: CommandGroup): string {

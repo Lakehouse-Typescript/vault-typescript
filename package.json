@@ -52,6 +52,7 @@
     "vault-typescript": "bin/vault-ts.js"
   },
   "scripts": {
+    "cli": "node bin/vault-ts.js",
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test --test-timeout=120000 --test-reporter=dot \"test/*.test.ts\"",

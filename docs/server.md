@@ -1,10 +1,14 @@
 # The server
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](usage.md)
+
+[One server](#one-server) · [A cluster](#a-cluster) · [Configure automatic unsealing](#configure-automatic-unsealing) · [Settings](#settings) · [From code](#from-code) · [Good to know](#good-to-know) · [Recovering file storage](#recovering-file-storage)
+
 ```sh
 vault server -config=vault.hcl
 ```
 
-The configuration has the same format as that of Vault: HCL or JSON, one file or a directory of files. Your existing file is a good start, and `vault operator diagnose -config=vault.hcl` checks it.
+Use your existing Vault configuration in HCL or JSON. Supply a single file or a directory of files. Run `vault operator diagnose -config=vault.hcl` to check the configuration before startup.
 
 ## One server
 
@@ -76,7 +80,9 @@ Initialize one server and unseal it, then unseal the others with the same key sh
 | `max_entry_size` | Largest value in bytes | 1 048 576 |
 | `retry_join_as_non_voter` | Joins as a server that only copies the data | off |
 
-## Unsealing without people
+<a id="unsealing-without-people"></a>
+
+## Configure automatic unsealing
 
 ```hcl
 seal "transit" {

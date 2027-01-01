@@ -8,7 +8,7 @@ Node.js 22.15+ · [`vault-typescript` on npm](https://www.npmjs.com/package/vaul
 
 ## Quick start
 
-In your first terminal, install the client and Zod. Start the in-memory server on `127.0.0.1` using the example root token only for this local test. The [server guide](docs/server.md) covers persistent storage.
+Write a secret through the TypeScript client and read it back with the CLI. In your first terminal, install the client and Zod. Start the in-memory server on `127.0.0.1` using the example root token only for this local test. The [server guide](docs/server.md) covers persistent storage.
 
 ```sh
 npm install vault-typescript zod
@@ -48,7 +48,7 @@ Start a [temporary test server](docs/usage.md#a-server-inside-your-tests) on an 
 
 ## Command line
 
-Use `npx vault --help` for options and `npx vault --version` to check the installed version.
+Run `npx vault --help` to see available options. Run `npx vault --version` to check the installed version.
 
 With the local server running, use `npx vault status -format=json` to read its initialization and seal status in a script. Use the same server address as the client example.
 
@@ -56,7 +56,18 @@ With the local server running, use `npx vault status -format=json` to read its i
 
 ## Install from source
 
-From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `vault` CLI.
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `vault`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
+
+Pack the checkout and install the archive in a temporary project. The final command prints the version of `vault` from that project.
 
 ```sh
 npm install
