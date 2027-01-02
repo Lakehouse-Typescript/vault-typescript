@@ -1,4 +1,4 @@
-# Vault TypeScript
+# Vault TypeScript - Manage secrets with a typed client, CLI and local server
 
 Load settings from Vault and check their types before your application uses them. The package includes a typed client for Node.js and browsers, a CLI for managing access and a local server for integration tests.
 
